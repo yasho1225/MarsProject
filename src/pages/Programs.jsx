@@ -42,11 +42,10 @@ function Manuscript() {
 }
 
 // Only what the client's published copy supports; unknowns are said plainly.
-const shared = [['Cost', 'One-on-one sessions are free'], ['Format', 'Virtual']];
 const facts = {
-  intro: [...shared, ['Level', 'For students just getting started'], ['Length', 'Confirm on the official site']],
-  fair: [...shared, ['Level', 'No prior research experience required'], ['Length', 'Estimated 6–8 weeks, flexible pacing']],
-  journal: [...shared, ['Level', 'No prior research experience required'], ['Length', 'Estimated 6–8 weeks, flexible pacing']]
+  intro: [['Level', 'For students just getting started'], ['Length', 'Confirm on the official site'], ['You work toward', 'A research question and a method']],
+  fair: [['Level', 'No prior research experience required'], ['Length', 'Estimated 6–8 weeks, flexible pacing'], ['You work toward', 'A project to present at a science fair']],
+  journal: [['Level', 'No prior research experience required'], ['Length', 'Estimated 6–8 weeks, flexible pacing'], ['You work toward', 'A manuscript to submit for review']]
 };
 
 function Sheet({ t, tone, art }) {
@@ -57,9 +56,9 @@ function Sheet({ t, tone, art }) {
         <h2 id={`${t.id}-name`}>{t.name}</h2>
         <p className="sheet-title question">{t.title}</p>
         <p className="sheet-desc">{t.desc}</p>
+        <dl className="facts">{facts[t.id].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <h3>Skills to explore</h3>
         <ul>{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
-        <dl className="facts">{facts[t.id].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <a className="btn" href={links.student}>Apply on official site<span className="sr-only">: {t.name}</span></a>
       </div>
       <figure className="sheet-art">{art}<figcaption className="small">Illustrative diagram, not research data.</figcaption></figure>
@@ -88,7 +87,7 @@ export default function Programs() {
       <figure className="limb"><div><img src="img/lily.webp" width="922" height="922" alt="Golden honeycomb of plant cells curving like the edge of a planet" fetchPriority="high" /><span className="scrim" /></div><Credit id="lily" /></figure>
       <h1 id="programs-title" className="programs-title"><span>Find your</span> <span>research path.</span></h1>
       <div className="programs-lead">
-        <p>Three virtual programs, from getting started to presenting your findings.</p>
+        <p>Three virtual programs, from getting started to presenting your findings. One-on-one research sessions are free.</p>
         <nav aria-label="Programs on this page">{tracks.map(t => <a key={t.id} href={`#${t.id}`}><strong>{t.name}</strong><span>{t.type}</span></a>)}</nav>
       </div>
     </section>
@@ -99,7 +98,7 @@ export default function Programs() {
     </div>
     <section className="programs-end t-oxide" data-bar="oxide" aria-label="Program details">
       <p className="question">Applications and current details are on the official MARS site.</p>
-      <a className="btn" href={links.services}>See program details</a>
+      <div className="end-actions"><a className="btn" href={links.student}>Apply on official site</a><a className="btn btn-line" href="faq.html">Read the FAQs first</a></div>
     </section>
   </div>;
 }

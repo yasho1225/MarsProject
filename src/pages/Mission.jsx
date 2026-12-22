@@ -17,12 +17,18 @@ function Journey() {
   const ref = useScene(root => {
     const q = gsap.utils.selector(root), circles = q('.j-dot');
     setStep(0);
-    const to = (key, extra) => ({ attr: { cx: i => dots[i][key][0], cy: i => dots[i][key][1] }, ...extra });
-    gsap.set(circles, to('loose')); gsap.set(q('.j-axis,.j-curve'), { strokeDashoffset: 1 }); gsap.set(q('.j-grid,.j-band'), { opacity: 0 });
+    // One renderer owns every mark. Each stage only moves its own progress value, so the picture is right after any jump, in either direction.
+    const stage = { sorted: 0, placed: 0 }, ease = gsap.parseEase('power1.inOut');
+    const part = (p, i, spread) => ease(gsap.utils.clamp(0, 1, p * (1 + spread) - spread * i / (N - 1)));
+    const draw = () => circles.forEach((c, i) => {
+      const d = dots[i], s = part(stage.sorted, i, 0.4), p = part(stage.placed, i, 0.6);
+      for (const [axis, k] of [['cx', 0], ['cy', 1]]) { const v = d.loose[k] + (d.sorted[k] - d.loose[k]) * s; c.setAttribute(axis, v + (d.placed[k] - v) * p); }
+    });
+    draw(); gsap.set(q('.j-axis,.j-curve'), { strokeDashoffset: 1 }); gsap.set(q('.j-grid,.j-band'), { opacity: 0 });
     const items = q('.journey-step');
-    const scrub = el => ({ scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 35%', scrub: 0.6 }, defaults: { ease: 'power1.inOut' } });
-    gsap.timeline(scrub(items[1])).to(q('.j-axis'), { strokeDashoffset: 0, duration: 0.6 }).to(q('.j-grid'), { opacity: 1, duration: 0.4 }, 0.3).to(circles, to('sorted', { duration: 1, stagger: 0.012 }), 0);
-    gsap.timeline(scrub(items[2])).to(circles, to('placed', { duration: 1, stagger: 0.02, immediateRender: false }));
+    const scrub = el => ({ scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 35%', scrub: 0.6 }, defaults: { ease: 'none' } });
+    gsap.timeline(scrub(items[1])).to(q('.j-axis'), { strokeDashoffset: 0, duration: 0.6 }).to(q('.j-grid'), { opacity: 1, duration: 0.4 }, 0.3).to(stage, { sorted: 1, duration: 1, onUpdate: draw }, 0);
+    gsap.timeline(scrub(items[2])).to(stage, { placed: 1, duration: 1, onUpdate: draw });
     gsap.timeline(scrub(items[3])).to(q('.j-curve'), { strokeDashoffset: 0, duration: 1 }).to(q('.j-band'), { opacity: 0.15, duration: 0.5 }, 0.6);
     items.forEach((el, i) => ScrollTrigger.create({ trigger: el, start: 'top 60%', end: 'bottom 60%', onToggle: s => s.isActive && setStep(i) }));
   });
@@ -64,6 +70,6 @@ export default function Mission() {
       <figure className="horizon"><div><img src="img/skin.webp" srcSet="img/skin-s.webp 800w, img/skin.webp 1280w" sizes="100vw" width="1280" height="960" alt="A violet ridge above pink, fibrous ground, like a landscape under a pale sky: a stained section of human skin" fetchPriority="high" /></div><Credit id="skin" /></figure>
     </section>
     <Journey />
-    <section className="mission-end t-eosin" data-bar="eosin" aria-label="Next step"><p className="question">What do you want to understand?</p><div className="end-actions"><a className="btn" href="involved.html">Get involved</a><a className="btn btn-line" href={links.profiles}>Meet the mentors on the official site</a></div></section>
+    <section className="mission-end t-eosin" data-bar="eosin" aria-label="Next step"><p className="question">Start with your question.</p><div className="end-actions"><a className="btn" href={links.student}>Apply on official site</a><a className="btn btn-line" href="involved.html">Other ways to get involved</a><a className="btn btn-line" href={links.profiles}>Meet the mentors</a></div></section>
   </div>;
 }

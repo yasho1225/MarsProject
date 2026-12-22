@@ -22,7 +22,7 @@ function Header({ id }) {
       if (Math.abs(y - last) > 6) { setAway(y > last && y > 120); last = y; }
       // The bar takes the ground of whichever section is under it.
       let current = id === 'home' ? 'verdigris' : null;
-      if (y > 40) document.querySelectorAll('[data-bar]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) current = el.dataset.bar; });
+      if (y > 40) document.querySelectorAll('[data-bar]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40 && !el.style.clipPath.startsWith('circle')) current = el.dataset.bar; });
       setTone(current);
     };
     const on = () => { frame ||= requestAnimationFrame(read); };
@@ -30,6 +30,8 @@ function Header({ id }) {
     read();
     return () => { removeEventListener('scroll', on); cancelAnimationFrame(frame); };
   }, []);
+  // Sticky tabs elsewhere on the page make room while the bar is showing.
+  useEffect(() => { document.documentElement.classList.toggle('bar-shown', !away); }, [away]);
   const close = () => dialog.current?.close();
   const items = nav.map(([key, label, href]) => <a key={key} href={href} aria-current={key === id ? 'page' : undefined} onClick={close}>{label}</a>);
   return <header ref={ref} className={`bar${away ? ' bar-away' : ''}${tone ? ` bar-solid t-${tone}` : ''}`}>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { links, tracks, topics } from '../content.js';
+import { links, tracks } from '../content.js';
 import { gsap, ScrollTrigger, scrollTo, useScene } from '../lib/motion.js';
 import { Credit } from '../components/Plate.jsx';
 
@@ -39,7 +39,7 @@ function Descent() {
       .to(q('.hero-l1'), { x: () => -innerWidth * 1.1, duration: 2.6, ease: 'power1.in' }, 0)
       .to(q('.hero-l2'), { x: () => innerWidth * 1.1, duration: 2.6, ease: 'power1.in' }, 0)
       .to(q('.hero-side, .descent .credit-hero'), { autoAlpha: 0, duration: 1 }, 0)
-      .to(q('.reveal p'), { opacity: 0, duration: 0.7 }, 4.6)
+      .to(q('.reveal p'), { opacity: 0, duration: 0.5 }, 4.8)
       .to({}, { duration: 4.7 }, 5.3);
     // The sentence plays rather than scrubs, so it can never rest half-revealed.
     gsap.timeline({ scrollTrigger: { trigger: root, start: 'top -52%', toggleActions: 'play none none reverse' } })
@@ -57,7 +57,7 @@ function Descent() {
     function open(p) {
       const h = innerHeight, max = Math.hypot(innerWidth / 2, Math.max(h / 2, next.offsetHeight - h / 2));
       next.style.transform = p < 1 ? `translateY(${(p - 1) * h}px)` : '';
-      next.style.clipPath = p < 1 ? `circle(${Math.max(0, (p - 0.04) / 0.96) ** 1.12 * max}px at 50% ${h / 2}px)` : 'none';
+      next.style.clipPath = p < 1 ? `circle(${Math.max(0, (p - 0.03) / 0.97) ** 0.9 * max}px at 50% ${h / 2}px)` : 'none';
     }
     // Keyboard users reach the links inside before scrolling there: open it for them.
     const reach = () => { const y = root.offsetTop + root.offsetHeight - innerHeight; if (scrollY < y - 2) scrollTo(y, { instant: true }); };
@@ -101,6 +101,7 @@ function Verbs() {
         <img className="verb-img" src={verbImages[i]} alt="" loading="lazy" width="300" height="300" />
       </a></li>)}
     </ul>
+    <p className="verbs-end"><a className="btn" href="programs.html">Compare the programs</a><a className="btn btn-line" href={links.student}>Apply on official site</a></p>
   </section>;
 }
 
@@ -122,16 +123,14 @@ function Reach() {
 }
 
 function Ask() {
-  const t = topics[1];
-  const ref = useScene(root => { gsap.fromTo(root.querySelector('img'), { yPercent: -14, scale: 1.25 }, { yPercent: 2, scale: 1.12, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-  return <section className="ask t-mineral" data-bar="mineral" ref={ref} aria-labelledby="ask-title">
-    <figure><div className="ask-map"><img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" /></div>
-      <figcaption className="credit"><strong>{t.title}.</strong> <a href={t.source}>{t.credit}</a></figcaption></figure>
+  const ref = useScene(root => { gsap.fromTo(root.querySelector('img'), { yPercent: -10, scale: 1.3 }, { yPercent: 2, scale: 1.12, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  return <section className="ask t-oxide" data-bar="oxide" ref={ref} aria-labelledby="ask-title">
+    <figure><div className="ask-map"><img src="img/kidney.webp" width="1024" height="1024" alt="Winding tubes and round knots of vessels packed tightly together, glowing amber and copper on black" loading="lazy" /></div><Credit id="kidney" /></figure>
     <div className="ask-text">
-      <h2 id="ask-title" className="question">{t.question}</h2>
-      <p>{t.note}</p>
+      <h2 id="ask-title" className="question">How does a kidney clean blood?</h2>
+      <p>Every project starts with a question like this one. What would yours be?</p>
       <p className="small">An example research question, not a research assignment.</p>
-      <a className="btn" href="explore.html">Explore research fields</a>
+      <div className="end-actions"><a className="btn" href={links.student}>Apply on official site</a><a className="btn btn-line" href="explore.html">Explore research fields</a></div>
     </div>
   </section>;
 }

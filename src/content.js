@@ -31,14 +31,14 @@ export const fields = [
   ['Biomedical research','Regenerative medicine, biomedical engineering and oncology','medicine biomedical science chemistry biology']
 ];
 export const faqs = [
-  ['Do I need research experience?','Project MARS says no prior research experience is required for high-school applicants.'],
+  ['Do I need research experience?','Project MARS says no prior research experience is required for high school applicants.'],
   ['Do I need to attend in person?','Project MARS describes its research programs as virtual; confirm participation arrangements on its official site.'],
   ['What is a research pod?','Research pods bring students with similar interests together to collaborate on a research project, often using literature reviews or secondary data analysis. Check current pod availability on the official website.'],
   ['Can I choose my mentor?','The official student form allows applicants to express a mentor preference. Availability and placement are determined by Project MARS.'],
   ['Can I publish my research?','Mentors can guide manuscript preparation and journal submission. Publication is subject to the journal’s review and acceptance process.'],
   ['Is there a fee for one-on-one mentorship?','One-on-one research sessions are free. Confirm any other costs or requirements directly with Project MARS.'],
   ['What about safety and research approval?','Mentorship is educational, not medical advice or authorization to conduct a study. Before working with people, animals, sensitive data or hazardous materials, obtain applicable approvals, consent and supervision.'],
-  ['How do I get involved beyond research?','Visit the official website for mentor and chapter opportunities and eligibility requirements.']
+  ['How do I get involved beyond research?','You can apply to be a mentor or start a chapter. Check eligibility requirements on the official website.']
 ];
 // Example research questions, each paired with a real scientific image. Illustrations of a field, not Project MARS results.
 export const topics = [
@@ -50,8 +50,9 @@ export const topics = [
 const sk = 'https://gitlab.com/scikit-image/data';
 export const plates = {
   retina: { what:'A human retina, photographed through the pupil.', credit:'Photograph by Mikael Häggström, CC0', source:'https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg' },
-  lily: { what:'The stem of a lily of the valley, in cross-section.', credit:'Confocal image by Genevieve Buckley, CC0. Colour added.', source:sk },
-  cells: { what:'One layer of cells, imaged at many depths. Membranes are shown in copper, nuclei in green.', credit:'Allen Institute for Cell Science, CC0. Colour added.', source:sk },
+  lily: { what:'The stem of a lily of the valley, in cross-section.', credit:'Confocal image by Genevieve Buckley, CC0. Color added.', source:sk },
+  cells: { what:'One layer of cells, imaged at many depths. Membranes are shown in copper, nuclei in green.', credit:'Allen Institute for Cell Science, CC0. Color added.', source:sk },
   skin: { what:'Human skin in cross-section, stained and magnified ten times.', credit:'Micrograph by Kilbad, public domain', source:'https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG' },
-  nuclei: { what:'Nuclei of human cells grown in culture.', credit:'Jason Moffat via CellProfiler, CC0. Colour added.', source:'https://cellprofiler.org/examples/#human-cells' }
+  kidney: { what:'Mouse kidney tissue. The round knots are where blood is filtered.', credit:'Confocal image by Genevieve Buckley, CC0. Color added.', source:sk },
+  nuclei: { what:'Nuclei of human cells grown in culture.', credit:'Jason Moffat via CellProfiler, CC0. Color added.', source:'https://cellprofiler.org/examples/#human-cells' }
 };

@@ -16,7 +16,7 @@ export default function Faq() {
     </header>
     {groups.map(([name, ids]) => <section className="faq-group" key={name} aria-labelledby={`g${ids[0]}`}>
       <h2 id={`g${ids[0]}`}>{name}</h2>
-      <div>{ids.map(i => <article className="qa" key={i}><h3 className="question">{faqs[i][0]}</h3><p>{faqs[i][1]}{i === 6 && <> See the <a href={links.researchRules}>Society for Science rules for projects</a>.</>}</p></article>)}</div>
+      <div>{ids.map(i => <article className="qa" key={i}><h3 className="question">{faqs[i][0]}</h3><p>{faqs[i][1]}{i === 6 && <> See the <a href={links.researchRules}>Society for Science rules for projects</a>.</>}{i === 7 && <> <a href="involved.html">See ways to get involved</a>.</>}</p></article>)}</div>
     </section>)}
     <section className="faq-end" aria-labelledby="faq-contact"><h2 id="faq-contact" className="question">Something else?</h2><p><a className="btn" href={links.email}>Contact Project MARS</a><a className="link" href={links.faq}>Read the official FAQs</a></p></section>
   </div>;

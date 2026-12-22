@@ -35,7 +35,7 @@ function Focus() {
     <div className="focus-stage">
       <span className="scrim" />
       <figure className="focus-figure">
-        <div className="eyepiece"><img src="img/cells.webp" width="900" height="900" alt="Fluorescence image of tightly packed cells: green nuclei inside a copper-coloured net of membranes" fetchPriority="high" /><canvas ref={canvas} width="1000" height="1000" aria-hidden="true" /></div>
+        <div className="eyepiece"><img src="img/cells.webp" width="900" height="900" alt="Fluorescence image of tightly packed cells: green nuclei inside a copper-colored net of membranes" fetchPriority="high" /><canvas ref={canvas} width="1000" height="1000" aria-hidden="true" /></div>
         <Credit id="cells" />
       </figure>
       <div className="focus-text">
@@ -75,7 +75,7 @@ function Panels({ onField }) {
     panels.current.forEach(el => io.observe(el));
     return () => io.disconnect();
   }, []);
-  const go = (i, instant) => scrollTo(st.current ? at(i) : scrollY + panels.current[i].getBoundingClientRect().top - 60, { instant });
+  const go = (i, instant) => scrollTo(st.current ? at(i) : scrollY + panels.current[i].getBoundingClientRect().top - (panels.current[i].getBoundingClientRect().top < 0 ? 118 : 50), { instant });
   return <section className="panels" id="questions" ref={ref} aria-label="Example research questions" data-bar={tones[active]}>
     <div className="panels-stage">
       <div className={`panels-bar t-${tones[active]}`} onFocus={e => { if (st.current && !st.current.isActive && e.target.matches(':focus-visible')) go(active, true); }}>
@@ -101,16 +101,21 @@ function Panels({ onField }) {
 
 const normalize = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // Words students actually type, mapped to words in the field descriptions.
-const synonyms = { brain: 'neuroscience', mental: 'psychology', environment: 'environmental', nature: 'ecosystems', ecology: 'ecosystems', cancer: 'oncology', math: 'quantitative', maths: 'quantitative', mathematics: 'quantitative', statistics: 'quantitative', stats: 'quantitative', data: 'quantitative', ai: 'computation', ml: 'computation', coding: 'computation', code: 'computation', programming: 'computation', computer: 'computation', computers: 'computation', cs: 'computation', robotics: 'engineering', robots: 'engineering', dna: 'genetics', genes: 'genetics', bacteria: 'microbiology', viruses: 'microbiology', virus: 'microbiology', doctor: 'medicine', medical: 'medicine', politics: 'policy', government: 'policy', space: 'physics', astronomy: 'physics', pollution: 'environmental' };
+const synonyms = { brain: 'neuroscience', mental: 'psychology', environment: 'environmental', nature: 'ecosystems', ecology: 'ecosystems', cancer: 'oncology', math: 'quantitative', maths: 'quantitative', mathematics: 'quantitative', statistics: 'quantitative', stats: 'quantitative', data: 'quantitative', ai: 'computation', ml: 'computation', coding: 'computation', code: 'computation', programming: 'computation', computer: 'computation', computers: 'computation', cs: 'computation', robotics: 'engineering', robots: 'engineering', dna: 'genetics', genes: 'genetics', bacteria: 'microbiology', viruses: 'microbiology', virus: 'microbiology', doctor: 'medicine', medical: 'medicine', politics: 'policy', government: 'policy', space: 'physics', astronomy: 'physics', pollution: 'environmental', marine: 'ecosystems', ocean: 'ecosystems', oceans: 'ecosystems', sea: 'ecosystems', animals: 'ecosystems', animal: 'ecosystems', plants: 'ecosystems', heart: 'medicine', cardiology: 'medicine', sports: 'medicine', sport: 'medicine', exercise: 'medicine', nutrition: 'community', surgery: 'medicine', immunology: 'medicine', disease: 'epidemiology', diseases: 'epidemiology', covid: 'epidemiology', economics: 'policy', economy: 'policy', law: 'policy', neuro: 'neuroscience', neurology: 'neuroscience', memory: 'memory', stem: 'medicine' };
+const filler = new Set(['and', 'of', 'the', 'in', 'a', 'to', 'research', 'science', 'sciences', 'study', 'studies', 'how', 'does', 'do']);
+/** Fields matching every word; failing that, fields matching the most words, marked as close rather than exact. */
 const search = query => {
-  const words = normalize(query).split(' ').filter(Boolean);
-  return fields.filter(f => { const text = normalize(f.join(' ')).split(' '); return words.every(w => text.some(x => x.startsWith(w) || (synonyms[w] && x.startsWith(synonyms[w])))); });
+  const all = normalize(query).split(' ').filter(Boolean), useful = all.filter(w => !filler.has(w)), words = useful.length ? useful : all;
+  if (!words.length) return { found: fields, close: false };
+  const scored = fields.map(f => { const text = normalize(f.join(' ')).split(' '); return [f, words.filter(w => text.some(x => x.startsWith(w) || (synonyms[w] && x.startsWith(synonyms[w])))).length]; });
+  const best = Math.max(...scored.map(s => s[1]));
+  return { found: best ? scored.filter(s => s[1] === best).map(s => s[0]) : [], close: best > 0 && best < words.length };
 };
 const picks = topics.map(t => fields.findIndex(f => normalize(f.join(' ')).includes(t.query)));
 const ideas = ['Biology', 'Psychology', 'Chemistry', 'Physics', 'Medicine'];
 
 function Fields({ query, setQuery, pick }) {
-  const found = useMemo(() => search(query), [query]), box = useRef(null);
+  const { found, close } = useMemo(() => search(query), [query]), box = useRef(null);
   return <section className="fields t-mineral" id="fields" data-bar="mineral" aria-labelledby="fields-title">
     <div className="fields-head">
       <h2 id="fields-title">Find your research field.</h2>
@@ -121,14 +126,14 @@ function Fields({ query, setQuery, pick }) {
       <div><input id="field-search" ref={box} type="search" autoComplete="off" placeholder="Try biology, psychology or genetics" value={query} onChange={e => setQuery(e.target.value)} />
         {query && <button type="button" onClick={() => { setQuery(''); box.current.focus(); }}>Clear</button>}</div>
       <div className="fields-ideas" role="group" aria-label="Suggested searches">{ideas.map(w => <button key={w} type="button" aria-pressed={query === w} onClick={() => setQuery(query === w ? '' : w)}>{w}</button>)}</div>
-      <p className="fields-count" aria-live="polite">{found.length === fields.length ? (pick >= 0 ? `All example research fields. ${fields[picks[pick]][0]} is highlighted.` : 'All example research fields') : `${found.length} ${found.length === 1 ? 'field' : 'fields'} found`}</p>
+      <p className="fields-count" aria-live="polite">{found.length === fields.length ? (pick >= 0 ? `All example research fields. ${fields[picks[pick]][0]} is highlighted.` : 'All example research fields') : close ? 'Closest example fields' : `${found.length} ${found.length === 1 ? 'field' : 'fields'} found`}</p>
     </div>
     <MotionConfig reducedMotion="user"><LayoutGroup><ul className="fields-list">
       <AnimatePresence initial={false} mode="popLayout">
         {found.map(([name, about]) => <motion.li key={name} className={pick >= 0 && !query && fields[picks[pick]][0] === name ? 'is-picked' : undefined} layout="position" exit={{ opacity: 0 }} transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}><h3>{name}</h3><p>{about}</p></motion.li>)}
       </AnimatePresence>
     </ul></LayoutGroup></MotionConfig>
-    {!found.length && <p className="fields-empty">No example field matches “{query}”. Try one of the suggested searches, or look through the official mentor profiles.</p>}
+    {!found.length && <p className="fields-empty">No example field matches “{query}”. Try {ideas.map((w, i) => <span key={w}>{i ? ', ' : ''}<button type="button" onClick={() => setQuery(w)}>{w}</button></span>)}, or look through the <a href={links.profiles}>official mentor profiles</a>.</p>}
     <p className="fields-foot"><a className="btn" href={links.profiles}>View official mentor profiles</a><span className="small">These examples do not indicate mentor availability.</span></p>
   </section>;
 }
