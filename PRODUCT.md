@@ -5,4 +5,4 @@ Medical Association of Research and Science is a student-led research mentorship
 Primary user: a curious high school student, including a first-time researcher.
 Primary action: apply using the existing student application.
 Secondary actions: compare programs, search mentors, apply as a mentor, start a chapter, contact Project MARS.
-Constraints: React frontend, instantly understandable to a first-time visitor, mission first, normal scrolling with a few small animations that explain (the earlier scroll-driven version was rejected as clunky and confusing), clear hierarchy and readable typography, no AI-generated imagery. Never imply that MARS researches the planet.
+Constraints: React frontend. Mission and story first: a first-time visitor must understand what MARS is within one screen. Lenis, GSAP, Motion and React Bits are used, with at most one large scroll scene per page. No AI-generated imagery. MARS is not a space organization: never imply that it researches the planet.

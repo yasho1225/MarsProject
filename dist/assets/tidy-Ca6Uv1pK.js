@@ -1,1 +1,0 @@
-import{r as e}from"./entry-client-Do1mMMvB.js";var t=e(),n=e=>e.split(/(one-on-one)/i).map((e,n)=>n%2?t.jsx(`span`,{className:`nowrap`,children:e},n):e);export{n as t};

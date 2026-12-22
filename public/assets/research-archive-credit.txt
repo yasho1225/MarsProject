@@ -12,10 +12,13 @@ diatoms.webp    Prof. Gordon T. Taylor, Stony Brook University, NOAA Corps Colle
                 Original: https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg
                 Obtained from: https://github.com/bvirrion/one-earth-and-space-sciences-book/blob/6658fe904b9418d14c6fad4c311ec90b7d3c66f4/images/book3/b1-diatoms.jpg
 
-STOCK PHOTOGRAPHS (Unsplash License, https://unsplash.com/license). They do not show Project MARS students, mentors or events.
-student.webp    https://images.unsplash.com/photo-1610484826967-09c5720778c7
-class.webp      https://images.unsplash.com/photo-1571260899304-425eee4c7efc
+STOCK PHOTOGRAPHS (Unsplash License, https://unsplash.com/license). Lightly color-graded. They do not show Project MARS students, mentors or events.
+path.webp       https://images.unsplash.com/photo-1427504494785-3a9ca7044f45
+writing.webp    https://images.unsplash.com/photo-1434030216411-0b793f4b4173
 mentor.webp     https://images.unsplash.com/photo-1531482615713-2afd69097998
-library.webp    https://images.unsplash.com/photo-1427504494785-3a9ca7044f45
-goggles.webp    https://images.unsplash.com/photo-1581093588401-fbb62a02f120
-group.webp      https://images.unsplash.com/photo-1543269865-cbf427effbad
+pipette.webp    https://images.unsplash.com/photo-1614935151651-0bea6508db6b
+smile.webp      https://images.unsplash.com/photo-1596495578065-6e0763fa1178
+focus.webp      https://images.unsplash.com/photo-1513258496099-48168024aec0
+scopes.webp     https://images.unsplash.com/photo-1518152006812-edab29b069ac
+books.webp      https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8
+table.webp      https://images.unsplash.com/photo-1522202176988-66273c2fd55f

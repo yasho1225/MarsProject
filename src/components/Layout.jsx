@@ -1,25 +1,27 @@
 import { useRef } from 'react';
 import { links } from '../content.js';
-import { useReveal } from '../motion.js';
+import { useOpening, useSmoothScroll } from '../motion.js';
 
-const nav = [['programs', 'Programs', 'programs.html'], ['mission', 'Our mission', 'mission.html'], ['explore', 'Topics', 'explore.html'], ['faq', 'FAQs', 'faq.html'], ['involved', 'Get involved', 'involved.html']];
+const nav = [['programs', 'Programs', 'programs.html'], ['mission', 'Mission', 'mission.html'], ['explore', 'Topics', 'explore.html'], ['faq', 'FAQs', 'faq.html'], ['involved', 'Get involved', 'involved.html']];
+// The ground each page opens on. The header takes the same color.
+const ground = { home: 't-terra', programs: 't-sand', mission: 't-coal', explore: 't-copper', faq: 't-white', involved: 't-amber', notes: 't-white' };
 
 export const Apply = ({ className = '', children = 'Apply now' }) => <a className={`btn ${className}`} href={links.student}>{children}</a>;
 
 const Brand = () => <a className="brand" href="index.html" aria-label="Project MARS home">
-  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="var(--red)" /><circle cx="9.5" cy="15.5" r="4.2" fill="var(--amber)" /></svg>
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="16" cy="16" r="8" fill="currentColor" /></svg>
   <span>Project MARS</span>
 </a>;
 
 function Header({ id }) {
   const menu = useRef(null), close = () => menu.current?.close();
   const items = nav.map(([key, label, href]) => <a key={key} href={href} aria-current={key === id ? 'page' : undefined} onClick={close}>{label}</a>);
-  return <header className="bar">
+  return <header className={`bar ${ground[id]}`}>
     <Brand />
     <nav className="bar-nav" aria-label="Main navigation">{items}</nav>
     <Apply className="bar-apply">Apply</Apply>
     <button className="bar-menu" type="button" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu</button>
-    <dialog ref={menu} className="menu" aria-label="Menu">
+    <dialog ref={menu} className={`menu ${ground[id]}`} aria-label="Menu">
       <div className="menu-top"><Brand /><button type="button" onClick={close}>Close</button></div>
       <nav aria-label="Main navigation, mobile">{items}</nav>
       <Apply />
@@ -27,7 +29,8 @@ function Header({ id }) {
   </header>;
 }
 
-const Footer = () => <footer className="foot">
+/** The footer rises like a horizon behind the closing call to action. */
+const Footer = () => <footer className="foot t-coal">
   <div className="wrap">
     <div className="foot-main">
       <div>
@@ -44,12 +47,22 @@ const Footer = () => <footer className="foot">
 </footer>;
 
 /** The last thing on every main page: one clear next step. */
-export const Closing = ({ title = 'Ready to start?', children = 'Applications are on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian.' }) => <section className="closing">
-  <div className="wrap"><h2>{title}</h2><div><p>{children}</p><Apply className="btn-white" /></div></div>
+export const Closing = ({ tone = 't-amber', title = 'What will you find out?' }) => <section className={`closing ${tone}`}>
+  <div className="wrap">
+    <h2>{title}</h2>
+    <Apply className="btn-big" />
+    <p>You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p>
+  </div>
 </section>;
 
+export const Numbers = () => <div className="numbers">
+  <p className="numbers-line"><b>150+</b> researchers. <b>32</b> states impacted. <b>40+</b> recruitment hubs.</p>
+  <p className="small">Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p>
+</div>;
+
 export default function Layout({ id, children }) {
-  useReveal();
+  useOpening();
+  useSmoothScroll();
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <Header id={id} />

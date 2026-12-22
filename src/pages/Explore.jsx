@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
+import { AnimatePresence, LazyMotion, MotionConfig, domMax } from 'motion/react';
+import * as m from 'motion/react-m';
 import { fields, links, topics } from '../content.js';
 import { Closing } from '../components/Layout.jsx';
 
@@ -28,37 +30,41 @@ const search = query => {
 };
 const ideas = ['Biology', 'Psychology', 'Chemistry', 'Physics', 'Medicine'];
 
+const settle = { type: 'spring', duration: .4, bounce: 0 };
+
 export default function Explore() {
   const [query, setQuery] = useState(''), box = useRef(null);
   const found = useMemo(() => search(query), [query]);
   return <>
-    <section className="top top-teal"><div className="wrap">
-      <h1>What are you curious about?</h1>
-      <p className="lead">Research starts with a question. Here are a few to get you thinking.</p>
+    <section className="top topics t-copper"><div className="wrap">
+      <h1>Every project starts with a question.</h1>
+      <p className="lead">Here are three, each beside a real piece of science history. They’re ideas to get you thinking, not assignments.</p>
+      <div className="plates" id="questions">{topics.map(t => <article key={t.id} className={`plate plate-${t.id}`}>
+        <div className="plate-art" data-open><img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" /></div>
+        <div className="plate-text">
+          <p className="plate-field">{t.name}</p>
+          <h2>{t.question}</h2>
+          <p>{t.note}</p>
+          <p className="small">Pictured: {t.title}. <a href={t.source}>{t.credit}</a></p>
+        </div>
+      </article>)}</div>
     </div></section>
-    <section className="wrap questions" id="questions" aria-label="Example research questions">
-      {topics.map(t => <article key={t.id}>
-        <img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" />
-        <p className="tag">{t.name}</p>
-        <h2>{t.question}</h2>
-        <p>{t.note}</p>
-        <p className="credit">{t.title}. <a href={t.source}>{t.credit}</a></p>
-      </article>)}
-      <p className="small questions-note">These are example ideas, not research assignments.</p>
-    </section>
-    <section className="block block-peach" id="fields" aria-labelledby="fields-title"><div className="wrap two">
-      <div className="finder">
-        <h2 id="fields-title">Find your field</h2>
+    <section className="finder t-sand" id="fields" aria-labelledby="fields-title"><div className="wrap">
+      <div className="finder-side">
+        <h2 id="fields-title">What are you into?</h2>
         <label htmlFor="field-search">Type a subject you like</label>
         <div className="finder-box"><input id="field-search" ref={box} type="search" autoComplete="off" placeholder="Try biology or genetics" value={query} onChange={e => setQuery(e.target.value)} />
           {query && <button type="button" onClick={() => { setQuery(''); box.current.focus(); }}>Clear</button>}</div>
-        <div className="chips" role="group" aria-label="Suggested searches">{ideas.map(w => <button key={w} type="button" aria-pressed={query === w} onClick={() => setQuery(query === w ? '' : w)}>{w}</button>)}</div>
+        <div className="ideas" role="group" aria-label="Suggested searches">{ideas.map(w => <button key={w} type="button" aria-pressed={query === w} onClick={() => setQuery(query === w ? '' : w)}>{w}</button>)}</div>
         <p className="small" aria-live="polite">{query ? `${found.length} of ${fields.length} example fields` : `${fields.length} example fields`}</p>
       </div>
-      <div>
-        {found.length ? <ul className="fields">{found.map(([name, about]) => <li key={name}><h3>{name}</h3><p>{about}</p></li>)}</ul>
-          : <p className="lead">Nothing matches “{query}” here, but that doesn’t rule it out. Try a broader subject, or look through the official mentor profiles.</p>}
-        <p className="fields-foot"><a className="more" href={links.profiles}>See the official mentor profiles</a><span className="small">These examples do not indicate mentor availability.</span></p>
+      <div className="finder-list">
+        <LazyMotion features={domMax} strict><MotionConfig reducedMotion="user" transition={settle}>
+          <ul><AnimatePresence initial={false} mode="popLayout">{found.map(([name, about]) => <m.li key={name} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .12 } }}><h3>{name}</h3><p>{about}</p></m.li>)}</AnimatePresence></ul>
+        </MotionConfig></LazyMotion>
+        {!found.length && <p className="lead">Nothing matches “{query}” here, but that doesn’t rule it out. Try a broader subject, or look through the official mentor profiles.</p>}
+        <p><a href={links.profiles}>See the official mentor profiles</a></p>
+        <p className="small">These examples do not indicate mentor availability.</p>
       </div>
     </div></section>
     <Closing title="Got a question in mind?" />

@@ -1,29 +1,36 @@
 import { compare, links, tracks } from '../content.js';
-import { Apply, Closing } from '../components/Layout.jsx';
-import { Compare } from '../components/Parts.jsx';
+import { Closing } from '../components/Layout.jsx';
 
-const photos = { intro: ['library', 'A student with a backpack walking between library shelves'], fair: ['goggles', 'Close-up of a person wearing clear safety goggles'], journal: ['mentor', 'Two people working through something together on a laptop'] };
-
+const look = {
+  intro: ['t-white', 'focus', 'A student wearing headphones thinks in front of a laptop'],
+  fair: ['t-copper', 'scopes', 'A row of microscopes on a dark lab bench'],
+  journal: ['t-terra', 'books', 'Open books and handwritten notes on a table']
+};
 export default function Programs() {
   return <>
-    <section className="top top-amber"><div className="wrap">
-      <h1>Three ways to start.</h1>
-      <p className="lead">All three programs are online, and <span className="nowrap">one-on-one</span> research sessions are free. You don’t need any experience.</p>
+    <section className="top t-sand"><div className="wrap">
+      <h1>Pick the one that sounds like you.</h1>
+      <table className="pick">
+        <caption className="sr">The three programs compared</caption>
+        <thead><tr><th scope="col">If this is you</th><th scope="col">Start here</th><th scope="col">You finish with</th><th scope="col">How long</th></tr></thead>
+        <tbody>{tracks.map(t => { const c = compare[t.id]; return <tr key={t.id}><td>{c.best}</td><th scope="row"><a href={`#${t.id}`}>{t.name}</a></th><td data-label="You finish with">{c.result}</td><td data-label="How long">{c.length}</td></tr>; })}</tbody>
+      </table>
     </div></section>
-    <section className="wrap compare-lift" aria-label="Compare the programs"><Compare /></section>
-    {tracks.map(t => <section key={t.id} id={t.id} className="program wrap" aria-labelledby={`${t.id}-name`}>
-      <img src={`img/${photos[t.id][0]}.webp`} width="1300" height="867" alt={photos[t.id][1]} loading="lazy" />
-      <div>
-        <p className="tag">{t.type}</p>
-        <h2 id={`${t.id}-name`}>{t.name}</h2>
-        <p className="program-title">{t.title}</p>
+    {tracks.map(t => { const [tone, src, alt] = look[t.id]; return <section key={t.id} id={t.id} className={`program program-${t.id} ${tone}`} aria-labelledby={`${t.id}-title`}>
+      <div className="program-photo" data-open><img src={`img/${src}.webp`} width="1400" height="934" alt={alt} loading="lazy" /></div>
+      <div className="program-text">
+        <h2 id={`${t.id}-title`}>{t.name}</h2>
+        <p className="lead">{t.title}</p>
         <p>{t.desc}</p>
-        <h3>What you’ll learn</h3>
-        <ul className="ticks">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
-        <p><strong>How long:</strong> {compare[t.id].length}</p>
-        <Apply />
+        <h3>{t.type}: what you’ll learn</h3>
+        <ul>{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
+        <p className="small">{t.meta}</p>
       </div>
-    </section>)}
-    <Closing title="Not sure which one?"><>That’s fine. The <a href={links.services}>official program page</a> has current details, and the <a href="faq.html">FAQs</a> cover the basics.</></Closing>
+    </section>; })}
+    <section className="aside t-white"><div className="wrap">
+      <h2>What every program shares</h2>
+      <p className="lead">All three are virtual, and no research experience is required. One-on-one sessions are free. Check current openings and requirements on the <a href={links.services}>official program page</a>.</p>
+    </div></section>
+    <Closing title="Found your place to start?" />
   </>;
 }
