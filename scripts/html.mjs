@@ -15,7 +15,6 @@ export const html = ({ route, body, head }) => `<!doctype html>
   <meta property="og:description" content="${route.description}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="boot.js"></script>
-  ${route.preload ? `<link rel="preload" as="image" href="img/${route.preload}"${route.preloadSet ? ` imagesrcset="${route.preloadSet}" imagesizes="${route.preloadSizes || '(max-width: 899px) 100vw, 60vw'}"` : ''} fetchpriority="high">` : ''}
   ${head.tags}
 </head>
 <body data-page="${route.id}">

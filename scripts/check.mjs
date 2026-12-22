@@ -28,10 +28,9 @@ assert(!text.includes('docs.google.com/forms'), 'No direct application-data form
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const src = walk(join(root, 'src'));
 for (const f of src.filter(f => /\.jsx?$/.test(f))) assert(!/(localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest)/.test(readFileSync(f, 'utf8')), 'Unexpected data handling: ' + f);
-// Every shipped image has a provenance entry.
-const credits = readFileSync(join(dist, 'assets/research-archive-credit.txt'), 'utf8');
-for (const f of readdirSync(join(dist, 'img'))) assert(credits.includes(f.replace(/-s?\.webp$|\.webp$|-s\.webp$/, '').replace(/-s$/, '')), 'Uncredited image: ' + f);
-for (const f of ['licenses/react.txt', 'licenses/lenis.txt', 'licenses/motion.txt', 'licenses/react-bits.txt', 'fonts/stix-two-text-OFL.txt', 'fonts/hanken-grotesk-OFL.txt', 'fonts/mynerve-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
+// This site ships no photographs.
+assert(!existsSync(join(dist, 'img')), 'Unexpected images');
+for (const f of ['licenses/react.txt', 'licenses/lenis.txt', 'licenses/motion.txt', 'fonts/host-grotesk-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
 
 // Contrast of ink and accent on every ground.
 const css = src.filter(f => f.endsWith('.css')).map(f => readFileSync(f, 'utf8')).join('\n');

@@ -31,24 +31,18 @@ export const fields = [
   ['Biomedical research','Regenerative medicine, biomedical engineering and oncology','medicine biomedical science chemistry biology']
 ];
 export const faqs = [
-  ['Do I need research experience?','Project MARS says no prior research experience is required for high school applicants.'],
+  ['Do I need research experience?','Project MARS says no prior research experience is required for high-school applicants.'],
   ['Do I need to attend in person?','Project MARS describes its research programs as virtual; confirm participation arrangements on its official site.'],
   ['What is a research pod?','Research pods bring students with similar interests together to collaborate on a research project, often using literature reviews or secondary data analysis. Check current pod availability on the official website.'],
   ['Can I choose my mentor?','The official student form allows applicants to express a mentor preference. Availability and placement are determined by Project MARS.'],
   ['Can I publish my research?','Mentors can guide manuscript preparation and journal submission. Publication is subject to the journal’s review and acceptance process.'],
   ['Is there a fee for one-on-one mentorship?','One-on-one research sessions are free. Confirm any other costs or requirements directly with Project MARS.'],
   ['What about safety and research approval?','Mentorship is educational, not medical advice or authorization to conduct a study. Before working with people, animals, sensitive data or hazardous materials, obtain applicable approvals, consent and supervision.'],
-  ['How do I get involved beyond research?','You can apply to be a mentor or start a chapter. Check eligibility requirements on the official website.']
+  ['How do I get involved beyond research?','Visit the official website for mentor and chapter opportunities and eligibility requirements.']
 ];
-// Example research questions, each paired with a real scientific image. Illustrations of a field, not Project MARS results.
+// Example research questions. Illustrations of a field, not Project MARS results.
 export const topics = [
-  { id:'neuroscience', name:'Neuroscience', query:'neuroscience', question:'How does sleep shape memory?', note:'Compare findings from published neuroscience studies.', src:'img/cajal.webp', w:700, h:1089, alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper', title:'Purkinje neurons, 1899', credit:'Drawing by Santiago Ramón y Cajal, public domain', source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg' },
-  { id:'public-health', name:'Public health', query:'public health', question:'How does place influence health?', note:'Start with public community-health reports and published statistics.', src:'img/snow-map.webp', w:1000, h:938, alt:'Historical London cholera map showing streets and marked locations', title:'London cholera map, 1854', credit:'Map by John Snow, public domain', source:'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg' },
-  { id:'environment', name:'Environment', query:'environmental', question:'How does water quality shape ecosystems?', note:'Compare public water-quality reports with published ecology research.', src:'img/diatoms.webp', w:900, h:590, alt:'Microscopic photograph of diverse diatoms with intricate silica structures', title:'Diatoms under a microscope, 1983', credit:'Micrograph by Gordon T. Taylor / NOAA, US public domain', source:'https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg' }
+  { name:'Neuroscience', question:'How does sleep shape memory?', note:'Compare findings from published neuroscience studies.' },
+  { name:'Public health', question:'How does place influence health?', note:'Start with public community-health reports and published statistics.' },
+  { name:'Environment', question:'How does water quality shape ecosystems?', note:'Compare public water-quality reports with published ecology research.' }
 ];
-// What tells the three programs apart. Only what the client's published copy supports.
-export const compare = {
-  intro: { best: 'You’re just getting started', length: 'Confirm on the official site', result: 'A research question and a method' },
-  fair: { best: 'You want to run an experiment', length: 'About 6–8 weeks, flexible', result: 'A project for a science fair' },
-  journal: { best: 'You want to write a paper', length: 'About 6–8 weeks, flexible', result: 'A paper to submit for review' }
-};

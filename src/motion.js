@@ -1,25 +1,28 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const MOVE = '(prefers-reduced-motion: no-preference)';
 
-/** Starts each [data-in] group once, the first time it is properly on screen. CSS does the rest. */
-export function useArrivals() {
+/** Runs GSAP scenes inside `ref` while motion is welcome, and undoes them cleanly when it is not. */
+export function useScenes(build, query = MOVE) {
+  const ref = useRef(null);
   useEffect(() => {
-    const io = new IntersectionObserver(seen => seen.forEach(e => {
-      // Anything already scrolled past counts as seen, so nothing is left unwritten.
-      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -22% 0px' });
-    document.querySelectorAll('[data-in]').forEach(el => io.observe(el));
-    return () => io.disconnect();
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia(ref);
+    mm.add(query, () => build(gsap, ref.current));
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => mm.revert();
   }, []);
+  return ref;
 }
 
 /** Light wheel smoothing for mice. Touch, keyboard and reduced motion keep the browser's own scrolling. */
 export function useSmoothScroll() {
   useEffect(() => {
-    if (calm() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!matchMedia(MOVE).matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     let lenis, gone = false;
-    import('lenis').then(({ default: Lenis }) => { if (!gone) lenis = new Lenis({ lerp: .14, autoRaf: true, prevent: n => Boolean(n.closest?.('dialog')) }); });
+    import('lenis').then(({ default: Lenis }) => { if (!gone) lenis = new Lenis({ lerp: .13, autoRaf: true, anchors: true, prevent: n => Boolean(n.closest?.('dialog')) }); });
     return () => { gone = true; lenis?.destroy(); };
   }, []);
 }

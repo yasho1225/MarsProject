@@ -1,34 +1,30 @@
-import { compare, links, tracks } from '../content.js';
-import { Closing } from '../components/Layout.jsx';
-import { Mark, Note } from '../components/Pen.jsx';
+import { links, tracks } from '../content.js';
+import { Apply } from '../components/Layout.jsx';
+import Shape from '../components/Shape.jsx';
 
-const extra = {
-  intro: ['focus', 'A student wearing headphones thinks in front of a laptop', 'Start here if you’re new.'],
-  fair: ['scopes', 'A row of microscopes on a dark lab bench', 'For people who like to test things.'],
-  journal: ['books', 'Open books and handwritten notes on a table', 'For people who like to write.']
+const look = {
+  intro: { tone: 't-blue', shape: 'question', ink: { line: '#f6f4ee', mentor: '#ff7455' }, time: 'Confirm on the official site', ends: 'A research question and a method' },
+  fair: { tone: 't-coral', shape: 'experiment', ink: { line: '#0b1340', mentor: '#f6f4ee' }, ends: 'A project for a science fair' },
+  journal: { tone: 't-sky', shape: 'paper', ink: { line: '#1b36d0', mentor: '#ff7455' }, ends: 'A paper to submit for review' }
 };
 export default function Programs() {
   return <>
-    <section className="programs t-eraser"><div className="wrap">
-      <div className="programs-top" data-in>
-        <h1>Three programs. Start where <Mark at={.4}>you</Mark> are.</h1>
-        <p className="lead">All three are virtual, and you don’t need research experience. See current openings on the <a href={links.services}>official program page</a>.</p>
-      </div>
-      {tracks.map(t => { const [src, alt, note] = extra[t.id], c = compare[t.id]; return <article key={t.id} id={t.id} className={`program program-${t.id}`} aria-labelledby={`${t.id}-title`} data-in>
-        <header><h2 id={`${t.id}-title`}>{t.name}</h2><Note at={.3} as="p">{note}</Note></header>
-        <img src={`img/${src}.webp`} width="1300" height="867" alt={alt} loading="lazy" />
-        <div className="program-text">
-          <p className="lead">{t.title}</p>
-          <p>{t.desc}</p>
-          <dl>
-            <div><dt>You finish with</dt><dd>{c.result}</dd></div>
-            <div><dt>Focus</dt><dd>{t.type}</dd></div>
-            <div><dt>You’ll learn</dt><dd>{t.outcomes.map(o => <span key={o}>{o}</span>)}</dd></div>
-            <div><dt>Time</dt><dd>{t.id === 'intro' ? c.length : t.meta}</dd></div>
-          </dl>
-        </div>
-      </article>; })}
+    <section className="programs-top t-paper"><div className="wrap">
+      <h1>Three ways into research.</h1>
+      <div><p className="lead">Every program is virtual, and none of them expects research experience. Pick the one that sounds like you.</p>
+        <nav className="jump" aria-label="Programs">{tracks.map(t => <a key={t.id} href={`#${t.id}`}>{t.type}</a>)}</nav></div>
     </div></section>
-    <Closing>Pick one and <Mark at={.3}>start.</Mark></Closing>
+    <div className="panels">{tracks.map(t => { const l = look[t.id]; return <div className="panel-slot" id={t.id} key={t.id}><article className={`panel ${l.tone}`} aria-labelledby={`${t.id}-title`}><div className="wrap">
+      <div className="panel-text">
+        <p className="panel-type">{t.type}</p>
+        <h2 id={`${t.id}-title`}>{t.name}</h2>
+        <p className="lead">{t.title}</p>
+        <p>{t.desc}</p>
+        <ul>{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
+        <p className="panel-end"><b>You finish with:</b> {l.ends}.<br /><b>Time:</b> {l.time || t.meta}.</p>
+      </div>
+      <Shape shape={l.shape} ink={l.ink} />
+    </div></article></div>; })}</div>
+    <section className="end t-paper"><div className="wrap"><h2>Found yours?</h2><div><div className="actions"><Apply /><a className="more" href={links.services}>See current openings</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div></div></section>
   </>;
 }

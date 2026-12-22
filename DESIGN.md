@@ -1,31 +1,22 @@
-# Design: the mentor's margin notes
+# Design: from tangle to line
 
-**Idea.** Project MARS gives high school students someone to think with. So the page has two voices: print is the student's work, and a blue pen is the mentor's. The pen underlines, crosses out, asks and encourages. Visitors watch mentorship happen instead of reading a claim about it.
+**Idea.** Project MARS gives high school students a mentor who helps turn a question into real research. One drawing says that: a dot (your question) bursts into a tangle, a coral line (your mentor) joins, and the threads run straight (your research). At the end the mentor's line leaves and the work stays with the student.
 
-**Rule for the pen.** It only says what a mentor would say, or points at something true. It never decorates empty space, and never invents facts about MARS. Every mark sits on text that reads correctly without it.
+**Rules**
+- No photographs. Every picture is this drawing (`src/strands.js`) in another state.
+- The headline is "Real research. Before college.", kept from the original site.
+- Say a thing once, in large type. If a sentence repeats the drawing, cut it.
+- Coral on blue always means the mentor or the next step.
 
-## Type
-- STIX Two Text: headings and reading. It was made for scientific publishing.
-- Mynerve: the mentor's handwriting. Short notes only.
-- Hanken Grotesk: navigation, buttons and small print.
+**Color, flat:** blue `#1b36d0`, coral `#ff7455`, pale sky `#cfdcff`, paper `#f6f4ee`, ink `#0b1340`. `npm test` checks contrast.
 
-## Color
-Stationery, used flat: paper `#fcfcfa`, legal-pad yellow `#ffd94a`, eraser pink `#f6bccb`, graph-paper blue `#cfe4ea`, chalkboard green `#1c4a3b`, ink `#17201d`. The pen is `#1f3fd1`, or yellow chalk on green. `npm test` checks contrast on each ground.
+**Type:** Host Grotesk for everything. Very large and tight for statements, plain for reading.
 
-## Pages
-- Home: the offer, the barriers crossed out, one question across four drafts, programs as three sentences, apply. The student example is labelled as made up and states no findings.
-- Mission (yellow): what MARS stands for, its goal, and what students do.
-- Programs (pink): three entries, each with its own arrangement.
-- Topics (blue): three real scientific images with the pen pointing at something true, then the subject search.
-- FAQs (paper): every answer open.
-- Get involved (green): three sentences to recognise yourself in.
+**Pages:** Home (the mission), Programs (compare three), Topics (search your interest), Join (apply, how it works, questions).
 
-## Motion
-- Pen marks write themselves once, when their group arrives. This is the signature.
-- Home: draft pages stack as you scroll (GSAP ScrollTrigger). Native sticky positioning, no scroll hijacking.
-- Mission: the goal comes into focus word by word (React Bits ScrollReveal).
-- Topics: search results settle (Motion). Lenis smooths mouse-wheel scrolling only.
-- `.anim` on `<html>` gates all of it. Without scripts, or with reduced motion, everything is simply there.
+**Scroll motion.** All of it moves something from scattered to settled:
+- Home: the camera travels along the drawing in four steps. The letters M A R S open into the full name.
+- Programs: panels slide over each other, and each tangle settles into that program's shape.
+- Topics: scrambled words fall into a question. Join: the line draws itself past each step.
 
-## Avoid
-Pills, card grids, icons as features, gradients, paper textures, labels above headings, fades on every section.
+GSAP ScrollTrigger drives the scenes, Lenis smooths mouse wheels, Motion settles search results. Nothing hijacks scrolling. With reduced motion, short screens or no scripts, every page is a still, complete layout.
