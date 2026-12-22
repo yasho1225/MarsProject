@@ -5,6 +5,7 @@ cajal.webp      Santiago Ramón y Cajal, Purkinje cell drawing, 1899. Public dom
                 Original: https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg
                 Obtained from: https://github.com/gnimm/neuromime/blob/a328e26d5493d216d51767bc9f8ccf0816a1b2fb/ref/PurkinjeCell.jpg
                 Enlarged by interpolation.
+cajal-ink.webp  The same drawing with its paper background removed.
 snow-map.webp   John Snow, London cholera map of 1854. Public domain.
                 Original: https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg
                 Obtained from: https://github.com/royal-statistical-society/datavisguide/blob/ef2554544ecc4db9624453a407cf2ecc9bd58656/docs/images/Snow-cholera-map.jpg

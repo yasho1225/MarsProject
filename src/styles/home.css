@@ -1,6 +1,6 @@
 .descent { position: relative; }
 .descent-stage { --x: 69vw; --y: 52svh; --r: max(57svh, 33vw); position: relative; height: 100svh; min-height: 640px; overflow: clip; background: inherit; }
-.anim .descent { height: 420svh; }
+.anim .descent { height: 320svh; }
 .anim .descent-stage { position: sticky; top: min(0px, calc(100svh - 640px)); }
 
 .hero-title { position: absolute; left: calc(var(--gut) - .05em); bottom: calc(var(--gut) * .7); font-size: min(10.9vw, 21svh); font-weight: 640; font-stretch: 100%; line-height: .84; letter-spacing: -.055em; white-space: nowrap; }
@@ -13,12 +13,12 @@
 .lens .hero-title { color: #fff8ef; }
 .hero-side { position: absolute; z-index: 2; left: var(--gut); top: clamp(5.5rem, 14svh, 9rem); width: min(23rem, 27vw); }
 .hero-summary { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.42; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.5rem; margin-block: 1.4rem .9rem; }
-.credit-hero { position: absolute; z-index: 2; right: var(--gut); top: clamp(5.5rem, 14svh, 9rem); width: 15rem; color: #200c06; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: 1.3rem .8rem; } .hero-actions .btn { min-height: 2.9rem; }
+.credit-hero { position: absolute; z-index: 2; right: var(--gut); top: clamp(5.5rem, 13svh, 8rem); width: 16rem; padding: .8rem 1rem .9rem; background: var(--verdigris); }
 
 .reveal { padding: 4rem var(--gut); }
 .reveal p { font-size: clamp(2rem, 6.4vw, 7rem); font-weight: 600; line-height: .96; letter-spacing: -.045em; }
-.anim .verbs { position: relative; z-index: 2; margin-top: -100svh; min-height: 100svh; visibility: hidden; }
+.anim .verbs { position: relative; z-index: 2; margin-top: -100svh; min-height: 100svh; clip-path: circle(0px at 50% 50%); }
 .anim .reveal { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 var(--gut); color: #fff8ef; pointer-events: none; visibility: hidden; }
 .reveal-line { display: block; overflow: clip; overflow-clip-margin: 0; padding-block: .04em .14em; margin-bottom: -.12em; }
 .reveal-line > span { display: block; }
@@ -44,9 +44,11 @@ html:not(.anim) .hero-figure { position: absolute; inset: 0 0 auto; height: max(
 .tallies { display: grid; gap: clamp(2rem, 4.4vw, 4rem); margin-block: clamp(2.5rem, 5vw, 4.5rem) 2.5rem; }
 .tally p { display: flex; align-items: baseline; gap: .7rem; font-size: 1.25rem; margin-bottom: .9rem; }
 .tally strong { font-size: clamp(3rem, 6.5vw, 6.5rem); font-weight: 620; line-height: .85; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-/* 150 equal steps fill the measure, so every row can be compared by eye. */
-.tally-marks { display: grid; grid-template-columns: repeat(150, 1fr); height: clamp(2.6rem, 5.5vw, 5rem); }
-.tally-marks i { justify-self: start; width: 42%; min-width: 1px; background: var(--hot); transform-origin: bottom; }
+/* One block per researcher, state and hub, all the same size, so the areas can be compared by eye. */
+.tallies { grid-template-columns: 15fr 4fr 4fr; column-gap: clamp(2rem, 5vw, 5.5rem); align-items: end; }
+.tally p { display: grid; gap: .5rem; } .tally strong { font-size: clamp(3.5rem, 8vw, 9rem); }
+.tally-marks { display: grid; grid-template-rows: repeat(10, clamp(.7rem, 2.5svh, 1.5rem)); grid-auto-flow: column; grid-auto-columns: 1fr; gap: clamp(.3rem, .9svh, .5rem) clamp(.25rem, .6vw, .6rem); }
+.tally-marks i { background: var(--hot); transform-origin: left; }
 .tally:nth-child(2) i { background: #e8744f; } .tally:nth-child(3) i { background: #9cc7b7; }
 
 .ask { position: relative; display: grid; grid-template-columns: 5fr 7fr; align-items: stretch; min-height: min(100svh, 60rem); }
@@ -59,20 +61,27 @@ html:not(.anim) .hero-figure { position: absolute; inset: 0 0 auto; height: max(
 .ask-text p { max-width: 30ch; font-size: 1.125rem; } .ask-text .small { font-size: .875rem; }
 
 @media (max-width: 899px) {
-  .descent-stage { --x: 60vw; --y: 33svh; --r: 64vw; min-height: 660px; }
-  .anim .descent { height: 330svh; } .anim .descent-stage { top: min(0px, calc(100svh - 660px)); }
+  .descent-stage { --x: 60vw; --y: 37svh; --r: 60vw; min-height: 660px; }
+  .anim .descent { height: 320svh; } .anim .descent-stage { top: min(0px, calc(100svh - 660px)); }
   .hero-title { font-size: min(17.6vw, 11.4svh); line-height: .86; bottom: 16.4rem; }
   .hero-title span span { display: block; } .hero-l2 { margin-left: 0; }
   .hero-side { top: auto; bottom: 1.4rem; width: auto; right: var(--gut); }
-  .hero-summary { font-size: 1rem; } .hero-actions { margin-block: .8rem .3rem; gap: 0 1.2rem; }
-  .credit-hero { top: 4.6rem; right: 1rem; width: 9.8rem; font-size: .75rem; } .credit-hero strong { font-size: .9375rem; }
+  .hero-summary { font-size: 1rem; } .hero-actions { margin-block: .8rem .5rem; gap: .5rem; }
+  .credit-hero { top: 4.25rem; right: 0; width: 12.4rem; padding: .3rem var(--gut) .7rem .8rem; } .credit-hero strong { font-size: 1rem; }
   html:not(.anim) .descent-stage { padding-top: 0; }
   html:not(.anim) .hero-title { top: calc(33svh + 1rem); } html:not(.anim) .hero-side { position: relative; bottom: auto; left: auto; right: auto; padding: calc(33svh + 5.5rem + 61vw) var(--gut) 2.5rem; }
   .reveal p { font-size: 8.2vw; }
   .verb { grid-template-columns: 1fr; gap: .1rem; padding-block: 1rem 1.3rem; } .verb-word { font-size: 14vw; }
   .verb-img { display: none; }
-  .tally-marks { grid-template-columns: repeat(75, 1fr); grid-auto-rows: 1.6rem; row-gap: .35rem; height: auto; }
+  .tallies { grid-template-columns: 1fr; } .tally-marks { grid-template: none / repeat(25, 1fr); grid-auto-flow: row; grid-auto-rows: 1rem; gap: .35rem; } .tally p { display: flex; }
   .ask { display: block; } .ask figure { min-height: 0; } .ask-map { position: relative; height: 72vw; overflow: clip; } .ask .credit { position: static; }
-  .ask-text { padding: 0 var(--gut) 4rem; margin-top: 1.5rem; } .ask .question { font-size: 15vw; margin-right: 0; }
+  .ask-text { padding: 0 var(--gut) 4rem; margin-top: 1.5rem; } .ask .question { font-size: 15vw; line-height: .98; margin-right: 0; }
 }
-@media (max-width: 359px) { .hero-title { bottom: 18.6rem; } .hero-summary { font-size: .9375rem; } }
+@media (max-width: 359px) { .hero-title { bottom: 20.2rem; } .hero-summary { font-size: .9375rem; } }
+@media (min-width: 900px) and (max-width: 1150px) { .hero-side { width: 25vw; } .hero-side .small { max-width: 18ch; } }
+@media (min-width: 900px) and (max-height: 720px) { .hero-title { font-size: min(10.9vw, 18.5svh); } .hero-side { top: 5rem; width: min(25rem, 30vw); } .hero-summary { font-size: 1rem; } .hero-actions { margin-block: .8rem .5rem; } }
+/* Smallest phones: the disc, its credit and the copy each keep their own space. */
+@media (max-width: 379px) {
+  .descent-stage { --y: 225px; --r: 56vw; min-height: 720px; } .anim .descent-stage { top: min(0px, calc(100svh - 720px)); }
+  .anim .hero-title { font-size: 15vw; bottom: 19.6rem; } .credit-hero { width: 11.5rem; font-size: .8125rem; line-height: 1.3; }
+}

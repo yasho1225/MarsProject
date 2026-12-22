@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { steps } from '../content.js';
+import { links, steps } from '../content.js';
 import { gsap, ScrollTrigger, useScene } from '../lib/motion.js';
 import { Credit } from '../components/Plate.jsx';
 
@@ -64,6 +64,6 @@ export default function Mission() {
       <figure className="horizon"><div><img src="img/skin.webp" srcSet="img/skin-s.webp 800w, img/skin.webp 1280w" sizes="100vw" width="1280" height="960" alt="A violet ridge above pink, fibrous ground, like a landscape under a pale sky: a stained section of human skin" fetchPriority="high" /></div><Credit id="skin" /></figure>
     </section>
     <Journey />
-    <section className="mission-end t-eosin" data-bar="eosin" aria-label="Next step"><p className="question">What do you want to understand?</p><a className="btn" href="involved.html">Get involved</a></section>
+    <section className="mission-end t-eosin" data-bar="eosin" aria-label="Next step"><p className="question">What do you want to understand?</p><div className="end-actions"><a className="btn" href="involved.html">Get involved</a><a className="btn btn-line" href={links.profiles}>Meet the mentors on the official site</a></div></section>
   </div>;
 }

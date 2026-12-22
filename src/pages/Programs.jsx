@@ -15,7 +15,7 @@ function Funnel() {
     </g>; })}
     <path className="d-strong" pathLength="1" d="M470 300H640" />
     <circle className="d-node" cx="470" cy="300" r="15" />
-    <text x="0" y="-14">What is already published</text><text x="640" y="278" textAnchor="end">Your question</text>
+    <text x="0" y="-14">What is already published</text><text x="590" y="262" textAnchor="end">Your question</text>
   </svg>;
 }
 /* Two groups treated alike except for one variable. */
@@ -23,7 +23,7 @@ function Dishes() {
   const dish = (row, i) => { const cx = 90 + i * 152, cy = 100 + row * 215, n = row ? 9 + Math.floor(rnd(i + 3) * 8) : 3 + Math.floor(rnd(i) * 3);
     return <g key={`${row}${i}`}><circle className="d-dish" cx={cx} cy={cy} r="66" />
       {Array.from({ length: n }, (_, k) => { const a = k * 2.4 + i, r = 9 + 44 * Math.sqrt(k / n); return <circle key={k} className={row ? 'd-dot d-dot-test' : 'd-dot'} cx={(cx + Math.cos(a) * r).toFixed(1)} cy={(cy + Math.sin(a) * r).toFixed(1)} r={(4 + rnd(k + i * 9 + row) * 5).toFixed(1)} />; })}</g>; };
-  return <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a row of four control samples above a row of four test samples with more growth">
+  return <svg viewBox="22 0 596 400" role="img" aria-label="Illustration: a row of four control samples above a row of four test samples with more growth">
     <text x="24" y="16">Control</text><text x="24" y="231">One thing changed</text>
     {[0, 1].map(r => [0, 1, 2, 3].map(i => dish(r, i)))}
   </svg>;
@@ -41,6 +41,14 @@ function Manuscript() {
   </svg>;
 }
 
+// Only what the client's published copy supports; unknowns are said plainly.
+const shared = [['Cost', 'One-on-one sessions are free'], ['Format', 'Virtual']];
+const facts = {
+  intro: [...shared, ['Level', 'For students just getting started'], ['Length', 'Confirm on the official site']],
+  fair: [...shared, ['Level', 'No prior research experience required'], ['Length', 'Estimated 6–8 weeks, flexible pacing']],
+  journal: [...shared, ['Level', 'No prior research experience required'], ['Length', 'Estimated 6–8 weeks, flexible pacing']]
+};
+
 function Sheet({ t, tone, art }) {
   return <>
     <span id={t.id} className="sheet-anchor" />
@@ -51,7 +59,8 @@ function Sheet({ t, tone, art }) {
         <p className="sheet-desc">{t.desc}</p>
         <h3>Skills to explore</h3>
         <ul>{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
-        <p className="sheet-meta">{t.meta.replace(' · ', '. ')}</p>
+        <dl className="facts">{facts[t.id].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <a className="btn" href={links.student}>Apply on official site<span className="sr-only">: {t.name}</span></a>
       </div>
       <figure className="sheet-art">{art}<figcaption className="small">Illustrative diagram, not research data.</figcaption></figure>
     </article>
@@ -76,7 +85,7 @@ export default function Programs() {
   });
   return <div ref={ref}>
     <section className="programs-hero t-amber" data-bar="amber" aria-labelledby="programs-title">
-      <figure className="limb"><div><img src="img/lily.webp" width="922" height="922" alt="Golden honeycomb of plant cells curving like the edge of a planet" fetchPriority="high" /></div><Credit id="lily" /></figure>
+      <figure className="limb"><div><img src="img/lily.webp" width="922" height="922" alt="Golden honeycomb of plant cells curving like the edge of a planet" fetchPriority="high" /><span className="scrim" /></div><Credit id="lily" /></figure>
       <h1 id="programs-title" className="programs-title"><span>Find your</span> <span>research path.</span></h1>
       <div className="programs-lead">
         <p>Three virtual programs, from getting started to presenting your findings.</p>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { links, tracks, topics } from '../content.js';
-import { gsap, ScrollTrigger, useScene } from '../lib/motion.js';
+import { gsap, ScrollTrigger, scrollTo, useScene } from '../lib/motion.js';
 import { Credit } from '../components/Plate.jsx';
 
 // Old one-page links keep working now that sections are pages.
@@ -22,7 +22,7 @@ function Descent() {
       const s = getComputedStyle(stage), n = v => parseFloat(s.getPropertyValue(v));
       const w = stage.offsetWidth, h = stage.offsetHeight;
       a = { x: n('--x'), y: n('--y'), r: n('--r') };
-      b = { x: w / 2, y: h / 2, r: Math.hypot(w, h) * 0.98 };
+      b = { x: w / 2, y: h / 2, r: Math.hypot(w, h) * 0.76 };
     };
     const draw = () => {
       const t = cam.t, r = a.r * (b.r / a.r) ** t; // constant-rate zoom
@@ -35,14 +35,18 @@ function Descent() {
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: measure, onRefresh: draw }
     });
-    tl.to(cam, { t: 1, duration: 4.6, ease: 'power1.inOut', onUpdate: draw }, 0)
-      .to(q('.hero-l1'), { x: () => -innerWidth * 1.1, duration: 3.4, ease: 'power1.in' }, 0)
-      .to(q('.hero-l2'), { x: () => innerWidth * 1.1, duration: 3.4, ease: 'power1.in' }, 0)
+    tl.to(cam, { t: 1, duration: 3.6, ease: 'power1.inOut', onUpdate: draw }, 0)
+      .to(q('.hero-l1'), { x: () => -innerWidth * 1.1, duration: 2.6, ease: 'power1.in' }, 0)
+      .to(q('.hero-l2'), { x: () => innerWidth * 1.1, duration: 2.6, ease: 'power1.in' }, 0)
       .to(q('.hero-side, .descent .credit-hero'), { autoAlpha: 0, duration: 1 }, 0)
-      .set(q('.reveal'), { autoAlpha: 1 }, 3)
-      .fromTo(q('.reveal-line > span'), { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.24, ease: 'power2.out' }, 3)
-      .to(q('.reveal'), { autoAlpha: 0, duration: 0.6 }, 6.2)
-      .to({}, { duration: 3.2 }, 6.8);
+      .to(q('.reveal p'), { opacity: 0, duration: 0.7 }, 4.6)
+      .to({}, { duration: 4.7 }, 5.3);
+    // The sentence plays rather than scrubs, so it can never rest half-revealed.
+    gsap.timeline({ scrollTrigger: { trigger: root, start: 'top -52%', toggleActions: 'play none none reverse' } })
+      .set(q('.reveal'), { autoAlpha: 1 })
+      .fromTo(q('.reveal-line > span'), { yPercent: 125 }, { yPercent: 0, duration: 0.7, stagger: 0.08, ease: 'expo.out' });
+    // Arrival: the eye opens. Runs once and never hides the headline.
+    gsap.fromTo(img, { filter: 'blur(14px)' }, { filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', clearProps: 'filter' });
     // The dark centre opens and the next section is already inside it, held still until the opening is complete.
     const next = root.nextElementSibling;
     gsap.fromTo(next.querySelectorAll('.verb-word'), { '--w': 62 }, { '--w': 125, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: root, start: 'bottom 170%', end: 'bottom 75%', scrub: 0.4 } });
@@ -52,19 +56,20 @@ function Descent() {
     });
     function open(p) {
       const h = innerHeight, max = Math.hypot(innerWidth / 2, Math.max(h / 2, next.offsetHeight - h / 2));
-      next.style.visibility = p > 0 ? 'visible' : 'hidden';
       next.style.transform = p < 1 ? `translateY(${(p - 1) * h}px)` : '';
-      next.style.clipPath = p < 1 ? `circle(${p ** 2.4 * max}px at 50% ${h / 2}px)` : '';
+      next.style.clipPath = p < 1 ? `circle(${Math.max(0, (p - 0.04) / 0.96) ** 1.12 * max}px at 50% ${h / 2}px)` : 'none';
     }
-    // Arrival: the eye opens. Runs once and never hides the headline.
-    gsap.fromTo(img, { filter: 'blur(14px)' }, { filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', clearProps: 'filter' });
+    // Keyboard users reach the links inside before scrolling there: open it for them.
+    const reach = () => { const y = root.offsetTop + root.offsetHeight - innerHeight; if (scrollY < y - 2) scrollTo(y, { instant: true }); };
+    next.addEventListener('focusin', reach);
+    return () => { next.removeEventListener('focusin', reach); next.style.transform = next.style.clipPath = ''; };
   });
   return <section className="descent t-verdigris" ref={ref} data-bar="verdigris" aria-labelledby="hero-title">
     <div className="descent-stage">
       <Title id="hero-title" />
       <div className="hero-side">
         <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students. Learn how research works, develop a project, and share your findings.</p>
-        <p className="hero-actions"><a className="btn" href="programs.html">Explore research programs</a><a className="link" href={links.student}>Apply on official site</a></p>
+        <p className="hero-actions"><a className="btn" href="programs.html">Explore research programs</a><a className="btn btn-line" href={links.student}>Apply on official site</a></p>
         <p className="small">No prior research experience required.</p>
       </div>
       <figure className="hero-figure">
@@ -102,13 +107,13 @@ function Verbs() {
 const figures = [[150, '150+', 'researchers'], [32, '32', 'states impacted'], [40, '40+', 'recruitment hubs']];
 function Reach() {
   const ref = useScene(root => {
-    root.querySelectorAll('.tally').forEach(row => gsap.fromTo(row.querySelectorAll('i'), { scaleY: 0 }, { scaleY: 1, ease: 'power2.out', stagger: { amount: 1 }, duration: 0.5, scrollTrigger: { trigger: row, start: 'top 88%', end: 'top 40%', scrub: 0.5 } }));
+    root.querySelectorAll('.tally').forEach(row => gsap.fromTo(row.querySelectorAll('i'), { scaleX: 0 }, { scaleX: 1, ease: 'power2.out', stagger: { amount: 1 }, duration: 0.5, scrollTrigger: { trigger: row, start: 'top 85%', end: 'top 40%', scrub: 0.5 } }));
   });
   return <section className="reach t-charcoal" data-bar="charcoal" ref={ref} aria-labelledby="reach-title">
     <h2 id="reach-title">Research access in numbers.</h2>
     <div className="tallies">
       {figures.map(([n, label, what]) => <div className="tally" key={what}>
-        <p><strong>{label}</strong> {what}</p>
+        <p><strong>{label}</strong> <span>{what}</span></p>
         <div className="tally-marks" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} />)}</div>
       </div>)}
     </div>

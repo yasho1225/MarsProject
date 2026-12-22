@@ -13,7 +13,7 @@ export function Brand() {
 
 function Header({ id }) {
   const ref = useRef(null), dialog = useRef(null);
-  const [away, setAway] = useState(false), [tone, setTone] = useState(null);
+  const [away, setAway] = useState(false), [tone, setTone] = useState(id === 'home' ? 'verdigris' : null);
   useEffect(() => {
     let last = window.scrollY, frame = 0;
     const read = () => {
@@ -21,7 +21,7 @@ function Header({ id }) {
       const y = window.scrollY;
       if (Math.abs(y - last) > 6) { setAway(y > last && y > 120); last = y; }
       // The bar takes the ground of whichever section is under it.
-      let current = null;
+      let current = id === 'home' ? 'verdigris' : null;
       if (y > 40) document.querySelectorAll('[data-bar]').forEach(el => { const r = el.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) current = el.dataset.bar; });
       setTone(current);
     };
