@@ -1,0 +1,13 @@
+Research archive — real historical scientific artifacts, presented as illustrations of research fields (cropped for the hero where used). These images are not Project MARS research results.
+
+cajal.jpg — Santiago Ramón y Cajal, Purkinje cell drawing, 1899. Public domain.
+Original source: https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg
+Redistribution source: https://github.com/gnimm/neuromime/blob/a328e26d5493d216d51767bc9f8ccf0816a1b2fb/ref/PurkinjeCell.jpg
+
+snow-map.jpg — John Snow, London cholera map of 1854. Public domain.
+Historical source: https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg
+Redistribution source: https://github.com/royal-statistical-society/datavisguide/blob/ef2554544ecc4db9624453a407cf2ecc9bd58656/docs/images/Snow-cholera-map.jpg
+
+diatoms.jpg — Prof. Gordon T. Taylor, Stony Brook University, NOAA Corps Collection, 1983. U.S. public domain; no endorsement implied.
+Original source: https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg
+Redistribution source: https://github.com/bvirrion/one-earth-and-space-sciences-book/blob/6658fe904b9418d14c6fad4c311ec90b7d3c66f4/images/book3/b1-diatoms.jpg
