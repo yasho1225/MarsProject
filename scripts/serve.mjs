@@ -6,7 +6,7 @@ const args=process.argv.slice(2);
 const arg=(name,d)=>args.includes(name)?args[args.indexOf(name)+1]:d;
 const host=arg('--host','127.0.0.1'), port=Number(arg('--port','4173'));
 const root=resolve(fileURLToPath(new URL('../dist',import.meta.url)));
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2'};
 createServer((req,res)=>{
   try {
     const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);

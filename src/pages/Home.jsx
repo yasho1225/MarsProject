@@ -1,0 +1,137 @@
+import { useEffect } from 'react';
+import { links, tracks, topics } from '../content.js';
+import { gsap, ScrollTrigger, useScene } from '../lib/motion.js';
+import { Credit } from '../components/Plate.jsx';
+
+// Old one-page links keep working now that sections are pages.
+const moved = { '#programs': 'programs.html', '#explore': 'explore.html', '#mission': 'mission.html', '#mentors': 'explore.html#fields', '#faq': 'faq.html', '#involved': 'involved.html' };
+
+const Title = ({ as: Tag = 'h1', ...rest }) => <Tag className="hero-title" {...rest}>
+  <span className="hero-l1"><span>Real</span> <span>research.</span></span>{' '}
+  <span className="hero-l2"><span>Before</span> <span>college.</span></span>
+</Tag>;
+
+/* One camera move: a disc that reads as a planet fills the frame, turns out to be an eye, and its dark centre opens onto the next section. */
+function Descent() {
+  const ref = useScene(root => {
+    const q = gsap.utils.selector(root);
+    const [lens] = q('.lens'), [img] = q('.lens-img'), [stage] = q('.descent-stage');
+    const cam = { t: 0 };
+    let a, b;
+    const measure = () => {
+      const s = getComputedStyle(stage), n = v => parseFloat(s.getPropertyValue(v));
+      const w = stage.offsetWidth, h = stage.offsetHeight;
+      a = { x: n('--x'), y: n('--y'), r: n('--r') };
+      b = { x: w / 2, y: h / 2, r: Math.hypot(w, h) * 0.98 };
+    };
+    const draw = () => {
+      const t = cam.t, r = a.r * (b.r / a.r) ** t; // constant-rate zoom
+      const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+      lens.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+      img.style.transform = `translate(${x - a.x}px, ${y - a.y}px) translate(-50%, -50%) scale(${r / a.r})`;
+    };
+    measure();
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: measure, onRefresh: draw }
+    });
+    tl.to(cam, { t: 1, duration: 4.6, ease: 'power1.inOut', onUpdate: draw }, 0)
+      .to(q('.hero-l1'), { x: () => -innerWidth * 1.1, duration: 3.4, ease: 'power1.in' }, 0)
+      .to(q('.hero-l2'), { x: () => innerWidth * 1.1, duration: 3.4, ease: 'power1.in' }, 0)
+      .to(q('.hero-side, .descent .credit-hero'), { autoAlpha: 0, duration: 1 }, 0)
+      .set(q('.reveal'), { autoAlpha: 1 }, 3)
+      .fromTo(q('.reveal-line > span'), { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.24, ease: 'power2.out' }, 3)
+      .to(q('.reveal'), { autoAlpha: 0, duration: 0.6 }, 6.2)
+      .to({}, { duration: 3.2 }, 6.8);
+    // The dark centre opens and the next section is already inside it, held still until the opening is complete.
+    const next = root.nextElementSibling;
+    gsap.fromTo(next.querySelectorAll('.verb-word'), { '--w': 62 }, { '--w': 125, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: root, start: 'bottom 170%', end: 'bottom 75%', scrub: 0.4 } });
+    ScrollTrigger.create({
+      trigger: root, start: 'bottom 200%', end: 'bottom bottom',
+      onUpdate: s => open(s.progress), onRefresh: s => open(s.progress)
+    });
+    function open(p) {
+      const h = innerHeight, max = Math.hypot(innerWidth / 2, Math.max(h / 2, next.offsetHeight - h / 2));
+      next.style.visibility = p > 0 ? 'visible' : 'hidden';
+      next.style.transform = p < 1 ? `translateY(${(p - 1) * h}px)` : '';
+      next.style.clipPath = p < 1 ? `circle(${p ** 2.4 * max}px at 50% ${h / 2}px)` : '';
+    }
+    // Arrival: the eye opens. Runs once and never hides the headline.
+    gsap.fromTo(img, { filter: 'blur(14px)' }, { filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', clearProps: 'filter' });
+  });
+  return <section className="descent t-verdigris" ref={ref} data-bar="verdigris" aria-labelledby="hero-title">
+    <div className="descent-stage">
+      <Title id="hero-title" />
+      <div className="hero-side">
+        <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students. Learn how research works, develop a project, and share your findings.</p>
+        <p className="hero-actions"><a className="btn" href="programs.html">Explore research programs</a><a className="link" href={links.student}>Apply on official site</a></p>
+        <p className="small">No prior research experience required.</p>
+      </div>
+      <figure className="hero-figure">
+        <div className="lens">
+          <img className="lens-img" src="img/retina.webp" width="1411" height="1411" alt="Orange-red disc crossed by fine branching blood vessels: a photograph of a human retina" fetchPriority="high" />
+          <Title as="div" aria-hidden="true" />
+        </div>
+        <Credit id="retina" lead="Not the planet." className="credit-hero" />
+      </figure>
+      <div className="reveal"><p>
+        <span className="reveal-line"><span>MARS is the Medical</span></span>{' '}
+        <span className="reveal-line"><span>Association of Research</span></span>{' '}
+        <span className="reveal-line"><span>and Science.</span></span>
+      </p></div>
+    </div>
+  </section>;
+}
+
+const verbs = ['Learn', 'Investigate', 'Write'];
+const verbImages = ['img/lily.webp', 'img/kidney.webp', 'img/cajal.webp'];
+const subtitles = ['Learn the fundamentals of research.', 'Design and present your own project.', 'Write and prepare a research paper.'];
+function Verbs() {
+  return <section className="verbs t-sand" data-bar="sand" aria-labelledby="verbs-title">
+    <div className="verbs-head"><h2 id="verbs-title">Find your research path.</h2><p>Three virtual programs, from getting started to presenting your findings.</p></div>
+    <ul>
+      {tracks.map((t, i) => <li key={t.id}><a className="verb" href={`programs.html#${t.id}`}>
+        <span className="verb-word" aria-hidden="true">{verbs[i]}</span>
+        <span className="verb-name"><strong>{t.name}</strong><span>{subtitles[i]}</span></span>
+        <img className="verb-img" src={verbImages[i]} alt="" loading="lazy" width="300" height="300" />
+      </a></li>)}
+    </ul>
+  </section>;
+}
+
+const figures = [[150, '150+', 'researchers'], [32, '32', 'states impacted'], [40, '40+', 'recruitment hubs']];
+function Reach() {
+  const ref = useScene(root => {
+    root.querySelectorAll('.tally').forEach(row => gsap.fromTo(row.querySelectorAll('i'), { scaleY: 0 }, { scaleY: 1, ease: 'power2.out', stagger: { amount: 1 }, duration: 0.5, scrollTrigger: { trigger: row, start: 'top 88%', end: 'top 40%', scrub: 0.5 } }));
+  });
+  return <section className="reach t-charcoal" data-bar="charcoal" ref={ref} aria-labelledby="reach-title">
+    <h2 id="reach-title">Research access in numbers.</h2>
+    <div className="tallies">
+      {figures.map(([n, label, what]) => <div className="tally" key={what}>
+        <p><strong>{label}</strong> {what}</p>
+        <div className="tally-marks" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} />)}</div>
+      </div>)}
+    </div>
+    <p className="small">Each mark stands for one. Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p>
+  </section>;
+}
+
+function Ask() {
+  const t = topics[1];
+  const ref = useScene(root => { gsap.fromTo(root.querySelector('img'), { yPercent: -14, scale: 1.25 }, { yPercent: 2, scale: 1.12, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  return <section className="ask t-mineral" data-bar="mineral" ref={ref} aria-labelledby="ask-title">
+    <figure><div className="ask-map"><img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" /></div>
+      <figcaption className="credit"><strong>{t.title}.</strong> <a href={t.source}>{t.credit}</a></figcaption></figure>
+    <div className="ask-text">
+      <h2 id="ask-title" className="question">{t.question}</h2>
+      <p>{t.note}</p>
+      <p className="small">An example research question, not a research assignment.</p>
+      <a className="btn" href="explore.html">Explore research fields</a>
+    </div>
+  </section>;
+}
+
+export default function Home() {
+  useEffect(() => { const to = moved[location.hash]; if (to) location.replace(to); }, []);
+  return <><Descent /><Verbs /><Reach /><Ask /></>;
+}

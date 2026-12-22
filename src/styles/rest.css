@@ -1,0 +1,28 @@
+/* FAQ: read, don't click. Every answer sits beside its question. */
+.faq-hero { padding: clamp(8rem, 24svh, 14rem) var(--gut) clamp(3rem, 8vw, 7rem); }
+.faq-hero h1 { font-size: clamp(3.4rem, 11.6vw, 14rem); line-height: .86; letter-spacing: -.045em; }
+.faq-hero p { margin-top: 1.8rem; font-size: 1.25rem; }
+.faq-group { display: grid; grid-template-columns: 3fr 9fr; gap: 1rem 2rem; padding: 0 var(--gut) clamp(3.5rem, 7vw, 6rem); }
+.faq-group > h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -.015em; padding-top: 1.6rem; color: var(--hot); position: sticky; top: 1rem; align-self: start; }
+.qa { --rule: 1; display: grid; grid-template-columns: 5fr 4fr; gap: 1rem clamp(2rem, 5vw, 5rem); padding-block: 1.5rem 2.4rem; background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--rule) * 100%) 1.5px no-repeat; }
+.qa .question { font-size: clamp(1.75rem, 3vw, 3rem); } .qa p { font-size: 1.125rem; line-height: 1.5; max-width: 42ch; padding-top: .35rem; }
+.faq-end { padding: 0 var(--gut) clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: 3fr 9fr; gap: 2rem; } .faq-end h2 { grid-column: 2; font-size: clamp(2.6rem, 6vw, 6rem); } .faq-end p { grid-column: 2; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; }
+
+/* Get involved */
+.join { position: relative; display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(2rem, 4vw, 4rem); padding: 0 var(--gut) clamp(3rem, 6vw, 5rem) 0; }
+.crowd-figure { position: relative; grid-row: 1 / span 2; } .crowd { height: 100svh; min-height: 36rem; overflow: clip; background: #1a1210; } .crowd img { width: 100%; height: 100%; object-fit: cover; transform-origin: 38% 82%; }
+.crowd-figure .credit { padding: .9rem 0 0 var(--gut); max-width: 44ch; }
+.join h1 { position: relative; z-index: 2; align-self: end; margin: 5.5rem 0 0 -26vw; font-size: clamp(3.4rem, 10.4vw, 12.5rem); font-weight: 640; line-height: .84; letter-spacing: -.055em; }
+.join-apply { display: grid; justify-items: start; gap: 1.3rem; padding-top: 2.2rem; align-self: end; } .join-apply > p:first-child { font-size: 1.25rem; line-height: 1.4; max-width: 32ch; } .join-apply .small { max-width: 42ch; }
+.btn-big { min-height: 4.4rem; padding-inline: 2rem; font-size: 1.1875rem; }
+.ways { display: grid; grid-template-columns: 7fr 5fr; }
+.way { display: flex; flex-direction: column; justify-content: space-between; gap: 5rem; padding: clamp(2rem, 4vw, 4rem) var(--gut); min-height: 62svh; } .way h2 { font-size: clamp(2.75rem, 6.2vw, 7rem); line-height: .88; letter-spacing: -.05em; }
+.way p { font-size: 1.25rem; line-height: 1.35; max-width: 26ch; margin-bottom: 1.4rem; } .way-chapter h2 { font-size: clamp(2.5rem, 4.6vw, 5.25rem); font-stretch: 84%; } .way-chapter { padding-top: clamp(6rem, 14vw, 13rem); }
+
+.notes { padding: 8.5rem var(--gut) 5rem; } .notes header { margin-bottom: 4rem; } .notes h1 { font-size: clamp(2.6rem, 6vw, 5.5rem); line-height: .94; letter-spacing: -.045em; max-width: 13ch; margin-bottom: 1.4rem; }
+.notes section { display: grid; grid-template-columns: 4fr 8fr; gap: 1rem 2rem; padding-block: 1.8rem 2.6rem; border-top: 1.5px solid; } .notes h2 { font-size: 1.375rem; line-height: 1.15; } .notes p, .notes li { max-width: 68ch; } .notes section p + p, .notes ul { margin-top: 1rem; } .notes li { padding-block: .3rem; }
+@media (max-width: 899px) {
+  .faq-group, .faq-end, .qa, .ways, .notes section { grid-template-columns: 1fr; } .faq-group > h2 { position: static; padding-top: 0; } .faq-end h2, .faq-end p { grid-column: 1; } .qa { gap: .5rem; }
+  .join { display: block; padding: 0 0 3.5rem; } .crowd { height: 62svh; min-height: 24rem; } .join h1 { margin: -.55em var(--gut) 0; font-size: 19vw; } .crowd-figure { display: flex; flex-direction: column; } .crowd-figure .credit { position: absolute; top: 4.5rem; left: 0; padding: .4rem .8rem .4rem var(--gut); color: #fff3e6; background: #1a1210; }
+  .join-apply { padding: 1.8rem var(--gut) 0; } .way { min-height: 0; gap: 2.5rem; padding-block: 3rem; } .way-chapter { padding-top: 3rem; }
+}

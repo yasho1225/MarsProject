@@ -1,0 +1,71 @@
+.focus-stage { position: relative; height: 100svh; min-height: 620px; overflow: clip; }
+.anim .focus { height: 240svh; } .anim .focus-stage { position: sticky; top: min(0px, calc(100svh - 620px)); }
+.eyepiece { position: absolute; right: -4vw; top: 50%; width: max(112svh, 60vw); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; overflow: clip; }
+.eyepiece img, .eyepiece canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .eyepiece canvas { opacity: 0; }
+.focus-text { position: absolute; left: var(--gut); bottom: 6.4rem; pointer-events: none; }
+.focus h1 { font-size: min(10.6vw, 21svh); font-weight: 640; line-height: .84; letter-spacing: -.055em; margin-left: -.05em; } .focus h1 span { display: block; }
+.focus h1 span:nth-child(2) { margin-left: .34em; }
+.focus-text p { margin-top: 1.6rem; max-width: 27ch; font-size: 1.125rem; }
+.focus .credit { position: absolute; left: var(--gut); top: clamp(5.5rem, 13svh, 8rem); max-width: 26ch; }
+.focus-wheel { position: absolute; left: var(--gut); bottom: 1.8rem; display: flex; align-items: center; gap: 1rem; font-size: .9375rem; } .focus-wheel output { min-width: 5ch; font-variant-numeric: tabular-nums; font-weight: 600; }
+input[type='range'] { accent-color: var(--hot); min-height: 1.75rem; cursor: ew-resize; }
+.focus-wheel input { width: clamp(8rem, 16vw, 15rem); }
+
+.panels-stage { position: relative; }
+.panels-tabs { display: flex; gap: 1.8rem; transition: background-color .25s ease, color .25s ease; }
+.panels-tabs button { background: none; border: 0; padding: .7rem 0; font-weight: 600; cursor: pointer; white-space: nowrap; border-bottom: 2.5px solid transparent; } .panels-tabs button[aria-pressed='true'] { border-color: currentColor; }
+.panel { position: relative; overflow: clip; }
+.panel-text { display: grid; justify-items: start; gap: 1rem; } .panel-text > p { max-width: 32ch; } .panel-field { font-weight: 650; }
+.panel .question { font-size: clamp(3rem, 6.3vw, 6.75rem); line-height: .93; margin-bottom: .3rem; }
+.loupe-frame { position: relative; overflow: clip; } .loupe-frame img { width: 100%; transition: transform .2s var(--out); }
+.loupe-glass { position: absolute; left: 0; top: 0; width: 15rem; aspect-ratio: 1; border-radius: 50%; background-repeat: no-repeat; background-color: var(--bg); box-shadow: 0 0 0 2px var(--fg), 0 1.2rem 2.5rem rgb(20 10 5 / .35); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.is-looking { cursor: none; } .is-looking .loupe-glass { opacity: 1; }
+.loupe figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1.5rem; padding-top: .7rem; font-size: .8125rem; }
+.loupe-zoom { display: flex; align-items: center; gap: .6rem; } .loupe-zoom output { min-width: 4.5ch; font-variant-numeric: tabular-nums; } .loupe-zoom input { width: 7rem; }
+
+.anim .panels { position: relative; }
+@media (min-width: 900px) and (min-height: 600px) {
+  .anim .panels { height: 340svh; } .anim .panels-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  .anim .panels-track { display: flex; width: 300%; height: 100%; }
+  .anim .panel { width: 33.3334%; height: 100%; }
+  .anim .panels-tabs { position: absolute; z-index: 5; left: var(--gut); bottom: 1.5rem; background: none; }
+  .panel { min-height: 100svh; }
+  .panel-text { position: absolute; z-index: 2; }
+  /* 1. The drawing dissolves into a page of its own paper. */
+  .panel-neuroscience .loupe-drift { position: absolute; right: 7vw; top: 3svh; width: min(31rem, 56svh); } .panel-neuroscience img { mix-blend-mode: multiply; } .panel-neuroscience .loupe-frame { background: var(--bg); }
+  .panel-neuroscience .panel-text { left: var(--gut); top: 21svh; width: 50vw; }
+  /* 2. The city fills the room; the question is pinned to it. */
+  .panel-public-health .loupe-drift { position: absolute; inset: 0 -120px; } .panel-public-health .loupe-frame { height: 100svh; } .panel-public-health img { height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+  .panel-public-health .loupe, .panel-public-health .loupe-drift { height: 100%; }
+  .panel-public-health figcaption { position: absolute; right: 120px; bottom: 0; padding: .7rem 1.2rem; background: var(--bg); }
+  .panel-public-health .panel-text { left: 0; bottom: 0; width: 41rem; max-width: 50vw; padding: 2.8rem 2.5rem 6rem var(--gut); background: var(--bg); } .panel-public-health .question { font-size: clamp(3rem, 5.2vw, 5.5rem); }
+  /* 3. Under water. */
+  .panel-environment .loupe-drift { position: absolute; left: -100px; right: 38vw; top: 0; } .panel-environment .loupe-frame { height: 90svh; } .panel-environment img { height: 100%; object-fit: cover; }
+  .panel-environment figcaption { padding-left: calc(100px + var(--gut) + 24rem); }
+  .panel-environment .panel-text { right: var(--gut); top: 17svh; width: 47vw; padding-left: 0; } .panel-environment .question { margin-left: -9vw; }
+  .panel-environment .panel-text > :not(.question) { margin-left: 15vw; }
+}
+@media (max-width: 899px), (max-height: 599px) {
+  .panels-tabs { position: sticky; top: 0; z-index: 5; padding: .4rem var(--gut); gap: clamp(.9rem, 4vw, 1.3rem); } .panels-tabs button { font-size: .9375rem; }
+  .panel { padding: 2rem var(--gut) 4rem; display: grid; gap: 2rem; } .panel-text { order: -1; } .panel .question { font-size: min(14vw, 5rem); }
+  .panel-neuroscience img { mix-blend-mode: multiply; } .panel-neuroscience .loupe-frame { max-width: 22rem; }
+  .panel-public-health .loupe-drift, .panel-environment .loupe-drift { margin-inline: calc(var(--gut) * -1); } .panel-public-health figcaption, .panel-environment figcaption { padding-inline: var(--gut); } .panel-public-health img { mix-blend-mode: multiply; }
+}
+
+.fields { padding: clamp(4rem, 9vw, 8rem) var(--gut); display: grid; grid-template-columns: 5fr 8fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; grid-template-rows: auto auto 1fr; }
+.fields-head h2 { font-size: clamp(2.5rem, 5.2vw, 5.25rem); line-height: .92; letter-spacing: -.045em; } .fields-head p { margin-top: 1.4rem; max-width: 36ch; }
+.fields-search { grid-column: 1; } .fields-search label { font-weight: 600; } .fields-search > div { position: relative; margin-top: .5rem; }
+.fields-search input { width: 100%; height: 3.6rem; padding: 0 5rem 0 1rem; background: #fff; border: 1.5px solid var(--fg); border-radius: 0; font-size: 1.0625rem; appearance: none; } .fields-search input::placeholder { color: #66605b; opacity: 1; } .fields-search input::-webkit-search-cancel-button { display: none; }
+.fields-search button { position: absolute; right: .4rem; top: .4rem; height: 2.8rem; padding-inline: .9rem; background: none; border: 0; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.fields-count { margin-top: .7rem; font-size: .9375rem; }
+.fields-list { grid-column: 2; grid-row: 1 / span 3; position: relative; min-height: 34rem; }
+.fields-list li { padding-block: 1.35rem 1.5rem; border-top: 1.5px solid; } .fields-list h3 { font-size: clamp(1.5rem, 2.9vw, 2.75rem); font-stretch: 92%; } .fields-list p { margin-top: .5rem; }
+.fields-empty { grid-column: 2; grid-row: 1; font-size: 1.25rem; z-index: 1; }
+.fields-foot { grid-column: 1; display: grid; justify-items: start; gap: .8rem; }
+@media (max-width: 899px) {
+  .anim .focus { height: 200svh; }
+  .eyepiece { right: auto; left: 8vw; top: 4.6rem; translate: none; width: 122vw; max-width: 92svh; }
+  .focus h1 { font-size: min(18.5vw, 11svh); } .focus-text { bottom: 5rem; } .focus-text p { margin-top: 1rem; }
+  .focus .credit { top: auto; bottom: 1.2rem; display: none; } .focus-wheel { right: var(--gut); } .focus-wheel input { flex: 1; min-width: 0; }
+  .fields { grid-template-columns: 1fr; } .fields > * { grid-column: 1; grid-row: auto; } .fields-list { min-height: 0; }
+}

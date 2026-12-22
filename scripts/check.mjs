@@ -1,54 +1,45 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-const dist = new URL('../dist/', import.meta.url).pathname;
-const html = readFileSync(join(dist, 'index.html'), 'utf8');
-assert(html.includes('id="root"'));
-const notes=readFileSync(join(dist,'site-notes.html'),'utf8');
-for (const [,path] of (html+'\n'+notes).matchAll(/(?:href|src)="((?!https?:|#|mailto:)[^"]+)"/g)) {
-  assert(existsSync(join(dist,path.split("?")[0])), 'Missing local resource: '+path);
-}
-function check(dir) {
-  for(const item of readdirSync(dir,{withFileTypes:true})) {
-    const file=join(dir,item.name);
-    if(item.isDirectory()) check(file);
-    else if(item.name.endsWith('.js')) execFileSync(process.execPath,['--check',file]);
-  }
-}
-check(dist);
-for (const file of ['app.js','components/AnimatedContent.js','vendor/lenis/lenis.js','vendor/gsap.min.js','vendor/ScrollTrigger.min.js']) assert(existsSync(join(dist,file)),file);
-const content=readFileSync(join(dist,'content.js'),'utf8');
-assert(content.includes('https://projectmars.squarespace.com/services'));
-assert(!content.includes('docs.google.com/forms'),'No direct application-data forms in private preview');
-assert(html.includes('noindex') && html.includes('no-referrer') && html.includes('form-action \'none\''),'Missing privacy/security protections');
-for(const f of ['site-notes.html','licenses/react.txt','licenses/react-bits.txt','licenses/lenis.txt','licenses/modernizr.txt'])assert(existsSync(join(dist,f)), 'Missing site notice or license: '+f);
-const app=readFileSync(join(dist,'app.js'),'utf8');
-assert(!/(localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest)/.test(app),'Unexpected custom data handling');
-for(const font of ['manrope.woff','newsreader.woff','newsreader-italic.woff','manrope-OFL.txt','newsreader-OFL.txt'])assert(existsSync(join(dist,'fonts',font)),'Missing font or license '+font);
-console.log('Build verified: HTML resources, JavaScript syntax, animation libraries, and application destinations.');
+import { routes } from '../src/routes.js';
+import { faqs, fields, links, steps, tracks } from '../src/content.js';
 
-// Check the actual text/ground combinations defined by the editorial palette.
-const css=readFileSync(join(dist,'styles.css'),'utf8');
-const color=(name)=>css.match(new RegExp('--'+name+'\\s*:\\s*(#[0-9a-fA-F]{6})'))?.[1];
-const luminance=(hex)=>{
-  const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
-  return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
-};
-for (const [fg,bg] of [['ink','ground'],['muted','ground'],['ink','soft'],['muted','soft'],['light','dark'],['dim','dark'],['accent','dark'],['accent-ink','accent'],['link','ground'],['link','soft'],['light','link'],['ink','paper'],['muted','paper']]) {
-  const pair=[luminance(color(fg)),luminance(color(bg))].sort((a,b)=>b-a);
-  const contrast=(pair[0]+.05)/(pair[1]+.05);
-  assert(contrast>=4.5,fg+' on '+bg+' contrast: '+contrast.toFixed(2));
-  console.log(fg+' on '+bg+': '+contrast.toFixed(2)+':1');
+const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
+const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
+const text = Object.values(pages).join('\n').replace(/<!--.*?-->/g, '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
+
+// Every page: protections, one h1, and local links that resolve (including #targets).
+for (const [file, html] of Object.entries(pages)) {
+  assert(html.includes('noindex') && html.includes('no-referrer') && html.includes("form-action 'none'"), 'Missing privacy protections: ' + file);
+  assert.equal(html.match(/<h1[ >]/g)?.length, 1, 'Expected one h1: ' + file);
+  for (const [, ref] of html.matchAll(/(?:href|src)="((?!https?:|mailto:)[^"]+)"/g)) {
+    const [path, hash] = ref.split('#');
+    assert(!path || existsSync(join(dist, path)), `${file}: missing ${ref}`);
+    if (hash) assert((pages[path || file] || '').includes(`id="${hash}"`), `${file}: no target for ${ref}`);
+  }
+  for (const [tag] of html.matchAll(/<img[^>]*>/g)) assert(/ alt="/.test(tag), 'Image without alt: ' + tag);
 }
-assert.deepEqual(readdirSync(join(dist,'assets')).filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f)).sort(),['cajal.jpg','diatoms.jpg','snow-map.jpg'],'Only documented real archival research images are permitted');
-assert(existsSync(join(dist,'assets','research-archive-credit.txt')),'Missing research archive image credits');
-for (const [fg,bg] of [['#796e60','#fffdf8'],['#796e60','#f7f2e9'],['#796e60','#e9e3d6']]) {
-  const pair=[luminance(fg),luminance(bg)].sort((a,b)=>b-a);
-  assert((pair[0]+.05)/(pair[1]+.05)>=3,'Control boundary contrast too low: '+fg+' '+bg);
+// Client content must be present in the static HTML, word for word.
+const must = [...tracks.flatMap(t => [t.name, t.type, t.title, t.desc, ...t.outcomes]), ...steps.flatMap(s => [s.word, s.title, s.desc, s.note]), ...fields.flatMap(f => f.slice(0, 2)), ...faqs.flat(), '150+', 'states impacted', '40+', 'not independently verified', 'Not the official MARS website', 'No prior research experience required.'];
+for (const s of must) assert(text.includes(s), 'Client content missing: ' + s);
+for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
+assert(!text.includes('docs.google.com/forms'), 'No direct application-data forms in private preview');
+// No custom data handling in our own source.
+const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const src = walk(join(root, 'src'));
+for (const f of src.filter(f => /\.jsx?$/.test(f))) assert(!/(localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest)/.test(readFileSync(f, 'utf8')), 'Unexpected data handling: ' + f);
+// Every shipped image has a provenance entry.
+const credits = readFileSync(join(dist, 'assets/research-archive-credit.txt'), 'utf8');
+for (const f of readdirSync(join(dist, 'img'))) assert(credits.includes(f.replace(/-s?\.webp$|\.webp$|-s\.webp$/, '').replace(/-s$/, '')), 'Uncredited image: ' + f);
+for (const f of ['licenses/react.txt', 'licenses/react-bits.txt', 'licenses/lenis.txt', 'licenses/motion.txt', 'fonts/archivo-OFL.txt', 'fonts/newsreader-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
+
+// Contrast of ink and accent on every ground.
+const css = src.filter(f => f.endsWith('.css')).map(f => readFileSync(f, 'utf8')).join('\n');
+const lum = h => { const c = h.slice(1).match(/../g).map(x => parseInt(x, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+for (const [, name, bg, fg, hot] of css.matchAll(/^\.t-(\w+) \{ --bg: var\(--(\w+)\); --fg: (#\w{6}); --hot: (#\w{6})/gm)) {
+  const ground = css.match(new RegExp(`--${bg}: (#\\w{6})`))[1];
+  for (const c of [fg, hot]) { const [a, b] = [lum(ground), lum(c)].sort((x, y) => y - x), r = (a + .05) / (b + .05); assert(r >= 4.5, `${name}: ${c} on ${ground} is ${r.toFixed(2)}:1`); console.log(`${name} ${c} ${r.toFixed(1)}:1`); }
 }
-assert(!css.includes('transition:all')&&!css.includes('transition: all'),'Unbounded CSS transition');
-assert(css.includes('prefers-reduced-motion'),'Missing reduced-motion handling');
-assert(app.includes('route-progress') && app.includes('reading-progress') && app.includes('scrub:'),'Missing scroll-linked motion');
-assert(!existsSync(join(dist,'__qa.html')),'QA harness must not be deployed');
-console.log('Design checks passed: palette contrast, verified real image, bounded transitions, reduced motion, no QA harness.');
+assert(!/transition:\s*all/.test(css), 'Unbounded transition');
+assert(css.includes('prefers-reduced-motion'), 'Missing reduced-motion handling');
+console.log('All checks passed.');

@@ -1,0 +1,9 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import 'lenis/dist/lenis.css';
+@import './base.css';
+@import './home.css';
+@import './programs.css';
+@import './explore.css';
+@import './mission.css';
+@import './rest.css';

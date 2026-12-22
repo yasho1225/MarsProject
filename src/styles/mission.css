@@ -1,0 +1,34 @@
+.mission-hero { padding-top: clamp(7rem, 17svh, 11rem); }
+.mission-hero h1 { padding-inline: var(--gut); font-size: clamp(3rem, 9.4vw, 11rem); font-weight: 600; font-stretch: 86%; line-height: .88; letter-spacing: -.045em; max-width: 15ch; margin-left: -.04em; }
+.mission-text { margin: clamp(2rem, 4vw, 3rem) var(--gut) 0 auto; padding-left: var(--gut); max-width: 40rem; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.45; position: relative; z-index: 2; }
+.horizon { position: relative; margin-top: clamp(-9rem, -8vw, -1rem); }
+.horizon > div { overflow: clip; } .horizon img { width: 100%; transform-origin: 40% 0; mask-image: linear-gradient(transparent, #000 13%); }
+.horizon .credit { position: absolute; left: 0; bottom: 0; padding: .8rem 1.1rem .8rem var(--gut); background: var(--plum); color: #f9e4ea; }
+
+.journey { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 7vw, 7rem); padding: 0 var(--gut); }
+.journey-side { padding-block: clamp(4rem, 9vh, 6rem) 2rem; }
+.journey-side h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); margin-bottom: .5rem; }
+.journey svg { width: 100%; max-height: 62svh; margin-top: 1.6rem; overflow: visible; }
+.j-axis { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 1; } .j-grid path { stroke: var(--fg); opacity: .22; } .j-dot { fill: var(--hot); }
+.j-curve { fill: none; stroke: #ffd79a; stroke-width: 5; stroke-dasharray: 1; stroke-linecap: round; } .j-band { fill: none; stroke: #ffd79a; stroke-width: 84; opacity: .13; }
+.journey figcaption { display: grid; gap: .3rem; margin-top: 1.1rem; } .journey figcaption strong { font: 420 clamp(1.5rem, 2.2vw, 2.1rem)/1.1 var(--serif); letter-spacing: -.015em; }
+html:not(.anim) .journey figcaption strong { display: none; }
+.journey-step { padding-block: clamp(2.5rem, 6vh, 4rem); }
+.journey-word { font-size: clamp(3rem, 6.6vw, 7rem); font-weight: 620; font-stretch: 80%; line-height: .9; letter-spacing: -.045em; margin-bottom: 1.4rem; }
+.journey-step h3 { font-size: 1.5rem; line-height: 1.12; margin-bottom: .7rem; } .journey-step > p:not(.journey-word) { max-width: 38ch; } .journey-note { margin-top: 1rem; font: 420 1.25rem/1.35 var(--serif); }
+@media (min-width: 900px) and (min-height: 600px) {
+  .journey-side { position: sticky; top: 0; height: 100svh; }
+  .anim .journey-step { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; }
+  .anim .journey-step:first-child { min-height: 100svh; } .anim .journey-step:last-child { min-height: 100svh; }
+}
+@media (max-width: 899px) {
+  .journey { grid-template-columns: 1fr; gap: 0; }
+  .journey-side { padding-block: 3.5rem 1rem; }
+  .anim .journey-side { display: contents; } .anim .journey h2 { padding-top: 3.5rem; }
+  .anim .journey figure { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-block: 1rem .8rem; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); border-bottom: 1px solid rgb(249 228 234 / .3); }
+  .anim .journey svg { max-height: 34svh; margin-top: 0; } .journey figcaption { margin-top: .6rem; gap: 0; } .journey figcaption strong { font-size: 1.25rem; }
+  .anim .journey-step { min-height: 62svh; }
+  .horizon { margin-top: 1rem; } .horizon img { height: 62svh; object-fit: cover; object-position: 70% 0; }
+  .mission-text { max-width: none; }
+}
+.mission-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; padding: clamp(4rem, 8vw, 7rem) var(--gut); } .mission-end .question { font-size: clamp(2.6rem, 6vw, 6.25rem); max-width: 11ch; line-height: .94; }

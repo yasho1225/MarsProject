@@ -40,3 +40,18 @@ export const faqs = [
   ['What about safety and research approval?','Mentorship is educational, not medical advice or authorization to conduct a study. Before working with people, animals, sensitive data or hazardous materials, obtain applicable approvals, consent and supervision.'],
   ['How do I get involved beyond research?','Visit the official website for mentor and chapter opportunities and eligibility requirements.']
 ];
+// Example research questions, each paired with a real scientific image. Illustrations of a field, not Project MARS results.
+export const topics = [
+  { id:'neuroscience', name:'Neuroscience', query:'neuroscience', question:'How does sleep shape memory?', note:'Compare findings from published neuroscience studies.', src:'img/cajal.webp', w:842, h:1310, alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper', title:'Purkinje neurons, 1899', credit:'Drawing by Santiago Ramón y Cajal, public domain', source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg' },
+  { id:'public-health', name:'Public health', query:'public health', question:'How does place influence health?', note:'Start with public community-health reports and published statistics.', src:'img/snow-map.webp', w:2000, h:1876, alt:'Historical London cholera map showing streets and marked locations', title:'London cholera map, 1854', credit:'Map by John Snow, public domain', source:'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg' },
+  { id:'environment', name:'Environment', query:'environmental', question:'How does water quality shape ecosystems?', note:'Compare public water-quality reports with published ecology research.', src:'img/diatoms.webp', w:1100, h:722, alt:'Microscopic photograph of diverse diatoms with intricate silica structures', title:'Diatoms under a microscope, 1983', credit:'Micrograph by Gordon T. Taylor / NOAA, US public domain', source:'https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg' }
+];
+// Research imagery used as art direction. `what` says plainly what the viewer is looking at.
+const sk = 'https://gitlab.com/scikit-image/data';
+export const plates = {
+  retina: { what:'A human retina, photographed through the pupil.', credit:'Photograph by Mikael Häggström, CC0', source:'https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg' },
+  lily: { what:'The stem of a lily of the valley, in cross-section.', credit:'Confocal image by Genevieve Buckley, CC0. Colour added.', source:sk },
+  cells: { what:'One layer of cells, imaged at many depths. Membranes are shown in copper, nuclei in green.', credit:'Allen Institute for Cell Science, CC0. Colour added.', source:sk },
+  skin: { what:'Human skin in cross-section, stained and magnified ten times.', credit:'Micrograph by Kilbad, public domain', source:'https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG' },
+  nuclei: { what:'Nuclei of human cells grown in culture.', credit:'Jason Moffat via CellProfiler, CC0. Colour added.', source:'https://cellprofiler.org/examples/#human-cells' }
+};

@@ -1,17 +1,19 @@
-# Project MARS — site concept
-A responsive React research-mentorship website designed by BotWeb.
+# Project MARS website
+Website concept by BotWeb for Project MARS, the **Medical Association of Research and Science**: a student-led research mentorship organization for high school students. It is not a space or planetary research body, and the site must never imply that it is.
 
-## Development
-Use Node 24+. Run `npm run build`, `npm test` and `npm run dev`. Dependencies are locally vendored. The static deploy directory is `dist/`. Edit `src/app.jsx` for React and interactions, `src/content.js` for content/official application destinations, and `public/styles.css` for design tokens and responsive styling.
+## Develop
+Node 22+.
 
-## Design & UX
-Read DESIGN.md for the editorial rationale, motion choreography, licensing and independent review. Warm paper, dark petrol ink, restrained copper and honey; self-hosted Manrope and Newsreader. Actual Lenis, GSAP ScrollTrigger and React Bits AnimatedContent; motion preference respected. Example research field filtering, an expandable program catalog, accessible search/reset, FAQs, links to official application-information pages. The private concept should be approved by the organization before public launch.
+- `npm ci` installs dependencies
+- `npm run dev` starts a hot-reloading server on port 5173
+- `npm run build` writes seven prerendered pages to `dist/` (the deploy folder; any static host, any subfolder)
+- `npm run preview` serves `dist/` on port 4173
+- `npm test` checks the build: client content, links, privacy protections, image credits, contrast
 
-## Third-party code and assets
-- React and ReactDOM 18.3.1: https://github.com/react/react (MIT; public/licenses/react.txt)
-- GSAP and ScrollTrigger: https://github.com/greensock/GSAP
-- Lenis: https://github.com/darkroomengineering/lenis (MIT; included license)
-- React Bits AnimatedContent: https://github.com/DavidHDev/react-bits (adapted for local dependencies and reduced motion; MIT + Commons Clause, public/licenses/react-bits.txt)
-- Babel Standalone: https://github.com/babel/babel (build tooling; see tools/BABEL-LICENSE.txt)
-- Manrope / Newsreader: SIL OFL 1.1 (see public/fonts licenses)
-- Scientific archive: Cajal neuron drawing, John Snow cholera map, and NOAA diatom micrograph; see assets/research-archive-credit.txt for credits and provenance.
+## Where things live
+- `src/content.js`: all client copy, official links, image credits
+- `src/pages/`: one component per page. `src/styles/`: shared tokens in `base.css`, then one file per composition
+- `src/lib/motion.js`: Lenis, GSAP/ScrollTrigger and the reduced-motion gate
+- `public/img/`: imagery, credited in `public/assets/research-archive-credit.txt`
+
+Design reasoning is in DESIGN.md. The preview is `noindex` and should be approved by the organization before public launch.
