@@ -1,32 +1,11 @@
-# Design: "Not the planet"
+# Design
 
-A photograph of a human retina looks like Mars. MARS is a *medical* association. The site lives in that double take: everything that appears to be a planet, a horizon or a star field is living tissue seen closely, and the caption says so. It delivers planetary scale and colour without suggesting the organization studies space.
+**Test for every change:** can a high school student who has never heard of MARS say what it is, whether it is for them, and what to do next, within a few seconds?
 
-## Pages
-| Page | Specimen | Ground | Signature interaction |
-|---|---|---|---|
-| Home | Retina | Verdigris | Zoom into the eye; its dark centre opens onto the next section |
-| Programs | Lily stem | Amber, sand, patina, mineral | A research diagram per program, drawn by scrolling; sheets stack |
-| Explore | Cell monolayer, archive plates | Charcoal, paper, deep water | Scroll focuses through a real 30-image stack; sideways plates with a magnifier |
-| Mission | Stained skin section | Slide grey, haematoxylin, eosin | The same 34 marks go from scattered to measured to explained |
-| FAQs | None, type only | Patina | Letters widen near the pointer; answers are always visible |
-| Get involved | Cell nuclei | Iron oxide, amber, verdigris | Pull back from a few cells to the population; magnetic apply button |
-
-## System
-- **Colour** comes from the subject: iron oxide, copper patina, sandstone, amber, and the H&E stain. Each `.t-*` class sets ground, ink and accent; `npm test` holds every pair to 4.5:1.
-- **Type:** Archivo, using its width axis as a voice (condensed to expanded). Newsreader is reserved for questions and the student's perspective.
-- **Shared identity:** the circle (field of view), type, header, footer, captions. Never a shared page template.
-- No eyebrow labels, cards, pills, glass, decorative gradients or fade-up reveals.
-
-## Motion
-Each movement explains something: magnification, focus, measurement, or place. UI feedback stays under 320ms with strong ease-out. Page changes use native cross-document view transitions that carry the specimen across, and browsers without support simply navigate. React Bits supplies Magnet and VariableProximity; Motion handles the field search list.
-
-`boot.js` adds `.anim` only when motion is welcome. Without it (reduced motion or no JavaScript) pages are complete, unpinned static layouts.
-
-## Credibility rules
-- Every specimen is real, licensed and captioned. Added colour is disclosed.
-- Diagrams are labelled as illustrations, not data. Focus depth on Explore is real: slices are 0.29 µm apart and every second one is used.
-- Impact figures keep "reported by Project MARS; not independently verified". Add no findings, people or partners without a source.
-
-## Principles applied
-Frontend Design and Impeccable (subject-led direction, refusal list, craft floor); Emil Kowalski (purpose gate, easing, durations, reduced motion). UI UX Pro Max's earlier recommendation for this project, a Swiss modernist grid with a contrast and interaction checklist, was carried over.
+- **Words first.** Short sentences, everyday language. One idea per section. Never invent facts; say plainly when something needs confirming on the official site.
+- **Scrolling is normal.** Nothing is pinned, hijacked or tied to scroll speed.
+- **Motion explains.** Worries are crossed out and answered. The line joins the four steps. Each plays once. Everything is visible with reduced motion or without JavaScript.
+- **Color.** Mars red leads (`#b4202b`), with amber, peach and dark teal in support, on white. Each page opens on its own color or photo.
+- **Type.** Archivo throughout. Body text 18px; nothing important below 16px.
+- **Photos show people learning.** They are stock photos and are labeled as such. Replace them with real MARS photos when available.
+- **Apply** is always in the header and closes every main page.

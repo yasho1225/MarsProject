@@ -1,19 +1,12 @@
 # Project MARS website
-Website concept by BotWeb for Project MARS, the **Medical Association of Research and Science**: a student-led research mentorship organization for high school students. It is not a space or planetary research body, and the site must never imply that it is.
 
-## Develop
-Node 22+.
+An independent design concept by BotWeb for Project MARS, the Medical Association of Research and Science. It is not the official MARS website.
+
+The one thing every page must make clear: **free one-on-one research mentorship for high school students, online.**
 
 - `npm ci` installs dependencies
 - `npm run dev` starts a hot-reloading server on port 5173
-- `npm run build` writes seven prerendered pages to `dist/` (the deploy folder; any static host, any subfolder)
-- `npm run preview` serves `dist/` on port 4173
-- `npm test` checks the build: client content, links, privacy protections, image credits, contrast
+- `npm run build` writes the static site to `dist/`, which is what gets deployed
+- `npm test` checks the built site: client facts, links, credits, licenses, privacy settings and contrast
 
-## Where things live
-- `src/content.js`: all client copy, official links, image credits
-- `src/pages/`: one component per page. `src/styles/`: shared tokens in `base.css`, then one file per composition
-- `src/lib/motion.js`: Lenis, GSAP/ScrollTrigger and the reduced-motion gate
-- `public/img/`: imagery, credited in `public/assets/research-archive-credit.txt`
-
-Design reasoning is in DESIGN.md. The preview is `noindex` and should be approved by the organization before public launch.
+All copy and links are in `src/content.js` and `src/components/Parts.jsx`. Pages are in `src/pages/`, styles in `src/styles/index.css`. Image sources are in `public/assets/research-archive-credit.txt`.

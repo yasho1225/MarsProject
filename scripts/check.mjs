@@ -6,7 +6,7 @@ import { faqs, fields, links, steps, tracks } from '../src/content.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
-const text = Object.values(pages).join('\n').replace(/<!--.*?-->/g, '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
+const text = Object.values(pages).join('\n').replace(/<!--.*?-->/g, '').replace(/<span class="nowrap">(.*?)<\/span>/g, '$1').replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
 
 // Every page: protections, one h1, and local links that resolve (including #targets).
 for (const [file, html] of Object.entries(pages)) {
@@ -31,7 +31,7 @@ for (const f of src.filter(f => /\.jsx?$/.test(f))) assert(!/(localStorage|sessi
 // Every shipped image has a provenance entry.
 const credits = readFileSync(join(dist, 'assets/research-archive-credit.txt'), 'utf8');
 for (const f of readdirSync(join(dist, 'img'))) assert(credits.includes(f.replace(/-s?\.webp$|\.webp$|-s\.webp$/, '').replace(/-s$/, '')), 'Uncredited image: ' + f);
-for (const f of ['licenses/react.txt', 'licenses/react-bits.txt', 'licenses/lenis.txt', 'licenses/motion.txt', 'fonts/archivo-OFL.txt', 'fonts/newsreader-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
+for (const f of ['licenses/react.txt', 'fonts/archivo-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
 
 // Contrast of ink and accent on every ground.
 const css = src.filter(f => f.endsWith('.css')).map(f => readFileSync(f, 'utf8')).join('\n');

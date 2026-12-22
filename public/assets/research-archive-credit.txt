@@ -5,7 +5,6 @@ cajal.webp      Santiago Ramón y Cajal, Purkinje cell drawing, 1899. Public dom
                 Original: https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg
                 Obtained from: https://github.com/gnimm/neuromime/blob/a328e26d5493d216d51767bc9f8ccf0816a1b2fb/ref/PurkinjeCell.jpg
                 Enlarged by interpolation.
-cajal-ink.webp  The same drawing with its paper background removed.
 snow-map.webp   John Snow, London cholera map of 1854. Public domain.
                 Original: https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg
                 Obtained from: https://github.com/royal-statistical-society/datavisguide/blob/ef2554544ecc4db9624453a407cf2ecc9bd58656/docs/images/Snow-cholera-map.jpg
@@ -13,15 +12,10 @@ diatoms.webp    Prof. Gordon T. Taylor, Stony Brook University, NOAA Corps Colle
                 Original: https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg
                 Obtained from: https://github.com/bvirrion/one-earth-and-space-sciences-book/blob/6658fe904b9418d14c6fad4c311ec90b7d3c66f4/images/book3/b1-diatoms.jpg
 
-PHOTOGRAPHS AND MICROSCOPY (obtained through the scikit-image project, https://gitlab.com/scikit-image/data, revision 2cdc5ce8)
-retina.webp     Fundus photograph of a normal left eye. Mikael Häggström, 2014. CC0. https://doi.org/10.15347/wjm/2014.008
-                Original: https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg
-skin.webp       Haematoxylin and eosin stained section of normal epidermis and dermis with a benign intradermal nevus, 10x. Kilbad. Public domain. Colors as photographed.
-                Original: https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG
-cells.webp      3D fluorescence stack of a cell monolayer (membrane and nuclear channels). Allen Institute for Cell Science. CC0.
-cells-stack     Every second slice of the same 60-slice stack. Source slices are 0.29 micrometres apart.
-lily.webp       Lily of the valley stem, confocal fluorescence. Genevieve Buckley, Monash Micro Imaging, 2018. CC0.
-kidney.webp     Mouse kidney tissue, confocal fluorescence, maximum projection of 16 slices. Genevieve Buckley, Monash Micro Imaging, 2018. CC0.
-nuclei.webp     Human cell nuclei. Jason Moffat, via CellProfiler. CC0. Moffat et al. (2006) Cell 124(6):1283-98, doi:10.1016/j.cell.2006.01.040
-
-Fluorescence images are recorded as grayscale channels. Contrast was stretched and colors were assigned for this site.
+STOCK PHOTOGRAPHS (Unsplash License, https://unsplash.com/license). They do not show Project MARS students, mentors or events.
+student.webp    https://images.unsplash.com/photo-1610484826967-09c5720778c7
+class.webp      https://images.unsplash.com/photo-1571260899304-425eee4c7efc
+mentor.webp     https://images.unsplash.com/photo-1531482615713-2afd69097998
+library.webp    https://images.unsplash.com/photo-1427504494785-3a9ca7044f45
+goggles.webp    https://images.unsplash.com/photo-1581093588401-fbb62a02f120
+group.webp      https://images.unsplash.com/photo-1543269865-cbf427effbad

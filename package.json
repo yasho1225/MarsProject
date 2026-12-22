@@ -1,6 +1,6 @@
 {
   "name": "project-mars",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,13 +9,9 @@
     "test": "node scripts/check.mjs",
     "preview": "node scripts/serve.mjs"
   },
-  "description": "Project MARS website. React, GSAP, Lenis, Motion and React Bits, prerendered to static HTML in dist/.",
+  "description": "Project MARS website. React, prerendered to static HTML in dist/.",
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.32",
-    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
