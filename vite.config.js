@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { outDir: 'dist', emptyOutDir: true, manifest: true, modulePreload: { polyfill: false }, rollupOptions: { input: 'src/entry-client.jsx' } }
+  build: { outDir: 'dist', assetsInlineLimit: 0, emptyOutDir: true, manifest: true, modulePreload: { polyfill: false }, rollupOptions: { input: 'src/entry-client.jsx' } }
 });

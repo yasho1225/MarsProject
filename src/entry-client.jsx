@@ -1,5 +1,7 @@
 import { hydrateRoot } from 'react-dom/client';
-import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/stix-two-text/wght.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource/mynerve/latin-400.css';
 import './styles/index.css';
 import Layout from './components/Layout.jsx';
 // Each page downloads only its own code.

@@ -10,6 +10,9 @@ export const html = ({ route, body, head }) => `<!doctype html>
   ${head.csp ? `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">` : ''}
   <title>${route.title}</title>
   <meta name="description" content="${route.description}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${route.title}">
+  <meta property="og:description" content="${route.description}">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="boot.js"></script>
   ${route.preload ? `<link rel="preload" as="image" href="img/${route.preload}"${route.preloadSet ? ` imagesrcset="${route.preloadSet}" imagesizes="${route.preloadSizes || '(max-width: 899px) 100vw, 60vw'}"` : ''} fetchpriority="high">` : ''}

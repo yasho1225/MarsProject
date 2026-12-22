@@ -13,9 +13,9 @@ await Promise.all([
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
 rmSync(join(dist, '.vite'), { recursive: true });
 const entry = manifest['src/entry-client.jsx'];
-const font = entry.assets.find(f => /schibsted-grotesk-latin-wght-normal/.test(f));
+const fonts = entry.assets.filter(f => /stix-two-text-latin-wght-normal|mynerve-latin-400-normal.*woff2/.test(f));
 const tags = [
-  `<link rel="preload" as="font" type="font/woff2" href="${font}" crossorigin>`,
+  ...fonts.map(f => `<link rel="preload" as="font" type="font/woff2" href="${f}" crossorigin>`),
   ...entry.css.map(f => `<link rel="stylesheet" href="${f}">`),
   `<script type="module" src="${entry.file}"></script>`
 ].join('\n  ');

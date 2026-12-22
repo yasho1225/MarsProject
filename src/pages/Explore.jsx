@@ -3,6 +3,7 @@ import { AnimatePresence, LazyMotion, MotionConfig, domMax } from 'motion/react'
 import * as m from 'motion/react-m';
 import { fields, links, topics } from '../content.js';
 import { Closing } from '../components/Layout.jsx';
+import { Loop, Mark, Note } from '../components/Pen.jsx';
 
 const normalize = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // Words students actually type, mapped to words in the field descriptions.
@@ -30,26 +31,27 @@ const search = query => {
 };
 const ideas = ['Biology', 'Psychology', 'Chemistry', 'Physics', 'Medicine'];
 
+// What the pen points out on each picture.
+const seen = { neuroscience: 'One cell. So many branches.', 'public-health': 'Why so many deaths right here?', environment: 'Tiny algae with glass shells' };
 const settle = { type: 'spring', duration: .4, bounce: 0 };
 
 export default function Explore() {
   const [query, setQuery] = useState(''), box = useRef(null);
   const found = useMemo(() => search(query), [query]);
   return <>
-    <section className="top topics t-copper"><div className="wrap">
-      <h1>Every project starts with a question.</h1>
-      <p className="lead">Here are three, each beside a real piece of science history. They’re ideas to get you thinking, not assignments.</p>
-      <div className="plates" id="questions">{topics.map(t => <article key={t.id} className={`plate plate-${t.id}`}>
-        <div className="plate-art" data-open><img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" /></div>
-        <div className="plate-text">
-          <p className="plate-field">{t.name}</p>
+    <section className="topics t-graph"><div className="wrap">
+      <div className="topics-top" data-in><h1>It starts with <Mark at={.4}>noticing</Mark> something.</h1>
+      <p className="lead">Three real pieces of science, and a question each one might lead you to. They’re ideas, not assignments.</p></div>
+      <div className="plates" id="questions">{topics.map(t => <article key={t.id} className={`plate plate-${t.id}`} data-in>
+        <figure><img src={t.src} width={t.w} height={t.h} alt={t.alt} loading="lazy" /><Loop at={.2} /><Note at={.8}>{seen[t.id]}</Note></figure>
+        <div>
           <h2>{t.question}</h2>
-          <p>{t.note}</p>
-          <p className="small">Pictured: {t.title}. <a href={t.source}>{t.credit}</a></p>
+          <p><b>{t.name}.</b> {t.note}</p>
+          <p className="small">Pictured: {t.title}. <a href={t.source}>{t.credit}</a>. Pen marks added.</p>
         </div>
       </article>)}</div>
     </div></section>
-    <section className="finder t-sand" id="fields" aria-labelledby="fields-title"><div className="wrap">
+    <section className="finder t-paper" id="fields" aria-labelledby="fields-title"><div className="wrap">
       <div className="finder-side">
         <h2 id="fields-title">What are you into?</h2>
         <label htmlFor="field-search">Type a subject you like</label>
@@ -67,6 +69,6 @@ export default function Explore() {
         <p className="small">These examples do not indicate mentor availability.</p>
       </div>
     </div></section>
-    <Closing title="Got a question in mind?" />
+    <Closing tone="t-legal">What have <Mark at={.3}>you</Mark> noticed?</Closing>
   </>;
 }
