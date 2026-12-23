@@ -71,13 +71,15 @@ main:focus { outline: 0; }
 @media (min-width: 860px) { .hero .lead { max-width: 28em; } }
 @media (prefers-reduced-motion: no-preference) { .anim .hero .meadow { visibility: hidden; } }
 
-/* Home: how it works. The picture takes whatever height is left, so title, plants and text share one screen. */
-.growing { padding-top: clamp(1.1rem, 4svh, 3.5rem); text-align: center; } .growing > h2 { font-size: clamp(2.2rem, min(4vw, 7.5svh), 4rem); }
-.stage { overflow: hidden; background: var(--haze); } .stage svg { display: block; width: 100%; height: 15rem; overflow: visible; }
-.steps { margin-top: clamp(.9rem, 3svh, 2.25rem); } .step-text { padding: 1.4rem var(--edge) 2.4rem; } .step-text h3 { white-space: nowrap; } .step-text p { margin: .5rem auto 0; font-size: 1rem; line-height: 1.45; }
-@media (min-width: 1000px) {
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); } .stage svg { height: clamp(11rem, calc(100svh - 20.5rem), 27rem); }
-  .step-text { padding: clamp(.8rem, 2.4svh, 1.75rem) clamp(1rem, 1.7vw, 2.25rem) clamp(1.2rem, 4svh, 4rem); } .step-text h3 { font-size: clamp(1.2rem, 1.72vw, 1.9rem); } .step-text p { margin-top: .4rem; font-size: clamp(.88rem, 1.05vw, 1rem); line-height: 1.4; }
+/* Home: how it works. One plant on one line; the picture takes whatever height is left so it all shares a screen. */
+.growing .wrap { padding-block: clamp(1.1rem, 5svh, 4.5rem); } .growing h2 { font-size: clamp(2.2rem, min(4vw, 7.5svh), 4rem); }
+.steps { margin-top: 1.5rem; } .steps li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; align-items: end; margin-top: 1.5rem; }
+.stage { border-bottom: 3px solid var(--forest); } .stage svg { display: block; width: 100%; height: 7rem; }
+.step-text h3 { font-size: 1.35rem; line-height: 1.15; } .step-text p { margin-top: .35rem; font-size: 1rem; line-height: 1.4; }
+@media (min-width: 900px) {
+  .growing .wrap { text-align: center; } .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(.75rem, 3svh, 2.5rem); } .steps li { display: block; margin: 0; }
+  .stage svg { height: clamp(11rem, calc(100svh - 21.5rem), 25rem); } .step-text { padding: clamp(.9rem, 2.6svh, 1.6rem) .75rem 0; }
+  .step-text h3 { margin-inline: -.75rem; font-size: clamp(1.1rem, 1.55vw, 1.6rem); } .step-text p { max-width: 17em; margin-inline: auto; text-wrap: balance; font-size: clamp(.95rem, 1.2vw, 1.15rem); }
 }
 
 /* Home: mission */
