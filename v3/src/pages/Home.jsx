@@ -13,10 +13,10 @@ export default function Home() {
         <div className="hero-side">
           <p>Bring a question. Project MARS matches you with someone who has done research and will help you do yours, online and <span className="keep">one-on-one</span>.</p>
           <Apply />
-          <p>We’re a nonprofit started by high school students. So far: 150+ researchers, 32 states reached.</p>
+          <p>Run by a nonprofit that high school students started. <b>150+ researchers, 32 states</b> reached so far.</p>
         </div>
         <Figure name="framework" className="hero-figure" copy={[1280, 380]}>
-          <p className="hero-note">This is lead, caught in a material that Zarreen, one of our mentors, tested for cleaning water.</p>
+          <p className="hero-note">This is lead, caught in a material that Zarreen, a mentor, tested for cleaning water.</p>
         </Figure>
       </section>
 
@@ -29,7 +29,7 @@ export default function Home() {
 
       <section className="asks" aria-label="Questions our mentors have worked on">
         <ScrollReveal baseRotation={0} enableBlur={false} baseOpacity={.35} containerClassName="asks-intro" wordAnimationEnd="top 68%">
-          Research starts with one question. Here are two our mentors have worked on.
+          Research starts with one question. Here are two that mentors have worked on.
         </ScrollReveal>
         {questions.map(q => (
           <article key={q.figure} className={`ask ask-${q.figure}`}>
@@ -38,7 +38,7 @@ export default function Home() {
             <p>{q.body}</p>
           </article>
         ))}
-        <p className="asks-more"><a href="mentors.html">See what nine of our mentors study</a></p>
+        <p className="asks-more"><a href="mentors.html">See what nine of the mentors study</a></p>
       </section>
 
       <section className="close" aria-labelledby="close-title">

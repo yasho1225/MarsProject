@@ -25,7 +25,7 @@ export const questions = [
 
 export const programs = [
   {
-    id: 'intro', figure: 'scatter', name: 'Introduction to Research', time: 'Not published for this one. Most projects take about 6 to 8 weeks.', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', figure: 'scatter', name: 'Introduction to Research', time: 'No length is published', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Start here if you have never done research. You learn how it works by building a first project of your own in science, public health or medicine.',
     learn: ['Asking a research question', 'Reading studies and writing a literature review', 'Designing a study', 'Making sense of data', 'Research ethics'],
     finish: 'A first research project'
@@ -80,7 +80,7 @@ export const roles = [
 ];
 
 export const faqs = [
-  ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Mentors are high school, undergraduate and graduate students. The official site doesn’t explain how mentors are screened or how sessions are supervised, so write to Project MARS and ask before the first one.'],
+  ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Mentors are high school, undergraduate and graduate students. How mentors are screened and sessions are supervised isn’t published, so ask before the first one. Who checks the mentors? Who can see sessions and messages? Can a parent sit in? Who do we contact with a concern?'],
   ['Can I choose my mentor?', 'You can name one on the form. Mentors only take as many students as they have time for, so you may be offered someone else, or you can choose to wait.'],
   ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences, and other scientific interests are welcome too.'],
   ['Will my work be published?', 'It can be. Strong work may appear in the Project MARS online journal, or you can submit to an outside high school journal, which makes its own decision.'],

@@ -11,8 +11,8 @@ export default function Join() {
         <div className="apply-text">
           <h1 id="apply-title">Apply with a question, or just an interest</h1>
           <p>For students in grades 9 to 12. One-on-one mentoring is free.</p>
-          <ol>{steps.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
-          <p>The official site doesn’t give a closing date or say how long matching takes. If you’re working toward a fair, <a href={links.email}>write first</a>.</p>
+          <ol>{steps.map(([a, b], i) => <li key={a}><b>{i ? a : <Out href={links.student}>{a}</Out>}</b> {b}</li>)}</ol>
+          <p>No closing date or matching time is published. If you’re working toward a fair, <a href={links.email}>write first</a>.</p>
         </div>
         <Figure name="gather" className="apply-figure">
           <Out href={links.student} className="disc"><b>Fill in the student form</b><span>Opens Google Forms</span></Out>
@@ -21,7 +21,7 @@ export default function Join() {
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions about joining</h2>
         <div>
-          {faqs.map(([q, a], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
+          {faqs.map(([q, a], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/parent/.test(q) && <> Write to <a href={links.email}>{email}</a>.</>}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
           <p className="faq-more">Something else? Write to <a href={links.email}>{email}</a>.</p>
         </div>
       </section>

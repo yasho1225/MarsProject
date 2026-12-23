@@ -148,7 +148,10 @@ const brains = {
       const small = i < few, k = small ? i : i - few, a = k * GOLDEN, d = r * 2.35 * sqrt(k + .5);
       out.push({ x: (small ? ax : bx) + cos(a) * d, y: (small ? ay : by) + sin(a) * d, r });
     }
-    return [{ x: bx - r * 4, y: by - r * 31, r: r * 2 }, ...out];
+    // The question sits among the cells of the larger one.
+    const at = few + 21, last = (N - few) * GOLDEN, d = r * 2.35 * sqrt(N - few + .5), red = { ...out[at], r: r * 1.9 };
+    out[at] = { x: bx + cos(last) * d, y: by + sin(last) * d, r };
+    return [red, ...out];
   },
   drift: still
 };
@@ -182,7 +185,7 @@ const page = {
   layout(w, h) {
     const lines = [9, 0, 17, 17, 16, 17, 15, 0, 17, 16, 17, 8], gap = min(w / 17.5, h / 13), out = [], x0 = (w - gap * 17) / 2, y0 = (h - gap * 12) / 2;
     lines.forEach((n, l) => { for (let k = 0; k < n; k++) out.push({ x: x0 + (k + .5) * gap, y: y0 + (l + .5) * gap, r: gap * (l ? .27 : .4) }); });
-    return [{ x: x0 + 9 * gap, y: y0 + 11.45 * gap, r: gap * .62 }, ...out.slice(0, N)];
+    return [{ x: x0 + 8.75 * gap, y: y0 + 11.5 * gap, r: gap * .46 }, ...out.slice(0, N)];
   },
   drift: still
 };

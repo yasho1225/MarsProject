@@ -117,48 +117,61 @@ export default function DotField() {
       if (!born) born = now;
       const t = moving ? now / 1000 : 1.2;
       if (!moving || W <= 820) { drawEach(t, dt, moving); return; }
-      const el = slots[at], rect = el.getBoundingClientRect(), box = { el, left: rect.left, top: rect.top, bottom: rect.bottom, sy: scrollY, name: el.dataset.figure };
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const near = q => q.top < H + 200 && q.bottom > -200, leaving = was && now - changed < 1200;
-      if (!near(rect) && !leaving) { was = null; return; }
-      const { dots: to, bonds, figure } = layout(box.name, Math.round(rect.width), Math.round(rect.height));
-      const snap = !was, same = was?.el === el;
-      if (!same || was.name !== box.name) changed = now;
-      // Across a long stretch of copy the dots close and open again; they only fly to a place that is close by.
-      const far = was && !same && Math.max(rect.top - was.bottom + (scrollY - was.sy), was.top - (scrollY - was.sy) - rect.bottom) > H * .3;
+      const stage = el => {
+        if (!el) return null;
+        const rect = el.getBoundingClientRect(), name = el.dataset.figure;
+        return { el, rect, name, ...layout(name, Math.round(rect.width), Math.round(rect.height)) };
+      };
+      const here = stage(slots[at]), ahead = stage(slots[at + 1]), { bonds } = here;
+      const near = q => q && q.rect.top < H + 200 && q.rect.bottom > -200;
+      const coming = ahead && ahead.rect.top < H - 40;
+      if (!was || was.el !== here.el || was.name !== here.name) changed = now;
+      if (!near(here) && !coming && now - changed > 1200) { was = null; return; }
+      const snap = !was, sy = scrollY, text = words.filter(q => q.b > sy - 60 && q.t < sy + H + 60);
       // Dots ride along with the page; only the change of figure is eased.
-      const mx = same ? box.left - was.left : 0, my = same ? box.top - was.top : was ? was.sy - scrollY : 0;
-      const sy = scrollY, text = words.filter(q => q.b > sy - 60 && q.t < sy + H + 60);
+      const ride = q => { const old = was?.at.get(q.el); return old ? [q.rect.left - old.left, q.rect.top - old.top] : [0, was ? was.sy - sy : 0]; };
+      const moved = new Map([here, ahead].filter(Boolean).map(q => [q, ride(q)]));
+      // Across a long stretch of copy the dots close and open again; they only fly to a place that is close by.
+      const apart = (p, q) => Math.max(q.rect.top - p.rect.bottom, p.rect.top - q.rect.bottom) > H * .3;
       if (caption?.offsetParent) { const r = caption.getBoundingClientRect(); text.push({ l: r.left, r: r.left + 300, t: r.top + sy + 18, b: r.bottom + sy }); }
       bond += ((bonds.length && now - Math.max(changed, born + 500) > 450 ? 1 : 0) - bond) * (1 - Math.exp(-dt * (now - changed < 450 ? 14 : 4)));
 
       for (let i = 0; i < COUNT; i++) {
-        const d = dots[i], p = to[i], [dx, dy] = figure.drift(p, p.i, t);
-        let x = rect.left + p.x + dx, y = rect.top + p.y + dy;
-        const r = p.r * (figure.pulse ? figure.pulse(p, p.i, t) : 1);
+        const d = dots[i];
+        // A dot that has gone off the top of the screen goes ahead to the next picture.
+        const gone = coming && here.rect.top + here.dots[i].y + here.dots[i].r * 2 < 0;
+        const q = gone ? ahead : here, p = q.dots[i], [dx, dy] = q.figure.drift(p, p.i, t), before = d.at;
+        d.at = q.el;
+        let x = q.rect.left + p.x + dx, y = q.rect.top + p.y + dy;
+        const r = p.r * (q.figure.pulse ? q.figure.pulse(p, p.i, t) : 1);
         // The opening: the lead drifts through the framework from the left until it is caught.
         if (!i && opening && now - born < 2600) { const u = 1 - smooth(clamp((now - born - 700) / 1700)); x -= u * (p.x + p.r * 2); y += Math.sin(u * 12) * u * p.r; }
+        const far = !snap && before && before !== q.el && (gone || apart({ rect: before.getBoundingClientRect() }, q));
         if (snap || far) {
           d.x = x; d.y = y; d.r = far ? 0 : r; d.ox = d.oy = 0;
           if (now - born < 60) { d.x = x + (noise(i + 50) - .5) * W * .5; d.y = y + (noise(i + 90) - .5) * H * .9; d.r = 0; }
         } else {
-          const k = 1 - Math.exp(-dt * d.pace * (now - born < 1500 ? .75 : 1));
+          const k = 1 - Math.exp(-dt * d.pace * (now - born < 1500 ? .75 : 1)), [mx, my] = moved.get(q);
           d.x += mx; d.y += my;
           d.x += (x - d.x) * k; d.y += (y - d.y) * k; d.r += (r - d.r) * k;
         }
-        d.see = !(box.name === 'gather' && now - changed > 900) && covers(text, d.x, d.y + sy, Math.max(r, d.r)) ? 0 : snap ? 1 : d.see + (1 - d.see) * (1 - Math.exp(-dt * 12));
+        d.see = !(q.name === 'gather' && now - changed > 900) && covers(text, d.x, d.y + sy, Math.max(r, d.r)) ? 0 : snap ? 1 : d.see + (1 - d.see) * (1 - Math.exp(-dt * 12));
         // Dots make room for the pointer, except the question and the ring around it.
-        const px = d.x - pointer.x, py = d.y - pointer.y, off = Math.hypot(px, py) || 1, push = i && box.name !== 'gather' ? smooth(clamp(1 - off / 120)) * 26 : 0;
+        const px = d.x - pointer.x, py = d.y - pointer.y, off = Math.hypot(px, py) || 1, push = i && q.name !== 'gather' ? smooth(clamp(1 - off / 120)) * 26 : 0;
         const kk = 1 - Math.exp(-dt * 10);
         d.ox += (px / off * push - d.ox) * kk; d.oy += (py / off * push - d.oy) * kk;
       }
-      was = box;
+      was = { el: here.el, name: here.name, sy, at: new Map([here, ahead].filter(Boolean).map(q => [q.el, q.rect])) };
       // Words set on the red disc wait until the dot has grown under them.
-      for (const disc of discs) disc.style.opacity = disc.closest('.figure') === el ? clamp((dots[0].r / (Math.min(rect.width, rect.height) * .36) - .82) * 9) * clamp(3 - Math.hypot(dots[0].x - rect.left - rect.width / 2, dots[0].y - rect.top - rect.height / 2) / 30) : 0;
+      for (const disc of discs) {
+        const f = disc.closest('.figure'), b = f.getBoundingClientRect(), red = dots[0];
+        disc.style.opacity = red.at === f ? clamp((red.r / (Math.min(b.width, b.height) * .36) - .82) * 9) * clamp(3 - Math.hypot(red.x - b.left - b.width / 2, red.y - b.top - b.height / 2) / 30) : 0;
+      }
 
       if (bond > .01 && bonds.length) {
-        ctx.strokeStyle = ink; ctx.globalAlpha = bond; ctx.lineWidth = Math.max(1, to[1].r * .24); ctx.beginPath();
-        for (const [m, n] of bonds) { if (dots[m].see < .6 || dots[n].see < .6) continue; ctx.moveTo(dots[m].x + dots[m].ox, dots[m].y + dots[m].oy); ctx.lineTo(dots[n].x + dots[n].ox, dots[n].y + dots[n].oy); }
+        ctx.strokeStyle = ink; ctx.globalAlpha = bond; ctx.lineWidth = Math.max(1, here.dots[1].r * .24); ctx.beginPath();
+        for (const [m, n] of bonds) { if (dots[m].see < .6 || dots[n].see < .6 || dots[m].at !== here.el || dots[n].at !== here.el) continue; ctx.moveTo(dots[m].x + dots[m].ox, dots[m].y + dots[m].oy); ctx.lineTo(dots[n].x + dots[n].ox, dots[n].y + dots[n].oy); }
         ctx.stroke(); ctx.globalAlpha = 1;
       }
       ctx.fillStyle = ink; ctx.beginPath();

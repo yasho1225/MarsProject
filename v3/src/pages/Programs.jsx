@@ -27,6 +27,7 @@ export default function Programs() {
               <div><dt>You finish with</dt><dd>{p.finish}</dd></div>
               {p.time && <div><dt>Time</dt><dd>{p.time}</dd></div>}
             </dl>
+            {p.id === 'journal' && <p className="program-more"><Out href={links.blog}>Read the Project MARS research blog</Out></p>}
           </div>
         </section>
       ))}
@@ -35,7 +36,7 @@ export default function Programs() {
         <div>
           <dl>
           <div><dt>One-on-one</dt><dd>You and a mentor meet online and work on your project. It’s free.</dd></div>
-          <div><dt>Research pods</dt><dd>A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open. The official site doesn’t give a cost for pods.</dd></div>
+          <div><dt>Research pods</dt><dd>A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open. No cost is published for pods.</dd></div>
           <div><dt>Monthly talks</dt><dd>People working in science and medicine speak live online, and you can send them questions in advance.</dd></div>
           </dl>
           <Apply />
