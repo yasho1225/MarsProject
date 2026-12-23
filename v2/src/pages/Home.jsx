@@ -2,7 +2,7 @@ import { links } from '../content.js';
 import { Apply } from '../components/Layout.jsx';
 import { Meadow } from '../components/Flora.jsx';
 import Growing from '../components/Growing.jsx';
-import SeedPicker from '../components/SeedPicker.jsx';
+import ProgramPicker from '../components/ProgramPicker.jsx';
 import CountUp from '../components/bits/CountUp.jsx';
 import ScrollReveal from '../components/bits/ScrollReveal.jsx';
 import { grow, useScenes } from '../motion.js';
@@ -35,4 +35,4 @@ const Close = () => <section className="close t-sun"><div className="wrap">
   <div><div className="actions"><Apply /><a className="more" href="join.html">Mentor or start a chapter</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div>
 </div></section>;
 
-export default function Home() { return <><Hero /><Growing /><Mission /><SeedPicker title="Pick your seeds." /><Close /></>; }
+export default function Home() { return <><Hero /><Growing /><Mission /><ProgramPicker title="Choose a program." /><Close /></>; }
