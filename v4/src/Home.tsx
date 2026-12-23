@@ -43,7 +43,7 @@ export default function Home() {
       <section className="try" id="how" aria-labelledby="try-title">
         <div className="photo">
           <svg viewBox="-50 424 1000 850" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Real human cells under a microscope. Most are packed together. A few long, thin ones sit out at the edge.">
-            <defs><linearGradient id="top" x2="0" y2="1"><stop offset=".268" stopColor="#000" /><stop offset=".315" stopColor="#000" stopOpacity="0" /></linearGradient><linearGradient id="fade"><stop offset="0" stopColor="#000" /><stop offset=".04" stopColor="#fff" /></linearGradient><mask id="soft"><rect width="1500" height="1582" fill="url(#fade)" /><rect width="1500" height="1582" fill="url(#top)" /></mask></defs>
+            <defs><linearGradient id="top" x2="0" y2="1"><stop offset=".268" stopColor="#000" /><stop offset=".345" stopColor="#000" stopOpacity="0" /></linearGradient><linearGradient id="fade"><stop offset="0" stopColor="#000" /><stop offset=".04" stopColor="#fff" /></linearGradient><mask id="soft"><rect width="1500" height="1582" fill="url(#fade)" /><rect width="1500" height="1582" fill="url(#top)" /></mask></defs>
             <image href="img/cells.webp" width="1500" height="1582" mask="url(#soft)" />
             <g className="pen">
               <g data-pen="#t1"><Stroke d="M70 572C8 580-18 690 8 790C32 880 120 935 168 905C205 880 150 800 118 730C96 676 98 590 48 578" time={0.9} /><Stroke d="M250 442C205 452 212 560 262 660C300 740 340 832 392 832C440 828 372 720 356 640C342 560 300 440 236 446" time={0.9} /></g>
