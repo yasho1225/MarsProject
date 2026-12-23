@@ -43,9 +43,23 @@ for (const [fg,bg] of [['ink','ground'],['muted','ground'],['ink','soft'],['mute
 }
 assert.deepEqual(readdirSync(join(dist,'assets')).filter(f=>/\.(jpg|jpeg|png|webp)$/i.test(f)).sort(),['cajal.jpg','diatoms.jpg','snow-map.jpg'],'Only documented real archival research images are permitted');
 assert(existsSync(join(dist,'assets','research-archive-credit.txt')),'Missing research archive image credits');
-for (const [fg,bg] of [['#62728c','#ffffff'],['#62728c','#f2f7fc'],['#62728c','#dfeaf6']]) {
-  const pair=[luminance(fg),luminance(bg)].sort((a,b)=>b-a);
-  assert((pair[0]+.05)/(pair[1]+.05)>=3,'Control boundary contrast too low: '+fg+' '+bg);
+// Section palettes: [name, text colors, ground, control boundary].
+for (const [name,texts,bg,line] of [
+  ['header and hero',['#eef4ff','#b9cbea','#ffc65c'],'#0c1f47','#6b88bd'],
+  ['mobile menu',['#eef4ff','#ffc65c'],'#1a3670'],
+  ['impact band',['#101f42','#3d3a33'],'#ffc65c'],
+  ['programs and FAQs',['#101f42','#33456b','#17439f'],'#b8d2f3','#4a618f'],
+  ['explorer',['#eef4ff','#d0dffa','#ffc65c'],'#1f4a9e','#8fb0e6'],
+  ['explorer tab hover',['#eef4ff'],'#2c5ab4'],
+  ['fields',['#101f42','#4b4230','#17439f'],'#ffcf78','#80601f'],
+  ['search input',['#101f42','#4b4230'],'#ffdf9f','#80601f'],
+  ['hover button',['#101f42'],'#ffdc98']
+]) {
+  const ratio=fg=>{const pair=[luminance(fg),luminance(bg)].sort((a,b)=>b-a);return (pair[0]+.05)/(pair[1]+.05)};
+  for(const c of [...texts,bg])assert(css.includes(c),name+': color not in stylesheet '+c);
+  for(const c of texts)assert(ratio(c)>=4.5,name+': '+c+' on '+bg+' is '+ratio(c).toFixed(2));
+  if(line)assert(ratio(line)>=3,name+': boundary contrast '+ratio(line).toFixed(2));
+  console.log(name+': lowest text contrast '+Math.min(...texts.map(ratio)).toFixed(2)+':1');
 }
 assert(!css.includes('transition:all')&&!css.includes('transition: all'),'Unbounded CSS transition');
 assert(css.includes('prefers-reduced-motion'),'Missing reduced-motion handling');

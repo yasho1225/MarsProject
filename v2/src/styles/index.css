@@ -1,13 +1,13 @@
 /* Project MARS, version 2: a garden. */
 :root {
-  --haze: #e4e0f7; --cream: #fffaf0; --forest: #153d2e; --sun: #ffc94d; --sky: #cde6f3; --pink: #fbcdd8; --hot: #5a35a0;
+  --haze: #dfeae3; --cream: #fbfcf8; --forest: #153d2e; --sun: #d3e0d2; --sky: #e2e8f4; --pink: #eaf0ea; --hot: #3f5196;
   --out: cubic-bezier(.23, 1, .32, 1); --bar: 4.75rem; --edge: clamp(1.25rem, 4.5vw, 4.5rem); --gap: clamp(4.5rem, 9vw, 8.5rem);
   --serif: 'Young Serif', Georgia, serif; --sans: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 /* Grounds. Contrast on each is checked by npm test. */
-.t-haze { --bg: var(--haze); --fg: #153d2e; --hot: #5a35a0; }
-.t-cream { --bg: var(--cream); --fg: #153d2e; --hot: #5a35a0; }
-.t-forest { --bg: var(--forest); --fg: #fffaf0; --hot: #ffc94d; }
+.t-haze { --bg: var(--haze); --fg: #153d2e; --hot: #3f5196; }
+.t-cream { --bg: var(--cream); --fg: #153d2e; --hot: #3f5196; }
+.t-forest { --bg: var(--forest); --fg: #fbfcf8; --hot: #cdd7f0; }
 .t-sun { --bg: var(--sun); --fg: #153d2e; --hot: #153d2e; }
 .p-sky { --bg: var(--sky); --fg: #153d2e; }
 .p-sun { --bg: var(--sun); --fg: #153d2e; }
@@ -39,7 +39,7 @@ main:focus { outline: 0; }
 .skip:focus { transform: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .7rem 1.8rem; background: var(--fg); color: var(--bg); font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; border-radius: 2rem; transition: transform .16s var(--out), background-color .16s, color .16s; }
 .btn:active { transform: scale(.97); }
-@media (hover: hover) { .btn:hover { background: #5a35a0; color: #fffaf0; } }
+@media (hover: hover) { .btn:hover { background: #3f5196; color: #fbfcf8; } }
 .more { padding-block: .9rem; font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
 
@@ -72,16 +72,14 @@ main:focus { outline: 0; }
 @media (prefers-reduced-motion: no-preference) { .anim .hero .meadow { visibility: hidden; } }
 
 /* Home: how it works */
-.growing { position: relative; }
-.bed { background: var(--sky); overflow: hidden; } .bed svg { display: block; } .bed > svg { width: 100%; height: 100%; overflow: visible; }
-.tags text { font: 400 27px var(--serif); fill: var(--forest); } .tags .on-soil { fill: var(--cream); }
-.steps li { display: flex; flex-direction: column; justify-content: center; } .steps h3 { font-size: clamp(2.4rem, 4.9vw, 4.9rem); line-height: 1.02; letter-spacing: -.028em; } .steps .lead { margin-block: 1.4rem .9rem; max-width: 26em; }
-@media (min-width: 860px) {
-  .growing { display: grid; grid-template-columns: 1fr 1fr; } .growing-text { grid-area: 1 / 1; padding-left: max(var(--edge), calc((100vw - 92rem) / 2 + var(--edge))); padding-right: clamp(2rem, 5vw, 5rem); }
-  .bed { grid-area: 1 / 2; position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); } .steps li { min-height: calc(100svh - var(--bar)); }
+.growing { padding-top: clamp(2.5rem, 7svh, 5rem); }
+.steps li { display: grid; grid-template-columns: 34% 1fr; } .stage { overflow: hidden; background: var(--haze); } .stage svg { display: block; width: 100%; height: 100%; min-height: 15rem; overflow: visible; }
+.steps { margin-top: 2.5rem; } .step-text { align-self: center; padding: 1.75rem var(--edge) 1.75rem clamp(1.25rem, 4vw, 3rem); } .step-text p { margin-top: .8rem; } .step-text p + p { font-size: .92rem; }
+@media (min-width: 1000px) {
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(1.25rem, 3.5svh, 2.5rem); } .growing > h2 { font-size: clamp(2.4rem, 4vw, 3.9rem); } .steps li { display: block; }
+  .stage svg { height: clamp(13rem, 36svh, 24rem); min-height: 0; } .step-text { padding: clamp(1.1rem, 3svh, 1.75rem) clamp(1rem, 1.8vw, 2.25rem) clamp(3rem, 6vw, 5.5rem); } .step-text h3 { font-size: clamp(1.2rem, 1.72vw, 1.9rem); white-space: nowrap; } .step-text p { margin-top: .6rem; font-size: 1rem; line-height: 1.45; }
+  .steps li:first-child .step-text { padding-left: var(--edge); }
 }
-@media (max-width: 859px) { .bed { position: sticky; top: var(--bar); z-index: 2; height: 46svh; } .tags text { font-size: 38px; } .growing-text { padding-inline: var(--edge); } .steps li { min-height: 54svh; padding-block: 2rem; } }
-@media (max-width: 859px) and (max-height: 599px) { .bed { position: static; height: 70svh; } }
 
 /* Home: mission */
 .mission .wrap { padding-block: var(--gap); }

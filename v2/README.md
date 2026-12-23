@@ -13,6 +13,6 @@ Client copy and links are in `src/content.js`, pages in `src/pages/`, the plants
 
 **Motion.** Only where it carries meaning, and off when a visitor prefers reduced motion:
 
-- GSAP: the opening meadow grows once, the "how it works" plant grows as you scroll, and each program's flower opens once
+- GSAP: the opening meadow grows once, the four "how it works" stages grow once as they come into view, and each program's flower opens once
 - React Bits: `ScrollReveal` for the mission statement and `CountUp` for the three reported figures (MIT with Commons Clause, `public/licenses/react-bits.txt`)
 - Lenis: light wheel smoothing for mice

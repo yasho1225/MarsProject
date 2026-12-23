@@ -22,7 +22,8 @@ export function grow(tl, plant, at = 0, speed = 1) {
   const leaves = plant.querySelectorAll('.sprout:not(.bloom)');
   tl.fromTo(plant.querySelector('.stem'), { strokeDasharray: '1000 1200', strokeDashoffset: 1100 }, { strokeDashoffset: 0, duration: .9 * speed, ease: 'power2.out' }, at);
   if (leaves.length) tl.fromTo(leaves, { attr: { transform: 'scale(0)' } }, { attr: { transform: 'scale(1)' }, duration: .5 * speed, stagger: .08 * speed, ease: 'power2.out' }, at + .3 * speed);
-  tl.fromTo(plant.querySelector('.bloom'), { attr: { transform: 'scale(0)' } }, { attr: { transform: 'scale(1)' }, duration: .8 * speed, ease: 'back.out(1.5)' }, at + .55 * speed);
+  const bloom = plant.querySelector('.bloom');
+  if (bloom) tl.fromTo(bloom, { attr: { transform: 'scale(0)' } }, { attr: { transform: 'scale(1)' }, duration: .8 * speed, ease: 'back.out(1.5)' }, at + .55 * speed);
 }
 
 /** Light wheel smoothing for mice. Touch, keyboard and reduced motion keep the browser's own scrolling. */
