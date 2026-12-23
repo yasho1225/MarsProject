@@ -4,7 +4,7 @@ import ProgramPicker from '../components/ProgramPicker.jsx';
 
 export default function Programs() {
   return <>
-    <ProgramPicker title="Choose a program." page>Every program is online, and you don’t need research experience for any of them. See current openings on the <a href={links.services}>official program page</a>.</ProgramPicker>
+    <ProgramPicker title="Choose a program." page>Project MARS runs its programs online. No prior research experience required. <a href={links.services}>See current openings</a>.</ProgramPicker>
     <section className="ideas t-cream" aria-labelledby="ideas-title"><div className="wrap">
       <h2 id="ideas-title">Not sure what to ask yet?</h2>
       <ul className="asks">{topics.map(t => <li key={t.name}><h3>{t.question}</h3><p>{t.note}</p></li>)}</ul>

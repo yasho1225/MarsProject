@@ -17,11 +17,15 @@ export const colors = {
 };
 export const leaf = 'M0 0C16-18 48-22 72-2C50 16 20 16 0 0Z';
 
+// How far each bloom reaches above and beside the tip of its stem.
+const reach = { daisy: [58, 58], poppy: [70, 70], cosmos: [63, 63], tulip: [90, 42], allium: [70, 70], lavender: [136, 22] };
+
 /** x: where it stands; h: height; lean: how far the tip drifts sideways. */
 export function Plant({ x = 0, base = 0, h = 300, lean = 0, kind = 'daisy', tint = kind, size = 1, leaves = 3, green = '#437742', width = 5, leafScale = 1, id }) {
   const p = [[x, base], [x, base - h * .4], [x + lean * .2, base - h * .7], [x + lean, base - h]];
   const at = t => [0, 1].map(k => (1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k]);
-  return <g className="plant" id={id}>
+  const [up, wide] = reach[kind];
+  return <g className="plant" id={id} data-x={n1(x + lean)} data-top={n1(base - h - up * size)} data-wide={n1(Math.max(wide * size, 30))}>
     <path className="stem" pathLength="1000" d={`M${p[0]}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`} fill="none" stroke={green} strokeWidth={width} strokeLinecap="round" />
     {Array.from({ length: leaves }, (_, i) => { const t = .16 + i * .6 / leaves, [lx, ly] = at(t), left = i % 2, s = (1.15 - t * .7) * Math.max(.55, Math.min(1.15, h / 330)) * leafScale; return <g key={i} transform={`translate(${n1(lx)} ${n1(ly)}) scale(${left ? -n1(s * 10) / 10 : n1(s * 10) / 10} ${n1(s * 10) / 10}) rotate(${-38 + i * 5})`}><g className="sprout"><path d={leaf} fill={i % 2 ? green : '#5f8f5e'} /><path d="M4-1C24-4 46-4 66-2" stroke="#253122" strokeWidth="1.2" fill="none" opacity=".35" /></g></g>; })}
     {size > 0 && <g transform={`translate(${n1(p[3][0])} ${n1(p[3][1])}) rotate(${n1(lean / 6)}) scale(${size})`}><g className="sprout bloom">{blooms[kind](colors[tint])}</g></g>}

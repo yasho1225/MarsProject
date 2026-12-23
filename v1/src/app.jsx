@@ -10,16 +10,18 @@ gsap.registerPlugin(ScrollTrigger);
 let refreshFrame=0;
 const refreshLayout=()=>{if(refreshFrame)return;refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;ScrollTrigger.refresh()})};
 
-const navigation = [['Programs','#programs'],['Explore','#explore'],['Mission','#mission'],['Research fields','#mentors'],['FAQs','#faq'],['Get involved','#involved']];
+const navigation = [['Programs','#programs'],['Sample questions','#explore'],['Mission','#mission'],['Fields','#mentors'],['FAQs','#faq'],['Get involved','#involved']];
 const topics = [
-  {name:'Neuroscience',query:'neuroscience',question:'How does sleep shape memory?',note:'Compare findings from published neuroscience studies.',file:'cajal.jpg',alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper',title:'Purkinje neurons, 1899',credit:'Santiago Ramón y Cajal · Public domain',source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg'},
-  {name:'Public health',query:'public health',question:'How does place influence health?',note:'Start with public community-health reports and published statistics.',file:'snow-map.jpg',alt:'Historical London cholera map showing streets and marked locations',title:'London cholera map, 1854',credit:'John Snow · Public domain',source:'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg'},
-  {name:'Environment',query:'environmental',question:'How does water quality shape ecosystems?',note:'Compare public water-quality reports with published ecology research.',file:'diatoms.jpg',alt:'Microscopic photograph of diverse diatoms with intricate silica structures',title:'Diatoms under a microscope, 1983',credit:'Gordon T. Taylor / NOAA · US public domain',source:'https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg'}
+  {name:'Neuroscience',query:'neuroscience',question:'How do brain cells change as we learn?',note:'Compare findings from published neuroscience studies.',file:'cajal.jpg',alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper',title:'Purkinje neurons, 1899',credit:'Santiago Ramón y Cajal · Public domain',source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg'},
+  {name:'Public health',query:'public health',question:'Can a map show how a disease spreads?',note:'Start with public health reports and published maps.',file:'snow-map.jpg',alt:'Historical London cholera map showing streets and marked locations',title:'London cholera map, 1854',credit:'John Snow · Public domain',source:'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg'},
+  {name:'Environment',query:'environmental',question:'What can tiny algae tell us about a river?',note:'Compare public water-quality reports with published ecology research.',file:'diatoms.jpg',alt:'Microscopic photograph of diverse diatoms with intricate silica structures',title:'Diatoms under a microscope, 1983',credit:'Gordon T. Taylor / NOAA · US public domain',source:'https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg'}
 ];
 const normalize = text => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+// Every typed word must start a word in the field. Words that describe all six fields are ignored.
+const general = new Set(['stem','research','science','sciences','study','studies','field','and','of','the','in']);
 const filterFields = query => {
-  const q=normalize(query);
-  return fields.filter(m=>q.split(' ').filter(Boolean).every(t=>normalize(m.join(' ')).includes(({brain:'neuroscience',environment:'environmental'}[t]||t))));
+  const terms=normalize(query).split(' ').filter(t=>t&&!general.has(t));
+  return fields.filter(m=>{const words=normalize(m.join(' ')).split(' ');return terms.every(t=>words.some(w=>w.startsWith(t)))});
 };
 const useMedia = query => {
   const [matches,setMatches]=useState(()=>window.matchMedia(query).matches);
@@ -82,7 +84,7 @@ function Header(){
   useEffect(()=>{if(!mobile)setOpen(false)},[mobile]);
   useEffect(()=>{
     let pending=false;
-    const update=()=>{pending=false;const top=header.current?.offsetHeight||80;let active='';for(const [,hash] of navigation){const el=document.querySelector(hash);if(el&&el.getBoundingClientRect().top<=top+130)active=hash;}setCurrent(active);setAway(window.scrollY>document.querySelector('.hero').offsetHeight*.83)};
+    const update=()=>{pending=false;const top=header.current?.offsetHeight||80;let active='';for(const [,hash] of navigation){const el=document.querySelector(hash);if(el&&el.getBoundingClientRect().top<=top+130)active=hash;}if(window.scrollY>10&&window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=navigation.at(-1)[1];setCurrent(active);setAway(window.scrollY>document.querySelector('.hero').offsetHeight*.83)};
     const handle=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
     update();window.addEventListener('scroll',handle,{passive:true});window.addEventListener('resize',handle);
     return()=>{window.removeEventListener('scroll',handle);window.removeEventListener('resize',handle)};
@@ -99,7 +101,7 @@ function Header(){
     const ctx=gsap.context(()=>gsap.fromTo('.reading-progress',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}}),header);
     return()=>ctx.revert()
   },[reduced]);
-  return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-label={open?"Close menu":"Open menu"} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>Menu</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply through the official Project MARS website">Apply</Button></div><div className="reading-progress" aria-hidden="true"/></header>
+  return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply through the official Project MARS website">Apply</Button></div><div className="reading-progress" aria-hidden="true"/></header>
 }
 function Hero(){
   const ref=useRef(null),reduced=useReducedMotion();
@@ -118,7 +120,7 @@ function Hero(){
   return <section ref={ref} className="hero" aria-labelledby="hero-title">
     <div className="hero-scene">
       <div className="shell hero-primary">
-        <p className="concept-note"><a href="site-notes.html">Independent design preview</a> · <a href={links.official}>Official MARS site</a></p>
+        <p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a> · <a href={links.official}>Official MARS site</a></p>
         <h1 id="hero-title"><span className="hero-title-window"><span className="hero-title-line">Real research.</span></span><span className="hero-title-window"><span className="hero-title-line hero-serif">Before college.</span></span></h1>
         <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students. Learn how research works, develop a project, and share your findings.</p>
         <div className="hero-actions"><Button href="#programs" style="light">Explore research programs</Button><a className="text-link" href={links.student}>Apply on official site</a></div>
@@ -129,16 +131,15 @@ function Hero(){
         <figcaption className="hero-credit"><span>Diatoms · microscopy archive, 1983</span><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Gordon T. Taylor / NOAA · US public domain</a></figcaption>
       </figure>
     </div>
-    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><h2>Research access in numbers.</h2><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states impacted</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
+    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><h2>Project MARS so far.</h2><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states impacted</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
   </section>
 }
 function ResearchExplorer({onInterest}){
-  const [selected,setSelected]=useState(0),[zoom,setZoom]=useState(100),topic=topics[selected];
+  const [selected,setSelected]=useState(0),topic=topics[selected];
   const reduced=useReducedMotion(),spread=useRef(null),first=useRef(true),keyboard=useRef(false);
   useLayoutEffect(()=>{
     if(reduced)return;
     const ctx=gsap.context(()=>{
-      gsap.fromTo('.archive-art',{ '--plate-progress':0 },{'--plate-progress':1,ease:'none',scrollTrigger:{trigger:spread.current,start:'top 85%',end:'bottom 75%',scrub:.65}});
       gsap.fromTo('.archive-art .plate-mask',{y:16},{y:-8,ease:'none',scrollTrigger:{trigger:spread.current,start:'top bottom',end:'bottom top',scrub:.7}});
     },spread);
     return()=>ctx.revert()
@@ -155,11 +156,11 @@ function ResearchExplorer({onInterest}){
   },[selected,reduced]);
   return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread shell" ref={spread}>
     <AnimatedContent className="explorer-intro" {...reveal}>
-      <h2 id="explore-title">What makes you <em>curious?</em></h2>
-      <p>Choose a field to explore a research question and a real scientific artifact.</p>
+      <h2 id="explore-title">What makes you curious?</h2>
+      <p>Pick a field to see a sample question and a real scientific image.</p>
     </AnimatedContent>
     <div className="archive-panel">
-      <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i);setZoom(100)}}>{t.name}</button>)}</div>
+      <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i)}}>{t.name}</button>)}</div>
       <div className="archive-text" aria-live="polite">
         <p className="question-label">Example research question</p>
         <p className="archive-question">{topic.question}</p><aside className="research-note" aria-label="Starting point"><p>{topic.note}</p></aside>
@@ -171,12 +172,11 @@ function ResearchExplorer({onInterest}){
     </div>
     <div className="archive-art" data-field={topic.query}>
       <figure>
-        <div className="plate-mask"><AnimatedContent className="archive-mat" style={{'--image-zoom':zoom/100}} distance={16} initialOpacity={.96} duration={.65} threshold={.14}>
+        <div className="plate-mask"><AnimatedContent className="archive-mat" distance={16} initialOpacity={.96} duration={.65} threshold={.14}>
           <img className="archive-image" src={'assets/'+topic.file} alt={topic.alt} loading="lazy" decoding="async"/>
         </AnimatedContent></div>
         <figcaption className="archive-caption"><strong>{topic.title}</strong><a href={topic.source}>{topic.credit}</a></figcaption>
         </figure>
-      <div className="image-inspector"><label htmlFor="specimen-zoom">Image enlargement</label><input id="specimen-zoom" type="range" min="100" max="150" step="5" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/><output htmlFor="specimen-zoom">{zoom}%</output></div>
     </div>
   </div></section>
 }
@@ -219,14 +219,13 @@ function ResearchJourney(){
 function ResearchFields({query,setQuery}){
   const filtered=useMemo(()=>filterFields(query),[query]),searchRef=useRef(null);
   return <section className="mentors" id="mentors" aria-labelledby="mentors-heading"><div className="shell section">
-    <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>Find your research field.</h2><p>{query ? <>Showing example fields matching <strong>{query}</strong>. Refine the search or explore the official mentor directory.</> : <>Explore example areas of study, then visit the official mentor directory for current profiles and availability.</>}</p></AnimatedContent>
+    <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>What students can study.</h2><p>{query ? <>Showing example fields matching <strong>{query}</strong>. Clear the search to see them all.</> : <>Explore example areas of study, then visit the official mentor directory for current profiles and availability.</>}</p></AnimatedContent>
     <div className="mentor-directory">
       <label className="filter-label" htmlFor="mentor-search">Search example research fields</label>
-      <div className="search-row"><input ref={searchRef} type="search" id="mentor-search" placeholder="Try biology, psychology or genetics" autoComplete="off" value={query} onChange={e=>setQuery(e.target.value)}/><button type="button" className="clear-search" disabled={!query} onClick={()=>{setQuery('');searchRef.current?.focus()}}>Clear</button></div>
+      <div className="search-row"><input ref={searchRef} type="search" id="mentor-search" placeholder="Try biology" autoComplete="off" value={query} onChange={e=>setQuery(e.target.value)}/><button type="button" className="clear-search" disabled={!query} onClick={()=>{setQuery('');searchRef.current?.focus()}}>Clear</button></div>
       <div role="group" aria-label="Suggested research fields" className="directory-topics">{topics.map(t=><button key={t.name} type="button" aria-pressed={normalize(query)===t.query} onClick={()=>setQuery(q=>q===t.query?'':t.query)}>{t.name}</button>)}</div>
-      <p id="mentor-count" className="result-count" aria-live="polite">{filtered.length===fields.length?'All example research fields':filtered.length+' '+(filtered.length===1?'field':'fields')+' found'}</p>
-      <div className="mentor-grid">{filtered.map(([name,description])=><article className="mentor" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div>
-      {!filtered.length&&<p className="empty-state">No matching research fields. Try another topic.</p>}
+      <p id="mentor-count" className="result-count" aria-live="polite">{!filtered.length?'No example field matches that. Try one of the topics above, or clear the search.':filtered.length===fields.length?'All example research fields':filtered.length+' '+(filtered.length===1?'field':'fields')+' found'}</p>
+      {filtered.length>0&&<div className="mentor-grid">{filtered.map(([name,description])=><article className="mentor" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div>}
       <div className="mentor-footer"><a className="text-link" href={links.profiles}>View official mentor profiles</a><p>These examples do not indicate mentor availability.</p></div>
     </div>
   </div></section>
@@ -243,8 +242,8 @@ function FAQs(){
   return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Questions, <br/>answered.</h2><p>What to know before applying.</p><a href={links.email} className="text-link">Contact Project MARS</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(active===i?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={active===i} aria-controls={'faq-answer-'+i} onClick={e=>{keyboard.current=e.detail===0;setActive(active===i?-1:i)}}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={active!==i} ref={active===i?answer:null}><p>{a}</p></div></div>)}</div></div></section>
 }
 function Involved(){
-  return <section className="involved dark" id="involved" aria-labelledby="involved-title"><div className="shell section"><div className="involved-heading"><AnimatedContent {...reveal}><h2 id="involved-title">Make your next<br/><em>discovery.</em></h2><p>Find current opportunities on the official MARS site. Applications are managed separately by the organization.</p><Button href={links.student} style="light">Student application information</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></AnimatedContent><div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience and support students.</p><a className="text-link" href={links.mentor}>Mentor application information</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>Chapter application information</a></article></div></div></div></section>
+  return <section className="involved dark" id="involved" aria-labelledby="involved-title"><div className="shell section"><div className="involved-heading"><AnimatedContent {...reveal}><h2 id="involved-title">Make your next<br/>discovery.</h2><p>Find current opportunities on the official MARS site. Applications are managed separately by the organization.</p><Button href={links.student} style="light">Student application information</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></AnimatedContent><div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience and support students.</p><a className="text-link" href={links.mentor}>Mentor application information</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>Chapter application information</a></article></div></div></div></section>
 }
-function Footer(){return <footer className="footer dark"><div className="shell footer-main"><Brand/><div><p>Medical Association of Research and Science</p><a href={links.official}>Official Project MARS website</a><br/><a href={links.email}>med.assoc.research.science@gmail.com</a></div><div className="footer-nav"><a href="#explore">Explore</a><a href="#programs">Programs</a><a href="#mentors">Research fields</a><a href="#faq">FAQs</a><a href="#involved">Get involved</a></div></div><div className="shell footer-bottom"><div><p>Independent design concept by BotWeb.</p><p>Not the official MARS website. Visit the official site for current information.</p></div><a className="footer-notes" href="site-notes.html">Privacy, accessibility &amp; credits</a></div></footer>}
+function Footer(){return <footer className="footer dark"><div className="shell footer-main"><Brand/><div><p>Medical Association of Research and Science</p><a href={links.official}>Official Project MARS website</a><a href={links.email}>med.assoc.research.science@gmail.com</a></div><div className="footer-nav">{navigation.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div></div><div className="shell footer-bottom"><div><p>Independent design concept by BotWeb.</p><p>Not the official MARS website. Visit the official site for current information.</p></div><a className="footer-notes" href="site-notes.html">Privacy, accessibility &amp; credits</a></div></footer>}
 function App(){const [query,setQuery]=useState('');return <><MotionSystem/><div id="top" aria-hidden="true"/><a className="skip" href="#main">Skip to content</a><Header/><main id="main" tabIndex={-1}><Hero/><Programs/><ResearchExplorer onInterest={setQuery}/><ResearchJourney/><ResearchFields query={query} setQuery={setQuery}/><FAQs/><Involved/></main><Footer/></>}
 window.ReactDOM.createRoot(document.getElementById('root')).render(<App/>);

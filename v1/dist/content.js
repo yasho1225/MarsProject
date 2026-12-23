@@ -13,22 +13,22 @@ export const links = {
 export const tracks = [
   { id:'intro', type:'New to research', name:'Introduction to Research', subtitle:'Learn the fundamentals', meta:'For students just getting started', title:'Turn a question into a project.', desc:'Learn how to turn a question into a research project, read scientific literature and choose a method.', outcomes:['Scientific literature & literature reviews','Research questions & study design','Data interpretation & ethical practice']},
   { id:'fair', type:'Build an experiment', name:'Science Fair', subtitle:'Design, test and present', meta:'Estimated 6–8 weeks · Flexible pacing', title:'Take your idea to the science fair.', desc:'Build a computational or experimental project with guidance on methodology, analysis and presentation.', outcomes:['Project planning & science fair forms','Experiment design & data visualization','Presentation & judging preparation']},
-  { id:'journal', type:'Write and publish', name:'High School Journal Research', subtitle:'Share your research findings', meta:'Estimated 6–8 weeks · Flexible pacing', title:'Make your findings worth sharing.', desc:'Develop your scientific writing and receive guidance on preparing and submitting a research manuscript. Publication is not guaranteed.', outcomes:['Research proposal & data analysis','Manuscript writing & feedback','Publication and peer-review guidance']}
+  { id:'journal', type:'Write and submit', name:'High School Journal Research', subtitle:'Share your research findings', meta:'Estimated 6–8 weeks · Flexible pacing', title:'Make your findings worth sharing.', desc:'Develop your scientific writing and receive guidance on preparing and submitting a research manuscript. Publication is not guaranteed.', outcomes:['Research proposal & data analysis','Manuscript writing & feedback','Publication and peer-review guidance']}
 ];
 export const steps = [
-  {word:'Question', title:'Choose a research path.', desc:'Explore your interests and apply as a researcher. Select the topics and mentorship format that work for you.', prompt:'What do you want to understand?', note:'Start with curiosity. Refine an idea into a question you can investigate.'},
-  {word:'Method', title:'Connect with a mentor.', desc:'Accepted students may receive guidance in individual sessions or research pods, subject to availability.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
+  {word:'Question', title:'Choose a research path.', desc:'Apply with the topics that interest you, and say which mentorship format you’d prefer.', prompt:'What do you want to understand?', note:'Start with curiosity. Refine an idea into a question you can investigate.'},
+  {word:'Method', title:'Connect with a mentor.', desc:'If you’re accepted, you work with a mentor one-on-one or in a small research pod, depending on availability.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
   {word:'Evidence', title:'Develop your research.', desc:'Learn to evaluate literature, plan your approach, analyze evidence, and build a project with feedback.', prompt:'What does the evidence tell you?', note:'Collect, analyze, and evaluate information with care.'},
   {word:'Findings', title:'Communicate your findings.', desc:'Work toward an abstract, paper, and virtual presentation. Explore science fairs or journal submission with your mentor.', prompt:'What did you discover?', note:'Share your scientific reasoning, results, and next questions.'}
 ];
 // Illustrative research fields (not a roster or a promise of placement).
 export const fields = [
-  ['Neuroscience & psychology','Cognition, sleep, memory and behavior','neuroscience brain psychology biology'],
-  ['Public health & health equity','Community health, health disparities and maternal health','public health healthcare epidemiology medicine'],
-  ['Environmental science','Water quality, ecosystems and environmental chemistry','environmental water chemistry climate'],
-  ['Molecular biology & biotechnology','Genetics, microbiology and computational biology','biology biotechnology genetics medicine'],
-  ['Physical sciences & policy','Physics, quantitative methods and public policy','physics policy computation'],
-  ['Biomedical research','Regenerative medicine, biomedical engineering and oncology','medicine biomedical science chemistry biology']
+  ['Neuroscience & psychology','Cognition, sleep, memory and behavior','neuroscience brain psychology mental health biology'],
+  ['Public health & health equity','Community health, health disparities and maternal health','public health healthcare epidemiology disease nutrition medicine statistics data'],
+  ['Environmental science','Water quality, ecosystems and environmental chemistry','environmental environment water chemistry climate ecology pollution ocean biology'],
+  ['Molecular biology & biotechnology','Genetics, microbiology and computational biology','biology biotechnology biotech genetics dna medicine computer coding programming bioinformatics ai data'],
+  ['Physical sciences & policy','Physics, quantitative methods and public policy','physics policy computation computer math mathematics statistics data ai engineering astronomy economics'],
+  ['Biomedical research','Regenerative medicine, biomedical engineering and oncology','medicine medical biomedical cancer heart disease chemistry biology']
 ];
 export const faqs = [
   ['Do I need research experience?','Project MARS says no prior research experience is required for high-school applicants.'],

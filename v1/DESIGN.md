@@ -105,3 +105,8 @@ UI/UX Pro Max CLI design-system and GSAP recommendations informed the final pale
 Three full-screen panels stack over each other as the page scrolls, one per program. Each holds the object a student works with, and it opens as the panel arrives: a research notebook, a science fair board, a journal paper. The headings and copy stay still. Native sticky positioning with Lenis smoothing and GSAP ScrollTrigger, after the idea of React Bits' ScrollStack. Short screens and reduced motion get the same content, already open, in normal scroll. The objects are illustrations; the questions on them are the site's sample questions, not student results.
 
 Guided by Impeccable, Frontend Design, UI/UX Pro Max, Emil Kowalski's design skills and the Apple file in awesome-design-md: one authored moment, full-width color panels, motion that explains, no scroll lock.
+
+
+## Independent review fixes, December 23, 2026
+
+Reviewed at 7.6/10 before these fixes; not re-scored since. The opening now fits short windows, wide screens keep the two-line title, the photo credit is clickable, field search matches word starts, and the image enlargement control was removed because it cropped the image and could not pan.

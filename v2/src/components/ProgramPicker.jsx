@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { topics, tracks } from '../content.js';
+import { links, tracks } from '../content.js';
 import { Apply } from './Layout.jsx';
 import { Plant } from './Flora.jsx';
 import { MOVE, grow, useScenes } from '../motion.js';
 
 // One sample question runs through all three pictures, so they read as question, experiment, paper.
-const { question, note } = topics.find(t => t.name === 'Environment');
+const question = 'How does water quality shape ecosystems?', note = 'Compare public water-quality reports with published ecology research.';
 const makes = { intro: 'A research question and a method', fair: 'A project for a science fair', journal: 'A paper to submit for review' };
 
 const Pots = ({ labels }) => <svg viewBox="0 0 300 190">{[[52, 58, .26], [150, 82, .36], [248, 106, .48]].map(([x, h, size], i) => <g key={x}>
@@ -19,7 +19,7 @@ const Lines = ({ n }) => <span className="lines">{Array.from({ length: n }, (_, 
 const Notebook = () => <div className="thing book">
   <div className="book-page"><b>My question</b><strong>{question}</strong><b>My method</b><span>{note}</span></div>
   <div className="book-cover"><div className="book-front"><b>Research notes</b></div>
-    <div className="book-inside"><svg viewBox="0 0 200 270"><Plant x={96} base={222} h={150} lean={8} kind="poppy" size={.85} leaves={4} leafScale={.95} width={5} /><g fill="none" stroke="#253122" strokeWidth="2.5" strokeLinecap="round"><path d="M96 222C94 234 98 244 93 258M96 222C84 230 74 232 64 246M96 222C108 230 118 232 130 246" /><path d="M146 72H176M126 158H176M136 236H176" strokeDasharray="1 5" /></g></svg></div></div>
+    <div className="book-inside"><svg viewBox="0 0 200 270"><Plant x={96} base={222} h={150} lean={8} kind="poppy" size={.85} leaves={4} leafScale={.95} width={5} /><g fill="none" stroke="#253122" strokeWidth="2.5" strokeLinecap="round"><path d="M96 222C94 234 98 244 93 258M96 222C84 230 74 232 64 246M96 222C108 230 118 232 130 246" /></g></svg></div></div>
 </div>;
 const Board = () => <div className="thing board">
   <div className="board-centre"><strong>{question}</strong><Pots labels /></div>
@@ -69,12 +69,12 @@ export default function ProgramPicker({ title, page = false, children }) {
     <Title id="programs-title">{title}</Title>
     {children && <p className="programs-lead">{children}</p>}
     <div className="choices">{tracks.map((t, i) => { const Thing = things[t.id], open = i === chosen; return <article key={t.id} id={t.id} className={`choice${open ? ' is-open' : ''}`}>
-      <Name><button type="button" aria-expanded={open} aria-controls={`${t.id}-about`} onClick={e => choose(i, e)}><span>{t.name}</span><small>{t.type}</small></button></Name>
+      <Name><button type="button" aria-expanded={open} aria-disabled={open || undefined} aria-controls={`${t.id}-about`} onClick={e => choose(i, e)}><span>{t.name}</span><small>{t.type}</small></button></Name>
       <div className="choice-about" id={`${t.id}-about`}>
-        <figure><div className="scene" aria-hidden="true"><Thing /><Grass /></div><figcaption><span>What you finish with</span><b>{makes[t.id]}</b></figcaption></figure>
+        <figure><div className="scene" aria-hidden="true"><Thing /><Grass /></div><figcaption><span>What you work toward</span><b>{makes[t.id]}</b></figcaption></figure>
         <div className="choice-text"><p><b>{t.title}</b> {t.desc}</p>
           <p className="learn"><b>You’ll learn:</b></p><ul>{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
-          <div className="choice-end"><p className="time"><b>Time:</b> {t.id === 'intro' ? 'Confirm on the official site' : t.meta.replace(' · ', ', ').replace('Flexible', 'flexible')}</p>
+          <div className="choice-end"><p className="time"><b>Time:</b> {t.id === 'intro' ? <>see the <a href={links.services}>official program page</a></> : t.meta.replace(' · ', ', ').replace('Flexible', 'flexible')}</p>
           <Apply /></div></div>
       </div>
     </article>; })}</div>

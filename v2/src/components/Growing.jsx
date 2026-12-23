@@ -8,9 +8,9 @@ const at = t => [0, 1].map(k => +((1 - t) ** 3 * S[0][k] + 3 * (1 - t) ** 2 * t 
 const leaves = [[.13, 1, 2.3], [.25, -1, 2.35], [.37, 1, 2.1], [.48, -1, 1.8], [.58, 1, 1.5]];
 const clamp = v => Math.max(0, Math.min(1, v));
 const soft = v => { const c = clamp(v); return c * c * (3 - 2 * c); };
-const heights = [.05, .24, .62, 1, 1];
+const heights = [.36, .48, .74, 1, 1];
 
-/** Draws the plant at p, from 0 (nothing yet) to 4 (full bloom). One whole number per step. */
+/** Draws the plant at p, from 0 (a young sprout) to 4 (full bloom). One whole number per step. */
 function draw(el, p) {
   const i = Math.min(3, Math.floor(p)), tall = heights[i] + (heights[i + 1] - heights[i]) * soft(p - i), [x, y] = at(tall);
   // Bézier time and drawn length differ, so the stem is cut to the exact curve instead of dashed.
@@ -18,7 +18,7 @@ function draw(el, p) {
   el.querySelector('.g-stem').setAttribute('d', `M${S[0]}C${a} ${b} ${x},${y}`);
   el.querySelectorAll('.g-leaf').forEach((n, k) => n.setAttribute('transform', `scale(${soft((tall - leaves[k][0]) * 5)})`));
   el.querySelector('.g-tip').setAttribute('transform', `translate(${x} ${y})`);
-  el.querySelector('.g-young').setAttribute('transform', `scale(${soft(p * 1.6) * (1 - soft((p - 2) * 1.6))})`);
+  el.querySelector('.g-young').setAttribute('transform', `scale(${soft(.75 + p) * (1 - soft((p - 2) * 1.6))})`);
   el.querySelector('.g-bud').setAttribute('transform', `scale(${soft((p - 2.15) * 1.3)})`);
   el.querySelector('.g-bloom').setAttribute('transform', `scale(${2.95 * soft((p - 3.08) * 1.15)}) rotate(${-50 * (1 - clamp(p - 3))})`);
 }
@@ -33,6 +33,9 @@ export default function Growing() {
       triggers.length = 0;
       el.querySelectorAll('.steps li').forEach(li => triggers.push(gsap.timeline({ scrollTrigger: { trigger: li, start: wide ? 'top 95%' : 'top bottom', end: wide ? 'center 58%' : 'center 76%', onUpdate: update, onRefresh: update } }).scrollTrigger));
       update();
+      // While the panel is still coming into view, lift the plant so it is seen growing from the start.
+      const view = el.querySelector('.plot-view');
+      if (wide) gsap.fromTo(plant, { y: () => -.8 * view.offsetHeight }, { y: 0, ease: 'none', scrollTrigger: { trigger: el.querySelector('.plot'), start: 'top bottom', end: () => '+=' + view.offsetHeight, scrub: true, invalidateOnRefresh: true } });
     });
     return () => { gsap.killTweensOf(now); draw(plant, 4); };
   });

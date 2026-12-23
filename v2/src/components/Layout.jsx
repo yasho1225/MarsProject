@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { links } from '../content.js';
 import { useSmoothScroll } from '../motion.js';
 
@@ -12,8 +12,13 @@ const Brand = () => <a className="brand" href="index.html" aria-label="Project M
 </a>;
 
 function Header({ id }) {
-  const menu = useRef(null), close = () => menu.current?.close();
-  const items = nav.map(([key, label, href]) => <a key={key} href={href} aria-current={key === id ? 'page' : undefined} onClick={close}>{label}</a>);
+  const menu = useRef(null), close = () => menu.current?.close(), [here, setHere] = useState(id);
+  useEffect(() => {
+    const wide = matchMedia('(min-width: 860px)'), mark = () => setHere(id === 'join' && location.hash === '#questions' ? 'faq' : id);
+    mark(); wide.addEventListener('change', close); addEventListener('hashchange', mark);
+    return () => { wide.removeEventListener('change', close); removeEventListener('hashchange', mark); };
+  }, [id]);
+  const items = nav.map(([key, label, href]) => <a key={key} href={href} aria-current={key === here ? 'page' : undefined} onClick={close}>{label}</a>);
   return <header className={`bar ${ground[id]}`}>
     <Brand />
     <nav className="bar-nav" aria-label="Main navigation">{items}</nav>
