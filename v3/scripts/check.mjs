@@ -7,7 +7,7 @@ import { COUNT, figures } from '../src/figures.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
-const text = Object.values(pages).join('\n').replace(/<!--.*?-->/g, '').replace(/<\/?b>/g, '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'");
+const text = Object.values(pages).join('\n').replace(/<!--.*?-->/g, '').replace(/<\/?b>/g, '').replace(/&amp;/g, '&').replace(/<!-- -->/g, '').replace(/&#x27;/g, "'");
 
 // Every page: protections, one h1, and local links that resolve (including #targets).
 for (const [file, html] of Object.entries(pages)) {

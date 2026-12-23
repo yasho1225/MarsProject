@@ -1,6 +1,8 @@
 import { Figure } from '../DotField.jsx';
-import { Out } from '../Layout.jsx';
+import { Apply, Out } from '../Layout.jsx';
 import { email, faqs, links, roles, steps } from '../content.js';
+
+const [lead, ...rest] = roles;
 
 export default function Join() {
   return (
@@ -17,11 +19,15 @@ export default function Join() {
       </section>
       <section className="roles" id="roles" aria-labelledby="roles-title">
         <h2 id="roles-title">Other ways to help</h2>
-        <ul>
-          {roles.map(r => (
-            <li key={r.id} id={r.id}><h3>{r.name}</h3><div><p>{r.body}</p><Out href={r.href}>{r.cta}</Out></div></li>
-          ))}
-        </ul>
+        <div>
+          <article id={lead.id} className="role-lead">
+            <h3>{lead.name}</h3>
+            <div><p>{lead.body}</p><Apply href={lead.href}>{lead.cta}</Apply></div>
+          </article>
+          <ul>
+            {rest.map(r => <li key={r.id} id={r.id}><h3>{r.name}</h3><p>{r.body} <Out href={r.href}>{r.cta}</Out></p></li>)}
+          </ul>
+        </div>
       </section>
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions about joining</h2>

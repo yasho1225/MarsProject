@@ -25,7 +25,7 @@ export const questions = [
 
 export const programs = [
   {
-    id: 'intro', figure: 'scatter', name: 'Introduction to Research', time: 'Ask when you apply', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', figure: 'scatter', name: 'Introduction to Research', time: 'Not published for this one. Most projects take about 6 to 8 weeks.', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Start here if you have never done research. You learn how it works by building a first project of your own in science, public health or medicine.',
     learn: ['Asking a research question', 'Reading studies and writing a literature review', 'Designing a study', 'Making sense of data', 'Research ethics'],
     finish: 'A first research project'
@@ -50,8 +50,7 @@ export const facts = [
   ['Experience', 'None needed.'],
   ['Where', 'Online, from home.'],
   ['Time', 'About 6 to 8 weeks for most projects. The pace is flexible.'],
-  ['Your mentor', 'An experienced high school, undergraduate or graduate student.'],
-  ['After you apply', 'Answer the email from Project MARS within 48 hours to keep your place.']
+  ['Your mentor', 'An experienced high school, undergraduate or graduate student.']
 ];
 
 export const steps = [
@@ -67,7 +66,7 @@ export const mentors = [
   { name: 'Razan', figure: 'ions', field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.', look: 'Trapped ions, one out of step' },
   { name: 'Kateryna', figure: 'beams', field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.', look: 'Radiation beams meeting at a tumor' },
   { name: 'Meron', figure: 'gel', field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.', look: 'Bands on a gel' },
-  { name: 'Ariana', figure: 'spikes', field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.', look: 'Neurons firing together' },
+  { name: 'Ariana', short: 'Clinical neuroscience', figure: 'spikes', field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.', look: 'Neurons firing together' },
   { name: 'Aneesa', figure: 'distance', field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.', look: 'Distance from care' },
   { name: 'Iccha', figure: 'biofilm', field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.', look: 'A biofilm with a hole cleared in it' },
   { name: 'Zarreen', figure: 'framework', field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.', look: 'A material that traps lead' }
@@ -84,7 +83,6 @@ export const faqs = [
   ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Mentors are high school, undergraduate and graduate students. The official site doesn’t explain how mentors are screened or how sessions are supervised, so write to Project MARS and ask before the first one.'],
   ['Is there a deadline?', 'The official site doesn’t give a closing date or say how long matching takes. If you’re working toward a fair or a journal date, write first.'],
   ['Can I choose my mentor?', 'You can name one on the form. Mentors only take as many students as they have time for, so you may be offered someone else, or you can choose to wait.'],
-  ['What is a research pod?', 'A small group of high school students with similar interests who work on one project together, usually a literature review or an analysis of existing data. Pods open in cycles; the student form shows whether one is open.'],
   ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences, and other scientific interests are welcome too.'],
   ['Will my work be published?', 'It can be. Strong work may appear in the Project MARS online journal, or you can submit to an outside high school journal, which makes its own decision.'],
   ['Does it count as volunteering?', 'Project MARS says participants receive documented volunteer hours for their contributions.'],

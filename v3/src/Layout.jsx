@@ -7,18 +7,18 @@ const nav = [['programs', 'programs.html', 'Programs'], ['mentors', 'mentors.htm
 
 /** Links that leave the site open in a new tab and say so. */
 export const Out = ({ href, children, className }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}<span className="sr"> (opens in a new tab)</span></a>;
-export const Apply = ({ children = 'Apply as a student' }) => <Out href={links.student} className="button"><span>{children}</span></Out>;
+export const Apply = ({ children = 'Apply as a student', href = links.student }) => <Out href={href} className="button"><span>{children}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" /></svg></Out>;
 
 /** The header leaves while you read down and comes back when you scroll up. */
 function useHeader() {
   const ref = useRef(null);
   useEffect(() => {
-    let y = scrollY;
+    let y = 0;
     const move = () => {
       const now = scrollY, top = ref.current;
+      top.classList.toggle('over', now > 0);
       if (Math.abs(now - y) < 6 && now > 80) return;
-      top.classList.toggle('away', now > y && now > 80 && !top.contains(document.activeElement));
-      top.classList.toggle('over', now > 80);
+      top.classList.toggle('away', now > y && now > 80);
       y = now;
     };
     move(); addEventListener('scroll', move, { passive: true });

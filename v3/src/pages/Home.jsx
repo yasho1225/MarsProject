@@ -3,7 +3,7 @@ import { Figure } from '../DotField.jsx';
 import { Apply, Out } from '../Layout.jsx';
 import SplitText from '../react-bits/SplitText.jsx';
 import ScrollReveal from '../react-bits/ScrollReveal.jsx';
-import { facts, links, programs, questions } from '../content.js';
+import { facts, links, programs, questions, steps } from '../content.js';
 
 export default function Home() {
   return (
@@ -42,8 +42,9 @@ export default function Home() {
 
       <section className="close" aria-labelledby="close-title">
         <div className="close-text">
-          <h2 id="close-title">The dots stand for the 150+ researchers at Project MARS.</h2>
-          <p>40+ recruitment hubs, 32 states reached.</p>
+          <h2 id="close-title">What happens after you apply</h2>
+          <ol>{steps.slice(1).map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
+          <p className="close-note">The 150 dots stand for the 150+ researchers at Project MARS, which also counts 40+ recruitment hubs.</p>
         </div>
         <Figure name="gather" className="close-figure">
           <Out href={links.student} className="disc"><b>What’s your question?</b><span>Apply as a student</span></Out>

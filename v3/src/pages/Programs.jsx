@@ -1,7 +1,7 @@
 import { Figure } from '../DotField.jsx';
 import { Apply, Out } from '../Layout.jsx';
 import { links, programs } from '../content.js';
-const looks = { scatter: 'A first scatter plot. Why doesn’t the red point fit?', bars: 'Results stacked into a histogram, with one a judge will ask about.', page: 'A finished draft, down to the full stop.' };
+const looks = { scatter: 'A first scatter plot. Why doesn’t the red point fit?', bars: 'Results stacked into a histogram, with one a judge will ask about.', page: 'A manuscript, ready to submit.' };
 
 export default function Programs() {
   return (

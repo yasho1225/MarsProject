@@ -72,6 +72,8 @@ export default function DotField() {
         range.selectNodeContents(el); const r = el.matches('.button, button') ? el.getBoundingClientRect() : range.getBoundingClientRect();
         return { l: r.left - 8, r: r.right + 8, t: r.top + scrollY - 4, b: r.bottom + scrollY + 4 };
       });
+      // Whole columns of copy count as one block, so nothing slips between their lines.
+      for (const el of document.querySelectorAll('.program-text, .people li, .close-text, .asks-more')) if (el.offsetParent && !el.querySelector('.figure')?.offsetParent) { const r = el.getBoundingClientRect(); words.push({ l: r.left - 8, r: r.right + 8, t: r.top + scrollY - 6, b: r.bottom + scrollY + 6 }); }
       const side = document.querySelector('.hero-side')?.getBoundingClientRect();
       if (side && side.left > W / 2) words.push({ l: side.left - 8, r: W, t: side.top + scrollY, b: side.bottom + scrollY });
       const note = document.querySelector('.hero-note')?.getBoundingClientRect();
@@ -155,7 +157,7 @@ export default function DotField() {
         ctx.stroke(); ctx.globalAlpha = 1;
       }
       ctx.fillStyle = ink; ctx.beginPath();
-      for (let i = 1; i < COUNT; i++) { const d = dots[i], x = d.x + d.ox, y = d.y + d.oy, r = Math.max(0, d.r * d.see); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
+      for (let i = 1; i < COUNT; i++) { const d = dots[i], x = d.x + d.ox, y = d.y + d.oy, r = d.see < .4 ? 0 : Math.max(0, d.r * d.see); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
       ctx.fill();
       ctx.fillStyle = red; ctx.beginPath(); ctx.arc(dots[0].x, dots[0].y, Math.max(0, dots[0].r * dots[0].see), 0, 7); ctx.fill();
     };
