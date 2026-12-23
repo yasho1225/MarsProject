@@ -31,11 +31,13 @@ export default function Programs() {
         </section>
       ))}
       <section className="ways" aria-labelledby="ways-title">
-        <h2 id="ways-title">On your own with a mentor, or in a group</h2>
-        <div className="ways-text">
-          <p><b>One-on-one.</b> You and a mentor meet online and work on your project. It’s free.</p>
-          <p><b>Research pods.</b> A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open.</p>
-          <p><b>Monthly talks.</b> People working in science and medicine speak live online, and you can send them questions in advance.</p>
+        <h2 id="ways-title">How you’ll work</h2>
+        <div>
+          <dl>
+          <div><dt>One-on-one</dt><dd>You and a mentor meet online and work on your project. It’s free.</dd></div>
+          <div><dt>Research pods</dt><dd>A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open.</dd></div>
+          <div><dt>Monthly talks</dt><dd>People working in science and medicine speak live online, and you can send them questions in advance.</dd></div>
+          </dl>
           <Apply />
         </div>
       </section>

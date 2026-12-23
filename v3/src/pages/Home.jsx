@@ -13,7 +13,7 @@ export default function Home() {
         <div className="hero-side">
           <p>Bring a question. Project MARS matches you with someone who has done research and will help you do yours, online and <span className="keep">one-on-one</span>.</p>
           <Apply />
-          <p>We’re a nonprofit started by high school students. So far: 150+ researchers, 40+ recruitment hubs, 32 states.</p>
+          <p>We’re a nonprofit started by high school students. So far: 150+ researchers, 32 states reached.</p>
         </div>
         <Figure name="framework" className="hero-figure" copy={[1280, 380]} />
         <p className="hero-note">The red dot is lead. Around it is the material Zarreen, one of our mentors, tested to pull it out of water.</p>
@@ -23,7 +23,7 @@ export default function Home() {
 
       <section className="facts" aria-labelledby="facts-title">
         <h2 id="facts-title">Before you apply</h2>
-        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}{k === 'Your mentor' && <> <a className="keep" href="join.html#parents">For parents</a></>}</dd></div>)}</dl>
       </section>
 
       <section className="asks" aria-label="Questions our mentors have worked on">
@@ -37,13 +37,13 @@ export default function Home() {
             <p>{q.body}</p>
           </article>
         ))}
-        <p className="asks-more">Yours can be about something else entirely. <a href="mentors.html">See what all nine mentors study</a></p>
+        <p className="asks-more">Yours can be about something else entirely. <a href="mentors.html">See what nine of our mentors study</a></p>
       </section>
 
       <section className="close" aria-labelledby="close-title">
         <div className="close-text">
-          <h2 id="close-title">Each dot is one of the 150+ researchers at Project MARS.</h2>
-          <p>You bring the red one.</p>
+          <h2 id="close-title">The dots stand for the 150+ researchers at Project MARS.</h2>
+          <p>40+ recruitment hubs, 32 states reached.</p>
         </div>
         <Figure name="gather" className="close-figure">
           <Out href={links.student} className="disc"><b>What’s your question?</b><span>Apply as a student</span></Out>

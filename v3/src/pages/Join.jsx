@@ -19,14 +19,14 @@ export default function Join() {
         <h2 id="roles-title">Other ways to help</h2>
         <ul>
           {roles.map(r => (
-            <li key={r.id} id={r.id}><h3>{r.name}</h3><p>{r.body}</p><Out href={r.href}>{r.cta}</Out></li>
+            <li key={r.id} id={r.id}><h3>{r.name}</h3><div><p>{r.body}</p><Out href={r.href}>{r.cta}</Out></div></li>
           ))}
         </ul>
       </section>
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions about joining</h2>
         <div>
-          {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
+          {faqs.map(([q, a], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
           <p className="faq-more">Something else? Write to <a href={links.email}>{email}</a>.</p>
         </div>
       </section>

@@ -46,7 +46,7 @@ const worm = {
     for (let k = 0; k < COUNT; k++) {
       const c = floor(k / 5), side = k % 5 - 2, u = (c + .5) / cols;
       const body = max(.16, min(1, 1.12 * sqrt(max(0, sin(PI * (.03 + .95 * u))))) * (1 - .3 * u));
-      out.push({ u, side, r: step * .47 * body, gap: step * 1.02 * body, len, tall, amp: min((tall ? w : h) * .27, len * .13), x: 0, y: 0, w, h });
+      out.push({ u, side, r: step * .47 * body, gap: step * 1.02 * body, len, tall, amp: min((tall ? w : h) * .24, len * .13), x: 0, y: 0, w, h });
     }
     const at = 15 * 5 + 2;
     return [{ ...out[at], r: out[at].r * 1.9, gap: 0 }, ...out.filter((_, k) => k !== at)];
@@ -169,11 +169,10 @@ const scatter = {
 /** Results, stacked into a histogram. */
 const bars = {
   layout(w, h) {
-    const wide = w > h * 1.6, cols = wide ? [1, 1, 2, 2, 3, 4, 5, 7, 8, 9, 10, 11, 11, 11, 10, 9, 8, 7, 7, 6, 4, 4, 3, 2, 2, 1, 1] : [3, 6, 10, 15, 20, 24, 23, 18, 13, 9, 5, 3];
+    const wide = w > h * 1.6, cols = wide ? [1, 1, 2, 2, 3, 4, 5, 7, 8, 9, 10, 11, 11, 11, 10, 9, 8, 7, 7, 6, 4, 4, 3, 2, 2, 1, 1, 0, 0, 0] : [3, 6, 10, 15, 20, 24, 23, 18, 13, 9, 5, 3, 0, 0];
     const gap = min(w / cols.length, h / (Math.max(...cols) + .5)), step = min(w / cols.length, gap * 1.9), x0 = (w - step * cols.length) / 2, out = [];
     cols.forEach((n, c) => { for (let k = 0; k < n; k++) out.push({ x: x0 + (c + .5) * step, y: h - (k + .5) * gap, r: gap * .4 }); });
-    const c = wide ? 21 : 10;
-    return [{ x: x0 + (c + .5) * step, y: h - (wide ? 8 : 12) * gap, r: gap * (wide ? .7 : .85) }, ...out.slice(0, N)];
+    return [{ x: x0 + (cols.length - .5) * step, y: h - gap * .7, r: gap * .7 }, ...out.slice(0, N)];
   },
   drift: still
 };

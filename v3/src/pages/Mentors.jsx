@@ -17,7 +17,7 @@ export default function Mentors() {
     <>
       <header className="head">
         <h1>The mentors and what they study</h1>
-        <p>High school, undergraduate and graduate students who have done research themselves. You can name the one you’d like when you apply.</p>
+        <p>These nine have profiles on the official site. Mentors are high school, undergraduate and graduate students, and you can name one when you apply.</p>
       </header>
       <div className="people">
         <div className="people-stage" data-sticks="">
@@ -28,6 +28,7 @@ export default function Mentors() {
           {mentors.map((m, i) => (
             <li key={m.name} className={i === on ? 'on' : ''}>
               <Figure name={m.figure} label={m.look} className="person-figure" />
+              <p className="person-look" aria-hidden="true">{m.look}</p>
               <h2>{m.name}</h2>
               <p className="person-field">{m.field}</p>
               <p>{m.body}</p>
