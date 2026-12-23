@@ -69,12 +69,13 @@ function Choose() {
         <i ref={dot} className="choose-dot" aria-hidden="true" />
         <ul ref={list}>
           {programs.map((p, i) => (
-            <li key={p.id} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+            <li key={p.id} className={i === on ? 'on' : ''} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
               <h3><a href={`programs.html#${p.id}`}>{p.name}</a></h3>
               <p>{p.short}</p>
             </li>
           ))}
         </ul>
+        <a className="choose-more" href="programs.html">Compare the programs</a>
       </div>
     </section>
   );

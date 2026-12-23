@@ -19,7 +19,7 @@ export default function Mentors() {
         <h1>The mentors and what they study</h1>
         <p>These nine have profiles on the official site. Mentors are high school, undergraduate and graduate students, and you can name one when you apply.</p>
       </header>
-      <nav className="people-index" aria-label="Mentors by subject">
+      <nav className="people-index" id="all" aria-label="Mentors by subject">
         <ul onPointerLeave={() => setPeek(null)} onBlur={() => setPeek(null)}>{mentors.map((m, i) => <li key={m.name}><a onPointerEnter={e => e.pointerType === 'mouse' && setPeek(i)} onFocus={() => setPeek(i)} onClick={() => setPeek(null)} href={`#${m.name.toLowerCase()}`}><b>{m.name}</b> {m.short || m.field.split(',')[0]}</a></li>)}</ul>
       </nav>
       <div className="people">
@@ -44,7 +44,7 @@ export default function Mentors() {
         <div>
           <p>Name them on the student form, which lists who is taking students. If they’re full, you can work with someone else or wait.</p>
           <Apply />
-          <p>Full profiles are on the <Out href={links.mentors}>official mentors page</Out>. Done research yourself? <a href="join.html#mentor">Become a mentor</a>.</p>
+          <p>Full profiles are on the <Out href={links.mentors}>official mentors page</Out>. Done research yourself? <a href="join.html#mentor">Become a mentor</a>. <a href="#all">Back to all nine</a>.</p>
         </div>
       </section>
     </>
