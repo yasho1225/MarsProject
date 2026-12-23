@@ -21,7 +21,7 @@ export default function Join() {
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions about joining</h2>
         <div>
-          {faqs.map(([q, a], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/parent/.test(q) && <> Write to <a href={links.email}>{email}</a>.</>}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
+          {faqs.map(([q, a, list], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p>{list && <><ul>{list.map(x => <li key={x}>{x}</li>)}</ul><p><a href={`${links.email}?subject=${encodeURIComponent('Questions from a parent')}&body=${encodeURIComponent(list.join('\n\n'))}`}>Email these questions</a> to {email}</p></>}</details>)}
           <p className="faq-more">Something else? Write to <a href={links.email}>{email}</a>.</p>
         </div>
       </section>

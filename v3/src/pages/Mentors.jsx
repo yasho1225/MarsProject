@@ -6,7 +6,7 @@ import { Apply, Out } from '../Layout.jsx';
 import { links, mentors } from '../content.js';
 
 export default function Mentors() {
-  const [on, setOn] = useState(0), list = useRef(null);
+  const [on, setOn] = useState(0), [peek, setPeek] = useState(null), shown = mentors[peek ?? on], list = useRef(null);
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const read = () => { const rows = [...list.current.children], i = rows.findIndex(el => el.getBoundingClientRect().bottom > innerHeight * .48); setOn(i < 0 ? rows.length - 1 : i); };
@@ -20,12 +20,12 @@ export default function Mentors() {
         <p>These nine have profiles on the official site. Mentors are high school, undergraduate and graduate students, and you can name one when you apply.</p>
       </header>
       <nav className="people-index" aria-label="Mentors by subject">
-        <ul>{mentors.map(m => <li key={m.name}><a href={`#${m.name.toLowerCase()}`}><b>{m.name}</b> {m.short || m.field.split(',')[0]}</a></li>)}</ul>
+        <ul onPointerLeave={() => setPeek(null)} onBlur={() => setPeek(null)}>{mentors.map((m, i) => <li key={m.name}><a onPointerEnter={e => e.pointerType === 'mouse' && setPeek(i)} onFocus={() => setPeek(i)} onClick={() => setPeek(null)} href={`#${m.name.toLowerCase()}`}><b>{m.name}</b> {m.short || m.field.split(',')[0]}</a></li>)}</ul>
       </nav>
       <div className="people">
         <div className="people-stage" data-sticks="">
-          <Figure name={mentors[on].figure} className="people-figure" />
-          <p key={on} aria-hidden="true">{mentors[on].look}</p>
+          <Figure name={shown.figure} className="people-figure" />
+          <p key={shown.name} aria-hidden="true">{shown.look}</p>
         </div>
         <ul ref={list}>
           {mentors.map((m, i) => (

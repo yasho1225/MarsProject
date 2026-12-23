@@ -190,6 +190,29 @@ const page = {
   drift: still
 };
 
+/** A question mark. The question is its point. */
+const ask = {
+  layout(w, h) {
+    const k = min(h / 4.3, w / 2.6), cx = w / 2, cy = h / 2 + k * .04, turn = PI * 1.22, start = -PI * 1.06, end = start + turn, out = [];
+    const p0 = [cos(end), sin(end) - .9], c1 = [p0[0] - sin(end) * .4, p0[1] + cos(end) * .4], c2 = [0, .3], p3 = [0, .75];
+    // The middle of the stroke, sampled finely and then walked in equal steps.
+    const line = [];
+    for (let i = 0; i <= 300; i++) { const a = start + turn * i / 300; line.push([cos(a), sin(a) - .9]); }
+    for (let i = 1; i <= 100; i++) { const t = i / 100, u = 1 - t; line.push([0, 1].map(n => u ** 3 * p0[n] + 3 * u * u * t * c1[n] + 3 * u * t * t * c2[n] + t ** 3 * p3[n])); }
+    for (let i = 1; i <= 40; i++) line.push([0, .75 + i * .0125]);
+    const far = [0]; for (let i = 1; i < line.length; i++) far.push(far[i - 1] + hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+    const steps = 36, gap = far[far.length - 1] / steps;
+    for (let c = 0, j = 1; c <= steps; c++) {
+      while (j < line.length - 1 && far[j] < c * gap) j++;
+      const [x, y] = line[j], tx = line[j][0] - line[j - 1][0], ty = line[j][1] - line[j - 1][1], n = hypot(tx, ty);
+      for (let s = 0; s < 4; s++) { const o = (s - 1.5) * gap; out.push({ x: cx + (x - ty / n * o) * k, y: cy + (y + tx / n * o) * k, r: gap * .4 * k }); }
+    }
+    out.push({ x: cx, y: cy + 1.83 * k, r: gap * .4 * k }); // The last one sits behind the point.
+    return [{ x: cx, y: cy + 1.8 * k, r: k * .27 }, ...out];
+  },
+  drift: (p, i, t) => i ? [0, 0] : [0, -abs(sin(t * 1.4)) * p.r * .12]
+};
+
 /** Everything gathers round the question. */
 const gather = {
   layout(w, h) {
@@ -203,4 +226,4 @@ const gather = {
   drift(p, i, t) { if (!i) return [0, 0]; const a = p.a + t * (p.ring ? .05 : -.05); return [(cos(a) - cos(p.a)) * p.d, (sin(a) - sin(p.a)) * p.d]; }
 };
 
-export const figures = { framework, ions, worm, biofilm, distance, beams, gel, spikes, brains, scatter, bars, page, gather };
+export const figures = { framework, ions, worm, biofilm, distance, beams, gel, spikes, brains, scatter, bars, page, ask, gather };

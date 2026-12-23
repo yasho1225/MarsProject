@@ -133,6 +133,7 @@ export default function DotField() {
       const ride = q => { const old = was?.at.get(q.el); return old ? [q.rect.left - old.left, q.rect.top - old.top] : [0, was ? was.sy - sy : 0]; };
       const moved = new Map([here, ahead].filter(Boolean).map(q => [q, ride(q)]));
       // Across a long stretch of copy the dots close and open again; they only fly to a place that is close by.
+      const story = /scatter|bars|page/; // One set of results, so these always travel.
       const apart = (p, q) => Math.max(q.rect.top - p.rect.bottom, p.rect.top - q.rect.bottom) > H * .3;
       if (caption?.offsetParent) { const r = caption.getBoundingClientRect(); text.push({ l: r.left, r: r.left + 300, t: r.top + sy + 18, b: r.bottom + sy }); }
       bond += ((bonds.length && now - Math.max(changed, born + 500) > 450 ? 1 : 0) - bond) * (1 - Math.exp(-dt * (now - changed < 450 ? 14 : 4)));
@@ -147,7 +148,7 @@ export default function DotField() {
         const r = p.r * (q.figure.pulse ? q.figure.pulse(p, p.i, t) : 1);
         // The opening: the lead drifts through the framework from the left until it is caught.
         if (!i && opening && now - born < 2600) { const u = 1 - smooth(clamp((now - born - 700) / 1700)); x -= u * (p.x + p.r * 2); y += Math.sin(u * 12) * u * p.r; }
-        const far = !snap && before && before !== q.el && (gone || apart({ rect: before.getBoundingClientRect() }, q));
+        const far = !snap && before && before !== q.el && !story.test(q.name) && (gone || apart({ rect: before.getBoundingClientRect() }, q));
         if (snap || far) {
           d.x = x; d.y = y; d.r = far ? 0 : r; d.ox = d.oy = 0;
           if (now - born < 60) { d.x = x + (noise(i + 50) - .5) * W * .5; d.y = y + (noise(i + 90) - .5) * H * .9; d.r = 0; }

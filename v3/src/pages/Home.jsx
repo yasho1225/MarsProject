@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Figure } from '../DotField.jsx';
-import { Apply, Out } from '../Layout.jsx';
+import { Apply } from '../Layout.jsx';
 import SplitText from '../react-bits/SplitText.jsx';
 import ScrollReveal from '../react-bits/ScrollReveal.jsx';
-import { facts, links, programs, questions, steps } from '../content.js';
+import { facts, programs, questions } from '../content.js';
 
 export default function Home() {
   return (
@@ -43,12 +43,11 @@ export default function Home() {
 
       <section className="close" aria-labelledby="close-title">
         <div className="close-text">
-          <h2 id="close-title">What happens after you apply</h2>
-          <ol>{steps.slice(1).map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
+          <h2 id="close-title">What’s your question?</h2>
+          <p>A rough one is fine, and so is just an interest. You don’t need any research experience.</p>
+          <Apply />
         </div>
-        <Figure name="gather" className="close-figure">
-          <Out href={links.student} className="disc"><b>What’s your question?</b><span>Apply as a student</span></Out>
-        </Figure>
+        <Figure name="ask" className="close-figure" />
       </section>
     </>
   );
