@@ -1,0 +1,43 @@
+/* Every plant on the site, drawn in code. A plant is a stem, some leaves and a bloom.
+   Parts marked `sprout` scale from their own base, so grow() in motion.js can open them. */
+const spin = (n, draw) => Array.from({ length: n }, (_, i) => <g key={i} transform={`rotate(${(i * 360 / n).toFixed(1)})`}>{draw(i)}</g>);
+const n1 = v => Number(v.toFixed(1));
+
+const blooms = {
+  daisy: ([a, b, c]) => <>{spin(17, i => <path fill={i % 3 ? a : b} d="M0 0C-9-18-8-48 0-56C8-48 9-18 0 0Z" />)}<circle r="15" fill={c} />{spin(9, () => <circle cy="-9" r="1.8" fill="#153d2e" opacity=".5" />)}</>,
+  poppy: ([a, b, c]) => <>{spin(3, () => <path fill={b} d="M0 4C-52-8-54-66-14-68C-4-72 6-70 14-68C54-66 52-8 0 4Z" />)}<g transform="rotate(60)">{spin(3, () => <path fill={a} d="M0 4C-44-8-46-54-12-57C-4-60 6-59 12-57C46-54 44-8 0 4Z" />)}</g><circle r="11" fill={c} />{spin(15, i => <><path d="M0-10V-19" stroke={c} strokeWidth="1.6" /><circle cy={i % 2 ? -21 : -25} r="2.6" fill={c} /></>)}</>,
+  cosmos: ([a, b, c]) => <>{spin(8, i => <path fill={i % 2 ? a : b} d="M0 0C-17-16-23-46-15-59L-6-54 0-61 6-54 15-59C23-46 17-16 0 0Z" />)}<circle r="10" fill={c} />{spin(8, () => <circle cy="-11" r="2" fill={c} />)}</>,
+  tulip: ([a, b]) => <><path fill={b} d="M0 6C-42 2-46-46-32-82C-16-70-4-48 0-30C4-48 16-70 32-82C46-46 42 2 0 6Z" /><path fill={a} d="M0 6C-28-6-26-62 0-90C26-62 28-6 0 6Z" /></>,
+  allium: ([a, b]) => <>{Array.from({ length: 64 }, (_, i) => { const r = 62 * Math.sqrt((i + .5) / 64), t = i * 2.39996, x = n1(r * Math.cos(t)), y = n1(r * Math.sin(t)); return <g key={i}><path d={`M0 0L${x} ${y}`} stroke={b} strokeWidth="1" opacity=".55" /><circle cx={x} cy={y} r={i % 3 ? 4.6 : 6} fill={i % 3 ? a : b} /></g>; })}</>,
+  lavender: ([a, b]) => <>{Array.from({ length: 11 }, (_, i) => { const y = 30 - i * 14, s = 1 - i * .06; return <g key={i} transform={`translate(0 ${y}) scale(${n1(s * 10) / 10})`}><ellipse cx="-9" rx="11" ry="6.5" transform="rotate(28)" fill={i % 2 ? a : b} /><ellipse cx="9" rx="11" ry="6.5" transform="rotate(-28)" fill={i % 2 ? b : a} /></g>; })}<ellipse cy="-126" rx="5" ry="8" fill={a} /></>
+};
+export const colors = {
+  daisy: ['#ffffff', '#f3ecff', '#ffb52e'], poppy: ['#ff6b4a', '#ea4a2c', '#2b1838'], cosmos: ['#f9a8bd', '#f48aa6', '#ffb52e'],
+  tulip: ['#ffc94d', '#f5a81c'], allium: ['#9a78d6', '#6b46a8'], lavender: ['#8c73d9', '#b3a0ec'], cornflower: ['#5b7ff0', '#3a5bd0', '#2b1838'], coral: ['#ff8a5c', '#f2603f']
+};
+const leaf = 'M0 0C16-18 48-22 72-2C50 16 20 16 0 0Z';
+
+/** x: where it stands; h: height; lean: how far the tip drifts sideways. */
+export function Plant({ x = 0, base = 0, h = 300, lean = 0, kind = 'daisy', tint = kind, size = 1, leaves = 3, green = '#2f7a4f', width = 5, id }) {
+  const p = [[x, base], [x, base - h * .4], [x + lean * .2, base - h * .7], [x + lean, base - h]];
+  const at = t => [0, 1].map(k => (1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k]);
+  return <g className="plant" id={id}>
+    <path className="stem" pathLength="1000" d={`M${p[0]}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`} fill="none" stroke={green} strokeWidth={width} strokeLinecap="round" />
+    {Array.from({ length: leaves }, (_, i) => { const t = .16 + i * .6 / leaves, [lx, ly] = at(t), left = i % 2, s = (1.15 - t * .7) * Math.min(1.15, h / 330); return <g key={i} transform={`translate(${n1(lx)} ${n1(ly)}) scale(${left ? -n1(s * 10) / 10 : n1(s * 10) / 10} ${n1(s * 10) / 10}) rotate(${-38 + i * 5})`}><g className="sprout"><path d={leaf} fill={i % 2 ? green : '#4b9a66'} /><path d="M4-1C24-4 46-4 66-2" stroke="#153d2e" strokeWidth="1.2" fill="none" opacity=".35" /></g></g>; })}
+    <g transform={`translate(${n1(p[3][0])} ${n1(p[3][1])}) rotate(${n1(lean / 6)}) scale(${size})`}><g className="sprout bloom">{blooms[kind](colors[tint])}</g></g>
+  </g>;
+}
+
+const field = [
+  [40, 500, -26, 'allium', 1.35], [128, 330, 16, 'poppy', 1.1], [205, 470, 24, 'cosmos', 1.25], [282, 250, -10, 'daisy', 1], [345, 370, 18, 'lavender', 1.15], [420, 205, -14, 'poppy', .95, 'coral'], [492, 285, 14, 'allium', .85], [560, 170, 8, 'cosmos', .8],
+  [632, 225, -12, 'tulip', .8], [702, 130, 6, 'daisy', .72], [770, 185, -8, 'lavender', .75], [842, 120, 8, 'poppy', .7], [908, 200, 12, 'cosmos', .78, 'cornflower'], [975, 150, -6, 'tulip', .72], [1040, 240, 12, 'daisy', .9], [1108, 180, -10, 'allium', .72],
+  [1176, 300, 14, 'poppy', 1], [1245, 215, -8, 'lavender', .95], [1318, 390, -22, 'cosmos', 1.15], [1392, 270, 12, 'tulip', 1.15], [1468, 480, -24, 'daisy', 1.35], [1560, 380, 10, 'allium', 1.25]
+];
+/** The meadow at the foot of the opening screen. */
+export const Meadow = ({ className = '' }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g className="grass">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#2f7a4f' : '#6bb07f'} />; })}</g>
+  {field.map(([x, h, lean, kind, size, tint], i) => <Plant key={i} x={x} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={h > 260 ? 4 : 2} green={i % 3 ? '#2f7a4f' : '#1f5f3f'} width={h > 300 ? 6 : 4.5} />)}
+</svg>;
+
+/** One plant on its own, for programs. */
+export const Specimen = ({ kind, tint, size = 1.9, h = 430, lean = 14, leaves = 5 }) => <svg className="specimen" viewBox="0 0 400 640" aria-hidden="true"><Plant x={195} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={leaves} width={7} /></svg>;

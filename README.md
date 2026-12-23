@@ -1,10 +1,6 @@
-# Project MARS website
+# Project MARS: two website versions
 
-An independent design concept by BotWeb for Project MARS, the Medical Association of Research and Science. It is not the official MARS website.
+Two independent design concepts by BotWeb. Neither is the official MARS website. Each folder is a complete project with its own README.
 
-- `npm ci` installs dependencies
-- `npm run dev` starts a hot-reloading server on port 5173
-- `npm run build` writes the static site to `dist/`, which is what gets deployed
-- `npm test` checks the built site: client facts, links, licenses, privacy settings and contrast
-
-Client copy and links are in `src/content.js`. Pages are in `src/pages/`, styles in `src/styles/index.css`. The line drawing is `src/strands.js`.
+- [`v1/`](v1): the original site with a new color palette. Layout, words and motion are unchanged.
+- [`v2/`](v2): a completely new site built around growing a question into research.

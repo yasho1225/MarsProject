@@ -1,0 +1,18 @@
+# Project MARS, version 2: the garden
+
+A new design by BotWeb for Project MARS, the Medical Association of Research and Science. It is an independent concept, not the official MARS website, and shares nothing visual with version 1.
+
+**Idea.** A question is a seed. A mentor is the stake that supports it. Evidence is growth. Research is the bloom.
+
+- `npm ci` installs dependencies
+- `npm run dev` starts a hot-reloading server on port 5173
+- `npm run build` writes the static site to `dist/`, which is what gets deployed
+- `npm test` checks the built site: client facts, links, licenses, privacy settings and contrast
+
+Client copy and links are in `src/content.js`, pages in `src/pages/`, the plants in `src/components/Flora.jsx`, styles in `src/styles/index.css`.
+
+**Motion.** Only where it carries meaning, and off when a visitor prefers reduced motion:
+
+- GSAP: the opening meadow grows once, the "how it works" plant grows as you scroll, and each program's flower opens once
+- React Bits: `ScrollReveal` for the mission statement and `CountUp` for the three reported figures (MIT with Commons Clause, `public/licenses/react-bits.txt`)
+- Lenis: light wheel smoothing for mice
