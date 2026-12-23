@@ -13,7 +13,7 @@ export default function Home() {
         <div className="hero-side">
           <p>Bring a question. Project MARS matches you with someone who has done research and will help you do yours, online and <span className="keep">one-on-one</span>.</p>
           <Apply />
-          <p>Run by a nonprofit that high school students started. <b>150+ researchers, 32 states</b> reached so far.</p>
+          <p>Run by a nonprofit that high school students started. <b>150+ researchers, 32 states reached.</b></p>
         </div>
         <Figure name="framework" className="hero-figure" copy={[1280, 380]}>
           <p className="hero-note">This is lead, caught in a material that Zarreen, a mentor, tested for cleaning water.</p>
@@ -34,7 +34,7 @@ export default function Home() {
         {questions.map(q => (
           <article key={q.figure} className={`ask ask-${q.figure}`}>
             <Figure name={q.figure} className="ask-figure" />
-            <SplitText tag="h3" text={q.ask} splitType="words" mask delay={25} duration={.6} rootMargin="-60px" textAlign="left" className="ask-title" />
+            <SplitText tag="h3" text={q.ask} splitType="words" mask delay={25} duration={.45} rootMargin="80px" textAlign="left" className="ask-title" />
             <p>{q.body}</p>
           </article>
         ))}

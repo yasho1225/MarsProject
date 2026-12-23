@@ -17,7 +17,7 @@ export default function Mentors() {
     <>
       <header className="head">
         <h1>The mentors and what they study</h1>
-        <p>These nine have profiles on the official site. Mentors are high school, undergraduate and graduate students, and you can name one when you apply.</p>
+        <p>Project MARS counts 150+ researchers, and these nine have public profiles. Mentors are high school, undergraduate and graduate students, and you can name one when you apply.</p>
       </header>
       <nav className="people-index" id="all" aria-label="Mentors by subject">
         <ul onPointerLeave={() => setPeek(null)} onBlur={() => setPeek(null)}>{mentors.map((m, i) => <li key={m.name}><a onPointerEnter={e => e.pointerType === 'mouse' && setPeek(i)} onFocus={() => setPeek(i)} onClick={() => setPeek(null)} href={`#${m.name.toLowerCase()}`}><b>{m.name}</b> {m.short || m.field.split(',')[0]}</a></li>)}</ul>

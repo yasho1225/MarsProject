@@ -1,7 +1,7 @@
 import { Figure } from '../DotField.jsx';
 import { Apply, Out } from '../Layout.jsx';
 import { links, programs } from '../content.js';
-const looks = { scatter: 'A first scatter plot. Why doesn’t the red point fit?', bars: 'The same results, as a histogram.', page: 'The same results, written up.' };
+const looks = { scatter: 'One result doesn’t fit. That’s where a question starts.', bars: 'The same results, as a histogram.', page: 'The same results, written up.' };
 
 export default function Programs() {
   return (
@@ -25,7 +25,7 @@ export default function Programs() {
             </div>
             <dl>
               <div><dt>You finish with</dt><dd>{p.finish}</dd></div>
-              {p.time && <div><dt>Time</dt><dd>{p.id === 'intro' ? <a href={links.email}>{p.time}</a> : p.time}</dd></div>}
+              {p.time && <div><dt>Time</dt><dd>{p.time}{p.id === 'intro' && <>. <a href={links.email}>Ask by email</a></>}</dd></div>}
             </dl>
             {p.id === 'journal' && <p className="program-more"><Out href={links.blog}>Read the Project MARS research blog</Out></p>}
           </div>

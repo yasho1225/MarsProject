@@ -50,7 +50,7 @@ export default function Layout({ id, children }) {
           <p><a href={links.email}>{email}</a><br /><Out href={links.instagram}>@project_mars09 on Instagram</Out></p>
           <p><a href="join.html#roles">Mentor or volunteer</a><br /><Out href={links.blog}>Research blog</Out><br /><Out href={links.official}>Official website</Out></p>
         </div>
-        <p className="foot-note">The pictures are drawn with 150 dots, for the 150+ researchers at Project MARS.<br />This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
+        <p className="foot-note">This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
       </footer>
     </>
   );

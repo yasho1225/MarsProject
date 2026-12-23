@@ -20,12 +20,12 @@ export const email = 'med.assoc.research.science@gmail.com';
 // The questions on the home page. Each is our plain-language reading of that mentor's published profile.
 export const questions = [
   { figure: 'worm', name: 'Sarah', ask: 'What can a one-millimeter worm tell us about our own cells?', body: 'Sarah researched mitochondrial genetics at UC Santa Barbara using C. elegans, a worm this shape and a great deal smaller.' },
-  { figure: 'distance', name: 'Aneesa', ask: 'Who is left furthest from maternal care?', body: 'Aneesa works on the gaps in care that pregnant Black women face in the US, and on access to care in rural areas. Here, the red dot is far from care.' }
+  { figure: 'distance', name: 'Aneesa', ask: 'Who is left furthest from maternal care?', body: 'Aneesa works on the gaps in care that pregnant Black women face in the US, and on access to care in rural areas.' }
 ];
 
 export const programs = [
   {
-    id: 'intro', figure: 'scatter', name: 'Introduction to Research', time: 'Not published, so email before you apply', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', figure: 'scatter', name: 'Introduction to Research', time: 'Not published', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Start here if you have never done research. You learn how it works by building a first project of your own in science, public health or medicine.',
     learn: ['Asking a research question', 'Reading studies and writing a literature review', 'Designing a study', 'Making sense of data', 'Research ethics'],
     finish: 'A first research project'
@@ -49,7 +49,7 @@ export const facts = [
   ['Who can join', 'High school students in grades 9 to 12, from anywhere.'],
   ['Experience', 'None needed.'],
   ['Where', 'Online, from home.'],
-  ['Time', 'About 6 to 8 weeks for most projects. Mentors plan on about two hours a month for each student.'],
+  ['Time', 'About 6 to 8 weeks for Science Fair and Journals. Mentors plan on about two hours a month per student.'],
   ['Your mentor', 'An experienced high school, undergraduate or graduate student.']
 ];
 
