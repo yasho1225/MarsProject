@@ -5,7 +5,7 @@ A responsive React research-mentorship website designed by BotWeb.
 Use Node 24+. Run `npm run build`, `npm test` and `npm run dev`. Dependencies are locally vendored. The static deploy directory is `dist/`. Edit `src/app.jsx` for React and interactions, `src/content.js` for content/official application destinations, and `public/styles.css` for design tokens and responsive styling.
 
 ## Design & UX
-Read DESIGN.md for the editorial rationale, motion choreography, licensing and independent review. Navy, blue and amber color chapters, taken from the hero micrograph; self-hosted Manrope and Newsreader. Actual Lenis, GSAP ScrollTrigger and React Bits AnimatedContent; motion preference respected. Example research field filtering, an expandable program catalog, accessible search/reset, FAQs, links to official application-information pages. The private concept should be approved by the organization before public launch.
+Read DESIGN.md for the editorial rationale, motion choreography, licensing and independent review. A published navy, teal, sand and cream palette (see DESIGN.md); self-hosted Manrope and Newsreader. Actual Lenis, GSAP ScrollTrigger and React Bits AnimatedContent; motion preference respected. Example research field filtering, an expandable program catalog, accessible search/reset, FAQs, links to official application-information pages. The private concept should be approved by the organization before public launch.
 
 ## Third-party code and assets
 - React and ReactDOM 18.3.1: https://github.com/react/react (MIT; public/licenses/react.txt)

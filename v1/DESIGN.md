@@ -1,6 +1,6 @@
 # Project MARS — a research editorial
 
-> **Version 1 colors.** This version keeps the original design and changes only its palette. One family, taken from the hero micrograph: navy `#0c1f47` for the header, hero and dark chapters, sky `#b8d2f3` and royal `#1f4a9e` blues, and amber `#ffc65c` / `#ffcf78`. There are no white sections. Each section swaps tokens at the end of `public/styles.css`. Color names further down describe the earlier palette.
+> **Version 1 colors.** This version keeps the original design and changes only its palette. It is a published five-color combination used as published: `#031634`, `#033649`, `#036564`, `#cdb380`, `#e8ddcb` (no. 6 of the all-time top palettes on COLOURlovers, from the nice-color-palettes dataset). There are no white sections. Each section swaps tokens at the end of `public/styles.css`. Color names further down describe the earlier palette.
 
 Goal: help high school students understand the opportunity, choose a research path, explore fields and find related mentors, and apply via Project MARS's existing official forms.
 

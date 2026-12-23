@@ -22,12 +22,12 @@ export default function Growing() {
     <h2 id="how-title" className="wrap">From a question to your own research.</h2>
     <ol className="steps">{steps.map((s, i) => <li key={s.title}>
       <div className="stage" aria-hidden="true"><svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMax meet">
-        <rect x="-900" y="380" width="2100" height="90" fill="#153d2e" />
-        <g fill="none" stroke="#b9cbb4" strokeWidth="3" strokeLinecap="round">{roots.slice(0, i ? 3 : 1).map(d => <path key={d} d={d} />)}</g>
-        {i > 0 && <path d={`M168 384V${[0, 190, 150, 150][i]}`} stroke="#a89878" strokeWidth="7" strokeLinecap="round" />}
+        <rect x="-900" y="380" width="2100" height="90" fill="#253122" />
+        <g fill="none" stroke="#d2e4e8" strokeWidth="3" strokeLinecap="round">{roots.slice(0, i ? 3 : 1).map(d => <path key={d} d={d} />)}</g>
+        {i > 0 && <path d={`M168 384V${[0, 190, 150, 150][i]}`} stroke="#f1f7f8" strokeWidth="7" strokeLinecap="round" />}
         <Plant x={150} base={388} kind="poppy" {...ages[i]} />
-        {i > 0 && <path d="M144 292C152 286 164 286 173 291" fill="none" stroke="#6278bb" strokeWidth="4" strokeLinecap="round" />}
-        <ellipse cx="150" cy="390" rx="11" ry="8" fill="#e8cf86" />
+        {i > 0 && <path d="M144 292C152 286 164 286 173 291" fill="none" stroke="#f48067" strokeWidth="4" strokeLinecap="round" />}
+        <ellipse cx="150" cy="390" rx="11" ry="8" fill="#f48067" />
       </svg></div>
       <div className="step-text"><h3>{headline[i]}</h3><p><b>{s.title}</b> {s.desc}</p><p>{s.note}</p></div>
     </li>)}</ol>

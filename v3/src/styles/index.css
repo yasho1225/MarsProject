@@ -1,13 +1,15 @@
-/* Project MARS, version 3: light crossing the unknown. */
+/* Project MARS, version 3: light crossing the unknown.
+   Palette: #2e0d23 #f54828 #f7803c #f8e4c1 #ffedbf, no. 86 of the all-time top palettes on COLOURlovers (nice-color-palettes dataset).
+   Gradients and the deeper section are mixes of those five. */
 :root {
-  --night: #0e0305; --oxblood: #3d070d; --ember: #ff6a52; --hot: #ff8a75;
+  --night: #2e0d23; --oxblood: #200918; --ember: #f54828; --hot: #f7803c;
   --out: cubic-bezier(.23, 1, .32, 1); --bar: 4.75rem; --edge: clamp(1.25rem, 5vw, 5rem); --gap: clamp(4.5rem, 9vw, 8.5rem);
   --sans: 'Sora Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 /* Grounds. Contrast on each is checked by npm test. */
-.t-night { --bg: var(--night); --fg: #fbeee9; --hot: #ff8a75; --soft: #d6bab3; }
-.t-oxblood { --bg: var(--oxblood); --fg: #fbeee9; --hot: #ff9c88; --soft: #e6c9c2; }
-.t-ember { --bg: var(--ember); --fg: #1d0508; --hot: #1d0508; --soft: #1d0508; }
+.t-night { --bg: var(--night); --fg: #ffedbf; --hot: #f7803c; --soft: #f8e4c1; }
+.t-oxblood { --bg: var(--oxblood); --fg: #ffedbf; --hot: #f7803c; --soft: #f8e4c1; }
+.t-ember { --bg: var(--ember); --fg: #2e0d23; --hot: #2e0d23; --soft: #2e0d23; }
 [class^='t-'], [class*=' t-'] { --line: color-mix(in srgb, var(--fg) 22%, transparent); background-color: var(--bg); color: var(--fg); }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -25,17 +27,17 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .28em
 @media (hover: hover) { a:not(.btn, .brand):hover { color: var(--hot); } }
 :focus-visible { outline: 3px solid var(--hot); outline-offset: 4px; border-radius: 4px; }
 main:focus { outline: 0; }
-::selection { background: var(--ember); color: #1d0508; }
+::selection { background: var(--ember); color: #2e0d23; }
 .lead { font-size: clamp(1.08rem, 1.35vw, 1.25rem); line-height: 1.6; max-width: 31em; }
 .small { font-size: .85rem; max-width: 46em; }
 .nowrap { white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: var(--edge); }
-.skip { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .75rem 1.25rem; background: #fbeee9; color: #1d0508; transform: translateY(-200%); }
+.skip { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .75rem 1.25rem; background: #ffedbf; color: #2e0d23; transform: translateY(-200%); }
 .skip:focus { transform: none; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .7rem 1.8rem; background: var(--ember); color: #1d0508; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; border-radius: 2rem; transition: transform .16s var(--out), background-color .16s, color .16s; }
-.btn:active { transform: scale(.97); } .close .btn { background: #1d0508; color: #fbeee9; }
-@media (hover: hover) { .btn:hover, .close .btn:hover { background: #fbeee9; color: #1d0508; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .7rem 1.8rem; background: var(--ember); color: #2e0d23; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; border-radius: 2rem; transition: transform .16s var(--out), background-color .16s, color .16s; }
+.btn:active { transform: scale(.97); } .close .btn { background: #2e0d23; color: #ffedbf; }
+@media (hover: hover) { .btn:hover, .close .btn:hover { background: #ffedbf; color: #2e0d23; } }
 .more { padding-block: .9rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
 
@@ -60,7 +62,7 @@ main:focus { outline: 0; }
 
 /* Home: the planet */
 .journey { position: relative; margin-top: calc(var(--bar) * -1); padding-top: 1px; }
-.sky-track { position: absolute; inset: 0; } .sky { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(70vw 90svh at 88% 55%, #5c0b12, #2a060a 45%, var(--night) 78%); }
+.sky-track { position: absolute; inset: 0; } .sky { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(70vw 90svh at 88% 55%, #8a2426, #4c1525 45%, var(--night) 78%); }
 .planet { position: absolute; top: calc(50% + var(--bar) / 2); left: 73%; width: min(86svh, 50vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
 .planet img, .planet canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .planet canvas { opacity: 0; } .planet.live canvas { opacity: 1; } .planet.live img { visibility: hidden; }
 .anim .planet img { animation: still 1s 2.5s both; } @keyframes still { from { opacity: 0; } }
@@ -74,7 +76,7 @@ main:focus { outline: 0; }
   .hero-text { margin-block: 0 auto; } .hero h1 { font-size: clamp(2.5rem, 11.5vw, 4.6rem); } .hero { min-height: max(100svh, 46rem); }
   .figures dl { gap: clamp(1rem, 5vw, 3.5rem); } .figures dd { font-size: 1.7rem; } .figures dt { font-size: .84rem; } .figures dl div { justify-content: flex-end; } .figures { margin-inline: calc(var(--edge) * -1); padding: 3rem var(--edge) 0; }
   /* Keeps words readable while they pass over the lit planet. */
-  .sky::after { content: ''; position: absolute; inset: 0; background: rgb(14 3 5 / .56); } .figures dt, .figures p, .steps p { color: var(--fg); }
+  .sky::after { content: ''; position: absolute; inset: 0; background: rgb(46 13 35 / .56); } .figures dt, .figures p, .steps p { color: var(--fg); }
   .steps li, .steps li:last-child { min-height: 88svh; align-items: flex-start; padding-top: calc(var(--bar) + 2rem); }
 }
 @media (max-width: 859px) and (max-height: 599px) and (orientation: landscape) { .planet { left: 86%; width: 80svh; transform: translate(-50%, 15%); } .hero { min-height: 34rem; } }
@@ -84,11 +86,11 @@ main:focus { outline: 0; }
 .scroll-reveal-text { display: block; max-width: 23em; font-size: clamp(1.6rem, 3.4vw, 3.3rem); line-height: 1.26; letter-spacing: -.025em; } .scroll-reveal-word, .scroll-reveal-piece { display: inline-block; }
 .programs .wrap { padding-block: var(--gap); } .programs .lead { margin-top: 1.2rem; }
 .programs ul { display: grid; gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
-.spotlight-card { position: relative; isolation: isolate; overflow: hidden; height: 100%; padding: 1.75rem; border-radius: 1.1rem; background: linear-gradient(#2c060a, #1a0407); }
+.spotlight-card { position: relative; isolation: isolate; overflow: hidden; height: 100%; padding: 1.75rem; border-radius: 1.1rem; background: linear-gradient(#431426, #200918); }
 .spotlight-card__light, .spotlight-card__grain, .spotlight-card__border, .spotlight-card__edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .spotlight-card__light, .spotlight-card__grain { z-index: -1; opacity: 0; } .spotlight-card__edge { opacity: 0; }
 .spotlight-card__border, .spotlight-card__edge { padding: 1px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.spotlight-card__border { background: #fbeee924; }
+.spotlight-card__border { background: #ffedbf24; }
 .spotlight-card img { display: block; width: min(100%, 19rem); height: auto; margin: .5rem auto 2.25rem; } .spotlight-card p { margin-top: .75rem; font-size: .95rem; }
 .spotlight-card h3 a { text-decoration: none; } .spotlight-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .spotlight-card:has(a:focus-visible) { outline: 3px solid var(--hot); outline-offset: 4px; }

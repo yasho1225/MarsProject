@@ -34,7 +34,7 @@ export const packets = {
   fair: { kind: 'poppy', tone: 'p-sun', for: 'You want to run an experiment', yields: 'A project for a science fair' },
   journal: { kind: 'allium', tone: 'p-pink', for: 'You want to write a paper', yields: 'A paper to submit for review' }
 };
-const Packets = () => <section className="packets t-haze" aria-labelledby="packets-title"><div className="wrap">
+const Packets = () => <section className="packets t-cream" aria-labelledby="packets-title"><div className="wrap">
   <h2 id="packets-title">Pick your seeds.</h2>
   <p className="lead">Three virtual programs, from getting started to presenting your findings.</p>
   <ul>{tracks.map(t => { const p = packets[t.id]; return <li key={t.id}><a className={`packet ${p.tone}`} href={`programs.html#${t.id}`}>

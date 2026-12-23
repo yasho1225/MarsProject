@@ -35,7 +35,7 @@ const luminance=(hex)=>{
   const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
 };
-for (const [fg,bg] of [['ink','ground'],['muted','ground'],['ink','soft'],['muted','soft'],['light','dark'],['dim','dark'],['accent','dark'],['accent-ink','accent'],['link','ground'],['link','soft'],['light','link'],['ink','paper'],['muted','paper']]) {
+for (const [fg,bg] of [['ink','ground'],['muted','ground'],['light','dark'],['dim','dark'],['accent','dark'],['accent-ink','accent'],['link','ground'],['light','link'],['ink','paper'],['muted','paper']]) {
   const pair=[luminance(color(fg)),luminance(color(bg))].sort((a,b)=>b-a);
   const contrast=(pair[0]+.05)/(pair[1]+.05);
   assert(contrast>=4.5,fg+' on '+bg+' contrast: '+contrast.toFixed(2));
@@ -45,15 +45,12 @@ assert.deepEqual(readdirSync(join(dist,'assets')).filter(f=>/\.(jpg|jpeg|png|web
 assert(existsSync(join(dist,'assets','research-archive-credit.txt')),'Missing research archive image credits');
 // Section palettes: [name, text colors, ground, control boundary].
 for (const [name,texts,bg,line] of [
-  ['header and hero',['#eef4ff','#b9cbea','#ffc65c'],'#0c1f47','#6b88bd'],
-  ['mobile menu',['#eef4ff','#ffc65c'],'#1a3670'],
-  ['impact band',['#101f42','#3d3a33'],'#ffc65c'],
-  ['programs and FAQs',['#101f42','#33456b','#17439f'],'#b8d2f3','#4a618f'],
-  ['explorer',['#eef4ff','#d0dffa','#ffc65c'],'#1f4a9e','#8fb0e6'],
-  ['explorer tab hover',['#eef4ff'],'#2c5ab4'],
-  ['fields',['#101f42','#4b4230','#17439f'],'#ffcf78','#80601f'],
-  ['search input',['#101f42','#4b4230'],'#ffdf9f','#80601f'],
-  ['hover button',['#101f42'],'#ffdc98']
+  ['header and hero',['#e8ddcb','#d1c9bc','#cdb380'],'#031634','#cdb380'],
+  ['mobile menu',['#e8ddcb','#cdb380'],'#033649'],
+  ['impact band and FAQs',['#031634'],'#cdb380','#036564'],
+  ['programs and fields',['#031634','#033649','#036564'],'#e8ddcb','#036564'],
+  ['explorer',['#e8ddcb'],'#036564','#cdb380'],
+  ['explorer tab hover',['#e8ddcb'],'#033649']
 ]) {
   const ratio=fg=>{const pair=[luminance(fg),luminance(bg)].sort((a,b)=>b-a);return (pair[0]+.05)/(pair[1]+.05)};
   for(const c of [...texts,bg])assert(css.includes(c),name+': color not in stylesheet '+c);

@@ -1,17 +1,20 @@
-/* Project MARS, version 2: a garden. */
+/* Project MARS, version 2: a garden.
+   Palette: combination 341 in Sanzo Wada's A Dictionary of Colour Combinations:
+   Light Glaucous Blue #a5c8d1, Cossack Green #437742, Deep Slate Olive #253122, Grenadine Pink #f48067.
+   Everything else is one of those four mixed with white. */
 :root {
-  --haze: #dfeae3; --cream: #fbfcf8; --forest: #153d2e; --sun: #d3e0d2; --sky: #e2e8f4; --pink: #eaf0ea; --hot: #3f5196;
+  --haze: #a5c8d1; --cream: #f1f7f8; --forest: #253122; --sun: #a5c8d1; --sky: #a5c8d1; --pink: #fcdfd9; --mist: #d2e4e8; --hot: #253122;
   --out: cubic-bezier(.23, 1, .32, 1); --bar: 4.75rem; --edge: clamp(1.25rem, 4.5vw, 4.5rem); --gap: clamp(4.5rem, 9vw, 8.5rem);
   --serif: 'Young Serif', Georgia, serif; --sans: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 /* Grounds. Contrast on each is checked by npm test. */
-.t-haze { --bg: var(--haze); --fg: #153d2e; --hot: #3f5196; }
-.t-cream { --bg: var(--cream); --fg: #153d2e; --hot: #3f5196; }
-.t-forest { --bg: var(--forest); --fg: #fbfcf8; --hot: #cdd7f0; }
-.t-sun { --bg: var(--sun); --fg: #153d2e; --hot: #153d2e; }
-.p-sky { --bg: var(--sky); --fg: #153d2e; }
-.p-sun { --bg: var(--sun); --fg: #153d2e; }
-.p-pink { --bg: var(--pink); --fg: #153d2e; }
+.t-haze { --bg: var(--haze); --fg: #253122; --hot: #253122; }
+.t-cream { --bg: var(--cream); --fg: #253122; --hot: #437742; }
+.t-forest { --bg: var(--forest); --fg: #f1f7f8; --hot: #f48067; }
+.t-sun { --bg: var(--sun); --fg: #253122; --hot: #253122; }
+.p-sky { --bg: var(--sky); --fg: #253122; }
+.p-sun { --bg: var(--mist); --fg: #253122; }
+.p-pink { --bg: var(--pink); --fg: #253122; }
 [class^='t-'], [class*=' t-'], [class*=' p-'] { --line: color-mix(in srgb, var(--fg) 26%, transparent); background-color: var(--bg); color: var(--fg); }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -39,7 +42,7 @@ main:focus { outline: 0; }
 .skip:focus { transform: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .7rem 1.8rem; background: var(--fg); color: var(--bg); font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; border-radius: 2rem; transition: transform .16s var(--out), background-color .16s, color .16s; }
 .btn:active { transform: scale(.97); }
-@media (hover: hover) { .btn:hover { background: #3f5196; color: #fbfcf8; } }
+@media (hover: hover) { .btn:hover { background: #437742; color: #f1f7f8; } }
 .more { padding-block: .9rem; font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
 

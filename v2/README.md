@@ -16,3 +16,5 @@ Client copy and links are in `src/content.js`, pages in `src/pages/`, the plants
 - GSAP: the opening meadow grows once, the four "how it works" stages grow once as they come into view, and each program's flower opens once
 - React Bits: `ScrollReveal` for the mission statement and `CountUp` for the three reported figures (MIT with Commons Clause, `public/licenses/react-bits.txt`)
 - Lenis: light wheel smoothing for mice
+
+**Palette.** Combination 341 in Sanzo Wada's *A Dictionary of Colour Combinations*: Light Glaucous Blue `#a5c8d1`, Cossack Green `#437742`, Deep Slate Olive `#253122`, Grenadine Pink `#f48067`, plus lighter and darker mixes of them.

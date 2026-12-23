@@ -47,7 +47,7 @@ const Mission = () => <section className="mission t-oxblood"><div className="wra
 
 const Cards = () => <section className="programs t-night" aria-labelledby="programs-title"><div className="wrap">
   <h2 id="programs-title">Find your starting point.</h2><p className="lead">Three virtual programs, from getting started to presenting your findings.</p>
-  <ul>{tracks.map(t => <li key={t.id}><SpotlightCard spotlightColor="#ff6a52" intensity={.3} spotlightSize={320} proximity={0} flare={false}>
+  <ul>{tracks.map(t => <li key={t.id}><SpotlightCard spotlightColor="#f7803c" intensity={.3} spotlightSize={320} proximity={0} flare={false}>
     <img src={`img/mars-${phase[t.id]}.webp`} width="800" height="800" alt="" loading="lazy" />
     <h3><a href={`programs.html#${t.id}`}>{t.name}</a></h3><p>{t.desc}</p>
   </SpotlightCard></li>)}</ul>

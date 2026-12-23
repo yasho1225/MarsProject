@@ -7,7 +7,7 @@ const FRAG = `precision highp float; uniform sampler2D map; uniform float sun, p
 void main(){ float r=length(p); if(r>1.) discard; float z=sqrt(1.-r*r);
 vec3 l=vec3(-sin(sun)*.93,sin(sun)*.37,cos(sun)); float d=dot(vec3(p,z),l);
 float k=pow(clamp((d+.06)/1.02,0.,1.),.8), rim=pow(1.-z,3.)*clamp(d+.25,0.,1.)*.45;
-vec3 c=texture2D(map,vec2(p.x,-p.y)*.5+.5).rgb*k+vec3(1.,.42,.28)*rim+vec3(.05,.012,.014);
+vec3 c=texture2D(map,vec2(p.x,-p.y)*.5+.5).rgb*k+vec3(.97,.5,.24)*rim+vec3(.1,.028,.075);
 float a=clamp((1.-r)/px/1.5,0.,1.); gl_FragColor=vec4(c*a,a); }`;
 
 export default function Planet({ api }) {

@@ -7,7 +7,7 @@ const nav = [['programs', 'Programs', 'programs.html'], ['how', 'How it works', 
 export const Apply = ({ children = 'Apply now' }) => <a className="btn" href={links.student}>{children}</a>;
 
 const Brand = () => <a className="brand" href="index.html" aria-label="Project MARS home">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16 1.5A14.5 14.5 0 0 0 16 30.5C9 25 9 7 16 1.5Z" fill="#ff6a52" /></svg>Project MARS
+  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16 1.5A14.5 14.5 0 0 0 16 30.5C9 25 9 7 16 1.5Z" fill="#f54828" /></svg>Project MARS
 </a>;
 
 function Header({ id }) {
