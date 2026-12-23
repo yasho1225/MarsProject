@@ -15,8 +15,9 @@ export default function Home() {
           <Apply />
           <p>We’re a nonprofit started by high school students. So far: 150+ researchers, 32 states reached.</p>
         </div>
-        <Figure name="framework" className="hero-figure" copy={[1280, 380]} />
-        <p className="hero-note">The red dot is lead. Around it is the material Zarreen, one of our mentors, tested to pull it out of water.</p>
+        <Figure name="framework" className="hero-figure" copy={[1280, 380]}>
+          <p className="hero-note">This is lead, caught in a material that Zarreen, one of our mentors, tested for cleaning water.</p>
+        </Figure>
       </section>
 
       <Choose />
@@ -37,7 +38,7 @@ export default function Home() {
             <p>{q.body}</p>
           </article>
         ))}
-        <p className="asks-more">Yours can be about something else entirely. <a href="mentors.html">See what nine of our mentors study</a></p>
+        <p className="asks-more"><a href="mentors.html">See what nine of our mentors study</a></p>
       </section>
 
       <section className="close" aria-labelledby="close-title">

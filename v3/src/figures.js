@@ -11,13 +11,13 @@ const still = () => [0, 0];
 /** Lead in water: an open honeycomb framework with one metal atom caught in a pore. */
 const framework = {
   layout(w, h) {
-    const tall = h > w * .8, cy = h * .5, cx = w * (tall ? .56 : .66);
+    const tall = h > w * .8, cy = h * (tall ? .5 : .62), cx = w * (tall ? .56 : .66);
     // Shrink the cell until the box holds enough corners, then drop the ones furthest out.
     for (let s = sqrt(w * h / N) * 1.2; ; s *= .985) {
       const dx = sqrt(3) * s, all = [], cols = ceil(w / dx) + 1, rows = ceil(h / s);
       for (let row = -rows; row <= rows; row++) for (let col = -cols; col <= cols; col++) {
         const x = cx + (col + (row & 1 ? .5 : 0)) * dx, y = cy + row * 1.5 * s;
-        for (const [a, b] of [[x, y - s], [x + dx / 2, y - s / 2]]) if (a > -dx * .4 && a < w + dx * .4 && b > s * .25 && b < h + s * .1) all.push({ x: a, y: b, r: s * .23, d: hypot((a - w * .5) / w, (b - cy) / h * (tall ? 1 : 1.2)) });
+        for (const [a, b] of [[x, y - s], [x + dx / 2, y - s / 2]]) if (a > -dx * .4 && a < w + dx * .4 && b > s * .25 && b < h + s * .1) all.push({ x: a, y: b, r: s * .2, d: hypot((a - w * .5) / w, (b - h * .5) / h * (tall ? 1 : 1.2)) });
       }
       if (all.length >= N) return [{ x: cx, y: cy, r: s * .56 }, ...all.sort((a, b) => a.d - b.d).slice(0, N)];
     }

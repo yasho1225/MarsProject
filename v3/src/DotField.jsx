@@ -41,7 +41,7 @@ export default function DotField() {
     const canvas = ref.current, ctx = canvas.getContext('2d');
     const css = getComputedStyle(document.documentElement);
     const ink = css.getPropertyValue('--ink').trim(), red = css.getPropertyValue('--red').trim();
-    const calm = matchMedia(MOVE);
+    const calm = matchMedia(MOVE), opening = scrollY < 40 && document.querySelector('.hero');
     const caption = document.querySelector('.people-stage p');
     const all = [...document.querySelectorAll('[data-figure]')], discs = document.querySelectorAll('.disc'), opened = new Map();
     const dots = Array.from({ length: COUNT }, (_, i) => ({ x: 0, y: 0, r: 0, see: 1, ox: 0, oy: 0, pace: i ? 6 + noise(i + 900) * 5 : 6.5 }));
@@ -77,7 +77,7 @@ export default function DotField() {
       const side = document.querySelector('.hero-side')?.getBoundingClientRect();
       if (side && side.left > W / 2) words.push({ l: side.left - 8, r: W, t: side.top + scrollY, b: side.bottom + scrollY });
       const note = document.querySelector('.hero-note')?.getBoundingClientRect();
-      if (note && side.left > W / 2) words.push({ l: 0, r: note.right, t: note.top + scrollY, b: note.bottom + scrollY + 60 });
+      if (note && W > 820) words.push({ l: note.left - 10, r: note.top - side.bottom < 130 ? W : note.right + 10, t: scrollY + (note.top - side.bottom < 130 ? side.bottom : note.top - 8), b: note.bottom + scrollY + 8 });
       was = null;
     };
 
@@ -97,7 +97,7 @@ export default function DotField() {
           return { x, y, r: el.dataset.figure !== 'gather' && covers(text, x, y + sy, r) ? 0 : r * smooth(clamp(grown * 1.8 - (i ? noise(i) : 0) * .8)) };
         });
         if (bonds.length) {
-          ctx.strokeStyle = ink; ctx.globalAlpha = smooth(clamp(grown * 3 - 2)); ctx.lineWidth = Math.max(1, to[1].r * .3); ctx.beginPath();
+          ctx.strokeStyle = ink; ctx.globalAlpha = smooth(clamp(grown * 3 - 2)); ctx.lineWidth = Math.max(1, to[1].r * .24); ctx.beginPath();
           for (const [m, n] of bonds) if (put[m].r && put[n].r) { ctx.moveTo(put[m].x, put[m].y); ctx.lineTo(put[n].x, put[n].y); }
           ctx.stroke(); ctx.globalAlpha = 1;
         }
@@ -134,7 +134,10 @@ export default function DotField() {
 
       for (let i = 0; i < COUNT; i++) {
         const d = dots[i], p = to[i], [dx, dy] = figure.drift(p, p.i, t);
-        const x = rect.left + p.x + dx, y = rect.top + p.y + dy, r = p.r * (figure.pulse ? figure.pulse(p, p.i, t) : 1);
+        let x = rect.left + p.x + dx, y = rect.top + p.y + dy;
+        const r = p.r * (figure.pulse ? figure.pulse(p, p.i, t) : 1);
+        // The opening: the lead drifts through the framework from the left until it is caught.
+        if (!i && opening && now - born < 2600) { const u = 1 - smooth(clamp((now - born - 700) / 1700)); x -= u * (p.x + p.r * 2); y += Math.sin(u * 12) * u * p.r; }
         if (snap || far) {
           d.x = x; d.y = y; d.r = far ? 0 : r; d.ox = d.oy = 0;
           if (now - born < 60) { d.x = x + (noise(i + 50) - .5) * W * .5; d.y = y + (noise(i + 90) - .5) * H * .9; d.r = 0; }
@@ -151,10 +154,10 @@ export default function DotField() {
       }
       was = box;
       // Words set on the red disc wait until the dot has grown under them.
-      for (const disc of discs) disc.style.opacity = disc.closest('.figure') === el ? clamp((dots[0].r / (Math.min(rect.width, rect.height) * .36) - .9) * 12) * clamp(2 - Math.hypot(dots[0].x - rect.left - rect.width / 2, dots[0].y - rect.top - rect.height / 2) / 30) : 0;
+      for (const disc of discs) disc.style.opacity = disc.closest('.figure') === el ? clamp((dots[0].r / (Math.min(rect.width, rect.height) * .36) - .82) * 9) * clamp(3 - Math.hypot(dots[0].x - rect.left - rect.width / 2, dots[0].y - rect.top - rect.height / 2) / 30) : 0;
 
       if (bond > .01 && bonds.length) {
-        ctx.strokeStyle = ink; ctx.globalAlpha = bond; ctx.lineWidth = Math.max(1, to[1].r * .3); ctx.beginPath();
+        ctx.strokeStyle = ink; ctx.globalAlpha = bond; ctx.lineWidth = Math.max(1, to[1].r * .24); ctx.beginPath();
         for (const [m, n] of bonds) { if (dots[m].see < .6 || dots[n].see < .6) continue; ctx.moveTo(dots[m].x + dots[m].ox, dots[m].y + dots[m].oy); ctx.lineTo(dots[n].x + dots[n].ox, dots[n].y + dots[n].oy); }
         ctx.stroke(); ctx.globalAlpha = 1;
       }

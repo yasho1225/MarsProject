@@ -7,7 +7,8 @@ const nav = [['programs', 'programs.html', 'Programs'], ['mentors', 'mentors.htm
 
 /** Links that leave the site open in a new tab and say so. */
 export const Out = ({ href, children, className }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}<span className="sr"> (opens in a new tab)</span></a>;
-export const Apply = ({ children = 'Apply as a student', href = links.student }) => <Out href={href} className="button"><span>{children}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" /></svg></Out>;
+export const Apply = () => <a href="join.html" className="button"><span>Apply as a student</span></a>;
+export const Form = ({ children, href }) => <Out href={href} className="button"><span>{children}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5" /></svg></Out>;
 
 /** The header leaves while you read down and comes back when you scroll up. */
 function useHeader() {

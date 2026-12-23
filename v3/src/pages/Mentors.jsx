@@ -25,7 +25,7 @@ export default function Mentors() {
       <div className="people">
         <div className="people-stage" data-sticks="">
           <Figure name={mentors[on].figure} className="people-figure" />
-          <p aria-hidden="true">{mentors[on].look}</p>
+          <p key={on} aria-hidden="true">{mentors[on].look}</p>
         </div>
         <ul ref={list}>
           {mentors.map((m, i) => (

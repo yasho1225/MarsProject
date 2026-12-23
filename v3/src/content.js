@@ -20,7 +20,7 @@ export const email = 'med.assoc.research.science@gmail.com';
 // The questions on the home page. Each is our plain-language reading of that mentor's published profile.
 export const questions = [
   { figure: 'worm', name: 'Sarah', ask: 'What can a one-millimeter worm tell us about our own cells?', body: 'Sarah researched mitochondrial genetics at UC Santa Barbara using C. elegans, a worm this shape and a great deal smaller.' },
-  { figure: 'distance', name: 'Aneesa', ask: 'Who is left furthest from maternal care?', body: 'Aneesa works on the gaps in care that pregnant Black women face in the US, and on access to care in rural areas.' }
+  { figure: 'distance', name: 'Aneesa', ask: 'Who is left furthest from maternal care?', body: 'Aneesa works on the gaps in care that pregnant Black women face in the US, and on access to care in rural areas. The red dot is someone a long way from it.' }
 ];
 
 export const programs = [
@@ -81,7 +81,6 @@ export const roles = [
 
 export const faqs = [
   ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Mentors are high school, undergraduate and graduate students. The official site doesn’t explain how mentors are screened or how sessions are supervised, so write to Project MARS and ask before the first one.'],
-  ['Is there a deadline?', 'The official site doesn’t give a closing date or say how long matching takes. If you’re working toward a fair or a journal date, write first.'],
   ['Can I choose my mentor?', 'You can name one on the form. Mentors only take as many students as they have time for, so you may be offered someone else, or you can choose to wait.'],
   ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences, and other scientific interests are welcome too.'],
   ['Will my work be published?', 'It can be. Strong work may appear in the Project MARS online journal, or you can submit to an outside high school journal, which makes its own decision.'],

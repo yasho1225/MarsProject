@@ -1,5 +1,5 @@
 import { Figure } from '../DotField.jsx';
-import { Apply, Out } from '../Layout.jsx';
+import { Form, Out } from '../Layout.jsx';
 import { email, faqs, links, roles, steps } from '../content.js';
 
 const [lead, ...rest] = roles;
@@ -12,6 +12,7 @@ export default function Join() {
           <h1 id="apply-title">Apply with a question, or just an interest</h1>
           <p>For students in grades 9 to 12. One-on-one mentoring is free.</p>
           <ol>{steps.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
+          <p>The official site doesn’t give a closing date or say how long matching takes. If you’re working toward a fair, <a href={links.email}>write first</a>.</p>
         </div>
         <Figure name="gather" className="apply-figure">
           <Out href={links.student} className="disc"><b>Fill in the student form</b><span>Opens Google Forms</span></Out>
@@ -29,7 +30,7 @@ export default function Join() {
         <div>
           <article id={lead.id} className="role-lead">
             <h3>{lead.name}</h3>
-            <div><p>{lead.body}</p><Apply href={lead.href}>{lead.cta}</Apply></div>
+            <div><p>{lead.body}</p><Form href={lead.href}>{lead.cta}</Form></div>
           </article>
           <ul>
             {rest.map(r => <li key={r.id} id={r.id}><h3>{r.name}</h3><p>{r.body} <Out href={r.href}>{r.cta}</Out></p></li>)}
