@@ -11,6 +11,7 @@
 .t-haze { --bg: var(--haze); --fg: #253122; --hot: #253122; }
 .t-cream { --bg: var(--cream); --fg: #253122; --hot: #437742; }
 .t-forest { --bg: var(--forest); --fg: #f1f7f8; --hot: #a5c8d1; }
+.t-coral { --bg: #f48067; --fg: #253122; --hot: #253122; }
 .t-sun { --bg: var(--sun); --fg: #253122; --hot: #253122; }
 [class^='t-'], [class*=' t-'] { --line: color-mix(in srgb, var(--fg) 26%, transparent); background-color: var(--bg); color: var(--fg); }
 
@@ -62,14 +63,13 @@ main:focus { outline: 0; }
 .foot nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-content: start; } .foot a { display: inline-block; padding-block: .35rem; }
 @media (min-width: 900px) { .foot .wrap { grid-template-columns: 1fr 1fr 1fr; } }
 
-/* Home: opening */
-.hero { position: relative; display: flex; flex-direction: column; min-height: max(calc(100svh - var(--bar)), 38rem); overflow: hidden; }
-.hero-text { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; padding-top: clamp(1rem, 4.5svh, 3.5rem); }
-.hero h1 { max-width: 10.5em; font-size: clamp(2.9rem, min(7.3vw, 13svh), 7.6rem); } .hero .lead { margin-top: 1.4rem; max-width: 33em; } .hero .actions { margin-top: 1.5rem; justify-content: center; }
-.meadow { position: absolute; inset: auto 0 0; display: block; width: 100%; height: min(72svh, 44rem); }
-@media (max-width: 859px) { .hero h1 { font-size: clamp(2.7rem, 12vw, 5rem); } .hero .lead { font-size: 1.1rem; } .meadow { height: 42svh; } }
-@media (min-width: 860px) { .hero .lead { max-width: 28em; } }
-@media (prefers-reduced-motion: no-preference) { .anim .hero .meadow { visibility: hidden; } }
+/* Home: opening. One daisy fills the screen; --disc is its coral centre, sized so the words always fit inside it. */
+.hero { --disc: min(150vw, calc(20rem + 37vw), calc(9rem + 95svh)); position: relative; display: grid; place-items: center; min-height: max(calc(100svh - var(--bar)), 27rem); overflow: hidden; }
+.daisy { position: absolute; left: 50%; top: 50%; width: calc(var(--disc) * 2); height: calc(var(--disc) * 2); margin: calc(var(--disc) * -1) 0 0 calc(var(--disc) * -1); will-change: transform; }
+.hero-text { position: relative; display: grid; justify-items: center; width: min(calc(100% - 2 * var(--edge)), calc(var(--disc) * .8)); padding-block: 1rem; text-align: center; } .hero .hero-text { background: none; }
+.hero h1 { font-size: clamp(2.7rem, min(6.6vw, 12.6svh), 7.2rem); } .hero .lead { max-width: 25em; margin-top: 1.1rem; } .hero .actions { justify-content: center; margin-top: 1.3rem; }
+@media (max-width: 859px) and (orientation: portrait) { .hero { min-height: max(calc(100svh - var(--bar)), calc(var(--disc) + 4rem)); } .hero h1 { font-size: clamp(2.1rem, 11.6vw, 5rem); } .hero .lead { font-size: 1.1rem; } .hero .actions { flex-direction: column; } }
+@media (prefers-reduced-motion: no-preference) { .anim .hero .petals { visibility: hidden; } }
 
 /* Home: how it works. The plant's panel stays put (native sticky) while the four steps scroll past it. */
 .growing > h2 { padding: 2.75rem var(--edge) 1.5rem; font-size: clamp(2.3rem, min(5.2vw, 10.5svh), 5.2rem); line-height: 1.02; }
