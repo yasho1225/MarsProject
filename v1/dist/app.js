@@ -1,6 +1,7 @@
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import { Lenis } from './vendor/lenis/lenis.js';
 import AnimatedContent from './components/AnimatedContent.js';
+import PathDiagram from './components/PathDiagram.js';
 import { links, tracks, steps, fields, faqs } from './content.js';
 const React = window.React;
 const {
@@ -580,32 +581,8 @@ function ResearchExplorer({
   }, zoom, "%")))));
 }
 function Programs() {
-  const ref = useRef(null),
-    reduced = useReducedMotion();
-  useLayoutEffect(() => {
-    if (reduced) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('.program-rule').forEach(line => {
-        gsap.fromTo(line, {
-          scaleX: .35,
-          opacity: .8
-        }, {
-          scaleX: 1,
-          opacity: 1,
-          duration: .55,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: line,
-            start: 'top 92%',
-            once: true
-          }
-        });
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, [reduced]);
+  const reduced = useReducedMotion();
   return /*#__PURE__*/React.createElement("section", {
-    ref: ref,
     className: "programs",
     id: "programs",
     "aria-labelledby": "program-heading"
@@ -620,40 +597,25 @@ function Programs() {
   }, /*#__PURE__*/React.createElement("h2", {
     id: "program-heading"
   }, "Find your research path."), /*#__PURE__*/React.createElement("p", null, "Three virtual programs, from getting started to presenting your findings.")), /*#__PURE__*/React.createElement("div", {
-    className: "program-catalog",
-    "aria-label": "Research programs"
-  }, tracks.map((t, index) => /*#__PURE__*/React.createElement("article", {
-    key: t.id,
-    className: "program-entry"
+    className: "path"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "program-rule",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("details", {
-    className: "program-choice",
-    name: "research-paths",
-    onToggle: refreshLayout
-  }, /*#__PURE__*/React.createElement("summary", {
-    className: "program-summary"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "program-label"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "program-fullname"
-  }, t.name), /*#__PURE__*/React.createElement("span", {
-    className: "program-subtitle"
-  }, ['Learn the fundamentals of research.', 'Design and present your own project.', 'Write and prepare a research paper.'][index])), /*#__PURE__*/React.createElement("span", {
-    className: "disclosure-mark",
-    "aria-hidden": "true"
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "program-detail"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "program-meta"
-  }, t.meta), /*#__PURE__*/React.createElement("p", {
-    className: "program-description"
-  }, t.desc), /*#__PURE__*/React.createElement("h3", null, "Skills to explore"), /*#__PURE__*/React.createElement("ul", null, t.outcomes.map(o => /*#__PURE__*/React.createElement("li", {
+    className: "path-visual"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "path-panel"
+  }, /*#__PURE__*/React.createElement(PathDiagram, {
+    reduced: reduced
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "path-steps"
+  }, tracks.map(t => /*#__PURE__*/React.createElement("article", {
+    key: t.id,
+    className: "path-step"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, t.name), /*#__PURE__*/React.createElement("p", {
+    className: "path-description"
+  }, t.desc), /*#__PURE__*/React.createElement("ul", null, t.outcomes.map(o => /*#__PURE__*/React.createElement("li", {
     key: o
-  }, o))))))), /*#__PURE__*/React.createElement("div", {
-    className: "catalog-end"
-  })), /*#__PURE__*/React.createElement("div", {
+  }, o))), /*#__PURE__*/React.createElement("p", {
+    className: "path-meta"
+  }, t.meta)))))), /*#__PURE__*/React.createElement("div", {
     className: "program-foot"
   }, /*#__PURE__*/React.createElement(Button, {
     href: links.services

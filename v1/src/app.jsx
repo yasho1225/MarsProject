@@ -1,5 +1,6 @@
 import { Lenis } from './vendor/lenis/lenis.js';
 import AnimatedContent from './components/AnimatedContent.js';
+import PathDiagram from './components/PathDiagram.js';
 import { links, tracks, steps, fields, faqs } from './content.js';
 
 const React = window.React;
@@ -180,24 +181,18 @@ function ResearchExplorer({onInterest}){
   </div></section>
 }
 function Programs(){
-  const ref=useRef(null),reduced=useReducedMotion();
-  useLayoutEffect(()=>{
-    if(reduced)return;
-    const ctx=gsap.context(()=>{
-      gsap.utils.toArray('.program-rule').forEach(line=>{
-        gsap.fromTo(line,{scaleX:.35,opacity:.8},{scaleX:1,opacity:1,duration:.55,ease:'power3.out',scrollTrigger:{trigger:line,start:'top 92%',once:true}});
-      });
-    },ref);
-    return()=>ctx.revert();
-  },[reduced]);
-  return <section ref={ref} className="programs" id="programs" aria-labelledby="program-heading"><div className="shell section program-layout">
+  const reduced=useReducedMotion();
+  return <section className="programs" id="programs" aria-labelledby="program-heading"><div className="shell section program-layout">
     <AnimatedContent className="program-intro" distance={10} initialOpacity={.94} duration={.55} threshold={.1}><h2 id="program-heading">Find your research path.</h2><p>Three virtual programs, from getting started to presenting your findings.</p></AnimatedContent>
-    <div className="program-catalog" aria-label="Research programs">
-      {tracks.map((t,index)=><article key={t.id} className="program-entry"><div className="program-rule" aria-hidden="true"/><details className="program-choice" name="research-paths" onToggle={refreshLayout}>
-        <summary className="program-summary"><span className="program-label"><span className="program-fullname">{t.name}</span><span className="program-subtitle">{['Learn the fundamentals of research.','Design and present your own project.','Write and prepare a research paper.'][index]}</span></span><span className="disclosure-mark" aria-hidden="true"/></summary>
-        <div className="program-detail"><p className="program-meta">{t.meta}</p><p className="program-description">{t.desc}</p><h3>Skills to explore</h3><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul></div>
-      </details></article>)}
-      <div className="catalog-end"/>
+    <div className="path">
+      <div className="path-visual"><div className="path-panel"><PathDiagram reduced={reduced}/></div></div>
+      <div className="path-steps">
+        {tracks.map(t=><article key={t.id} className="path-step"><div>
+          <h3>{t.name}</h3><p className="path-description">{t.desc}</p>
+          <ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul>
+          <p className="path-meta">{t.meta}</p>
+        </div></article>)}
+      </div>
     </div>
     <div className="program-foot"><Button href={links.services}>See program details</Button><p className="external-note">Applications and current details are on the official MARS site.</p></div>
   </div></section>
