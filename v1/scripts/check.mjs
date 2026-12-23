@@ -45,12 +45,10 @@ assert.deepEqual(readdirSync(join(dist,'assets')).filter(f=>/\.(jpg|jpeg|png|web
 assert(existsSync(join(dist,'assets','research-archive-credit.txt')),'Missing research archive image credits');
 // Section palettes: [name, text colors, ground, control boundary].
 for (const [name,texts,bg,line] of [
-  ['header and hero',['#e8ddcb','#d1c9bc','#cdb380'],'#031634','#cdb380'],
-  ['mobile menu',['#e8ddcb','#cdb380'],'#033649'],
-  ['impact band and FAQs',['#031634'],'#cdb380','#036564'],
-  ['programs and fields',['#031634','#033649','#036564'],'#e8ddcb','#036564'],
-  ['explorer',['#e8ddcb'],'#036564','#cdb380'],
-  ['explorer tab hover',['#e8ddcb'],'#033649']
+  ['navy sections',['#e8ddcb','#d1c9bc','#cdb380'],'#031634','#cdb380'],
+  ['mobile menu',['#e8ddcb','#cdb380'],'#1c2d49'],
+  ['cream sections',['#031634','#1c2d49'],'#e8ddcb','#5d6a78'],
+  ['hover on cream',['#031634'],'#d9ccb3']
 ]) {
   const ratio=fg=>{const pair=[luminance(fg),luminance(bg)].sort((a,b)=>b-a);return (pair[0]+.05)/(pair[1]+.05)};
   for(const c of [...texts,bg])assert(css.includes(c),name+': color not in stylesheet '+c);

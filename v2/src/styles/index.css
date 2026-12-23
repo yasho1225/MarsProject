@@ -3,17 +3,17 @@
    Light Glaucous Blue #a5c8d1, Cossack Green #437742, Deep Slate Olive #253122, Grenadine Pink #f48067.
    Everything else is one of those four mixed with white. */
 :root {
-  --haze: #a5c8d1; --cream: #f1f7f8; --forest: #253122; --sun: #a5c8d1; --sky: #a5c8d1; --pink: #fcdfd9; --mist: #d2e4e8; --hot: #253122;
+  --haze: #a5c8d1; --cream: #f1f7f8; --forest: #253122; --sun: #a5c8d1; --sky: #a5c8d1; --pink: #a5c8d1; --mist: #d2e4e8; --hot: #253122;
   --out: cubic-bezier(.23, 1, .32, 1); --bar: 4.75rem; --edge: clamp(1.25rem, 4.5vw, 4.5rem); --gap: clamp(4.5rem, 9vw, 8.5rem);
   --serif: 'Young Serif', Georgia, serif; --sans: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 /* Grounds. Contrast on each is checked by npm test. */
 .t-haze { --bg: var(--haze); --fg: #253122; --hot: #253122; }
 .t-cream { --bg: var(--cream); --fg: #253122; --hot: #437742; }
-.t-forest { --bg: var(--forest); --fg: #f1f7f8; --hot: #f48067; }
+.t-forest { --bg: var(--forest); --fg: #f1f7f8; --hot: #a5c8d1; }
 .t-sun { --bg: var(--sun); --fg: #253122; --hot: #253122; }
 .p-sky { --bg: var(--sky); --fg: #253122; }
-.p-sun { --bg: var(--mist); --fg: #253122; }
+.p-mid { --bg: var(--mist); --fg: #253122; }
 .p-pink { --bg: var(--pink); --fg: #253122; }
 [class^='t-'], [class*=' t-'], [class*=' p-'] { --line: color-mix(in srgb, var(--fg) 26%, transparent); background-color: var(--bg); color: var(--fg); }
 
@@ -92,7 +92,7 @@ main:focus { outline: 0; }
 
 /* Home: seed packets */
 .packets .wrap { padding-block: var(--gap); } .packets h2, .packets .lead { text-align: center; } .packets .lead { margin: 1.2rem auto 0; }
-.packets ul { display: grid; gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); max-width: 74rem; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; }
+.packets .packet { --bg: var(--haze); } .packets ul { display: grid; gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); max-width: 74rem; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; }
 .packet { position: relative; display: flex; flex-direction: column; height: 100%; padding: 2.6rem 1rem 1rem; text-decoration: none; border-radius: 3px; box-shadow: 0 1.2rem 2.2rem -1.2rem rgb(21 61 46 / .45); transition: transform .35s var(--out); }
 /* The crimped fold at the top of a packet. */
 .packet::before { content: ''; position: absolute; inset: 0 0 auto; height: 1.6rem; border-bottom: 2px dashed var(--line); }

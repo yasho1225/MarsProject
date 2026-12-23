@@ -31,7 +31,7 @@ const Mission = () => <section className="mission t-forest"><div className="wrap
 
 export const packets = {
   intro: { kind: 'daisy', tone: 'p-sky', for: 'You’re new to research', yields: 'A research question and a method' },
-  fair: { kind: 'poppy', tone: 'p-sun', for: 'You want to run an experiment', yields: 'A project for a science fair' },
+  fair: { kind: 'poppy', tone: 'p-mid', for: 'You want to run an experiment', yields: 'A project for a science fair' },
   journal: { kind: 'allium', tone: 'p-pink', for: 'You want to write a paper', yields: 'A paper to submit for review' }
 };
 const Packets = () => <section className="packets t-cream" aria-labelledby="packets-title"><div className="wrap">

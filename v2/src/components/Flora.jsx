@@ -12,8 +12,8 @@ const blooms = {
   lavender: ([a, b]) => <>{Array.from({ length: 11 }, (_, i) => { const y = 30 - i * 14, s = 1 - i * .06; return <g key={i} transform={`translate(0 ${y}) scale(${n1(s * 10) / 10})`}><ellipse cx="-9" rx="11" ry="6.5" transform="rotate(28)" fill={i % 2 ? a : b} /><ellipse cx="9" rx="11" ry="6.5" transform="rotate(-28)" fill={i % 2 ? b : a} /></g>; })}<ellipse cy="-126" rx="5" ry="8" fill={a} /></>
 };
 export const colors = {
-  daisy: ['#ffffff', '#f1f7f8', '#f48067'], poppy: ['#f48067', '#e36f57', '#253122'], cosmos: ['#fabfb3', '#f7a090', '#253122'],
-  tulip: ['#f48067', '#e36f57'], allium: ['#f48067', '#e36f57'], lavender: ['#ffffff', '#f1f7f8'], cornflower: ['#ffffff', '#f1f7f8', '#437742'], coral: ['#fcdfd9', '#fabfb3', '#253122']
+  daisy: ['#ffffff', '#f1f7f8', '#f48067'], poppy: ['#f48067', '#e36f57', '#253122'], cosmos: ['#f48067', '#e36f57', '#253122'],
+  tulip: ['#f48067', '#e36f57'], allium: ['#f48067', '#e36f57'], lavender: ['#ffffff', '#f1f7f8'], cornflower: ['#ffffff', '#f1f7f8', '#437742'], coral: ['#ffffff', '#f1f7f8', '#253122']
 };
 const leaf = 'M0 0C16-18 48-22 72-2C50 16 20 16 0 0Z';
 

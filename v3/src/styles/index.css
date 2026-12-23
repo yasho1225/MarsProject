@@ -1,15 +1,14 @@
 /* Project MARS, version 3: light crossing the unknown.
-   Palette: #2e0d23 #f54828 #f7803c #f8e4c1 #ffedbf, no. 86 of the all-time top palettes on COLOURlovers (nice-color-palettes dataset).
+   Palette: #2e0d23 #f54828 #f8e4c1 #ffedbf, no. 86 of the all-time top palettes on COLOURlovers (nice-color-palettes dataset).
    Gradients and the deeper section are mixes of those five. */
 :root {
-  --night: #2e0d23; --oxblood: #200918; --ember: #f54828; --hot: #f7803c;
+  --night: #2e0d23; --oxblood: #200918; --ember: #f54828; --hot: #f54828;
   --out: cubic-bezier(.23, 1, .32, 1); --bar: 4.75rem; --edge: clamp(1.25rem, 5vw, 5rem); --gap: clamp(4.5rem, 9vw, 8.5rem);
   --sans: 'Sora Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 /* Grounds. Contrast on each is checked by npm test. */
-.t-night { --bg: var(--night); --fg: #ffedbf; --hot: #f7803c; --soft: #f8e4c1; }
-.t-oxblood { --bg: var(--oxblood); --fg: #ffedbf; --hot: #f7803c; --soft: #f8e4c1; }
-.t-ember { --bg: var(--ember); --fg: #2e0d23; --hot: #2e0d23; --soft: #2e0d23; }
+.t-night { --bg: var(--night); --fg: #ffedbf; --hot: #f54828; --soft: #f8e4c1; }
+.t-oxblood { --bg: var(--oxblood); --fg: #ffedbf; --hot: #f54828; --soft: #f8e4c1; }
 [class^='t-'], [class*=' t-'] { --line: color-mix(in srgb, var(--fg) 22%, transparent); background-color: var(--bg); color: var(--fg); }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -36,8 +35,8 @@ main:focus { outline: 0; }
 .skip { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .75rem 1.25rem; background: #ffedbf; color: #2e0d23; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: .7rem 1.8rem; background: var(--ember); color: #2e0d23; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; border-radius: 2rem; transition: transform .16s var(--out), background-color .16s, color .16s; }
-.btn:active { transform: scale(.97); } .close .btn { background: #2e0d23; color: #ffedbf; }
-@media (hover: hover) { .btn:hover, .close .btn:hover { background: #ffedbf; color: #2e0d23; } }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) { .btn:hover { background: #ffedbf; color: #2e0d23; } }
 .more { padding-block: .9rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
 
@@ -108,7 +107,7 @@ main:focus { outline: 0; }
 .program dl { margin-top: 2rem; } .program dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding-block: .85rem; border-top: 1px solid var(--line); } .program dd span { display: block; }
 @media (max-width: 479px) { .program dl > div { grid-template-columns: 1fr; gap: 0; } }
 @media (min-width: 900px) { .program .wrap { grid-template-columns: 5fr 6fr; align-items: center; } .program img { width: 100%; max-width: 31rem; margin-inline: auto; } .program:nth-child(2) img { order: 1; } .program:nth-child(2) .wrap { grid-template-columns: 6fr 5fr; } }
-.ideas .wrap { padding-block: var(--gap); } .ideas .asks { display: grid; gap: 2rem 3rem; margin-block: clamp(2rem, 4vw, 3.5rem) 1.5rem; } .asks h3 { font-size: clamp(1.45rem, 2.2vw, 2.1rem); color: var(--hot); } .asks p { margin-top: .75rem; }
+.ideas .wrap { padding-block: var(--gap); } .ideas .asks { display: grid; gap: 2rem 3rem; margin-block: clamp(2rem, 4vw, 3.5rem) 1.5rem; } .asks h3 { font-size: clamp(1.45rem, 2.2vw, 2.1rem); color: var(--fg); } .asks p { margin-top: .75rem; }
 .fields-title { margin-top: clamp(3rem, 6vw, 5rem); } .fields { display: grid; gap: 0 4rem; margin-block: 1.25rem; } .fields li { padding-block: .9rem; border-top: 1px solid var(--line); } .fields span { display: block; }
 @media (min-width: 800px) { .ideas .asks { grid-template-columns: repeat(3, 1fr); } .fields { grid-template-columns: 1fr 1fr; } }
 

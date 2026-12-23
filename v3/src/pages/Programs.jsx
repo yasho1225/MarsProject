@@ -26,6 +26,6 @@ export default function Programs() {
       <ul className="fields">{fields.map(([name, about]) => <li key={name}><b>{name}</b><span>{about}</span></li>)}</ul>
       <p className="small">These examples do not indicate mentor availability. <a href={links.profiles}>See the official mentor profiles</a>.</p>
     </div></section>
-    <Close title="Ready to begin?" href="join.html#questions" more="Read the questions first" />
+    <Close ground="t-night" title="Ready to begin?" href="join.html#questions" more="Read the questions first" />
   </>;
 }

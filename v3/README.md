@@ -13,4 +13,4 @@ Client copy and links are in `src/content.js`, pages in `src/pages/`, the planet
 
 **Motion.** GSAP moves the light as you scroll; React Bits `ScrollReveal` reads the mission and `SpotlightCard` lights the programs; Lenis smooths mouse scrolling. All of it is off when a visitor prefers reduced motion. Without WebGL a still image is shown.
 
-**Palette.** `#2e0d23`, `#f54828`, `#f7803c`, `#f8e4c1`, `#ffedbf`: no. 86 of the all-time top palettes on COLOURlovers, from the nice-color-palettes dataset, plus mixes of those five.
+**Palette.** One combination throughout: plum `#2e0d23` as the ground, cream `#ffedbf` for text and red-orange `#f54828` as the only accent, from the no. 86 all-time top palette on COLOURlovers.

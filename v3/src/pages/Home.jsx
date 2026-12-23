@@ -47,13 +47,13 @@ const Mission = () => <section className="mission t-oxblood"><div className="wra
 
 const Cards = () => <section className="programs t-night" aria-labelledby="programs-title"><div className="wrap">
   <h2 id="programs-title">Find your starting point.</h2><p className="lead">Three virtual programs, from getting started to presenting your findings.</p>
-  <ul>{tracks.map(t => <li key={t.id}><SpotlightCard spotlightColor="#f7803c" intensity={.3} spotlightSize={320} proximity={0} flare={false}>
+  <ul>{tracks.map(t => <li key={t.id}><SpotlightCard spotlightColor="#f54828" intensity={.3} spotlightSize={320} proximity={0} flare={false}>
     <img src={`img/mars-${phase[t.id]}.webp`} width="800" height="800" alt="" loading="lazy" />
     <h3><a href={`programs.html#${t.id}`}>{t.name}</a></h3><p>{t.desc}</p>
   </SpotlightCard></li>)}</ul>
 </div></section>;
 
-export const Close = ({ title, href, more }) => <section className="close t-ember"><div className="wrap">
+export const Close = ({ title, href, more, ground = 't-oxblood' }) => <section className={`close ${ground}`}><div className="wrap">
   <h2>{title}</h2>
   <div><div className="actions"><Apply /><a className="more" href={href}>{more}</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div>
 </div></section>;
