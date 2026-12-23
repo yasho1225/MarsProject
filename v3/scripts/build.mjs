@@ -13,7 +13,7 @@ await Promise.all([
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
 rmSync(join(dist, '.vite'), { recursive: true });
 const entry = manifest['src/entry-client.jsx'];
-const fonts = entry.assets.filter(f => /gabarito-latin-wght-normal/.test(f));
+const fonts = entry.assets.filter(f => /special-gothic-latin-standard-normal/.test(f));
 const tags = [
   ...fonts.map(f => `<link rel="preload" as="font" type="font/woff2" href="${f}" crossorigin>`),
   ...entry.css.map(f => `<link rel="stylesheet" href="${f}">`),

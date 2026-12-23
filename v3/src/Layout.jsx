@@ -1,47 +1,55 @@
 import { useEffect, useRef } from 'react';
-import { links } from './content.js';
+import DotField from './DotField.jsx';
 import { useSmoothScroll } from './motion.js';
+import { email, links } from './content.js';
 
-export const Apply = ({ children = 'Apply now' }) => <a className="btn" href={links.student}>{children}</a>;
-/** One duotone photograph. All photographs are stock images, so none carries a name. */
-export const Photo = ({ name, alt = '', w = 1400, h = 933, sizes = '100vw', eager }) =>
-  <img src={`img/${name}.webp`} srcSet={`img/${name}-s.webp ${w / 2}w, img/${name}.webp ${w}w`} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? undefined : 'lazy'} fetchPriority={eager ? 'high' : undefined} />;
+const nav = [['programs', 'programs.html', 'Programs'], ['mentors', 'mentors.html', 'Mentors'], ['join', 'join.html', 'Apply']];
+
+/** Links that leave the site open in a new tab and say so. */
+export const Out = ({ href, children, className }) => <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}<span className="sr"> (opens in a new tab)</span></a>;
+export const Apply = ({ children = 'Apply as a student' }) => <Out href={links.student} className="button"><span>{children}</span></Out>;
+
+/** The header leaves while you read down and comes back when you scroll up. */
+function useHeader() {
+  const ref = useRef(null);
+  useEffect(() => {
+    let y = scrollY;
+    const move = () => {
+      const now = scrollY, top = ref.current;
+      if (Math.abs(now - y) < 6 && now > 80) return;
+      top.classList.toggle('away', now > y && now > 80 && !top.contains(document.activeElement));
+      top.classList.toggle('over', now > 80);
+      y = now;
+    };
+    move(); addEventListener('scroll', move, { passive: true });
+    return () => removeEventListener('scroll', move);
+  }, []);
+  return ref;
+}
 
 export default function Layout({ id, children }) {
   useSmoothScroll();
-  const menu = useRef(null);
-  useEffect(() => {
-    const close = () => { if (menu.current) menu.current.open = false; };
-    const key = e => { if (e.key === 'Escape' && menu.current?.open) { close(); menu.current.querySelector('summary').focus(); } };
-    const away = e => { if (!menu.current?.contains(e.target)) close(); };
-    const wide = matchMedia('(min-width: 760px)');
-    addEventListener('keydown', key); addEventListener('click', away); wide.addEventListener('change', close);
-    return () => { removeEventListener('keydown', key); removeEventListener('click', away); wide.removeEventListener('change', close); };
-  }, []);
-  const nav = <>
-    <a href="programs.html" aria-current={id === 'programs' ? 'page' : undefined}>Programs</a>
-    <a href="index.html#how">How it works</a>
-    <a href="join.html" aria-current={id === 'join' ? 'page' : undefined}>Join</a>
-    <a href="join.html#faq">FAQ</a>
-  </>;
-  return <>
-    <a className="skip" href="#main">Skip to content</a>
-    <header className="bar">
-      <a className="logo" href="index.html" aria-label="Project MARS home"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M0 0h12v16H0zM14 0h12v16H14z" /></svg>Project MARS</a>
-      <nav className="wide" aria-label="Main">{nav}</nav>
-      <a className="btn small" href={links.student}>Apply</a>
-      <details className="menu" ref={menu} onClick={e => { if (e.target.closest('a')) menu.current.open = false; }}><summary>Menu</summary><nav aria-label="Menu">{nav}</nav></details>
-    </header>
-    <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="wine">
-      <div className="end">
-        <h2>Bring a question.</h2>
-        <div><Apply>Apply as a student</Apply><p>Or <a href={links.mentor}>become a mentor</a> or <a href={links.chapter}>start a chapter</a>.</p></div>
-      </div>
-      <div className="fine">
-        <p>MARS is the Medical Association of Research and Science. This is a design concept by BotWeb. Not the official MARS website. Photos are stock images, not MARS students or mentors.</p>
-        <nav aria-label="Footer"><a href={links.official}>Official website</a><a href={links.profiles}>Meet the team</a><a href={links.email}>Email</a><a href="site-notes.html">Privacy and credits</a></nav>
-      </div>
-    </footer>
-  </>;
+  const top = useHeader();
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <DotField />
+      <header className="top" ref={top}>
+        <a className="mark" href="index.html" aria-current={id === 'home' ? 'page' : undefined}>Project MARS</a>
+        <nav aria-label="Main">
+          {nav.map(([key, href, label]) => <a key={key} href={href} aria-current={id === key ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </header>
+      <main id="main" tabIndex={-1}>{children}</main>
+      <footer className="foot">
+        <div className="foot-main">
+          <p className="foot-name">Medical Association of<br />Research and Science</p>
+          <p>An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia. Online everywhere.</p>
+          <p><a href={links.email}>{email}</a><br /><Out href={links.instagram}>@project_mars09 on Instagram</Out></p>
+          <p><a href="join.html#roles">Mentor or volunteer</a><br /><Out href={links.blog}>Research blog</Out><br /><Out href={links.official}>Official website</Out></p>
+        </div>
+        <p className="foot-note">This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
+      </footer>
+    </>
+  );
 }

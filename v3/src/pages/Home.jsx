@@ -1,75 +1,81 @@
-import { links, steps, tracks } from '../content.js';
-import { Apply, Photo } from '../Layout.jsx';
-import { useScenes } from '../motion.js';
+import { useEffect, useRef, useState } from 'react';
+import { Figure } from '../DotField.jsx';
+import { Apply, Out } from '../Layout.jsx';
+import SplitText from '../react-bits/SplitText.jsx';
+import ScrollReveal from '../react-bits/ScrollReveal.jsx';
+import { facts, links, programs, questions } from '../content.js';
 
-/** A student and a mentor on a call. Scrolling brings their two windows up to fill the screen. */
-function Hero() {
-  const ref = useScenes((gsap, root) => {
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 900px)', () => {
-      const duo = root.querySelector('.duo'), stage = root.querySelector('.stage');
-      const pad = () => parseFloat(getComputedStyle(stage).paddingLeft);
-      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root, start: 'top top+=72', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } })
-        .fromTo(duo, { x: () => -pad(), y: 0, scale: .5 }, { x: 0, y: 0, scale: 1, duration: .8, ease: 'power1.inOut' })
-        .fromTo(root.querySelector('.say'), { opacity: 1, x: 0 }, { opacity: 0, x: -40, duration: .26 }, 0)
-        .to({}, { duration: .2 }, .8);
-    });
-    mm.add('(max-width: 899px)', () => { gsap.fromTo(root.querySelectorAll('.duo img'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top top+=72', end: 'bottom top', scrub: true } }); });
-    return () => mm.revert();
-  });
-  // Tabbing back to a link that the picture has covered returns to the top, so it is never focused unseen.
-  const uncover = e => { if (e.target.matches(':focus-visible') && scrollY > 80 && document.documentElement.classList.contains('anim')) scrollTo({ top: 0, behavior: 'instant' }); };
-  return <section className="hero" ref={ref}><div className="stage">
-    <div className="say" onFocus={uncover}>
-      <h1>Free research mentorship for high school students.</h1>
-      <p>You and a mentor, one-on-one and online. No research experience needed.</p>
-      <div className="go"><Apply /><a href="#programs">See the programs</a></div>
-    </div>
-    <div className="duo">
-      <figure><Photo name="student" w={1400} h={1400} sizes="50vw" eager alt="A student working on a laptop" /><figcaption>You, with a question</figcaption></figure>
-      <figure><Photo name="mentor" w={1400} h={1400} sizes="50vw" eager alt="A smiling mentor beside a whiteboard" /><figcaption>A mentor to help you study it</figcaption></figure>
-    </div>
-  </div></section>;
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <h1>Free research mentors <br />for high school students</h1>
+        <div className="hero-side">
+          <p>Bring a question. Project MARS matches you with someone who has done research and will help you do yours, online and <span className="keep">one-on-one</span>.</p>
+          <Apply />
+          <p>We’re a nonprofit started by high school students. So far: 150+ researchers, 40+ recruitment hubs, 32 states.</p>
+        </div>
+        <Figure name="framework" className="hero-figure" copy={[1280, 380]} />
+        <p className="hero-note">The red dot is lead. Around it is the material Zarreen, one of our mentors, tested to pull it out of water.</p>
+      </section>
+
+      <Choose />
+
+      <section className="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">Before you apply</h2>
+        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+
+      <section className="asks" aria-label="Questions our mentors have worked on">
+        <ScrollReveal baseRotation={0} enableBlur={false} baseOpacity={.35} containerClassName="asks-intro" wordAnimationEnd="top 68%">
+          Research starts with one question. Here are two our mentors have worked on.
+        </ScrollReveal>
+        {questions.map(q => (
+          <article key={q.figure} className={`ask ask-${q.figure}`}>
+            <Figure name={q.figure} className="ask-figure" />
+            <SplitText tag="h3" text={q.ask} splitType="words" mask delay={45} duration={.8} rootMargin="-60px" textAlign="left" className="ask-title" />
+            <p>{q.body}</p>
+          </article>
+        ))}
+        <p className="asks-more">Yours can be about something else entirely. <a href="mentors.html">See what all nine mentors study</a></p>
+      </section>
+
+      <section className="close" aria-labelledby="close-title">
+        <div className="close-text">
+          <h2 id="close-title">Each dot is one of the 150+ researchers at Project MARS.</h2>
+          <p>You bring the red one.</p>
+        </div>
+        <Figure name="gather" className="close-figure">
+          <Out href={links.student} className="disc"><b>What’s your question?</b><span>Apply as a student</span></Out>
+        </Figure>
+      </section>
+    </>
+  );
 }
 
-function How() {
-  const ref = useScenes((gsap, root) => {
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 900px)', () => {
-      const rows = [...root.querySelectorAll('li')];
-      const light = p => { const n = Math.min(rows.length - 1, Math.floor(p * rows.length)); rows.forEach((r, i) => r.classList.toggle('on', i === n)); };
-      const st = { trigger: root, start: 'top top+=72', end: 'bottom bottom', onUpdate: s => light(s.progress), onRefresh: s => light(s.progress) };
-      gsap.to({}, { scrollTrigger: st });
-      return () => rows.forEach(r => r.classList.remove('on'));
-    });
-    return () => mm.revert();
-  });
-  return <section className="how wine" id="how" ref={ref} aria-labelledby="how-title"><div className="stage">
-    <div className="top"><h2 id="how-title">Your mentor helps you answer four questions.</h2><p>If you’re accepted, you’re matched with an available mentor, one-on-one or in a small group.</p></div>
-    <ol>{steps.map(([q, a], i) => <li key={q} className={i ? undefined : 'on'}><h3>{q}</h3><p>{a}</p></li>)}</ol>
-  </div></section>;
+/** The red dot marks the program you are looking at. */
+function Choose() {
+  const [on, setOn] = useState(0), list = useRef(null), dot = useRef(null);
+  useEffect(() => {
+    const move = () => { const row = list.current.children[on].querySelector('h3'); dot.current.style.transform = `translateY(${row.offsetTop + row.offsetParent.offsetTop + parseFloat(getComputedStyle(row).lineHeight) / 2}px)`; };
+    move(); document.fonts.ready.then(move);
+    addEventListener('resize', move);
+    return () => removeEventListener('resize', move);
+  }, [on]);
+  return (
+    <section className="choose" aria-labelledby="choose-title">
+      <h2 id="choose-title">Three ways to start</h2>
+      <div className="choose-list">
+        <i ref={dot} className="choose-dot" aria-hidden="true" />
+        <ul ref={list}>
+          {programs.map((p, i) => (
+            <li key={p.id} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+              <h3><a href={`programs.html#${p.id}`}>{p.name}</a></h3>
+              <p>{p.short}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }
-
-function Programs() {
-  const ref = useScenes((gsap, root) => {
-    root.querySelectorAll('.shot').forEach((s, i) => {
-      gsap.from(s, { clipPath: 'inset(100% 0% 0% 0%)', duration: .9, delay: matchMedia('(min-width: 900px)').matches ? i * .1 : 0, ease: 'power3.out', scrollTrigger: { trigger: s.parentNode, start: 'top 85%', once: true } });
-    });
-  });
-  return <section className="programs" id="programs" ref={ref} aria-labelledby="programs-title">
-    <h2 id="programs-title">Three ways to start.</h2>
-    <div className="three">{tracks.map(t => <article key={t.id}>
-      <div className="shot"><Photo name={t.id} sizes="(min-width: 900px) 34vw, 100vw" /></div>
-      <h3><a href={`programs.html#${t.id}`}>{t.name}</a></h3>
-      <p>{t.desc}</p>
-    </article>)}</div>
-  </section>;
-}
-
-const About = () => <section className="about grey" aria-labelledby="about-title">
-  <h2 id="about-title">Project MARS is led by students who want more high schoolers to do real research.</h2>
-  <dl><div><dt>researchers</dt><dd>150+</dd></div><div><dt>states impacted</dt><dd>32</dd></div><div><dt>recruitment hubs</dt><dd>40+</dd></div></dl>
-  <p className="note">Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p>
-</section>;
-
-export default function Home() { return <><Hero /><How /><Programs /><About /></>; }

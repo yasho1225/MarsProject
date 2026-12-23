@@ -1,7 +1,9 @@
 // One entry per HTML file.
+const theme = '#eeb480';
 export const routes = [
-  { id: 'home', file: 'index.html', title: 'Project MARS: free research mentorship for high school students', description: 'Project MARS, the Medical Association of Research and Science, offers free one-on-one virtual research mentorship for high school students.', theme: '#f9c1ce' },
-  { id: 'programs', file: 'programs.html', title: 'Programs | Project MARS', description: 'Three virtual programs: Introduction to Research, Science Fair, and High School Journal Research.', theme: '#f9c1ce' },
-  { id: 'join', file: 'join.html', title: 'Join and FAQ | Project MARS', description: 'Apply as a student, become a mentor or start a chapter, with answers to common questions.', theme: '#f9c1ce' },
-  { id: 'notes', file: 'site-notes.html', title: 'Privacy, accessibility and credits | Project MARS', description: 'Information about this independent website preview.', theme: '#f9c1ce' }
+  { id: 'home', file: 'index.html', theme, title: 'Project MARS: free research mentors for high school students', description: 'Project MARS matches high school students with a research mentor, online and one-on-one. Free, and no research experience needed.' },
+  { id: 'programs', file: 'programs.html', theme, title: 'Programs | Project MARS', description: 'Introduction to Research, Science Fair and High School Journals: three online research programs with a mentor.' },
+  { id: 'mentors', file: 'mentors.html', theme, title: 'Mentors | Project MARS', description: 'The mentors at Project MARS and the research they have worked on.' },
+  { id: 'join', file: 'join.html', theme, title: 'Apply and get involved | Project MARS', description: 'Apply as a student, become a mentor, start a chapter or become an ambassador, with answers to common questions.' },
+  { id: 'notes', file: 'site-notes.html', theme, title: 'About this preview | Project MARS', description: 'Sources, privacy, accessibility and credits for this independent design preview.' }
 ];

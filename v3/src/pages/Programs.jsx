@@ -1,21 +1,44 @@
-import { fields, links, tracks } from '../content.js';
-import { Apply, Photo } from '../Layout.jsx';
+import { Figure } from '../DotField.jsx';
+import { Apply, Out } from '../Layout.jsx';
+import { links, programs } from '../content.js';
+const looks = { scatter: 'A first scatter plot. Why doesn’t the red point fit?', bars: 'Results stacked into a histogram, with one a judge will ask about.', page: 'A finished draft, down to the full stop.' };
+
 export default function Programs() {
-  return <>
-    <header className="title"><h1>Three programs, all online.</h1><p>No prior research experience required.</p></header>
-    <div className="rows">{tracks.map(t => <section key={t.id} id={t.id} aria-labelledby={`${t.id}-name`}>
-      <Photo name={t.id} sizes="(min-width: 900px) 50vw, 100vw" eager={t.id === 'intro'} />
-      <div>
-        <h2 id={`${t.id}-name`}>{t.name}</h2>
-        <p>{t.desc}</p>
-        <ul>{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>
-        <div className="go"><Apply /><span>{t.time || <a href={links.services}>See how long it takes</a>}</span></div>
-      </div>
-    </section>)}</div>
-    <section className="fields grey" aria-labelledby="fields-title">
-      <h2 id="fields-title">What you could study.</h2>
-      <dl>{fields.map(([f, d]) => <div key={f}><dt>{f}</dt><dd>{d}</dd></div>)}</dl>
-      <p className="note">These are examples. Your topic depends on your mentor and what’s available.</p>
-    </section>
-  </>;
+  return (
+    <>
+      <header className="head">
+        <h1>Three programs, all online</h1>
+        <p>Not sure which is yours? If you’ve never done research, start with the first. Every program comes with a mentor.</p>
+      </header>
+      {programs.map(p => (
+        <section key={p.id} id={p.id} className={`program program-${p.id}`} aria-labelledby={`${p.id}-title`}>
+          <div className="program-look">
+            <Figure name={p.figure} className="program-figure" />
+            <p>{looks[p.figure]}</p>
+          </div>
+          <div className="program-text">
+            <h2 id={`${p.id}-title`}>{p.name}</h2>
+            <p className="program-lead">{p.lead}</p>
+            <div>
+              <h3>What you work on</h3>
+              <ul>{p.learn.map(x => <li key={x}>{x}</li>)}</ul>
+            </div>
+            <dl>
+              <div><dt>You finish with</dt><dd>{p.finish}</dd></div>
+              {p.time && <div><dt>Time</dt><dd>{p.time}</dd></div>}
+            </dl>
+          </div>
+        </section>
+      ))}
+      <section className="ways" aria-labelledby="ways-title">
+        <h2 id="ways-title">On your own with a mentor, or in a group</h2>
+        <div className="ways-text">
+          <p><b>One-on-one.</b> You and a mentor meet online and work on your project. It’s free.</p>
+          <p><b>Research pods.</b> A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open.</p>
+          <p><b>Monthly talks.</b> People working in science and medicine speak live online, and you can send them questions in advance.</p>
+          <Apply />
+        </div>
+      </section>
+    </>
+  );
 }

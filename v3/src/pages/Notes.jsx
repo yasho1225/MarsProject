@@ -1,19 +1,20 @@
+import { Out } from '../Layout.jsx';
 import { links } from '../content.js';
 export default function Notes() {
-  return <div className="notes">
-    <header><h1>Privacy, accessibility and credits.</h1><p>Information about this independent website preview. Last updated December 23, 2026.</p></header>
-    <section aria-labelledby="status"><h2 id="status">About this preview</h2><div><p>This is an independent design concept by BotWeb, not the official website of the Medical Association of Research and Science. Organizational endorsement of this design concept has not been verified. The organization’s current <a href={links.official}>official website</a>, <a href={links.services}>program details</a> and <a href={links.faq}>FAQs</a> are the sources for the program information. Impact figures are the organization’s own reported figures; eligibility, availability and participation conditions should be confirmed with MARS.</p></div></section>
-    <section aria-labelledby="privacy"><h2 id="privacy">Privacy and student information</h2><div><p>This preview is for high school students aged 13 and older (or older where the age of digital consent is higher), their families and adult reviewers. It has no accounts, forms, payments, donations or analytics. The company hosting this preview may log basic technical data, such as your IP address.</p><p>Application links take you to the organization’s separate website, where application forms may be hosted by Google. Those services handle their own information, including school, contact and availability details. Their privacy practices are not controlled or verified by this preview. If you are under 18, review the application and consent requirements with a parent or guardian before sharing personal data. Ask MARS about data use, retention, access and any guardian permission or safeguarding requirements before applying.</p></div></section>
-    <section aria-labelledby="safety"><h2 id="safety">Research and participation</h2><div><p>The information here is for education, not medical advice, professional credentials or authorization to conduct research. No publication, award, admission or mentor placement is guaranteed. Before beginning research involving human participants, animals, sensitive data or hazardous materials, obtain applicable approvals, consent and supervision from the relevant school, institution or fair. See the <a href={links.researchRules}>Society for Science rules for projects</a>.</p></div></section>
-    <section aria-labelledby="accessibility"><h2 id="accessibility">Accessibility</h2><div><p>The preview is designed with readable contrast, keyboard navigation, responsive layouts and reduced-motion support. This is not a formal WCAG conformance certification. If you encounter a barrier or need an alternative format, use the contact information on the official MARS website for program information. For a problem with this preview, tell the person at BotWeb who shared it with you.</p></div></section>
-    <section aria-labelledby="credits"><h2 id="credits">Credits</h2><div>
-      <p>The photographs are stock images from <a href="https://unsplash.com/license">Unsplash</a>, used under the Unsplash License. They were cropped and recolored in two colors. The people in them are not Project MARS students or mentors. The photographers’ names still need to be added.</p>
-      <p>Colors: combination 273 in Sanzo Wada’s <cite>A Dictionary of Colour Combinations</cite>.</p>
-      <ul>
-        <li><a href="licenses/react.txt">React, MIT license</a></li>
-        <li><a href="licenses/lenis.txt">Lenis, MIT license</a></li>
-        <li><a href="https://gsap.com/community/standard-license/">GSAP and ScrollTrigger, GSAP standard license</a></li>
-        <li><a href="fonts/gabarito-OFL.txt">Gabarito, SIL Open Font License 1.1</a></li>
-      </ul></div></section>
-  </div>;
+  return (
+    <div className="notes">
+      <h1>About this preview</h1>
+      <h2>What this is</h2>
+      <p>An independent design concept by BotWeb. It is not the official Project MARS website and is not endorsed by Project MARS. The official site is <Out href={links.official}>projectmars.squarespace.com</Out>.</p>
+      <h2>Where the facts come from</h2>
+      <p>Programs, eligibility, mentors and figures come from the <Out href={links.services}>services</Out>, <Out href={links.mentors}>mentors</Out> and <Out href={links.faq}>FAQ</Out> pages of the official site and from its application forms, read on 23 December 2026. The counts of 150+ researchers, 40+ recruitment hubs and 32 states are published by Project MARS and were not independently verified.</p>
+      <p>The mentors’ questions on the home page are our plain-language summaries of their published profiles, not quotations. The dot drawings illustrate each subject and are not data.</p>
+      <h2>Privacy</h2>
+      <p>This site has no accounts, analytics, cookies or forms. Application links open Google Forms run by Project MARS, which collect the details you enter there.</p>
+      <h2>Accessibility</h2>
+      <p>The site works with a keyboard, a screen reader and text enlarged to 200%. If your device is set to reduce motion, the dots stay still and text appears without animation.</p>
+      <h2>Credits</h2>
+      <p>Typeface: Special Gothic by Alistair McCready, <a href="fonts/special-gothic-OFL.txt">SIL Open Font License</a>. Color: combination 232 in Sanzo Wada’s <cite>A Dictionary of Colour Combinations</cite>. Built with <a href="licenses/react.txt">React</a>, <a href="licenses/lenis.txt">Lenis</a>, <Out href="https://gsap.com/community/standard-license/">GSAP</Out>, and SplitText and ScrollReveal from <a href="licenses/react-bits.txt">React Bits</a>. All drawings are made in code for this site; there are no stock images.</p>
+    </div>
+  );
 }
