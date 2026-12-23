@@ -1,7 +1,8 @@
-import { links, tracks } from '../content.js';
+import { links } from '../content.js';
 import { Apply } from '../components/Layout.jsx';
-import { Meadow, Specimen } from '../components/Flora.jsx';
+import { Meadow } from '../components/Flora.jsx';
 import Growing from '../components/Growing.jsx';
+import SeedPicker from '../components/SeedPicker.jsx';
 import CountUp from '../components/bits/CountUp.jsx';
 import ScrollReveal from '../components/bits/ScrollReveal.jsx';
 import { grow, useScenes } from '../motion.js';
@@ -29,23 +30,9 @@ const Mission = () => <section className="mission t-forest"><div className="wrap
   <p className="small">MARS stands for Medical Association of Research and Science. Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p>
 </div></section>;
 
-export const packets = {
-  intro: { kind: 'daisy', tone: 'p-sky', for: 'You’re new to research', yields: 'A research question and a method' },
-  fair: { kind: 'poppy', tone: 'p-mid', for: 'You want to run an experiment', yields: 'A project for a science fair' },
-  journal: { kind: 'allium', tone: 'p-pink', for: 'You want to write a paper', yields: 'A paper to submit for review' }
-};
-const Packets = () => <section className="packets t-cream" aria-labelledby="packets-title"><div className="wrap">
-  <h2 id="packets-title">Pick your seeds.</h2>
-  <p className="lead">Three virtual programs, from getting started to presenting your findings.</p>
-  <ul>{tracks.map(t => { const p = packets[t.id]; return <li key={t.id}><a className={`packet ${p.tone}`} href={`programs.html#${t.id}`}>
-    <span className="packet-art"><Specimen kind={p.kind} h={400} size={2} leaves={4} /></span>
-    <span className="packet-label"><b>{t.name}</b><span>{p.for}.</span></span>
-  </a></li>; })}</ul>
-</div></section>;
-
 const Close = () => <section className="close t-sun"><div className="wrap">
   <h2>What will you grow?</h2>
   <div><div className="actions"><Apply /><a className="more" href="join.html">Mentor or start a chapter</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div>
 </div></section>;
 
-export default function Home() { return <><Hero /><Growing /><Mission /><Packets /><Close /></>; }
+export default function Home() { return <><Hero /><Growing /><Mission /><SeedPicker title="Pick your seeds." /><Close /></>; }

@@ -1,7 +1,7 @@
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import { Lenis } from './vendor/lenis/lenis.js';
 import AnimatedContent from './components/AnimatedContent.js';
-import PathDiagram from './components/PathDiagram.js';
+import ProgramStack from './components/ProgramStack.js';
 import { links, tracks, steps, fields, faqs } from './content.js';
 const React = window.React;
 const {
@@ -587,41 +587,19 @@ function Programs() {
     id: "programs",
     "aria-labelledby": "program-heading"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "shell section program-layout"
-  }, /*#__PURE__*/React.createElement(AnimatedContent, {
-    className: "program-intro",
-    distance: 10,
-    initialOpacity: .94,
-    duration: .55,
-    threshold: .1
+    className: "shell program-intro"
   }, /*#__PURE__*/React.createElement("h2", {
     id: "program-heading"
-  }, "Find your research path."), /*#__PURE__*/React.createElement("p", null, "Three virtual programs, from getting started to presenting your findings.")), /*#__PURE__*/React.createElement("div", {
-    className: "path"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "path-visual"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "path-panel"
-  }, /*#__PURE__*/React.createElement(PathDiagram, {
+  }, "Find your research path."), /*#__PURE__*/React.createElement("p", null, "Three virtual programs, from getting started to presenting your findings.")), /*#__PURE__*/React.createElement(ProgramStack, {
+    tracks: tracks,
     reduced: reduced
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "path-steps"
-  }, tracks.map(t => /*#__PURE__*/React.createElement("article", {
-    key: t.id,
-    className: "path-step"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, t.name), /*#__PURE__*/React.createElement("p", {
-    className: "path-description"
-  }, t.desc), /*#__PURE__*/React.createElement("ul", null, t.outcomes.map(o => /*#__PURE__*/React.createElement("li", {
-    key: o
-  }, o))), /*#__PURE__*/React.createElement("p", {
-    className: "path-meta"
-  }, t.meta)))))), /*#__PURE__*/React.createElement("div", {
-    className: "program-foot"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "shell program-foot"
   }, /*#__PURE__*/React.createElement(Button, {
     href: links.services
   }, "See program details"), /*#__PURE__*/React.createElement("p", {
     className: "external-note"
-  }, "Applications and current details are on the official MARS site."))));
+  }, "Applications and current details are on the official MARS site.")));
 }
 function ResearchJourney() {
   const section = useRef(null),

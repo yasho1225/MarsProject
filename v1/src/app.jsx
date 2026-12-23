@@ -1,6 +1,6 @@
 import { Lenis } from './vendor/lenis/lenis.js';
 import AnimatedContent from './components/AnimatedContent.js';
-import PathDiagram from './components/PathDiagram.js';
+import ProgramStack from './components/ProgramStack.js';
 import { links, tracks, steps, fields, faqs } from './content.js';
 
 const React = window.React;
@@ -182,20 +182,11 @@ function ResearchExplorer({onInterest}){
 }
 function Programs(){
   const reduced=useReducedMotion();
-  return <section className="programs" id="programs" aria-labelledby="program-heading"><div className="shell section program-layout">
-    <AnimatedContent className="program-intro" distance={10} initialOpacity={.94} duration={.55} threshold={.1}><h2 id="program-heading">Find your research path.</h2><p>Three virtual programs, from getting started to presenting your findings.</p></AnimatedContent>
-    <div className="path">
-      <div className="path-visual"><div className="path-panel"><PathDiagram reduced={reduced}/></div></div>
-      <div className="path-steps">
-        {tracks.map(t=><article key={t.id} className="path-step"><div>
-          <h3>{t.name}</h3><p className="path-description">{t.desc}</p>
-          <ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul>
-          <p className="path-meta">{t.meta}</p>
-        </div></article>)}
-      </div>
-    </div>
-    <div className="program-foot"><Button href={links.services}>See program details</Button><p className="external-note">Applications and current details are on the official MARS site.</p></div>
-  </div></section>
+  return <section className="programs" id="programs" aria-labelledby="program-heading">
+    <div className="shell program-intro"><h2 id="program-heading">Find your research path.</h2><p>Three virtual programs, from getting started to presenting your findings.</p></div>
+    <ProgramStack tracks={tracks} reduced={reduced}/>
+    <div className="shell program-foot"><Button href={links.services}>See program details</Button><p className="external-note">Applications and current details are on the official MARS site.</p></div>
+  </section>
 }
 function ResearchJourney(){
   const section=useRef(null),reduced=useReducedMotion(),[active,setActive]=useState(0);

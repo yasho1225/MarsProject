@@ -38,6 +38,3 @@ export const Meadow = ({ className = '' }) => <svg className={`meadow ${classNam
   <g className="grass">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>
   {field.map(([x, h, lean, kind, size, tint], i) => <Plant key={i} x={x} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={h > 260 ? 4 : 2} green={i % 3 ? '#437742' : '#345532'} width={h > 300 ? 6 : 4.5} />)}
 </svg>;
-
-/** One plant on its own, for programs. */
-export const Specimen = ({ kind, tint, size = 1.9, h = 430, lean = 14, leaves = 5 }) => <svg className="specimen" viewBox="0 0 400 640" aria-hidden="true"><Plant x={195} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={leaves} width={7} /></svg>;

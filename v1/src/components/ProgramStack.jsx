@@ -1,0 +1,56 @@
+// Three full-screen panels stack as you scroll (native sticky, smoothed by Lenis).
+// Each panel carries the thing a student works with, and it opens as the panel arrives (GSAP ScrollTrigger drives --open).
+// The stacking idea follows React Bits' ScrollStack; this is an original, lighter implementation.
+const React = window.React;
+const {useRef,useLayoutEffect} = React;
+const {gsap} = window;
+
+function Notebook(){
+  return <div className="thing" role="img" aria-label="Illustration of an open research notebook with a drawing of neurons and a question to investigate"><div className="book">
+    <div className="book-page"><p className="hand">How does sleep shape memory?</p><p>Start with curiosity. Refine an idea into a question you can investigate.</p></div>
+    <div className="book-cover">
+      <div className="book-front"><span>Research notes</span></div>
+      <div className="book-inside"><img src="assets/cajal.jpg" alt="" loading="lazy" decoding="async"/><small>Purkinje neurons, Ramón y Cajal, 1899</small></div>
+    </div>
+  </div></div>;
+}
+function Board(){
+  return <div className="thing" role="img" aria-label="Illustration of a three-panel science fair board about water quality and ecosystems"><div className="board">
+    <div className="board-centre"><h4>How does water quality shape ecosystems?</h4><img src="assets/diatoms.jpg" alt="" loading="lazy" decoding="async"/><small>Diatoms. Gordon T. Taylor / NOAA</small></div>
+    <div className="board-wing board-left"><div className="board-face"><h5>Question</h5><p>What do you want to understand?</p><h5>Method</h5><p>Compare public water-quality reports with published ecology research.</p></div><div className="board-back"/></div>
+    <div className="board-wing board-right"><div className="board-face"><h5>Evidence</h5><p>What does the evidence tell you?</p><h5>Findings</h5><p>Share your reasoning, results, and next questions.</p></div><div className="board-back"/></div>
+  </div></div>;
+}
+function Paper(){
+  return <div className="thing" role="img" aria-label="Illustration of a research paper with an 1854 London map as its figure"><div className="paper">
+    <div className="sheet sheet-3"/><div className="sheet sheet-2"/>
+    <div className="sheet sheet-1"><h4>How does place influence health?</h4><div className="sheet-columns"><div><h5>Abstract</h5><i className="lines"/><h5>Methods</h5><i className="lines lines-short"/></div><div><img src="assets/snow-map.jpg" alt="" loading="lazy" decoding="async"/><small>Figure 1. London, 1854. John Snow</small><i className="lines lines-short"/></div></div></div>
+  </div></div>;
+}
+const things=[Notebook,Board,Paper];
+
+export default function ProgramStack({tracks,reduced}){
+  const ref=useRef(null);
+  useLayoutEffect(()=>{
+    if(reduced)return;
+    const ctx=gsap.context(()=>{
+      const marks=gsap.utils.toArray('.stack-mark'),panels=gsap.utils.toArray('.stack-panel');
+      panels.forEach((panel,i)=>{
+        gsap.fromTo(panel.querySelector('.thing'),{'--open':0},{'--open':1,ease:'power1.inOut',scrollTrigger:{trigger:marks[i],start:i?'top 62%':'top 72%',end:i?'top -22%':'top 2%',scrub:.5}});
+        // The covered panel settles back so the new one reads as arriving on top.
+        if(i<panels.length-1)gsap.to(panel.querySelector('.stack-inner'),{scale:.93,ease:'none',scrollTrigger:{trigger:marks[i+1],start:'top bottom',end:'top top',scrub:true}});
+      });
+    },ref);
+    return()=>ctx.revert();
+  },[reduced]);
+  return <div className="stack" ref={ref}>
+    {tracks.map((t,i)=>{const Thing=things[i];return <React.Fragment key={t.id}>
+      <div className="stack-mark" aria-hidden="true"/>
+      <article className={'stack-panel'+(i===1?' stack-dark':'')}><div className="shell stack-inner">
+        <div className="stack-text"><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p></div>
+        <Thing/>
+      </div></article>
+    </React.Fragment>})}
+    <div className="stack-hold" aria-hidden="true"/>
+  </div>;
+}

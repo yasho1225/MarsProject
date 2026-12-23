@@ -100,6 +100,8 @@ Combine the notebook’s tactile editorial warmth and the atlas version’s miss
 
 UI/UX Pro Max CLI design-system and GSAP recommendations informed the final palette, density and animation settings; the other four requested design principles are carried forward from earlier documented reviews (standalone skill packages unavailable in this environment). Independent source-level review scored the new direction 9.0/10; hero document order and portrait tablet breakpoint addressed. Desktop browser tested program expansion, topic switch, image enlargement via keyboard and image loading; no full physical-device review.
 
-## Research path (current program section)
+## Program stack (current second section)
 
-Replaces the accordion. The three programs scroll on the left while one sticky diagram stays on the right: loose ideas, a pattern in the data, a finished paper. The same marks move between all three pictures, so the diagram explains how the programs build on each other. No scroll lock; reduced motion switches pictures without movement. The diagram is an illustration, not research data.
+Three full-screen panels stack over each other as the page scrolls, one per program. Each holds the object a student works with, and it opens as the panel arrives: a research notebook, a science fair board, a journal paper. The headings and copy stay still. Native sticky positioning with Lenis smoothing and GSAP ScrollTrigger, after the idea of React Bits' ScrollStack. Short screens and reduced motion get the same content, already open, in normal scroll. The objects are illustrations; the questions on them are the site's sample questions, not student results.
+
+Guided by Impeccable, Frontend Design, UI/UX Pro Max, Emil Kowalski's design skills and the Apple file in awesome-design-md: one authored moment, full-width color panels, motion that explains, no scroll lock.
