@@ -1,4 +1,4 @@
-import Layout from './components/Layout.jsx';
+import Layout from './Layout.jsx';
 import Home from './pages/Home.jsx';
 import Programs from './pages/Programs.jsx';
 import Join from './pages/Join.jsx';

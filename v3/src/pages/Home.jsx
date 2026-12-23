@@ -1,61 +1,75 @@
-import { useRef } from 'react';
 import { links, steps, tracks } from '../content.js';
-import { Apply } from '../components/Layout.jsx';
-import Planet from '../components/Planet.jsx';
-import ScrollReveal from '../components/bits/ScrollReveal.jsx';
-import SpotlightCard from '../components/bits/SpotlightCard.jsx';
+import { Apply, Photo } from '../Layout.jsx';
 import { useScenes } from '../motion.js';
 
-const headline = ['Start with a question.', 'Meet your mentor.', 'Follow the evidence.', 'Share what you found.'];
-export const phase = { intro: 'crescent', fair: 'half', journal: 'full' };
-
-/** One planet behind the opening and the four steps. Light crosses it as a question becomes a finding. */
-function Journey() {
-  const api = useRef({ sun: 78, draw() {} }).current;
-  const ref = useScenes((gsap, el) => {
-    const set = { onUpdate: () => api.draw() };
-    api.sun = 128;
-    const sunrise = gsap.to(api, { sun: 84, duration: 2.2, delay: .3, ease: 'power2.out', ...set });
-    // Starts from wherever the sunrise has got to, so an early scroll never jumps.
-    const light = gsap.timeline({ paused: true });
-    light.fromTo(api, { sun: 84 }, { sun: 12, ease: 'none', immediateRender: false, ...set });
-    gsap.timeline({ scrollTrigger: { trigger: el.querySelector('.steps'), start: 'top 70%', end: 'bottom 85%', scrub: .6, onUpdate: self => { if (self.progress > 0) sunrise.kill(); } } }).fromTo(light, { progress: 0 }, { progress: 1, ease: 'none', immediateRender: false });
-    return () => { api.sun = 78; };
+/** A student and a mentor on a call. Scrolling brings their two windows up to fill the screen. */
+function Hero() {
+  const ref = useScenes((gsap, root) => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      const duo = root.querySelector('.duo'), stage = root.querySelector('.stage');
+      const pad = () => parseFloat(getComputedStyle(stage).paddingLeft);
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root, start: 'top top+=72', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } })
+        .fromTo(duo, { x: () => -pad(), y: 0, scale: .5 }, { x: 0, y: 0, scale: 1, duration: .8, ease: 'power1.inOut' })
+        .fromTo(root.querySelector('.say'), { opacity: 1, x: 0 }, { opacity: 0, x: -40, duration: .26 }, 0)
+        .to({}, { duration: .2 }, .8);
+    });
+    mm.add('(max-width: 899px)', () => { gsap.fromTo(root.querySelectorAll('.duo img'), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top top+=72', end: 'bottom top', scrub: true } }); });
+    return () => mm.revert();
   });
-  return <div className="journey t-night" ref={ref}>
-    <div className="sky-track"><div className="sky"><Planet api={api} /></div></div>
-    <section className="hero wrap">
-      <div className="hero-text">
-        <h1>What do you want to discover?</h1>
-        <p className="lead">Project MARS gives high school students free <span className="nowrap">one-on-one</span> research mentorship, online. No prior research experience required.</p>
-        <div className="actions"><Apply /><a className="more" href="#how">See how it works</a></div>
-      </div>
-      <div className="figures"><dl><div><dt>researchers</dt><dd>150+</dd></div><div><dt>states impacted</dt><dd>32</dd></div><div><dt>recruitment hubs</dt><dd>40+</dd></div></dl>
-      <p className="small">Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p></div>
-    </section>
-    <section className="how wrap" id="how" aria-labelledby="how-title">
-      <h2 id="how-title" className="sr">How it works</h2>
-      <ol className="steps">{steps.map((s, i) => <li key={s.title}><div><h3>{headline[i]}</h3><p className="lead"><b>{s.title}</b> {s.desc}</p><p>{s.note}</p></div></li>)}</ol>
-    </section>
-  </div>;
+  // Tabbing back to a link that the picture has covered returns to the top, so it is never focused unseen.
+  const uncover = e => { if (e.target.matches(':focus-visible') && scrollY > 80 && document.documentElement.classList.contains('anim')) scrollTo({ top: 0, behavior: 'instant' }); };
+  return <section className="hero" ref={ref}><div className="stage">
+    <div className="say" onFocus={uncover}>
+      <h1>Free research mentorship for high school students.</h1>
+      <p>You and a mentor, one-on-one and online. No research experience needed.</p>
+      <div className="go"><Apply /><a href="#programs">See the programs</a></div>
+    </div>
+    <div className="duo">
+      <figure><Photo name="student" w={1400} h={1400} sizes="50vw" eager alt="A student working on a laptop" /><figcaption>You, with a question</figcaption></figure>
+      <figure><Photo name="mentor" w={1400} h={1400} sizes="50vw" eager alt="A smiling mentor beside a whiteboard" /><figcaption>A mentor to help you study it</figcaption></figure>
+    </div>
+  </div></section>;
 }
 
-const Mission = () => <section className="mission t-oxblood"><div className="wrap">
-  <ScrollReveal baseOpacity={.35} baseRotation={0} enableBlur={false} wordAnimationEnd="center 55%">Project MARS is a student-led initiative working to remove barriers to scientific research, so more high school students can investigate questions, evaluate evidence and communicate findings.</ScrollReveal>
-  <p>MARS stands for Medical Association of Research and Science.</p>
-</div></section>;
+function How() {
+  const ref = useScenes((gsap, root) => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      const rows = [...root.querySelectorAll('li')];
+      const light = p => { const n = Math.min(rows.length - 1, Math.floor(p * rows.length)); rows.forEach((r, i) => r.classList.toggle('on', i === n)); };
+      const st = { trigger: root, start: 'top top+=72', end: 'bottom bottom', onUpdate: s => light(s.progress), onRefresh: s => light(s.progress) };
+      gsap.to({}, { scrollTrigger: st });
+      return () => rows.forEach(r => r.classList.remove('on'));
+    });
+    return () => mm.revert();
+  });
+  return <section className="how wine" id="how" ref={ref} aria-labelledby="how-title"><div className="stage">
+    <div className="top"><h2 id="how-title">Your mentor helps you answer four questions.</h2><p>If you’re accepted, you’re matched with an available mentor, one-on-one or in a small group.</p></div>
+    <ol>{steps.map(([q, a], i) => <li key={q} className={i ? undefined : 'on'}><h3>{q}</h3><p>{a}</p></li>)}</ol>
+  </div></section>;
+}
 
-const Cards = () => <section className="programs t-night" aria-labelledby="programs-title"><div className="wrap">
-  <h2 id="programs-title">Find your starting point.</h2><p className="lead">Three virtual programs, from getting started to presenting your findings.</p>
-  <ul>{tracks.map(t => <li key={t.id}><SpotlightCard spotlightColor="#f54828" intensity={.3} spotlightSize={320} proximity={0} flare={false}>
-    <img src={`img/mars-${phase[t.id]}.webp`} width="800" height="800" alt="" loading="lazy" />
-    <h3><a href={`programs.html#${t.id}`}>{t.name}</a></h3><p>{t.desc}</p>
-  </SpotlightCard></li>)}</ul>
-</div></section>;
+function Programs() {
+  const ref = useScenes((gsap, root) => {
+    root.querySelectorAll('.shot').forEach((s, i) => {
+      gsap.from(s, { clipPath: 'inset(100% 0% 0% 0%)', duration: .9, delay: matchMedia('(min-width: 900px)').matches ? i * .1 : 0, ease: 'power3.out', scrollTrigger: { trigger: s.parentNode, start: 'top 85%', once: true } });
+    });
+  });
+  return <section className="programs" id="programs" ref={ref} aria-labelledby="programs-title">
+    <h2 id="programs-title">Three ways to start.</h2>
+    <div className="three">{tracks.map(t => <article key={t.id}>
+      <div className="shot"><Photo name={t.id} sizes="(min-width: 900px) 34vw, 100vw" /></div>
+      <h3><a href={`programs.html#${t.id}`}>{t.name}</a></h3>
+      <p>{t.desc}</p>
+    </article>)}</div>
+  </section>;
+}
 
-export const Close = ({ title, href, more, ground = 't-oxblood' }) => <section className={`close ${ground}`}><div className="wrap">
-  <h2>{title}</h2>
-  <div><div className="actions"><Apply /><a className="more" href={href}>{more}</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div>
-</div></section>;
+const About = () => <section className="about grey" aria-labelledby="about-title">
+  <h2 id="about-title">Project MARS is led by students who want more high schoolers to do real research.</h2>
+  <dl><div><dt>researchers</dt><dd>150+</dd></div><div><dt>states impacted</dt><dd>32</dd></div><div><dt>recruitment hubs</dt><dd>40+</dd></div></dl>
+  <p className="note">Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p>
+</section>;
 
-export default function Home() { return <><Journey /><Mission /><Cards /><Close title="Your question is waiting." href="join.html" more="Mentor or start a chapter" /></>; }
+export default function Home() { return <><Hero /><How /><Programs /><About /></>; }
