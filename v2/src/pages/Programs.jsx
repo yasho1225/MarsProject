@@ -1,10 +1,14 @@
-import { fields, links, topics } from '../content.js';
+import { fields, links, topics, tracks } from '../content.js';
 import { Apply } from '../components/Layout.jsx';
 import ProgramPicker from '../components/ProgramPicker.jsx';
 
 export default function Programs() {
   return <>
-    <ProgramPicker title="Choose a program." page>Project MARS runs its programs online. No prior research experience required. <a href={links.services}>See current openings</a>.</ProgramPicker>
+    <ProgramPicker title="Choose a program." page>Project MARS runs its programs online. No prior research experience required.</ProgramPicker>
+    <section className="learn t-haze" aria-labelledby="learn-title"><div className="wrap">
+      <h2 id="learn-title">What you’ll learn</h2>
+      <dl>{tracks.map(t => <div key={t.id}><dt>{t.name}</dt>{t.outcomes.map(o => <dd key={o}>{o}</dd>)}</div>)}</dl>
+    </div></section>
     <section className="ideas t-cream" aria-labelledby="ideas-title"><div className="wrap">
       <h2 id="ideas-title">Not sure what to ask yet?</h2>
       <ul className="asks">{topics.map(t => <li key={t.name}><h3>{t.question}</h3><p>{t.note}</p></li>)}</ul>

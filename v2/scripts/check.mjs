@@ -20,7 +20,7 @@ for (const [file, html] of Object.entries(pages)) {
   for (const [tag] of html.matchAll(/<img[^>]*>/g)) assert(/ alt="/.test(tag), 'Image without alt: ' + tag);
 }
 // Client content must be present in the static HTML, word for word.
-const must = [...tracks.flatMap(t => [t.name, t.type, t.title, t.desc, ...t.outcomes]), ...steps.flatMap(s => [s.title, s.short]), ...fields.flatMap(f => f.slice(0, 2)), ...faqs.flat(), '150+', 'states impacted', '40+', 'not independently verified', 'Not the official MARS website', 'No prior research experience required.'];
+const must = [...tracks.flatMap(t => [t.name, t.desc, ...t.outcomes]), ...steps.flatMap(s => [s.title, s.short]), ...fields.flatMap(f => f.slice(0, 2)), ...faqs.flat(), '150+', 'states impacted', '40+', 'not independently verified', 'Not the official MARS website', 'No prior research experience required.'];
 for (const s of must) assert(text.includes(s), 'Client content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 assert(!text.includes('docs.google.com/forms'), 'No direct application-data forms in private preview');
