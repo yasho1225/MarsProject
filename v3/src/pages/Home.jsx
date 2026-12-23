@@ -23,7 +23,7 @@ export default function Home() {
 
       <section className="facts" aria-labelledby="facts-title">
         <h2 id="facts-title">Before you apply</h2>
-        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}{k === 'Your mentor' && <> <a className="keep" href="join.html#parents">For parents</a></>}</dd></div>)}</dl>
+        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}{k === 'Your mentor' && <> <a className="keep" href="join.html#parents">Parents: what to ask first</a></>}</dd></div>)}</dl>
       </section>
 
       <section className="asks" aria-label="Questions our mentors have worked on">
@@ -33,7 +33,7 @@ export default function Home() {
         {questions.map(q => (
           <article key={q.figure} className={`ask ask-${q.figure}`}>
             <Figure name={q.figure} className="ask-figure" />
-            <SplitText tag="h3" text={q.ask} splitType="words" mask delay={45} duration={.8} rootMargin="-60px" textAlign="left" className="ask-title" />
+            <SplitText tag="h3" text={q.ask} splitType="words" mask delay={25} duration={.6} rootMargin="-60px" textAlign="left" className="ask-title" />
             <p>{q.body}</p>
           </article>
         ))}
@@ -44,7 +44,6 @@ export default function Home() {
         <div className="close-text">
           <h2 id="close-title">What happens after you apply</h2>
           <ol>{steps.slice(1).map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
-          <p className="close-note">The 150 dots stand for the 150+ researchers at Project MARS, which also counts 40+ recruitment hubs.</p>
         </div>
         <Figure name="gather" className="close-figure">
           <Out href={links.student} className="disc"><b>What’s your question?</b><span>Apply as a student</span></Out>

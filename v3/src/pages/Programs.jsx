@@ -1,7 +1,7 @@
 import { Figure } from '../DotField.jsx';
 import { Apply, Out } from '../Layout.jsx';
 import { links, programs } from '../content.js';
-const looks = { scatter: 'A first scatter plot. Why doesn’t the red point fit?', bars: 'Results stacked into a histogram, with one a judge will ask about.', page: 'A manuscript, ready to submit.' };
+const looks = { scatter: 'A first scatter plot. Why doesn’t the red point fit?', bars: 'Results stacked into a histogram, with one a judge will ask about.', page: 'A title, two paragraphs and a full stop.' };
 
 export default function Programs() {
   return (
@@ -35,7 +35,7 @@ export default function Programs() {
         <div>
           <dl>
           <div><dt>One-on-one</dt><dd>You and a mentor meet online and work on your project. It’s free.</dd></div>
-          <div><dt>Research pods</dt><dd>A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open.</dd></div>
+          <div><dt>Research pods</dt><dd>A small group with similar interests works on one project, usually a literature review or existing data. Pods open in cycles, and the <Out href={links.student}>student form</Out> shows whether one is open. The official site doesn’t give a cost for pods.</dd></div>
           <div><dt>Monthly talks</dt><dd>People working in science and medicine speak live online, and you can send them questions in advance.</dd></div>
           </dl>
           <Apply />

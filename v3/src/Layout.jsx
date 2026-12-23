@@ -13,16 +13,17 @@ export const Apply = ({ children = 'Apply as a student', href = links.student })
 function useHeader() {
   const ref = useRef(null);
   useEffect(() => {
-    let y = 0;
+    let y = 0, calm = performance.now() + 700; // Arriving on a link to a section keeps the header in view.
+    const arrive = () => { calm = performance.now() + 700; ref.current.classList.remove('away'); };
     const move = () => {
       const now = scrollY, top = ref.current;
       top.classList.toggle('over', now > 0);
       if (Math.abs(now - y) < 6 && now > 80) return;
-      top.classList.toggle('away', now > y && now > 80);
+      top.classList.toggle('away', now > y && now > 80 && performance.now() > calm);
       y = now;
     };
-    move(); addEventListener('scroll', move, { passive: true });
-    return () => removeEventListener('scroll', move);
+    move(); addEventListener('scroll', move, { passive: true }); addEventListener('hashchange', arrive);
+    return () => { removeEventListener('scroll', move); removeEventListener('hashchange', arrive); };
   }, []);
   return ref;
 }
@@ -44,11 +45,11 @@ export default function Layout({ id, children }) {
       <footer className="foot">
         <div className="foot-main">
           <p className="foot-name">Medical Association of<br />Research and Science</p>
-          <p>An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia. Online everywhere.</p>
+          <p>An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia, with 40+ recruitment hubs.</p>
           <p><a href={links.email}>{email}</a><br /><Out href={links.instagram}>@project_mars09 on Instagram</Out></p>
           <p><a href="join.html#roles">Mentor or volunteer</a><br /><Out href={links.blog}>Research blog</Out><br /><Out href={links.official}>Official website</Out></p>
         </div>
-        <p className="foot-note">This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
+        <p className="foot-note">The pictures are drawn with 150 dots, for the 150+ researchers at Project MARS.<br />This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
       </footer>
     </>
   );

@@ -14,8 +14,15 @@ export default function Join() {
           <ol>{steps.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
         </div>
         <Figure name="gather" className="apply-figure">
-          <Out href={links.student} className="disc"><b>Student form</b><span>Opens in Google Forms</span></Out>
+          <Out href={links.student} className="disc"><b>Fill in the student form</b><span>Opens Google Forms</span></Out>
         </Figure>
+      </section>
+      <section className="faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions about joining</h2>
+        <div>
+          {faqs.map(([q, a], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
+          <p className="faq-more">Something else? Write to <a href={links.email}>{email}</a>.</p>
+        </div>
       </section>
       <section className="roles" id="roles" aria-labelledby="roles-title">
         <h2 id="roles-title">Other ways to help</h2>
@@ -27,13 +34,6 @@ export default function Join() {
           <ul>
             {rest.map(r => <li key={r.id} id={r.id}><h3>{r.name}</h3><p>{r.body} <Out href={r.href}>{r.cta}</Out></p></li>)}
           </ul>
-        </div>
-      </section>
-      <section className="faq" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Questions about joining</h2>
-        <div>
-          {faqs.map(([q, a], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p></details>)}
-          <p className="faq-more">Something else? Write to <a href={links.email}>{email}</a>.</p>
         </div>
       </section>
     </>

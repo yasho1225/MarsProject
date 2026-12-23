@@ -94,7 +94,7 @@ export default function DotField() {
         const { dots: to, bonds, figure } = layout(el.dataset.figure, Math.round(rect.width), Math.round(rect.height));
         const put = to.map((p, i) => {
           const [dx, dy] = figure.drift(p, p.i, t), x = rect.left + p.x + dx, y = rect.top + p.y + dy, r = p.r * (figure.pulse ? figure.pulse(p, p.i, t) : 1);
-          return { x, y, r: covers(text, x, y + sy, r) ? 0 : r * smooth(clamp(grown * 1.8 - (i ? noise(i) : 0) * .8)) };
+          return { x, y, r: el.dataset.figure !== 'gather' && covers(text, x, y + sy, r) ? 0 : r * smooth(clamp(grown * 1.8 - (i ? noise(i) : 0) * .8)) };
         });
         if (bonds.length) {
           ctx.strokeStyle = ink; ctx.globalAlpha = smooth(clamp(grown * 3 - 2)); ctx.lineWidth = Math.max(1, to[1].r * .3); ctx.beginPath();
@@ -117,13 +117,15 @@ export default function DotField() {
       if (!born) born = now;
       const t = moving ? now / 1000 : 1.2;
       if (!moving || W <= 820) { drawEach(t, dt, moving); return; }
-      const el = slots[at], rect = el.getBoundingClientRect(), box = { el, left: rect.left, top: rect.top, sy: scrollY, name: el.dataset.figure };
+      const el = slots[at], rect = el.getBoundingClientRect(), box = { el, left: rect.left, top: rect.top, bottom: rect.bottom, sy: scrollY, name: el.dataset.figure };
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const near = q => q.top < H + 200 && q.bottom > -200, leaving = was && now - changed < 1200;
       if (!near(rect) && !leaving) { was = null; return; }
       const { dots: to, bonds, figure } = layout(box.name, Math.round(rect.width), Math.round(rect.height));
       const snap = !was, same = was?.el === el;
       if (!same || was.name !== box.name) changed = now;
+      // Across a long stretch of copy the dots close and open again; they only fly to a place that is close by.
+      const far = was && !same && Math.max(rect.top - was.bottom + (scrollY - was.sy), was.top - (scrollY - was.sy) - rect.bottom) > H * .3;
       // Dots ride along with the page; only the change of figure is eased.
       const mx = same ? box.left - was.left : 0, my = same ? box.top - was.top : was ? was.sy - scrollY : 0;
       const sy = scrollY, text = words.filter(q => q.b > sy - 60 && q.t < sy + H + 60);
@@ -133,23 +135,23 @@ export default function DotField() {
       for (let i = 0; i < COUNT; i++) {
         const d = dots[i], p = to[i], [dx, dy] = figure.drift(p, p.i, t);
         const x = rect.left + p.x + dx, y = rect.top + p.y + dy, r = p.r * (figure.pulse ? figure.pulse(p, p.i, t) : 1);
-        if (snap) {
-          d.x = x; d.y = y; d.r = r; d.ox = d.oy = 0;
+        if (snap || far) {
+          d.x = x; d.y = y; d.r = far ? 0 : r; d.ox = d.oy = 0;
           if (now - born < 60) { d.x = x + (noise(i + 50) - .5) * W * .5; d.y = y + (noise(i + 90) - .5) * H * .9; d.r = 0; }
         } else {
           const k = 1 - Math.exp(-dt * d.pace * (now - born < 1500 ? .75 : 1));
           d.x += mx; d.y += my;
           d.x += (x - d.x) * k; d.y += (y - d.y) * k; d.r += (r - d.r) * k;
         }
-        d.see = covers(text, d.x, d.y + sy, Math.max(r, d.r)) ? 0 : snap ? 1 : d.see + (1 - d.see) * (1 - Math.exp(-dt * 12));
+        d.see = !(box.name === 'gather' && now - changed > 900) && covers(text, d.x, d.y + sy, Math.max(r, d.r)) ? 0 : snap ? 1 : d.see + (1 - d.see) * (1 - Math.exp(-dt * 12));
         // Dots make room for the pointer, except the question and the ring around it.
-        const px = d.x - pointer.x, py = d.y - pointer.y, far = Math.hypot(px, py) || 1, push = i && box.name !== 'gather' ? smooth(clamp(1 - far / 120)) * 26 : 0;
+        const px = d.x - pointer.x, py = d.y - pointer.y, off = Math.hypot(px, py) || 1, push = i && box.name !== 'gather' ? smooth(clamp(1 - off / 120)) * 26 : 0;
         const kk = 1 - Math.exp(-dt * 10);
-        d.ox += (px / far * push - d.ox) * kk; d.oy += (py / far * push - d.oy) * kk;
+        d.ox += (px / off * push - d.ox) * kk; d.oy += (py / off * push - d.oy) * kk;
       }
       was = box;
       // Words set on the red disc wait until the dot has grown under them.
-      for (const disc of discs) disc.style.opacity = disc.closest('.figure') === el ? clamp((dots[0].r / (Math.min(rect.width, rect.height) * .37) - .8) * 6) : 0;
+      for (const disc of discs) disc.style.opacity = disc.closest('.figure') === el ? clamp((dots[0].r / (Math.min(rect.width, rect.height) * .36) - .9) * 12) * clamp(2 - Math.hypot(dots[0].x - rect.left - rect.width / 2, dots[0].y - rect.top - rect.height / 2) / 30) : 0;
 
       if (bond > .01 && bonds.length) {
         ctx.strokeStyle = ink; ctx.globalAlpha = bond; ctx.lineWidth = Math.max(1, to[1].r * .3); ctx.beginPath();

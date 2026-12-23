@@ -38,7 +38,7 @@ export const programs = [
   },
   {
     id: 'journal', figure: 'page', name: 'High School Journals', time: '6–8 weeks, adjustable', short: 'You have findings to share. Write the paper, get feedback and prepare to submit it.',
-    lead: 'Turn research into a paper and prepare it for a high school science journal. The journal decides what it publishes, so publication isn’t guaranteed.',
+    lead: 'Turn research into a paper and prepare it for a high school science journal. The journal decides what it publishes, so publication isn’t guaranteed. Strong work may also appear in Project MARS’s own online journal.',
     learn: ['Writing a manuscript', 'Peer review workshops', 'Feedback from your mentor', 'Presenting your work', 'Publishing ethics'],
     finish: 'A manuscript ready to submit'
   }

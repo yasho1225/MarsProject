@@ -190,9 +190,9 @@ const page = {
 /** Everything gathers round the question. */
 const gather = {
   layout(w, h) {
-    const R = min(w, h) * .5, out = [{ x: w / 2, y: h / 2, r: R * .74 }];
+    const R = min(w, h) * .5, out = [{ x: w / 2, y: h / 2, r: R * .72 }];
     for (let i = 0; i < N; i++) {
-      const ring = i < 65 ? 0 : 1, n = ring ? 84 : 65, k = ring ? i - 65 : i, a = k / n * TAU, d = R * (ring ? 1.06 : .86);
+      const ring = i < 65 ? 0 : 1, n = ring ? 84 : 65, k = ring ? i - 65 : i, a = k / n * TAU, d = R * (ring ? .97 : .83);
       out.push({ x: w / 2 + cos(a) * d, y: h / 2 + sin(a) * d, r: R * (ring ? .026 : .022), a, d, ring });
     }
     return out;
