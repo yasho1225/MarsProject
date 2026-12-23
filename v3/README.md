@@ -1,14 +1,17 @@
-# Project MARS, version 3: 150 dots
+# Project MARS, version 3
 
 An independent design concept by BotWeb for Project MARS, the Medical Association of Research and Science. Not the official website.
 
-**Idea.** Project MARS counts 150+ researchers, so the site has 150 dots. They rearrange into pictures of what its mentors study: a lattice that traps lead, a one-millimeter worm, bands on a gel, a biofilm. The red dot is always the question, and red is used for nothing else.
+**Idea.** Say it plainly, and show one simple object at a time: a microscope, a notebook, a display board, journals, lab glass and a clipboard. They are modeled in Blender in the same three colors as the page.
 
 - `npm ci`, `npm run dev`, `npm run build` (writes `dist/`, which is what gets deployed), `npm test`
 - Words and links are in `src/content.js`, pages in `src/pages/`, styles in `src/styles/index.css`.
-- The pictures are in `src/figures.js`: each one lays 150 dots out in a box of any size. `src/DotField.jsx` draws them in every element that has `data-figure`.
+- `src/Picture.jsx` shows the objects. The microscope is 21 renders from different angles, and it turns with the scroll and the pointer.
+- To change an object, edit `blender/objects.py` and run (Python 3.13, `pip install bpy==5.3.1 pillow`):
+  - `python blender/objects.py renders --only board --size 1300 --samples 48`
+  - `python blender/objects.py renders --only microscope --size 960 --samples 24 --turn 21`
+  - `python blender/pack.py renders public/objects`
 
-**Color.** Combination 232 in Sanzo Wada's *A Dictionary of Colour Combinations*: pinkish cinnamon `#eeb480`, deep indigo `#051230`, carmine `#cc1236`, with an off-white for text on the dark colors.
+**Color.** Combination 232 in Sanzo Wada's *A Dictionary of Colour Combinations*: pinkish cinnamon `#eeb480`, deep indigo `#051230`, carmine `#cc1236`, with an off-white.
 **Type.** Special Gothic (SIL Open Font License).
-**Motion.** Lenis smooths the wheel, GSAP ScrollTrigger opens each picture and picks the mentor in view, and SplitText and ScrollReveal come from React Bits (license in `public/licenses/`). With reduced motion the dots snap into place; without JavaScript all text and links are there.
-**Images.** None. Everything is drawn in code.
+**Motion.** Lenis smooths the wheel, GSAP ScrollTrigger turns the microscope and sets the objects down, and SplitText comes from React Bits (license in `public/licenses/`). With reduced motion nothing moves; without JavaScript all text, links and pictures are there.

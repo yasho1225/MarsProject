@@ -1,5 +1,5 @@
-import { Figure } from '../DotField.jsx';
 import { Form, Out } from '../Layout.jsx';
+import { Picture } from '../Picture.jsx';
 import { email, faqs, links, roles, steps } from '../content.js';
 
 const [lead, ...rest] = roles;
@@ -10,13 +10,12 @@ export default function Join() {
       <section className="apply" aria-labelledby="apply-title">
         <div className="apply-text">
           <h1 id="apply-title">Apply with a question, or just an interest</h1>
-          <p>For students in grades 9 to 12. One-on-one mentoring is free.</p>
-          <ol>{steps.map(([a, b], i) => <li key={a}><b>{i ? a : <Out href={links.student}>{a}</Out>}</b> {b}</li>)}</ol>
+          <p className="lead">For students in grades 9 to 12. One-on-one mentoring is free.</p>
+          <ol>{steps.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ol>
+          <Form href={links.student}>Fill in the student form</Form>
           <p>No closing date or matching time is published. If you’re working toward a fair, <a href={links.email}>write first</a>.</p>
         </div>
-        <Figure name="gather" className="apply-figure">
-          <Out href={links.student} className="disc"><b>Fill in the student form</b><span>Opens Google Forms</span></Out>
-        </Figure>
+        <Picture name="clipboard" eager />
       </section>
       <section className="faq" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions about joining</h2>
@@ -25,7 +24,7 @@ export default function Join() {
           <p className="faq-more">Something else? Write to <a href={links.email}>{email}</a>.</p>
         </div>
       </section>
-      <section className="roles" id="roles" aria-labelledby="roles-title">
+      <section className="roles dark" id="roles" aria-labelledby="roles-title">
         <h2 id="roles-title">Other ways to help</h2>
         <div>
           <article id={lead.id} className="role-lead">

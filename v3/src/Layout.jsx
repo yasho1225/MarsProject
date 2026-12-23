@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import DotField from './DotField.jsx';
 import { useSmoothScroll } from './motion.js';
 import { email, links } from './content.js';
 
@@ -35,7 +34,6 @@ export default function Layout({ id, children }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <DotField />
       <header className="top" ref={top}>
         <a className="mark" href="index.html" aria-current={id === 'home' ? 'page' : undefined}>Project MARS</a>
         <nav aria-label="Main">

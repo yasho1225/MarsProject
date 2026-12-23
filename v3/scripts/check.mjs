@@ -2,8 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { routes } from '../src/routes.js';
-import { facts, faqs, links, mentors, programs, questions, roles, steps } from '../src/content.js';
-import { COUNT, figures } from '../src/figures.js';
+import { facts, faqs, links, mentors, programs, roles, steps } from '../src/content.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
@@ -20,15 +19,14 @@ for (const [file, html] of Object.entries(pages)) {
   }
 }
 // All content is in the static HTML, and every destination is linked.
-const must = [...programs.flatMap(p => [p.name, p.short, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...questions.flatMap(q => [q.ask, q.body]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
+const must = [...programs.flatMap(p => [p.name, p.short, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
 for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 
-// Every figure uses exactly the 150 dots, at any size.
-for (const [name, f] of Object.entries(figures)) for (const [w, h] of [[1280, 380], [620, 520], [350, 354], [390, 600], [2400, 900]]) {
-  const dots = f.layout(w, h);
-  assert.equal(dots.length, COUNT, `${name} has ${dots.length} dots at ${w}x${h}`);
-  assert(dots.every((p, i) => [p.x, p.y, p.r, ...f.drift(p, i, 1)].every(Number.isFinite) && p.r > 0), `${name} has a bad dot at ${w}x${h}`);
+// Every picture the pages can ask for is there, and none is heavy.
+for (const f of [...programs.map(p => p.picture), 'glassware', 'clipboard', ...Array.from({ length: 21 }, (_, i) => `microscope-${String(i).padStart(2, '0')}`)]) {
+  const p = join(dist, 'objects', f + '.webp');
+  assert(existsSync(p), 'Picture missing: ' + f); assert(statSync(p).size < 160000, 'Picture too heavy: ' + f);
 }
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const src = walk(join(root, 'src'));
@@ -40,7 +38,7 @@ const css = readFileSync(join(root, 'src/styles/index.css'), 'utf8');
 const rgb = n => css.match(new RegExp(`--${n}: (#\\w{6})`))[1].slice(1).match(/../g).map(x => parseInt(x, 16));
 const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 const over = (a, b, o) => a.map((v, i) => v * o + b[i] * (1 - o));
-for (const [fg, bg, o = 1] of [['ink', 'ground'], ['ink', 'ground', .7], ['ground', 'ink'], ['paper', 'ink'], ['paper', 'red']]) {
+for (const [fg, bg, o = 1] of [['ink', 'ground'], ['ground', 'ink'], ['paper', 'ink'], ['paper', 'red'], ['red', 'paper']]) {
   const [a, b] = [lum(over(rgb(fg), rgb(bg), o)), lum(rgb(bg))].sort((x, y) => y - x), r = (a + .05) / (b + .05);
   assert(r >= 4.5, `${fg} on ${bg} is ${r.toFixed(2)}:1`); console.log(`${fg}${o < 1 ? ' at ' + o * 100 + '%' : ''} on ${bg} ${r.toFixed(1)}:1`);
 }

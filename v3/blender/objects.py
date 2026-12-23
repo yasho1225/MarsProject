@@ -1,0 +1,231 @@
+"""The objects on the site, modeled and rendered with Blender (pip install bpy==5.3.1 pillow).
+
+python objects.py OUT [--only name] [--size 1600] [--samples 128] [--turn FRAMES]
+"""
+import argparse, math, os
+import bpy
+from mathutils import Matrix, Vector
+from math import cos, sin, pi, radians
+
+INK, RED, PAPER, GROUND = '#14265a', '#cc1236', '#fff3e2', '#eeb480'
+
+
+def linear(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c] + [1]
+
+
+def material(name, color, rough=.42, coat=.25, metal=0, glass=0):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    for k, v in {'Base Color': linear(color), 'Roughness': rough, 'Coat Weight': coat, 'Coat Roughness': .2, 'Metallic': metal, 'Transmission Weight': glass, 'IOR': 1.45}.items(): b.inputs[k].default_value = v
+    return m
+
+
+def ink(): return material('ink', INK)
+def red(): return material('red', RED, .38)
+def paper(): return material('paper', PAPER, .6, .08)
+def steel(): return material('steel', '#e9d9c4', .28, .3, .35)
+def glass(): return material('glass', '#ffffff', .02, 0, 0, 1)
+
+
+def done(o, mat, bevel=0, smooth=True, parent=None, seg=5):
+    o.data.materials.append(mat)
+    if bevel:
+        b = o.modifiers.new('bevel', 'BEVEL'); b.width = bevel; b.segments = seg; b.limit_method = 'ANGLE'; b.harden_normals = False
+    if smooth and o.type == 'MESH':
+        for p in o.data.polygons: p.use_smooth = True
+        w = o.modifiers.new('normals', 'WEIGHTED_NORMAL'); w.keep_sharp = True
+    if parent: o.parent = parent
+    return o
+
+
+def box(size, loc, mat, bevel=.04, rot=(0, 0, 0), parent=None):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot); o = bpy.context.object
+    o.data.transform(Matrix.Diagonal((*size, 1)))
+    return done(o, mat, bevel, parent=parent)
+
+
+def slab(w, d, h, r, loc, mat, bevel=.03, rot=(0, 0, 0), parent=None):
+    """A plate with round corners."""
+    pts = [(sx * (w / 2 - r) + r * cos(a), sy * (d / 2 - r) + r * sin(a)) for sx, sy, s in ((1, 1, 0), (-1, 1, 1), (-1, -1, 2), (1, -1, 3)) for a in [s * pi / 2 + i * pi / 24 for i in range(13)]]
+    n = len(pts); me = bpy.data.meshes.new('slab')
+    me.from_pydata([(x, y, z) for z in (-h / 2, h / 2) for x, y in pts], [], [list(range(n))[::-1], list(range(n, 2 * n))] + [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)])
+    o = bpy.data.objects.new('slab', me); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
+    return done(o, mat, bevel, parent=parent)
+
+
+def cyl(r, h, loc, mat, bevel=.03, rot=(0, 0, 0), parent=None):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=96, location=loc, rotation=rot)
+    return done(bpy.context.object, mat, bevel, parent=parent)
+
+
+def ring(r, t, loc, mat, rot=(0, 0, 0), parent=None):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=t, major_segments=128, minor_segments=32, location=loc, rotation=rot)
+    return done(bpy.context.object, mat, parent=parent)
+
+
+def tube(pts, r, mat, parent=None, closed=False):
+    c = bpy.data.curves.new('tube', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 12; c.resolution_u = 32; c.use_fill_caps = True
+    s = c.splines.new('BEZIER'); s.bezier_points.add(len(pts) - 1); s.use_cyclic_u = closed
+    for b, p in zip(s.bezier_points, pts): b.co = p; b.handle_left_type = b.handle_right_type = 'AUTO'
+    o = bpy.data.objects.new('tube', c); bpy.context.collection.objects.link(o); c.materials.append(mat)
+    if parent: o.parent = parent
+    return o
+
+
+def lathe(profile, mat, loc=(0, 0, 0), steps=128, parent=None):
+    """Turn a list of (radius, height) around the z axis."""
+    n = len(profile); me = bpy.data.meshes.new('lathe')
+    v = [(r * cos(2 * pi * s / steps), r * sin(2 * pi * s / steps), z) for s in range(steps) for r, z in profile]
+    f = [[s * n + i, ((s + 1) % steps) * n + i, ((s + 1) % steps) * n + i + 1, s * n + i + 1] for s in range(steps) for i in range(n - 1)]
+    me.from_pydata(v, [], f); me.validate()
+    o = bpy.data.objects.new('lathe', me); bpy.context.collection.objects.link(o); o.location = loc
+    m = o.modifiers.new('weld', 'WELD'); m.merge_threshold = .0005
+    for p in me.polygons: p.use_smooth = True
+    me.materials.append(mat)
+    if parent: o.parent = parent
+    if mat.name == 'glass': o.visible_shadow = False  # Clear glass doesn't darken what is behind it.
+    return o
+
+
+def empty(loc=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    o = bpy.data.objects.new('group', None); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
+    if parent: o.parent = parent
+    return o
+
+
+# ---- The objects. x is right, y is away from the camera, z is up.
+
+def microscope(g):
+    slab(2.5, 1.7, .3, .5, (.1, 0, .15), ink(), .07, parent=g)
+    box((.62, .62, .9), (.78, 0, .6), ink(), .14, parent=g)
+    t = empty((.78, 0, .98), (0, radians(-17), 0), g)  # Everything above the joint leans back towards the eye.
+    cyl(.27, .86, (0, 0, 0), steel(), .05, (pi / 2, 0, 0), t)
+    tube([(0, 0, -.05), (.34, 0, .7), (.3, 0, 1.6), (-.25, 0, 2.2), (-.9, 0, 2.3)], .25, ink(), t)
+    x = -1.0
+    slab(1.35, 1.25, .13, .16, (x + .28, 0, .55), ink(), .04, parent=t)
+    box((.62, .3, .03), (x, 0, .635), paper(), .01, parent=t); cyl(.07, .02, (x, 0, .66), red(), .005, parent=t)
+    cyl(.24, .26, (x, 0, .3), steel(), .04, parent=t)
+    cyl(.34, 1.25, (x, 0, 2.25), ink(), .06, parent=t); cyl(.36, .12, (x, 0, 1.62), steel(), .03, parent=t)
+    cyl(.13, .3, (x, 0, 1.0), ink(), .03, parent=t); cyl(.2, .3, (x, 0, 1.2), steel(), .03, parent=t); cyl(.27, .3, (x, 0, 1.45), steel(), .04, parent=t)
+    cyl(.27, .62, (x, 0, 3.1), paper(), .04, parent=t); cyl(.33, .2, (x, 0, 3.44), ink(), .07, parent=t)
+    for y in (-1, 1):
+        cyl(.3, .2, (.32, y * .42, 1.1), red(), .06, (pi / 2, 0, 0), t); cyl(.12, .3, (.32, y * .3, 1.1), steel(), .02, (pi / 2, 0, 0), t)
+
+
+def notebook(g):
+    n = empty((-.1, 0, 0), (0, 0, radians(14)), g)
+    slab(3.0, 3.9, .1, .16, (0, 0, .05), ink(), .03, parent=n); slab(2.84, 3.74, .26, .1, (.02, 0, .22), paper(), .02, parent=n)
+    for i in range(6): box((2.0 if i != 5 else 1.2, .05, .012), (.12 if i != 5 else -.28, 1.2 - i * .42, .355), material('rule', '#d9bfa0', .7, 0), .004, parent=n)
+    for i in range(9): ring(.16, .035, (-1.46, -1.6 + i * .4, .2), steel(), (pi / 2, 0, 0), n)
+    m = empty((.55, -.5, .52), (radians(4), radians(-3), radians(-38)), g)
+    ring(.95, .13, (0, 0, 0), ink(), parent=m)
+    lathe([(0, -.06), (.5, -.045), (.9, -.01), (.9, .01), (.5, .045), (0, .06)], glass(), parent=m)
+    cyl(.1, .3, (0, -1.2, 0), steel(), .02, (pi / 2, 0, 0), m); cyl(.17, 1.5, (0, -2.05, 0), red(), .09, (pi / 2, 0, 0), m)
+
+
+def board(g):
+    def panel(w, x, y, a):
+        p = empty((x, y, 0), (0, 0, a), g); box((w, .09, 2.9), (0, 0, 1.45), paper(), .025, parent=p); return p
+    mid = panel(2.5, 0, .5, 0); a = radians(38)
+    side = [panel(1.25, s * (1.27 + .62 * cos(a)), .5 - .62 * sin(a), s * -a) for s in (-1, 1)]
+    f = -.065
+    box((1.7, .05, .26), (0, f, 2.5), ink(), .02, parent=mid)
+    for i, h in enumerate((.45, .8, 1.2, .95, .6)): box((.26, .08, h), (-.72 + i * .36, f, .55 + h / 2), red() if i == 2 else ink(), .02, parent=mid)
+    box((2.0, .05, .05), (0, f, .5), ink(), .01, parent=mid)
+    line = material('rule', '#d9bfa0', .7, 0)
+    for s, p in zip((-1, 1), side):
+        box((.8, .05, .16), (0, f, 2.42), ink(), .02, parent=p)
+        if s < 0:
+            for i in range(7): box((.85 if i % 3 != 2 else .5, .04, .06), (0 if i % 3 != 2 else -.175, f, 2.05 - i * .22), line, .01, parent=p)
+        else:
+            cyl(.34, .05, (0, f, 1.75), ink(), .02, (pi / 2, 0, 0), p)
+            for i in range(4): box((.85 if i % 3 != 2 else .5, .04, .06), (0 if i % 3 != 2 else -.175, f, 1.17 - i * .22), line, .01, parent=p)
+
+
+def journals(g):
+    for i, (c, a, dx) in enumerate(((ink(), 5, 0), (red(), -7, .06), (paper(), 9, -.05), (ink(), -4, .02))):
+        b = empty((dx, 0, .06 + i * .46), (0, 0, radians(a)), g); w, d, h = 2.7, 3.5, .4
+        slab(w, d, .05, .06, (0, 0, 0), c, .015, parent=b); slab(w, d, .05, .06, (0, 0, h), c, .015, parent=b)
+        box((.06, d - .08, h), (-w / 2 + .03, 0, h / 2), c, .02, parent=b); box((w - .14, d - .16, h - .05), (.01, 0, h / 2), material('pages', '#ffe9cf', .8, 0), .01, parent=b)
+        if i == 3:
+            box((1.7, .2, .02), (-.2, 1.15, h + .03), paper(), .005, parent=b); box((1.1, .09, .02), (-.5, .82, h + .03), paper(), .005, parent=b)
+            cyl(.42, .02, (-.55, -1.0, h + .03), red(), .005, parent=b)
+    p = empty((1.0, -.9, 2.02), (0, radians(90), radians(62)), g)
+    cyl(.1, 2.0, (0, 0, 0), red(), .01, parent=p); cyl(.105, .16, (0, 0, -1.05), steel(), .01, parent=p); cyl(.1, .2, (0, 0, -1.2), paper(), .05, parent=p)
+    lathe([(.1, 1.0), (.035, 1.28)], material('wood', '#e6bd8e', .7, 0), parent=p); lathe([(.035, 1.28), (0, 1.38)], ink(), parent=p)
+
+
+def glassware(g):
+    def vessel(outer, x, y, level, mat, t=.05):
+        inner = [(max(0, r - t), z + (t if i == 0 else 0)) for i, (r, z) in enumerate(outer)]
+        inner[0] = (0, outer[0][1] + t); inner[1] = (outer[1][0] - t, outer[1][1] + t)
+        lathe(outer + inner[::-1], glass(), (x, y, 0), parent=g)
+        # The liquid follows the inside wall up to its level.
+        wall = []
+        for (r, z), (r2, z2) in zip(inner, inner[1:]):
+            if z <= level: wall.append((max(0, r - .006 if r else 0), z + .006))
+            if z < level < z2: wall.append((r + (r2 - r) * (level - z) / (z2 - z) - .006, level))
+        lathe(wall + [(0, level)], mat, (x, y, 0), parent=g)
+    vessel([(0, 0), (1.02, 0), (1.12, .06), (1.14, .16), (1.08, .34), (.42, 1.85), (.36, 2.05), (.36, 2.65), (.44, 2.72)], -.55, 0, .95, red())
+    vessel([(0, 0), (.62, 0), (.7, .05), (.72, .14), (.72, 1.5), (.79, 1.58)], 1.45, -.35, .8, ink())
+    vessel([(0, 0), (.22, .0), (.32, .1), (.34, .3), (.34, 3.0), (.4, 3.06)], 1.05, 1.0, 1.9, paper())
+
+
+def clipboard(g):
+    b = empty((0, 0, 0), (0, 0, radians(-9)), g)
+    slab(3.0, 4.0, .14, .22, (0, 0, .07), ink(), .04, parent=b); slab(2.6, 3.4, .04, .05, (0, -.16, .17), paper(), .008, parent=b)
+    slab(1.3, .42, .16, .12, (0, 1.72, .24), steel(), .05, parent=b); cyl(.2, .2, (0, 1.95, .24), steel(), .05, parent=b)
+    for i in range(4):
+        y = .95 - i * .68
+        slab(.34, .34, .05, .07, (-.92, y, .205), red() if i == 0 else ink(), .015, parent=b)
+        box((1.45, .1, .015), (.22, y + .08, .197), material('rule', '#d9bfa0', .7, 0), .004, parent=b); box((.95, .1, .015), (-.03, y - .12, .197), material('rule', '#d9bfa0', .7, 0), .004, parent=b)
+        tube([(-1.0, y, .245), (-.94, y - .07, .245), (-.82, y + .09, .245)], .022, paper(), b)
+    p = empty((1.15, -.75, .33), (0, radians(90), radians(68)), g)
+    cyl(.11, 2.2, (0, 0, 0), red(), .01, parent=p); cyl(.115, .18, (0, 0, -1.15), steel(), .01, parent=p); cyl(.11, .22, (0, 0, -1.32), paper(), .05, parent=p)
+    lathe([(.11, 1.1), (.038, 1.4)], material('wood', '#e6bd8e', .7, 0), parent=p); lathe([(.038, 1.4), (0, 1.52)], ink(), parent=p)
+
+
+# name: (build, aspect, camera height angle, turn in degrees, point looked at, width of the view)
+OBJECTS = {
+    'microscope': (microscope, 1, 14, 28, (0, 0, 2.05), 5.6),
+    'notebook': (notebook, 1.15, 48, -8, (.15, -.35, .1), 6),
+    'board': (board, 1.3, 13, 14, (0, .1, 1.35), 6),
+    'journals': (journals, 1.15, 34, 28, (0, 0, .85), 6.2),
+    'glassware': (glassware, 1.15, 14, 0, (.2, 0, 1.45), 5.5),
+    'clipboard': (clipboard, 1, 50, 8, (.1, -.1, .1), 5.6),
+}
+
+
+def light(loc, size, power, color=(1, 1, 1)):
+    d = bpy.data.lights.new('area', 'AREA'); d.shape = 'DISK'; d.size = size; d.energy = power; d.color = color
+    o = bpy.data.objects.new('area', d); bpy.context.collection.objects.link(o); o.location = loc
+    o.rotation_euler = (Vector((0, 0, 1)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return d
+
+
+def render(name, out, size, samples, frames):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    build, aspect, up, turn, at, width = OBJECTS[name]; s = bpy.context.scene
+    g = empty(); build(g)
+    bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.is_shadow_catcher = True
+    w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True
+    bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = linear('#ffe6cc'); bg.inputs[1].default_value = .55
+    light((-5, -4.5, 7.5), 4.5, 760, (1, .96, .9)); light((6, -2, 4), 5, 170, (1, .9, .8)); light((2, 6, 6), 3, 240).use_shadow = False
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera = cam
+    cam.data.lens = 85; dist = width * 85 / 36; a = radians(up)
+    cam.location = Vector(at) + Vector((0, -cos(a), sin(a))) * dist; cam.rotation_euler = (Vector(at) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.film_transparent_glass = True; c.max_bounces = 10 if name in ('glassware', 'notebook') else 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.caustics_reflective = c.caustics_refractive = False
+    r.resolution_x = size; r.resolution_y = round(size / aspect); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True
+    s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = -.42
+    for i in range(frames):
+        g.rotation_euler.z = radians(turn + (i / (frames - 1) - .5) * 50 if frames > 1 else turn)
+        r.filepath = os.path.join(out, name + (f'-{i:02d}' if frames > 1 else '') + '.png'); bpy.ops.render.render(write_still=True)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--only', action='append'); p.add_argument('--size', type=int, default=1600); p.add_argument('--samples', type=int, default=128); p.add_argument('--turn', type=int, default=1)
+    o = p.parse_args(); os.makedirs(o.out, exist_ok=True)
+    for n in o.only or OBJECTS: render(n, os.path.abspath(o.out), o.size, o.samples, o.turn)

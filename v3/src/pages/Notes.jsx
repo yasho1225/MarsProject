@@ -8,13 +8,13 @@ export default function Notes() {
       <p>An independent design concept by BotWeb. It is not the official Project MARS website and is not endorsed by Project MARS. The official site is <Out href={links.official}>projectmars.squarespace.com</Out>.</p>
       <h2>Where the facts come from</h2>
       <p>Programs, eligibility, mentors and figures come from the <Out href={links.services}>services</Out>, <Out href={links.mentors}>mentors</Out> and <Out href={links.faq}>FAQ</Out> pages of the official site and from its application forms, read on 23 December 2026. The counts of 150+ researchers, 40+ recruitment hubs and 32 states are published by Project MARS and were not independently verified.</p>
-      <p>The mentors’ questions on the home page are our plain-language summaries of their published profiles, not quotations. The dot drawings illustrate each subject and are not data.</p>
+      <p>Mentor descriptions are plain-language summaries of their published profiles, not quotations. The objects are illustrations. The chart on the display board isn’t real data.</p>
       <h2>Privacy</h2>
       <p>This site has no accounts, analytics, cookies or forms. Application links open Google Forms run by Project MARS, which collect the details you enter there.</p>
       <h2>Accessibility</h2>
-      <p>The site works with a keyboard, a screen reader and text enlarged to 200%. If your device is set to reduce motion, the dots stay still and text appears without animation.</p>
+      <p>The site works with a keyboard, a screen reader and text enlarged to 200%. If your device is set to reduce motion, the objects stay still and text appears without animation.</p>
       <h2>Credits</h2>
-      <p>Typeface: Special Gothic by Alistair McCready, <a href="fonts/special-gothic-OFL.txt">SIL Open Font License</a>. Color: combination 232 in Sanzo Wada’s <cite>A Dictionary of Colour Combinations</cite>. Built with <a href="licenses/react.txt">React</a>, <a href="licenses/lenis.txt">Lenis</a>, <Out href="https://gsap.com/community/standard-license/">GSAP</Out>, and SplitText and ScrollReveal from <a href="licenses/react-bits.txt">React Bits</a>. All drawings are made in code for this site; there are no stock images.</p>
+      <p>Typeface: Special Gothic by Alistair McCready, <a href="fonts/special-gothic-OFL.txt">SIL Open Font License</a>. Color: combination 232 in Sanzo Wada’s <cite>A Dictionary of Colour Combinations</cite>. Built with <a href="licenses/react.txt">React</a>, <a href="licenses/lenis.txt">Lenis</a>, <Out href="https://gsap.com/community/standard-license/">GSAP</Out>, and SplitText from <a href="licenses/react-bits.txt">React Bits</a>. The objects were modeled and rendered in <Out href="https://www.blender.org/">Blender</Out> for this site; there are no stock images.</p>
     </div>
   );
 }
