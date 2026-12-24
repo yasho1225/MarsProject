@@ -1,21 +1,23 @@
 import { fields, links, topics } from '../content.js';
 import Close from '../components/Close.jsx';
-import { threeField } from '../components/Flora.jsx';
-import { Plant } from '../components/Flora.jsx';
-import { grow, useScenes } from '../motion.js';
-import ProgramPicker from '../components/ProgramPicker.jsx';
+import ProgramList from '../components/ProgramList.jsx';
 
 export default function Programs() {
-  const asks = useScenes((gsap, el) => { const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 78%', once: true } }); el.querySelectorAll('.plant').forEach((p, i) => grow(tl, p, i * .25, [1.9, 1.4, 1][i])); });
   return <>
-    <ProgramPicker title="Choose a program." page>Project MARS runs its programs online. No prior research experience required.</ProgramPicker>
-    <section className="ideas t-cream" aria-labelledby="ideas-title"><div className="wrap">
-      <h2 id="ideas-title">Questions you could start with</h2>
-      <ul className="asks" ref={asks}>{topics.map((t, i) => <li key={t.name}><svg viewBox="0 0 200 420" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><Plant x={90} base={422} h={[330, 215, 105][i]} lean={[14, -12, 10][i]} kind={['allium', 'poppy', 'tulip'][i]} size={[1.15, 1.3, 1.2][i]} leaves={[5, 4, 3][i]} leafScale={1.05} width={6} /></svg><h3>{t.question}</h3><p>{t.note}</p></li>)}</ul>
-      <h3 className="fields-title" id="fields">Fields students can explore</h3>
-      <ul className="fields">{fields.map(([name, about]) => <li key={name}><b>{name}</b><span>{about}</span></li>)}</ul>
-      <p className="small"><a href={links.profiles}>See who is mentoring now</a></p>
+    <section className="programs t-cream" aria-labelledby="programs-title"><div className="wrap">
+      <h1 id="programs-title">Three ways to start.</h1>
+      <p className="lead">Project MARS runs its programs online. No prior research experience required.</p>
+      <ProgramList page />
     </div></section>
-    <Close title="Ready to plant one?" field={threeField}><a className="more" href="join.html#questions">Read the questions first</a></Close>
+    <section className="ideas t-forest" aria-labelledby="ideas-title"><div className="wrap">
+      <h2 id="ideas-title">Questions you could start with</h2>
+      <ul>{topics.map(t => <li key={t.name}><h3>{t.question}</h3><p>{t.note}</p></li>)}</ul>
+    </div></section>
+    <section className="fields t-cream" id="fields" aria-labelledby="fields-title"><div className="wrap">
+      <h2 id="fields-title">Fields students can explore</h2>
+      <ul>{fields.map(([name, about]) => <li key={name}><b>{name}</b><span>{about}</span></li>)}</ul>
+      <a className="more" href={links.profiles}>See who is mentoring now</a>
+    </div></section>
+    <Close title="Ready to plant one?"><a className="more" href="join.html#questions">Read the questions first</a></Close>
   </>;
 }

@@ -6,6 +6,8 @@ const spin = (n, draw) => Array.from({ length: n }, (_, i) => <g key={i} transfo
 const n1 = v => Number(v.toFixed(1));
 
 export const blooms = {
+  shoot: () => <>{[1, -1].map(s => <path key={s} d={leaf} transform={`translate(0 4) scale(${s * 1.15} 1.15) rotate(-46)`} fill={s > 0 ? '#437742' : '#345532'} />)}</>,
+  bud: ([a, b]) => <><path d="M0 14C-44 0-44-58 0-96C44-58 44 0 0 14Z" fill={a} /><path d="M0 14C-20-10-18-62 0-96C18-62 20-10 0 14Z" fill={b} /><path d="M0 18C-46 10-44-30-34-48C-28-26-14-14 0-10C14-14 28-26 34-48C44-30 46 10 0 18Z" fill="#437742" /></>,
   daisy: ([a, b, c]) => <>{spin(17, i => <path fill={i % 3 ? a : b} d="M0 0C-9-18-8-48 0-56C8-48 9-18 0 0Z" />)}<circle r="15" fill={c} />{spin(9, () => <circle cy="-9" r="1.8" fill="#253122" opacity=".5" />)}</>,
   poppy: ([a, b, c]) => <>{spin(3, () => <path fill={b} d="M0 4C-52-8-54-66-14-68C-4-72 6-70 14-68C54-66 52-8 0 4Z" />)}<g transform="rotate(60)">{spin(3, () => <path fill={a} d="M0 4C-44-8-46-54-12-57C-4-60 6-59 12-57C46-54 44-8 0 4Z" />)}</g><circle r="11" fill={c} />{spin(15, i => <><path d="M0-10V-19" stroke={c} strokeWidth="1.6" /><circle cy={i % 2 ? -21 : -25} r="2.6" fill={c} /></>)}</>,
   cosmos: ([a, b, c]) => <>{spin(8, i => <path fill={i % 2 ? a : b} d="M0 0C-17-16-23-46-15-59L-6-54 0-61 6-54 15-59C23-46 17-16 0 0Z" />)}<circle r="10" fill={c} />{spin(8, () => <circle cy="-11" r="2" fill={c} />)}</>,
@@ -14,13 +16,14 @@ export const blooms = {
   lavender: ([a, b]) => <>{Array.from({ length: 11 }, (_, i) => { const y = 30 - i * 14, s = 1 - i * .06; return <g key={i} transform={`translate(0 ${y}) scale(${n1(s * 10) / 10})`}><ellipse cx="-9" rx="11" ry="6.5" transform="rotate(28)" fill={i % 2 ? a : b} /><ellipse cx="9" rx="11" ry="6.5" transform="rotate(-28)" fill={i % 2 ? b : a} /></g>; })}<ellipse cy="-126" rx="5" ry="8" fill={a} /></>
 };
 export const colors = {
+  shoot: [], bud: ['#f48067', '#e36f57'],
   daisy: ['#ffffff', '#f1f7f8', '#f48067'], poppy: ['#f48067', '#e36f57', '#253122'], cosmos: ['#f48067', '#e36f57', '#253122'],
   tulip: ['#f48067', '#e36f57'], allium: ['#f48067', '#e36f57'], lavender: ['#ffffff', '#f1f7f8'], cornflower: ['#ffffff', '#f1f7f8', '#437742'], coral: ['#ffffff', '#f1f7f8', '#253122']
 };
 export const leaf = 'M0 0C16-18 48-22 72-2C50 16 20 16 0 0Z';
 
 // How far each bloom reaches above and beside the tip of its stem.
-const reach = { daisy: [58, 58], poppy: [70, 70], cosmos: [63, 63], tulip: [90, 42], allium: [70, 70], lavender: [136, 22] };
+const reach = { shoot: [60, 60], bud: [96, 44], daisy: [58, 58], poppy: [70, 70], cosmos: [63, 63], tulip: [90, 42], allium: [70, 70], lavender: [136, 22] };
 
 /** x: where it stands; h: height; lean: how far the tip drifts sideways. */
 export function Plant({ x = 0, base = 0, h = 300, lean = 0, kind = 'daisy', tint = kind, size = 1, leaves = 3, green = '#437742', width = 5, leafScale = 1, id }) {
@@ -41,12 +44,12 @@ const field = [
 ];
 // Garden markers, pushed in among the flowers: x, tilt. Choosing one plants its question beside the flower in "how it works".
 const tags = [[352, -4], [1190, -3], [892, 3]];
-// The end of the story: the flower that grew from one question, and the next ones already coming up beside it.
-export const lateField = [
-  [110, 105, 10, 'tulip', .34], [310, 150, -10, 'tulip', .42], [520, 128, 8, 'tulip', .5], [715, 185, -10, 'tulip', .62], [925, 235, 10, 'tulip', .85], [1275, 325, 26, 'poppy', 3.1]
-];
-// Three large flowers, one for each question on the programs page, cut off by the footer.
-export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 285, 14, 'poppy', 2.05], [1370, 225, 18, 'tulip', 2.2]];
+// The end of a page: the same meadow seen from the other side.
+export const lateField = field.map(([x, h, lean, kind, size, tint]) => [1600 - x, h, -lean, kind, size, tint]);
+/** A strip of grass along the ground. */
+export const Turf = () => <svg className="turf" viewBox="0 0 1600 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {Array.from({ length: 156 }, (_, i) => { const x = Math.round(i * 10.4 - 8), h = 22 + (i * 37 % 26), d = (i * 53 % 22) - 11; return <path key={i} d={`M${x - 4} 61Q${x} ${n1(60 - h * .6)} ${x + d} ${60 - h}Q${x + 4} ${60 - h * .5} ${x + 5} 61Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}
+</svg>;
 /** A meadow for the foot of a section. onPlant: with the garden markers, called with the one chosen. */
 export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice', onPlant }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden={onPlant ? undefined : true}>
   <g className="grass" aria-hidden="true">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>
