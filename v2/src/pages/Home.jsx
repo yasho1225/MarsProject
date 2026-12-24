@@ -1,9 +1,7 @@
 import { links, topics } from '../content.js';
 import { Apply } from '../components/Layout.jsx';
-import Close from '../components/Close.jsx';
+import Descent from '../components/Descent.jsx';
 import { Meadow } from '../components/Flora.jsx';
-import ProgramList from '../components/ProgramList.jsx';
-import Stages from '../components/Stages.jsx';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import ScrollReveal from '../components/bits/ScrollReveal.jsx';
 import { grow, useScenes } from '../motion.js';
@@ -52,7 +50,7 @@ function Mission() {
   return <section className="mission t-forest" ref={ref}><div className="wrap">
     <ScrollReveal baseOpacity={.35} baseRotation={0} enableBlur={false} wordAnimationEnd="top 60%">Student-led, and working to remove the barriers to scientific research.</ScrollReveal>
     <dl>{[['150+', 'researchers'], ['32', 'states reached'], ['40+', 'recruitment hubs']].map(([n, what]) => <div key={what}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
-    <p>MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it so that more students can investigate questions, evaluate evidence and communicate findings. It is a <span className="nowrap">501(c)(3)</span> nonprofit. Figures reported by <a href={links.official}>Project MARS</a>.</p>
+    <p>MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it so that more students can investigate questions, evaluate evidence and communicate findings. It is a <span className="nowrap">501(c)(3)</span> nonprofit. Figures reported by <a href={links.official}>Project MARS</a>. <a className="nowrap" href="join.html">Mentor or start a chapter</a></p>
   </div></section>;
 }
 
@@ -60,9 +58,7 @@ export default function Home() {
   const [planted, plant] = useState(0);
   return <>
     <Hero onPlant={plant} />
-    <Stages question={topics[planted].question} />
-    <section className="programs t-cream" aria-labelledby="programs-title"><div className="wrap"><h2 id="programs-title">Three ways to start.</h2><ProgramList /></div></section>
+    <Descent planted={topics[planted].question} />
     <Mission />
-    <Close title="What will you grow?"><a className="more" href="join.html">Mentor or start a chapter</a></Close>
   </>;
 }

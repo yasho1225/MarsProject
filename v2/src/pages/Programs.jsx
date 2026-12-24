@@ -7,7 +7,7 @@ export default function Programs() {
     <section className="programs t-cream" aria-labelledby="programs-title"><div className="wrap">
       <h1 id="programs-title">Three ways to start.</h1>
       <p className="lead">Project MARS runs its programs online. No prior research experience required.</p>
-      <ProgramList page />
+      <ProgramList />
     </div></section>
     <section className="ideas t-forest" aria-labelledby="ideas-title"><div className="wrap">
       <h2 id="ideas-title">Questions you could start with</h2>
