@@ -219,6 +219,8 @@ function Header() {
   useEffect(() => {
     if (!open) return;
     document.documentElement.classList.add('menu-open');
+    const behind = document.querySelectorAll('main,.footer');
+    behind.forEach(el => el.inert = true);
     const esc = e => {
       if (e.key === 'Escape') {
         setOpen(false);
@@ -231,6 +233,7 @@ function Header() {
     document.addEventListener('keydown', esc);
     document.addEventListener('pointerdown', outside);
     return () => {
+      behind.forEach(el => el.inert = false);
       document.documentElement.classList.remove('menu-open');
       document.removeEventListener('keydown', esc);
       document.removeEventListener('pointerdown', outside);
@@ -564,18 +567,33 @@ function ResearchJourney() {
       }));
       // The sheet straightens on the desk as the work goes on.
       // The map and the text are drawn by the scroll itself.
-      [['--map', 2], ['--text', 3]].forEach(([name, i]) => gsap.fromTo('.draft-sheet', {
+      [['--map', 1], ['--text', 2]].forEach(([name, i]) => gsap.fromTo('.draft-sheet', {
         [name]: 0
       }, {
         [name]: 1,
         ease: 'none',
         scrollTrigger: {
           trigger: items[i],
-          start: phone ? 'top 92%' : 'top 78%',
-          end: phone ? 'top 62%' : 'top 38%',
+          start: phone ? 'top 66%' : 'top 55%',
+          end: phone ? 'top 44%' : 'top 14%',
           scrub: .4
         }
       }));
+      // On phones a step fades out before it reaches the sheet.
+      if (phone) {
+        const edge = () => document.querySelector('.draft').offsetHeight + 64;
+        items.forEach(li => gsap.to(li.children, {
+          autoAlpha: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: li,
+            start: () => 'top ' + (edge() + 44) + 'px',
+            end: () => 'top ' + (edge() + 6) + 'px',
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        }));
+      }
       gsap.fromTo('.draft-sheet', {
         rotate: -5
       }, {
@@ -613,22 +631,18 @@ function ResearchJourney() {
     "aria-label": "Illustration of a research page that fills in, step by step, from one question to a finished paper"
   }, /*#__PURE__*/React.createElement("p", {
     className: "draft-question"
-  }, "How does place influence ", /*#__PURE__*/React.createElement("span", null, "health?")), /*#__PURE__*/React.createElement("p", {
+  }, "What lives in a drop of ", /*#__PURE__*/React.createElement("span", null, "river water?")), /*#__PURE__*/React.createElement("p", {
     className: "draft-note"
-  }, "Start with the 1854 map."), /*#__PURE__*/React.createElement("div", {
+  }, "Start with one sample."), /*#__PURE__*/React.createElement("div", {
     className: "draft-figure"
   }, /*#__PURE__*/React.createElement("img", {
-    src: "assets/snow-map.jpg",
+    src: "assets/diatoms.jpg",
     alt: "",
     loading: "lazy",
     decoding: "async"
   })), /*#__PURE__*/React.createElement("div", {
     className: "draft-text"
-  }, /*#__PURE__*/React.createElement("b", null, "Abstract"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  }), /*#__PURE__*/React.createElement("b", null, "Findings"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  })))), /*#__PURE__*/React.createElement("ol", {
+  }, /*#__PURE__*/React.createElement("b", null, "Abstract"), /*#__PURE__*/React.createElement("p", null, "Five streams, one sample each, counted under a microscope."), /*#__PURE__*/React.createElement("b", null, "Findings"), /*#__PURE__*/React.createElement("p", null, "Which stream held the most kinds of algae, and why?")))), /*#__PURE__*/React.createElement("ol", {
     className: "journey-steps",
     "aria-label": "How the program works"
   }, steps.map((s, i) => /*#__PURE__*/React.createElement("li", {

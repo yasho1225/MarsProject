@@ -84,11 +84,11 @@ function Header(){
   },[]);
   useEffect(()=>{
     if(!open)return;
-    document.documentElement.classList.add('menu-open');
+    document.documentElement.classList.add('menu-open');const behind=document.querySelectorAll('main,.footer');behind.forEach(el=>el.inert=true);
     const esc=e=>{if(e.key==='Escape'){setOpen(false);control.current?.focus()}};
     const outside=e=>{if(!header.current?.contains(e.target))setOpen(false)};
     document.addEventListener('keydown',esc);document.addEventListener('pointerdown',outside);
-    return()=>{document.documentElement.classList.remove('menu-open');document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',outside)};
+    return()=>{behind.forEach(el=>el.inert=false);document.documentElement.classList.remove('menu-open');document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',outside)};
   },[open]);
   return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on the official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply on the official site">Apply</Button></div></header>
 }
@@ -185,7 +185,9 @@ function ResearchJourney(){
       items.forEach((li,i)=>i&&ScrollTrigger.create({trigger:li,start:phone?'top 82%':'top 60%',onEnter:()=>setActive(i),onLeaveBack:()=>setActive(i-1)}));
       // The sheet straightens on the desk as the work goes on.
       // The map and the text are drawn by the scroll itself.
-      [['--map',2],['--text',3]].forEach(([name,i])=>gsap.fromTo('.draft-sheet',{[name]:0},{[name]:1,ease:'none',scrollTrigger:{trigger:items[i],start:phone?'top 92%':'top 78%',end:phone?'top 62%':'top 38%',scrub:.4}}));
+      [['--map',1],['--text',2]].forEach(([name,i])=>gsap.fromTo('.draft-sheet',{[name]:0},{[name]:1,ease:'none',scrollTrigger:{trigger:items[i],start:phone?'top 66%':'top 55%',end:phone?'top 44%':'top 14%',scrub:.4}}));
+      // On phones a step fades out before it reaches the sheet.
+      if(phone){const edge=()=>document.querySelector('.draft').offsetHeight+64;items.forEach(li=>gsap.to(li.children,{autoAlpha:0,ease:'none',scrollTrigger:{trigger:li,start:()=>'top '+(edge()+44)+'px',end:()=>'top '+(edge()+6)+'px',scrub:true,invalidateOnRefresh:true}}))}
       gsap.fromTo('.draft-sheet',{rotate:-5},{rotate:0,ease:'none',scrollTrigger:{trigger:'.journey-steps',start:'top 70%',end:'bottom 70%',scrub:.6}});
     },section);
     return()=>ctx.revert();
@@ -194,10 +196,10 @@ function ResearchJourney(){
     <div className="shell mission-statement"><h2 id="mission-heading">Opening research to more students.</h2><div><p className="mission-story">High school students in Cumming, Georgia started the Medical Association of Research and Science.</p><p>Project MARS is a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></div></div>
     <div className="shell journey-route" id="how"><h2>How it works</h2>
       <div className="draft"><div className={'draft-sheet at-'+active} role="img" aria-label="Illustration of a research page that fills in, step by step, from one question to a finished paper">
-        <p className="draft-question">How does place influence <span>health?</span></p>
-        <p className="draft-note">Start with the 1854 map.</p>
-        <div className="draft-figure"><img src="assets/snow-map.jpg" alt="" loading="lazy" decoding="async"/></div>
-        <div className="draft-text"><b>Abstract</b><i className="lines"/><b>Findings</b><i className="lines"/></div>
+        <p className="draft-question">What lives in a drop of <span>river water?</span></p>
+        <p className="draft-note">Start with one sample.</p>
+        <div className="draft-figure"><img src="assets/diatoms.jpg" alt="" loading="lazy" decoding="async"/></div>
+        <div className="draft-text"><b>Abstract</b><p>Five streams, one sample each, counted under a microscope.</p><b>Findings</b><p>Which stream held the most kinds of algae, and why?</p></div>
       </div></div>
       <ol className="journey-steps" aria-label="How the program works">{steps.map((s,i)=><li key={s.word} className={i<=active?'is-done':''}><h3 className="step-word">{s.word}</h3><p>{s.desc.trim()}</p>{s.rule&&<p className="step-rule">{s.rule}</p>}</li>)}</ol>
     </div>

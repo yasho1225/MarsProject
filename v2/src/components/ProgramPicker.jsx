@@ -78,7 +78,7 @@ export default function ProgramPicker({ title, page = false, children }) {
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
         {page && <ul className="learn">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>}
-        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <a href={links.services}>Ask how long it runs</a> : null)}</p></div>
+        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <a href={links.email}>Ask how long it runs</a> : null)}</p></div>
       </div>
     </article>; })}</div>
   </div></div><Grass /></section>;

@@ -14,36 +14,36 @@ function Notebook() {
   return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",
-    "aria-label": "Illustration of an open research notebook with a drawing of neurons and a question to investigate"
+    "aria-label": "Illustration of an open research notebook with a photo of algae and a question to investigate"
   }, /*#__PURE__*/React.createElement("div", {
     className: "book"
   }, /*#__PURE__*/React.createElement("div", {
     className: "book-page"
   }, /*#__PURE__*/React.createElement("p", {
     className: "hand"
-  }, "How does sleep shape memory?"), /*#__PURE__*/React.createElement("p", null, "Start with curiosity. Refine an idea into a question you can investigate.")), /*#__PURE__*/React.createElement("div", {
+  }, "What lives in a drop of river water?"), /*#__PURE__*/React.createElement("p", null, "Start with curiosity. Refine an idea into a question you can investigate.")), /*#__PURE__*/React.createElement("div", {
     className: "book-cover"
   }, /*#__PURE__*/React.createElement("div", {
     className: "book-front"
   }, /*#__PURE__*/React.createElement("span", null, "Research notes")), /*#__PURE__*/React.createElement("div", {
     className: "book-inside"
   }, /*#__PURE__*/React.createElement("img", {
-    src: "assets/cajal.jpg",
+    src: "assets/diatoms.jpg",
     alt: "",
     loading: "lazy",
     decoding: "async"
-  }), /*#__PURE__*/React.createElement("small", null, "Purkinje neurons, Ram\xF3n y Cajal, 1899")))));
+  })))));
 }
 function Board() {
   return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",
-    "aria-label": "Illustration of a three-panel science fair board about water quality and ecosystems"
+    "aria-label": "Illustration of a three-panel science fair board about streams and the algae in them"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-centre"
-  }, /*#__PURE__*/React.createElement("h4", null, "How does water quality shape ecosystems?"), /*#__PURE__*/React.createElement("svg", {
+  }, /*#__PURE__*/React.createElement("h4", null, "Do cleaner streams hold more kinds of algae?"), /*#__PURE__*/React.createElement("svg", {
     viewBox: "0 0 200 120",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("path", {
@@ -62,13 +62,13 @@ function Board() {
     className: "board-wing board-left"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
-  }, /*#__PURE__*/React.createElement("h5", null, "Question"), /*#__PURE__*/React.createElement("p", null, "Do streams near roads support fewer insect species?"), /*#__PURE__*/React.createElement("h5", null, "Method"), /*#__PURE__*/React.createElement("p", null, "Sample five streams. Count species and test the water.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h5", null, "Question"), /*#__PURE__*/React.createElement("p", null, "Does clean water hold more life?"), /*#__PURE__*/React.createElement("h5", null, "Method"), /*#__PURE__*/React.createElement("p", null, "Sample five streams. Count species and test the water.")), /*#__PURE__*/React.createElement("div", {
     className: "board-back"
   })), /*#__PURE__*/React.createElement("div", {
     className: "board-wing board-right"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
-  }, /*#__PURE__*/React.createElement("h5", null, "Evidence"), /*#__PURE__*/React.createElement("p", null, "Species counted at each of the five streams."), /*#__PURE__*/React.createElement("h5", null, "Findings"), /*#__PURE__*/React.createElement("p", null, "What did you see? What else could explain it?")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h5", null, "Evidence"), /*#__PURE__*/React.createElement("p", null, "Kinds of algae counted at each stream."), /*#__PURE__*/React.createElement("h5", null, "Findings"), /*#__PURE__*/React.createElement("p", null, "What did you see? What else could explain it?")), /*#__PURE__*/React.createElement("div", {
     className: "board-back"
   }))));
 }
@@ -91,7 +91,7 @@ export function Paper({
   return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",
-    "aria-label": "Illustration of a research paper with an 1854 London map as its figure"
+    "aria-label": "Illustration of a research paper about algae in streams"
   }, /*#__PURE__*/React.createElement("div", {
     className: "paper"
   }, /*#__PURE__*/React.createElement("div", {
@@ -100,19 +100,13 @@ export function Paper({
     className: "sheet sheet-2"
   }), /*#__PURE__*/React.createElement("div", {
     className: "sheet sheet-1"
-  }, /*#__PURE__*/React.createElement("h4", null, "How does place influence health?"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h4", null, "Do cleaner streams hold more kinds of algae?"), /*#__PURE__*/React.createElement("div", {
     className: "sheet-columns"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h5", null, "Abstract"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  }), /*#__PURE__*/React.createElement("h5", null, "Methods"), /*#__PURE__*/React.createElement("i", {
-    className: "lines lines-short"
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("img", {
-    src: "assets/snow-map.jpg",
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h5", null, "Abstract"), /*#__PURE__*/React.createElement("p", null, "We counted algae from five streams under a microscope.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("img", {
+    src: "assets/diatoms.jpg",
     alt: "",
     loading: "lazy",
     decoding: "async"
-  }), /*#__PURE__*/React.createElement("small", null, "Figure 1. London, 1854. John Snow"), /*#__PURE__*/React.createElement("i", {
-    className: "lines lines-short"
   }))))));
 }
 const things = [Notebook, Board, Paper];

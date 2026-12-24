@@ -562,3 +562,14 @@ h1{letter-spacing:-.05em}h2{letter-spacing:-.035em}h2 em{letter-spacing:-.03em}
 @media(min-width:1700px){.header nav a,.nav-apply,.footer a,.footer p,.hero-credit,.concept-note,.application-note,.involved .application-note,.archive-caption{font-size:17px}}
 @media(max-width:680px){.archive-spread{grid-template-areas:"intro" "art" "panel"}.plate-mask{height:44svh}.archive-panel{padding-top:0}.archive-text{padding-top:18px}.explorer-intro{padding-bottom:0}.archive-caption{padding-top:8px}.sheet-blank h4{font-size:12cqw!important}.journey-route{padding-top:44px;margin-top:16px}.concept-note{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.hero-photo{--page:1}.draft-sheet{transform:none!important}}
+
+/* Fifth review: one question runs through the page, and the sections speak at different volumes. */
+@media(min-width:681px){.explorer-intro h2{font-size:clamp(44px,5.6vw,92px);line-height:.98}.faq-heading h2{font-size:clamp(32px,3vw,48px)}.program-intro{display:block}.program-intro p{margin-top:16px;font-size:clamp(18px,1.4vw,22px);max-width:none}.program-intro h2{max-width:none}}
+@media(max-width:680px){.explorer-intro h2{font-size:50px}.faq-heading h2{font-size:34px}}
+.stack-text .text-link{display:inline-flex!important}
+@media(min-width:681px){.hero-lens{transform:translate(calc(var(--page)*var(--space)*-.3),calc(var(--page)*1vh + var(--lift)*4vh)) rotate(calc(var(--page)*-1.6deg + var(--lift)*3deg))}}
+@media(min-width:681px) and (max-width:1120px){.hero-actions{flex-direction:column;align-items:flex-start;gap:4px}}
+.sheet-1 p{font-size:2.5cqw;line-height:1.28;margin:.8cqw 0 2.4cqw;color:#1c2d49;display:block}.draft-text p{margin:0;font-size:3.4cqw;line-height:1.28;color:#1c2d49}
+.draft-figure img{mix-blend-mode:normal;transform:none}.book-inside img{object-fit:cover}
+@media(max-width:680px){.draft{box-shadow:none}.draft-text p{font-size:3.5cqw;line-height:1.22}.sheet-1 p{font-size:2.9cqw}}
+@media(max-width:365px){.footer-main div>a{font-size:13.5px!important}}

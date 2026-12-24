@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
 import { blooms, colors, leaf } from './Flora.jsx';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useScenes } from '../motion.js';
@@ -40,12 +40,23 @@ export default function Growing() {
       // The step being read is in full ink; the others wait in a lighter one.
       el.querySelector('.steps').classList.add('lit');
       el.querySelectorAll('.steps li').forEach((li, i, all) => ScrollTrigger.create({ trigger: li, start: i ? (wide ? 'top 62%' : 'top 70%') : 'top bottom+=9999', end: i < all.length - 1 ? (wide ? 'bottom 62%' : 'bottom 70%') : 'bottom top-=9999', toggleClass: 'is-now' }));
+      // On phones a finished step fades out before it reaches the picture.
+      const edge = () => el.querySelector('.plot').offsetHeight + parseFloat(getComputedStyle(el.querySelector('.plot')).top);
+      if (!wide) [...el.querySelectorAll('.steps li')].slice(0, -1).forEach(li => gsap.to(li.children, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: li.firstElementChild, start: () => `top ${edge() + 46}px`, end: () => `top ${edge() + 4}px`, scrub: true, invalidateOnRefresh: true } }));
       // While the panel is still coming into view, lift the plant so it is seen growing from the start.
       const view = el.querySelector('.plot-view');
       if (wide) gsap.fromTo(plant, { y: () => -.8 * view.offsetHeight }, { y: 0, ease: 'none', scrollTrigger: { trigger: el.querySelector('.plot'), start: 'top bottom', end: () => '+=' + view.offsetHeight, scrub: true, invalidateOnRefresh: true } });
     });
     return () => { el.querySelector('.steps').classList.remove('lit'); gsap.killTweensOf(now); draw(plant, 4); };
   });
+  // With reduced motion the plant changes in still stages, one for each step.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const el = ref.current, plant = el.querySelector('.plant-big'), rows = [...el.querySelectorAll('.steps li')];
+    const show = () => { const i = rows.filter(li => li.getBoundingClientRect().top < innerHeight * .72).length; draw(plant, [.6, 1, 2, 2.9, 4][i]); };
+    show(); addEventListener('scroll', show, { passive: true });
+    return () => removeEventListener('scroll', show);
+  }, []);
   return <section className="growing t-cream" id="how" aria-labelledby="how-title" ref={ref}>
     <h2 id="how-title">From a question to your own research.</h2>
     <div className="plot" aria-hidden="true"><div className="plot-view"><svg className="plant-big" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax meet">
