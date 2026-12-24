@@ -196,6 +196,6 @@ main:focus { outline: 0; }
 @media (min-width: 640px) and (max-width: 899px) and (max-height: 500px) { .choice-about > .scene { bottom: auto; height: calc(100svh - var(--bar) - 1rem); } }
 @media (min-width: 900px) { .close .wrap { padding-top: clamp(3rem, 8svh, 5rem); } }
 @media (max-width: 359px) { .hero h1 { font-size: 2.35rem; } }
-.mission { position: relative; z-index: 2; overflow-x: clip; } @media (max-width: 859px) and (min-height: 501px) { .hero .meadow { left: auto; right: 0; width: auto; aspect-ratio: 2.5; } } .petal { position: absolute; width: calc(var(--size) * clamp(2.4rem, 5vw, 5.2rem)); overflow: visible; pointer-events: none; } .hero .tags { font-family: var(--sans); }
+.mission { position: relative; z-index: 2; overflow-x: clip; } @media (max-width: 859px) and (min-height: 501px) { .hero .meadow { left: auto; right: 0; width: auto; aspect-ratio: 2.5; } .hero .tags g:nth-child(2) { display: none; } } .petal { position: absolute; width: calc(var(--size) * clamp(2.4rem, 5vw, 5.2rem)); overflow: visible; pointer-events: none; } .hero .tags { font-family: var(--sans); }
 @media (max-width: 899px) { .petal { margin-top: -1.5rem; } .petal:nth-of-type(n+5) { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
