@@ -39,7 +39,7 @@ function Hero() {
   return <section className="hero t-haze" ref={ref}>
     <div className="hero-text wrap">
       <h1>Grow a question into real research.</h1>
-      <p className="lead">Free <span className="nowrap">one-on-one</span> research mentorship, online, for grades 9 to 12. No experience needed.</p>
+      <p className="lead">Free <span className="nowrap">one-on-one</span> research mentorship, online, for <span className="nowrap">grades 9 to 12.</span> <span className="nowrap">No experience needed.</span></p>
       <div className="actions"><Apply /><a className="more" href="#how">See how it works</a></div>
     </div>
     <Meadow />
@@ -50,9 +50,9 @@ function Mission() {
   // The three figures rise into place once. The numbers themselves never change.
   const ref = useScenes((gsap, el) => { gsap.from(el.querySelectorAll('dl > div'), { y: 26, opacity: 0, duration: .7, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: el.querySelector('dl'), start: 'top 88%', once: true } }); });
   return <section className="mission t-forest" ref={ref}><div className="wrap">
-    <ScrollReveal baseOpacity={.62} baseRotation={0} enableBlur={false} wordAnimationEnd="top 62%">Student-led, and working to remove the barriers to scientific research.</ScrollReveal>
-    <dl>{[['150+', 'researchers'], ['32', 'states reached'], ['40+', 'recruitment hubs']].map(([n, what]) => <div key={what}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
-    <p className="small">MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it so that more students can investigate questions, evaluate evidence and communicate findings. It is a 501(c)(3) nonprofit. Figures reported by <a href={links.official}>Project MARS</a>.</p>
+    <ScrollReveal baseOpacity={.35} baseRotation={0} enableBlur={false} wordAnimationEnd="top 66%">Student-led, and working to remove the barriers to scientific research.</ScrollReveal>
+    <div className="mission-facts"><dl>{[['150+', 'researchers'], ['32', 'states reached'], ['40+', 'recruitment hubs']].map(([n, what]) => <div key={what}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
+    <p>MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it so that more students can investigate questions, evaluate evidence and communicate findings. It is a 501(c)(3) nonprofit. Figures reported by <a href={links.official}>Project MARS</a>.</p></div>
   </div></section>;
 }
 

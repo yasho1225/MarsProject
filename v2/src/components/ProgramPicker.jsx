@@ -13,6 +13,12 @@ const Pots = () => <svg viewBox="0 0 300 172">{[[52, 58, .26], [150, 82, .36], [
   <path d={`M${x - 27} 128H${x + 27}L${x + 20} 170H${x - 20}Z`} fill="#253122" /><rect x={x - 31} y="122" width="62" height="11" rx="2" fill="#253122" />
 </g>)}</svg>;
 
+// The result, drawn as a chart: the same three plants, measured.
+const Plot = () => <svg viewBox="0 0 300 210"><path d="M34 8V190H292" fill="none" stroke="#253122" strokeWidth="3" />
+  {[40, 90, 140].map(y => <path key={y} d={`M26 ${y}H34`} stroke="#253122" strokeWidth="3" />)}
+  {[[82, 58, .34], [166, 104, .42], [250, 148, .5]].map(([x, h, size]) => <Plant key={x} x={x} base={189} h={h - 14} kind="poppy" size={size} leaves={2} leafScale={.8} width={9} />)}
+</svg>;
+
 const Notebook = () => <div className="thing book">
   <div className="book-page"><b>My question</b><strong>{question}</strong></div>
   <div className="book-cover"><div className="book-front"><b>Research notes</b></div>
@@ -24,7 +30,7 @@ const Board = () => <div className="thing board">
   <div className="board-wing board-right"><div className="board-face"><b>Evidence</b><b>Findings</b></div><div className="board-back" /></div>
 </div>;
 const Paper = () => <div className="thing paper"><div className="sheet sheet-2" />
-  <div className="sheet sheet-1"><strong>{question}</strong><Pots /></div>
+  <div className="sheet sheet-1"><strong>{question}</strong><Plot /></div>
 </div>;
 // Wide enough for names on the left and the picture on the right. The same test is in the CSS.
 const SIDE = '(min-width: 900px), (min-width: 640px) and (max-height: 500px)';
@@ -67,12 +73,12 @@ export default function ProgramPicker({ title, page = false, children }) {
     <Title id="programs-title">{title}</Title>
     {children && <p className="programs-lead">{children}</p>}
     <div className="choices">{tracks.map((t, i) => { const Thing = things[t.id], open = i === chosen; return <article key={t.id} id={t.id} className={`choice${open ? ' is-open' : ''}`}>
-      <Name><button type="button" aria-expanded={open} aria-disabled={open || undefined} aria-controls={`${t.id}-about`} onClick={e => choose(i, e)}>{t.name}</button></Name>
+      <Name><button type="button" aria-expanded={open} aria-disabled={open || undefined} aria-controls={`${t.id}-about`} onClick={e => choose(i, e)}><span>{t.name}</span>{t.weeks && <small>{t.weeks}</small>}</button></Name>
       <div className="choice-about" id={`${t.id}-about`}>
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
         {page && <ul className="learn">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>}
-        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || <>Length varies. <a href={links.services}>Check the official page</a></>}</p></div>
+        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <>Length varies. <a href={links.services}>Check the official page</a></> : 'Length varies.')}</p></div>
       </div>
     </article>; })}</div>
   </div></div></section>;

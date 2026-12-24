@@ -23,7 +23,7 @@ const refreshLayout = () => {
     ScrollTrigger.refresh();
   });
 };
-const navigation = [['Programs', '#programs'], ['Sample questions', '#explore'], ['Mission', '#mission'], ['Fields', '#mentors'], ['FAQs', '#faq'], ['Get involved', '#involved']];
+const navigation = [['Programs', '#programs'], ['Sample questions', '#explore'], ['How it works', '#how'], ['Fields', '#mentors'], ['FAQs', '#faq'], ['Get involved', '#involved']];
 const topics = [{
   name: 'Public health',
   question: 'Can a map show how a disease spreads?',
@@ -182,8 +182,7 @@ function Header() {
     [away, setAway] = useState(false);
   const control = useRef(null),
     header = useRef(null);
-  const mobile = useMedia('(max-width:1120px)'),
-    reduced = useReducedMotion();
+  const mobile = useMedia('(max-width:1120px)');
   useEffect(() => {
     if (!mobile) setOpen(false);
   }, [mobile]);
@@ -235,22 +234,6 @@ function Header() {
       document.removeEventListener('pointerdown', outside);
     };
   }, [open]);
-  useLayoutEffect(() => {
-    if (reduced) return;
-    const ctx = gsap.context(() => gsap.fromTo('.reading-progress', {
-      scaleX: 0
-    }, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.body,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true
-      }
-    }), header);
-    return () => ctx.revert();
-  }, [reduced]);
   return /*#__PURE__*/React.createElement("header", {
     className: 'header ' + (away ? 'header-light' : ''),
     ref: header,
@@ -287,10 +270,7 @@ function Header() {
     href: links.student,
     style: "light",
     label: "Apply on the official site"
-  }, "Apply")), /*#__PURE__*/React.createElement("div", {
-    className: "reading-progress",
-    "aria-hidden": "true"
-  }));
+  }, "Apply")));
 }
 function Hero() {
   const ref = useRef(null),
@@ -464,9 +444,7 @@ function ResearchExplorer() {
     className: "explorer-intro"
   }, reveal), /*#__PURE__*/React.createElement("h2", {
     id: "explore-title"
-  }, "What makes you curious?")), /*#__PURE__*/React.createElement("div", {
-    className: "archive-panel"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, "What makes you curious?"), /*#__PURE__*/React.createElement("div", {
     className: "topic-tabs",
     role: "group",
     "aria-label": "Choose a research field"
@@ -478,7 +456,9 @@ function ResearchExplorer() {
       keyboard.current = e.detail === 0;
       setSelected(i);
     }
-  }, t.name))), /*#__PURE__*/React.createElement("div", {
+  }, t.name)))), /*#__PURE__*/React.createElement("div", {
+    className: "archive-panel"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "archive-text",
     "aria-live": "polite"
   }, /*#__PURE__*/React.createElement("p", {
@@ -527,40 +507,34 @@ function Programs() {
 function ResearchJourney() {
   const section = useRef(null),
     reduced = useReducedMotion(),
-    [active, setActive] = useState(0);
+    [active, setActive] = useState(3);
   useLayoutEffect(() => {
     if (reduced) {
-      setActive(-1);
+      setActive(3);
       return;
     }
     const ctx = gsap.context(() => {
-      const list = section.current.querySelector('.journey-steps');
-      gsap.fromTo('.route-progress', {
-        scaleY: 0
+      const items = gsap.utils.toArray('.journey-steps li'),
+        phone = innerWidth < 681;
+      setActive(0);
+      items.forEach((li, i) => i && ScrollTrigger.create({
+        trigger: li,
+        start: phone ? 'top 82%' : 'top 60%',
+        onEnter: () => setActive(i),
+        onLeaveBack: () => setActive(i - 1)
+      }));
+      // The sheet straightens on the desk as the work goes on.
+      gsap.fromTo('.draft-sheet', {
+        rotate: -5
       }, {
-        scaleY: 1,
+        rotate: 2,
         ease: 'none',
         scrollTrigger: {
-          trigger: list,
-          start: 'top 65%',
-          end: 'bottom 52%',
-          scrub: .65
+          trigger: '.journey-steps',
+          start: 'top 70%',
+          end: 'bottom 70%',
+          scrub: .6
         }
-      });
-      const items = [...list.querySelectorAll('li')];
-      ScrollTrigger.create({
-        trigger: list,
-        start: 'top 68%',
-        end: 'bottom 18%',
-        onUpdate: () => {
-          let index = 0;
-          items.forEach((item, i) => {
-            if (item.getBoundingClientRect().top < innerHeight * .56) index = i;
-          });
-          setActive(index);
-        },
-        onLeave: () => setActive(items.length - 1),
-        onLeaveBack: () => setActive(0)
       });
     }, section);
     return () => ctx.revert();
@@ -571,40 +545,46 @@ function ResearchJourney() {
     id: "mission",
     "aria-labelledby": "mission-heading"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "shell section journey-layout"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mission-statement"
-  }, /*#__PURE__*/React.createElement(AnimatedContent, reveal, /*#__PURE__*/React.createElement("h2", {
+    className: "shell mission-statement"
+  }, /*#__PURE__*/React.createElement("h2", {
     id: "mission-heading"
-  }, "Opening research ", /*#__PURE__*/React.createElement("em", null, "to more students.")), /*#__PURE__*/React.createElement("p", null, "High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings."))), /*#__PURE__*/React.createElement("div", {
-    className: "journey-route"
+  }, "Opening research ", /*#__PURE__*/React.createElement("em", null, "to more students.")), /*#__PURE__*/React.createElement("p", null, "High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.")), /*#__PURE__*/React.createElement("div", {
+    className: "shell journey-route",
+    id: "how"
+  }, /*#__PURE__*/React.createElement("h2", null, "How it works"), /*#__PURE__*/React.createElement("div", {
+    className: "draft"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "journey-heading"
-  }, /*#__PURE__*/React.createElement("h3", null, "Your research journey"), /*#__PURE__*/React.createElement("p", null, "From your first question to sharing your findings.")), /*#__PURE__*/React.createElement("div", {
-    className: "journey-rail"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "route-progress",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("ol", {
+    className: 'draft-sheet at-' + active,
+    role: "img",
+    "aria-label": "Illustration of a research page that fills in, step by step, from one question to a finished paper"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "draft-question"
+  }, "How does place influence ", /*#__PURE__*/React.createElement("span", null, "health?")), /*#__PURE__*/React.createElement("p", {
+    className: "draft-note"
+  }, "Try the 1854 map!"), /*#__PURE__*/React.createElement("div", {
+    className: "draft-figure"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: "assets/snow-map.jpg",
+    alt: "",
+    loading: "lazy",
+    decoding: "async"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "draft-text"
+  }, /*#__PURE__*/React.createElement("b", null, "Abstract"), /*#__PURE__*/React.createElement("i", {
+    className: "lines"
+  }), /*#__PURE__*/React.createElement("b", null, "Findings"), /*#__PURE__*/React.createElement("i", {
+    className: "lines"
+  })))), /*#__PURE__*/React.createElement("ol", {
     className: "journey-steps",
     "aria-label": "How the program works"
   }, steps.map((s, i) => /*#__PURE__*/React.createElement("li", {
     key: s.word,
-    className: active < 0 || i <= active ? 'is-done' : ''
-  }, /*#__PURE__*/React.createElement(AnimatedContent, {
-    distance: 25,
-    initialOpacity: 1,
-    duration: .7,
-    threshold: .20
-  }, /*#__PURE__*/React.createElement("p", {
+    className: i <= active ? 'is-done' : ''
+  }, /*#__PURE__*/React.createElement("h3", {
     className: "step-word"
-  }, s.word), /*#__PURE__*/React.createElement("h4", null, s.title), /*#__PURE__*/React.createElement("p", null, s.desc)))))))));
+  }, s.word), /*#__PURE__*/React.createElement("p", null, s.desc))))));
 }
 function ResearchFields() {
-  // On a phone the six names come first; a tap opens the description.
-  const phone = useMedia('(max-width:680px)'),
-    [open, setOpen] = useState([]);
-  useLayoutEffect(refreshLayout, [open, phone]);
   return /*#__PURE__*/React.createElement("section", {
     className: "mentors",
     id: "mentors",
@@ -620,21 +600,10 @@ function ResearchFields() {
     className: "mentor-directory"
   }, /*#__PURE__*/React.createElement("div", {
     className: "mentor-grid"
-  }, fields.map(([name, description], i) => /*#__PURE__*/React.createElement("article", {
+  }, fields.map(([name, description]) => /*#__PURE__*/React.createElement("article", {
     className: "mentor",
     key: name
-  }, phone ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "faq-trigger",
-    "aria-expanded": open.includes(i),
-    "aria-controls": 'field-' + i,
-    onClick: () => setOpen(o => o.includes(i) ? o.filter(n => n !== i) : [...o, i])
-  }, name, /*#__PURE__*/React.createElement("span", {
-    "aria-hidden": "true"
-  }, "+"))), /*#__PURE__*/React.createElement("p", {
-    id: 'field-' + i,
-    hidden: !open.includes(i)
-  }, description)) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", null, name), /*#__PURE__*/React.createElement("p", null, description))))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h3", null, name), /*#__PURE__*/React.createElement("p", null, description)))), /*#__PURE__*/React.createElement("div", {
     className: "mentor-footer"
   }, /*#__PURE__*/React.createElement("a", {
     className: "text-link",
@@ -655,7 +624,7 @@ function FAQs() {
     className: "faq-heading"
   }, /*#__PURE__*/React.createElement(AnimatedContent, reveal, /*#__PURE__*/React.createElement("h2", {
     id: "faq-heading"
-  }, "Common questions"), /*#__PURE__*/React.createElement("p", null, "What to know before applying."), /*#__PURE__*/React.createElement("a", {
+  }, "Common questions"), /*#__PURE__*/React.createElement("a", {
     href: links.email,
     className: "text-link"
   }, "Contact Project MARS"))), /*#__PURE__*/React.createElement("div", {

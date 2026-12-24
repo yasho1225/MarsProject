@@ -1,6 +1,7 @@
 // Three full-screen panels stack as you scroll (native sticky, smoothed by Lenis).
 // Each panel carries the thing a student works with, and it opens as the panel arrives (GSAP ScrollTrigger drives --open).
 // The stacking idea follows React Bits' ScrollStack; this is an original, lighter implementation.
+import { links } from '../content.js';
 const React = window.React;
 const {useRef,useLayoutEffect} = React;
 const {gsap} = window;
@@ -57,7 +58,7 @@ export default function ProgramStack({tracks,reduced}){
     {tracks.map((t,i)=>{const Thing=things[i];return <React.Fragment key={t.id}>
       <div className="stack-mark" aria-hidden="true"/>
       <article className={'stack-panel stack-'+t.id+(i===1?' stack-dark':'')} onFocus={uncover}><div className="shell stack-inner">
-        <div className="stack-text"><p className="stack-type">{t.type}</p><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p></div>
+        <div className="stack-text"><p className="stack-type">{t.type}</p><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p><a className="text-link" href={links.student} aria-label={'Apply for '+t.name+' on the official site'}>Apply on the official site</a></div>
         <Thing/>
       </div></article>
     </React.Fragment>})}

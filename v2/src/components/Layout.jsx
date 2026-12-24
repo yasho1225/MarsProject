@@ -30,7 +30,7 @@ function Header({ id }) {
     <Brand />
     <nav className="bar-nav" aria-label="Main navigation">{items}</nav>
     <Apply>Apply</Apply>
-    <button className="bar-menu" type="button" aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu</button>
+    <button className="bar-menu" type="button" aria-haspopup="dialog" onClick={() => { menu.current.showModal(); menu.current.querySelector('button').focus(); }}>Menu</button>
     <dialog ref={menu} className="menu t-forest" aria-label="Menu">
       <div className="menu-top"><Brand /><button type="button" onClick={close}>Close</button></div>
       <nav aria-label="Main navigation, mobile">{items}</nav>

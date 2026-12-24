@@ -59,6 +59,6 @@ for (const [name,texts,bg,line] of [
 }
 assert(!css.includes('transition:all')&&!css.includes('transition: all'),'Unbounded CSS transition');
 assert(css.includes('prefers-reduced-motion'),'Missing reduced-motion handling');
-assert(app.includes('route-progress') && app.includes('reading-progress') && app.includes('scrub:'),'Missing scroll-linked motion');
+assert(app.includes('draft-sheet') && app.includes('scrub:'),'Missing scroll-linked motion');
 assert(!existsSync(join(dist,'__qa.html')),'QA harness must not be deployed');
 console.log('Design checks passed: palette contrast, verified real image, bounded transitions, reduced motion, no QA harness.');

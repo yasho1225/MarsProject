@@ -1,6 +1,7 @@
 // Three full-screen panels stack as you scroll (native sticky, smoothed by Lenis).
 // Each panel carries the thing a student works with, and it opens as the panel arrives (GSAP ScrollTrigger drives --open).
 // The stacking idea follows React Bits' ScrollStack; this is an original, lighter implementation.
+import { links } from '../content.js';
 const React = window.React;
 const {
   useRef,
@@ -182,7 +183,11 @@ export default function ProgramStack({
       key: o
     }, o))), /*#__PURE__*/React.createElement("p", {
       className: "stack-meta"
-    }, t.meta)), /*#__PURE__*/React.createElement(Thing, null))));
+    }, t.meta), /*#__PURE__*/React.createElement("a", {
+      className: "text-link",
+      href: links.student,
+      "aria-label": 'Apply for ' + t.name + ' on the official site'
+    }, "Apply on the official site")), /*#__PURE__*/React.createElement(Thing, null))));
   }), /*#__PURE__*/React.createElement("div", {
     className: "stack-hold",
     "aria-hidden": "true"

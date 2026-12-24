@@ -42,6 +42,8 @@ export const lateField = [
   [36, 150, -8, 'lavender', .8], [112, 205, 12, 'daisy', .85], [196, 120, -8, 'tulip', .75], [276, 185, 10, 'cosmos', .85, 'cornflower'], [352, 95, 6, 'daisy', .62], [430, 160, -10, 'allium', .8], [520, 225, 12, 'poppy', .95, 'coral'], [604, 130, -6, 'lavender', .72], [684, 190, 10, 'cosmos', .9], [764, 110, -8, 'tulip', .72], [846, 215, 14, 'daisy', .95],
   [930, 145, -8, 'poppy', .78], [1006, 240, 12, 'allium', .95], [1084, 165, -10, 'cosmos', .82, 'cornflower'], [1156, 280, -14, 'tulip', 1.05], [1232, 180, 10, 'daisy', .85], [1330, 318, 22, 'poppy', 1.7], [1424, 215, -8, 'lavender', .95], [1492, 300, 10, 'cosmos', 1.05], [1566, 170, -8, 'allium', .85]
 ];
+// Three large flowers, one for each question on the programs page, cut off by the footer.
+export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 200, 14, 'poppy', 2.4], [1370, 225, 18, 'tulip', 2.2]];
 /** A meadow for the foot of a section. */
 export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice' }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden="true">
   <g className="grass">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>

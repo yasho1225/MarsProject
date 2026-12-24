@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 let refreshFrame=0;
 const refreshLayout=()=>{if(refreshFrame)return;refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;ScrollTrigger.refresh()})};
 
-const navigation = [['Programs','#programs'],['Sample questions','#explore'],['Mission','#mission'],['Fields','#mentors'],['FAQs','#faq'],['Get involved','#involved']];
+const navigation = [['Programs','#programs'],['Sample questions','#explore'],['How it works','#how'],['Fields','#mentors'],['FAQs','#faq'],['Get involved','#involved']];
 const topics = [
   {name:'Public health',question:'Can a map show how a disease spreads?',note:'Start with public health reports and published maps.',file:'snow-map.jpg',alt:'Historical London cholera map showing streets and marked locations',title:'London cholera map, 1854',credit:'John Snow · Public domain',source:'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg'},
   {name:'Neuroscience',question:'How do brain cells change as we learn?',note:'Compare findings from published neuroscience studies.',file:'cajal.jpg',alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper',title:'Purkinje neurons, 1899',credit:'Santiago Ramón y Cajal · Public domain',source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg'},
@@ -73,7 +73,7 @@ function MotionSystem(){
 function Header(){
   const [open,setOpen]=useState(false),[current,setCurrent]=useState(''),[away,setAway]=useState(false);
   const control=useRef(null),header=useRef(null);
-  const mobile=useMedia('(max-width:1120px)'),reduced=useReducedMotion();
+  const mobile=useMedia('(max-width:1120px)');
   useEffect(()=>{if(!mobile)setOpen(false)},[mobile]);
   useEffect(()=>{
     let pending=false;
@@ -89,12 +89,7 @@ function Header(){
     document.addEventListener('keydown',esc);document.addEventListener('pointerdown',outside);
     return()=>{document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',outside)};
   },[open]);
-  useLayoutEffect(()=>{
-    if(reduced)return;
-    const ctx=gsap.context(()=>gsap.fromTo('.reading-progress',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}}),header);
-    return()=>ctx.revert()
-  },[reduced]);
-  return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on the official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply on the official site">Apply</Button></div><div className="reading-progress" aria-hidden="true"/></header>
+  return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on the official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply on the official site">Apply</Button></div></header>
 }
 function Hero(){
   const ref=useRef(null),reduced=useReducedMotion();
@@ -150,9 +145,9 @@ function ResearchExplorer(){
   return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread" ref={spread}>
     <AnimatedContent className="explorer-intro" {...reveal}>
       <h2 id="explore-title">What makes you curious?</h2>
+      <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i)}}>{t.name}</button>)}</div>
     </AnimatedContent>
     <div className="archive-panel">
-      <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i)}}>{t.name}</button>)}</div>
       <div className="archive-text" aria-live="polite">
         <p className="archive-question">{topic.question}</p><aside className="research-note" aria-label="Starting point"><p>{topic.note}</p></aside>
       </div>
@@ -174,41 +169,36 @@ function Programs(){
   </section>
 }
 function ResearchJourney(){
-  const section=useRef(null),reduced=useReducedMotion(),[active,setActive]=useState(0);
+  const section=useRef(null),reduced=useReducedMotion(),[active,setActive]=useState(3);
   useLayoutEffect(()=>{
-    if(reduced){setActive(-1);return}
+    if(reduced){setActive(3);return}
     const ctx=gsap.context(()=>{
-      const list=section.current.querySelector('.journey-steps');
-      gsap.fromTo('.route-progress',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:list,start:'top 65%',end:'bottom 52%',scrub:.65}});
-      const items=[...list.querySelectorAll('li')];
-      ScrollTrigger.create({trigger:list,start:'top 68%',end:'bottom 18%',onUpdate:()=>{
-        let index=0;
-        items.forEach((item,i)=>{if(item.getBoundingClientRect().top<innerHeight*.56)index=i});
-        setActive(index);
-      },onLeave:()=>setActive(items.length-1),onLeaveBack:()=>setActive(0)});
+      const items=gsap.utils.toArray('.journey-steps li'),phone=innerWidth<681;
+      setActive(0);
+      items.forEach((li,i)=>i&&ScrollTrigger.create({trigger:li,start:phone?'top 82%':'top 60%',onEnter:()=>setActive(i),onLeaveBack:()=>setActive(i-1)}));
+      // The sheet straightens on the desk as the work goes on.
+      gsap.fromTo('.draft-sheet',{rotate:-5},{rotate:2,ease:'none',scrollTrigger:{trigger:'.journey-steps',start:'top 70%',end:'bottom 70%',scrub:.6}});
     },section);
     return()=>ctx.revert();
   },[reduced]);
-  return <section className="journey dark" ref={section} id="mission" aria-labelledby="mission-heading"><div className="shell section journey-layout">
-    <div className="mission-statement">
-      <AnimatedContent {...reveal}><h2 id="mission-heading">Opening research <em>to more students.</em></h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></AnimatedContent>
+  return <section className="journey dark" ref={section} id="mission" aria-labelledby="mission-heading">
+    <div className="shell mission-statement"><h2 id="mission-heading">Opening research <em>to more students.</em></h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></div>
+    <div className="shell journey-route" id="how"><h2>How it works</h2>
+      <div className="draft"><div className={'draft-sheet at-'+active} role="img" aria-label="Illustration of a research page that fills in, step by step, from one question to a finished paper">
+        <p className="draft-question">How does place influence <span>health?</span></p>
+        <p className="draft-note">Try the 1854 map!</p>
+        <div className="draft-figure"><img src="assets/snow-map.jpg" alt="" loading="lazy" decoding="async"/></div>
+        <div className="draft-text"><b>Abstract</b><i className="lines"/><b>Findings</b><i className="lines"/></div>
+      </div></div>
+      <ol className="journey-steps" aria-label="How the program works">{steps.map((s,i)=><li key={s.word} className={i<=active?'is-done':''}><h3 className="step-word">{s.word}</h3><p>{s.desc}</p></li>)}</ol>
     </div>
-    <div className="journey-route">
-      <div className="journey-heading"><h3>Your research journey</h3><p>From your first question to sharing your findings.</p></div>
-      <div className="journey-rail"><span className="route-progress" aria-hidden="true"/><ol className="journey-steps" aria-label="How the program works">
-        {steps.map((s,i)=><li key={s.word} className={active<0||i<=active?'is-done':''}><AnimatedContent distance={25} initialOpacity={1} duration={.7} threshold={.20}><p className="step-word">{s.word}</p><h4>{s.title}</h4><p>{s.desc}</p></AnimatedContent></li>)}
-      </ol></div>
-    </div>
-  </div></section>
+  </section>
 }
 function ResearchFields(){
-  // On a phone the six names come first; a tap opens the description.
-  const phone=useMedia('(max-width:680px)'),[open,setOpen]=useState([]);
-  useLayoutEffect(refreshLayout,[open,phone]);
   return <section className="mentors" id="mentors" aria-labelledby="mentors-heading"><div className="shell section">
     <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>Research fields</h2><p>Six areas mentors work in. Another scientific interest is welcome too.</p></AnimatedContent>
     <div className="mentor-directory">
-      <div className="mentor-grid">{fields.map(([name,description],i)=><article className="mentor" key={name}>{phone?<><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'field-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{name}<span aria-hidden="true">+</span></button></h3><p id={'field-'+i} hidden={!open.includes(i)}>{description}</p></>:<><h3>{name}</h3><p>{description}</p></>}</article>)}</div>
+      <div className="mentor-grid">{fields.map(([name,description])=><article className="mentor" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div>
       <div className="mentor-footer"><a className="text-link" href={links.profiles}>Meet the mentors on the official site</a></div>
     </div>
   </div></section>
@@ -217,7 +207,7 @@ function FAQs(){
   // Answers stay open until you close them, so the question you tap never moves.
   const [open,setOpen]=useState([]);
   useLayoutEffect(refreshLayout,[open]);
-  return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Common questions</h2><p>What to know before applying.</p><a href={links.email} className="text-link">Contact Project MARS</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(open.includes(i)?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'faq-answer-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={!open.includes(i)}><p>{a}</p></div></div>)}</div></div></section>
+  return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Common questions</h2><a href={links.email} className="text-link">Contact Project MARS</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(open.includes(i)?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'faq-answer-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={!open.includes(i)}><p>{a}</p></div></div>)}</div></div></section>
 }
 function Involved(){
   const ref=useRef(null),reduced=useReducedMotion();

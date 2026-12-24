@@ -1,5 +1,6 @@
 import { fields, links, topics } from '../content.js';
 import Close from '../components/Close.jsx';
+import { threeField } from '../components/Flora.jsx';
 import { Plant } from '../components/Flora.jsx';
 import { grow, useScenes } from '../motion.js';
 import ProgramPicker from '../components/ProgramPicker.jsx';
@@ -15,6 +16,6 @@ export default function Programs() {
       <ul className="fields">{fields.map(([name, about]) => <li key={name}><b>{name}</b><span>{about}</span></li>)}</ul>
       <p className="small"><a href={links.profiles}>See who is mentoring now</a></p>
     </div></section>
-    <Close title="Ready to plant one?"><a className="more" href="join.html#questions">Read the questions first</a></Close>
+    <Close title="Ready to plant one?" field={threeField}><a className="more" href="join.html#questions">Read the questions first</a></Close>
   </>;
 }

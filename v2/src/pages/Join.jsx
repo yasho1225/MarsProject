@@ -22,7 +22,7 @@ export default function Join() {
       <p className="small">Under 18? Review the application and privacy details with a parent or guardian before you share personal information.</p>
     </div></section>
     <section className="faq t-cream" id="questions" aria-labelledby="faq-title"><div className="wrap">
-      <div><h2 id="faq-title">Questions, answered.</h2><p>Have another?</p><p className="ask"><a href={links.email}>Email Project MARS</a><a href={links.faq}>Read the official FAQs</a></p></div>
+      <div><h2 id="faq-title">Questions, answered.</h2><p className="ask"><a href={links.email}>Email Project MARS</a><a href={links.faq}>Read the official FAQs</a></p></div>
       <div>{faqs.map(([q, a]) => <details key={q} name="faq"><summary><span>{keep(q)}</span></summary><p>{keep(a)}{q.startsWith('What about safety') && <> See the <a href={links.researchRules}>Society for Science rules</a>.</>}</p></details>)}</div>
     </div></section>
   </>;

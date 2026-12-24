@@ -55,6 +55,6 @@ export default function Growing() {
         <g className="g-bloom" transform="scale(2.95)">{blooms.poppy(colors.poppy)}</g>
       </g>
     </svg></div></div>
-    <ol className="steps">{steps.map(s => <li key={s.title}><h3>{s.word}</h3><p className="step-title">{s.title}</p><p>{s.short.split('one-on-one').map((t, i) => <Fragment key={i}>{i > 0 && <span className="nowrap">one-on-one</span>}{t}</Fragment>)}</p></li>)}</ol>
+    <ol className="steps">{steps.map(s => <li key={s.word}><h3>{s.word}</h3><p>{s.short.split('one-on-one').map((t, i) => <Fragment key={i}>{i > 0 && <span className="nowrap">one-on-one</span>}{t}</Fragment>)}</p></li>)}</ol>
   </section>;
 }
