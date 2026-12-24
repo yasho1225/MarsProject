@@ -1,20 +1,20 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { groups } from './content.js';
 import { useTallest } from './motion.js';
 import Stack from './react-bits/Stack.jsx';
 
-export const mentors = groups.flatMap(g => g.people);
+const mentors = groups.flatMap(g => g.people);
 const cards = mentors.map(m => (
   <div className="card" key={m.name}>
     <h3>{m.name}</h3>
     <p className="card-field">{m.field}</p>
     <p>{m.body}</p>
-    <p className="hand">{m.ask}</p>
   </div>
 ));
 
 /** Pick a name and that card comes to the top, or swipe through the pile. */
-export default function Mentors({ front, setFront }) {
+export default function Mentors() {
+  const [front, setFront] = useState(0);
   const deck = useRef(null);
   // The pile is as tall as its longest card, at any width and text size.
   useTallest(deck, '.card');
@@ -42,8 +42,8 @@ export default function Mentors({ front, setFront }) {
         ))}
       </div>
       <div className="pile"><div className="deck" ref={deck}>
-        <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Use the left and right arrow keys to change card." layout="pile" visible={4} spread={.32} depth={0} radius={6} shadow={false} tilt={10} threshold={70} />
-      </div><a className="ask button" href="#form">Ask for {mentors[front].name}</a></div>
+        <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Use the left and right arrow keys to change card." layout="pile" visible={3} spread={.1} depth={0} radius={6} shadow={false} tilt={0} threshold={70} />
+      </div></div>
     </div>
   );
 }

@@ -32,8 +32,6 @@ export function useTallest(pile, selector) {
       if (!pile.current) return;
       const heights = sheets.map(s => s.offsetHeight), tall = Math.max(...heights);
       pile.current.style.setProperty('--tall', tall + 'px');
-      // How much shorter each sheet is than the longest, so the next one can follow at an even distance.
-      [...pile.current.children].slice(1).forEach((el, i) => el.style.setProperty('--lap', tall - heights[i] + 'px'));
     };
     const watch = new ResizeObserver(fit);
     sheets.forEach(s => watch.observe(s));
@@ -58,40 +56,9 @@ export function useFolders(scope, setOpen) {
     }));
     ScrollTrigger.create({ trigger: q('.folder')[0], start: 'top 110px', onLeaveBack: () => setOpen(-1) });
 
-    // At the end the folders fan out again, as a way back up.
-    gsap.fromTo(q('.back'), { '--shut': 1 }, { '--shut': 0, ease: 'none', scrollTrigger: { trigger: q('.foot-end')[0], start: 'top bottom', end: 'max', scrub: true } });
+    // A folder's own tab fades as it reaches the same tab in the row, so the name isn't shown twice.
+    q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 150px', end: 'top 105px', scrub: true } }));
 
-    const mm = gsap.matchMedia();
-    mm.add(MOVE, () => {
-      // Once, on arrival: the questions slide up out of their folders.
-      gsap.from(q('.slip > span'), { yPercent: 115, rotate: 0, duration: .9, ease: 'expo.out', stagger: .09, delay: .35, clearProps: 'transform' });
-
-      // The next folder covers the last one, which falls back a little slower.
-      q('.folder').slice(0, -1).forEach(folder => gsap.to(folder.firstElementChild, {
-        y: 90, ease: 'none', scrollTrigger: { trigger: folder, start: 'bottom bottom', end: 'bottom top', scrub: true }
-      }));
-
-      // Its label fades just before it docks under the same tab in the row.
-      q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 108px', end: 'top 92px', scrub: true } }));
-
-      // Each answer rises off its line, like filling in a form.
-      q('.fact').forEach(fact => gsap.timeline({ scrollTrigger: { trigger: fact, start: 'top bottom', end: 'top 82%', scrub: true } })
-        .from(fact.querySelector('.fact-line'), { scaleX: 0, ease: 'none', duration: 1 })
-        .from(fact.querySelector('.fact-answer span'), { yPercent: 105, ease: 'power2.out', duration: .8 }, .15));
-
-      // Program sheets land on the pile slightly askew, and the ones below settle back.
-      const sheets = q('.sheet');
-      sheets.forEach((sheet, i) => {
-        const page = sheet.firstElementChild;
-        gsap.fromTo(page, { rotate: i % 2 ? 2.4 : -2.4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 25%', scrub: true } });
-      });
-
-      // The sample form is filled in, one answer after the other. The writing itself is in the stylesheet.
-      q('.paper dl > div').forEach(row => ScrollTrigger.create({ trigger: row, start: 'top 82%', once: true, onEnter: () => { row.dataset.written = ''; } }));
-
-      // The numbered slips straighten up as you reach each step.
-      q('.num').forEach(num => gsap.from(num, { rotate: -14, scale: .9, duration: .5, ease: 'power3.out', scrollTrigger: { trigger: num, start: 'top 80%', toggleActions: 'play none none reverse' } }));
-    });
     // Sizes are final once the fonts are in. Arriving on a link to a section then goes straight to it.
     document.fonts.ready.then(() => {
       ScrollTrigger.refresh();

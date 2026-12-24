@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { routes } from '../src/routes.js';
-import { facts, faqs, formAsks, groups, links, mentors, programs, roles, steps } from '../src/content.js';
+import { facts, faqs, groups, links, mentors, programs, roles, steps } from '../src/content.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
@@ -20,7 +20,7 @@ for (const [file, html] of Object.entries(pages)) {
 }
 // All content is in the static HTML, and every destination is linked.
 assert.equal(groups.flatMap(g => g.people).filter(Boolean).length, mentors.length, 'A mentor is missing from the groups');
-const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...formAsks(groups[0].people[0]).flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body, m.ask]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
+const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '']), ...steps.flat(), ...facts.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
 const plain = text.replace(/<\/?b\b[^>]*>/g, '');
 for (const s of must) assert(plain.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
@@ -28,14 +28,14 @@ for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destin
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const src = walk(join(root, 'src'));
 for (const f of src.filter(f => /\.jsx?$/.test(f))) assert(!/(localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest)/.test(readFileSync(f, 'utf8')), 'Unexpected data handling: ' + f);
-for (const f of ['licenses/react.txt', 'licenses/lenis.txt', 'licenses/react-bits.txt', 'licenses/motion.txt', 'fonts/funnel-display-OFL.txt', 'fonts/funnel-sans-OFL.txt', 'fonts/nanum-pen-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
+for (const f of ['licenses/react.txt', 'licenses/lenis.txt', 'licenses/react-bits.txt', 'licenses/motion.txt', 'fonts/funnel-display-OFL.txt', 'fonts/funnel-sans-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
 
 // Contrast, including text dimmed over the ground.
 const css = readFileSync(join(root, 'src/styles/index.css'), 'utf8');
 const rgb = n => css.match(new RegExp(`--${n}: (#\\w{6})`))[1].slice(1).match(/../g).map(x => parseInt(x, 16));
 const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 const over = (a, b, o) => a.map((v, i) => v * o + b[i] * (1 - o));
-for (const [fg, bg, o = 1] of ['ground', 'paper', 'yellow', 'blue', 'orange', 'green', 'lilac'].map(bg => ['ink', bg])) {
+for (const [fg, bg, o = 1] of [...['ground', 'paper', 'manila', 'blue', 'clay', 'sage', 'grey'].map(bg => ['ink', bg]), ['ground', 'deep']]) {
   const [a, b] = [lum(over(rgb(fg), rgb(bg), o)), lum(rgb(bg))].sort((x, y) => y - x), r = (a + .05) / (b + .05);
   assert(r >= 4.5, `${fg} on ${bg} is ${r.toFixed(2)}:1`); console.log(`${fg}${o < 1 ? ' at ' + o * 100 + '%' : ''} on ${bg} ${r.toFixed(1)}:1`);
 }

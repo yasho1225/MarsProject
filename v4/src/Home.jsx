@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { Form, Mail, Out } from './parts.jsx';
-import Mentors, { mentors } from './Mentors.jsx';
+import Mentors from './Mentors.jsx';
 import SplitText from './react-bits/SplitText.jsx';
-import { facts, faqs, formAsks, links, programs, roles, slips, steps } from './content.js';
-import { remeasure, useFolders, useSmoothScroll, useTallest } from './motion.js';
+import { facts, faqs, links, programs, roles, steps } from './content.js';
+import { remeasure, useFolders, useSmoothScroll } from './motion.js';
 
 const tabs = [['basics', 'Basics'], ['programs', 'Programs'], ['mentors', 'Mentors'], ['apply', 'Apply'], ['questions', 'Questions']];
 
@@ -22,12 +22,6 @@ function Folder({ n, title, intro, children }) {
 export default function Home() {
   const page = useRef(null);
   const [open, setOpen] = useState(-1);
-  const pile = useRef(null);
-  // The mentor on top of the pile. Their question is in the hero, on their card and in the sample form.
-  const [front, setFront] = useState(0);
-  // Dealt a moment after the jump, so the card lands while you are looking at the pile.
-  const ask = name => setTimeout(() => setFront(mentors.findIndex(m => m.name === name)), 900);
-  useTallest(pile, '.sheet-in');
   useSmoothScroll();
   useFolders(page, setOpen);
   return (
@@ -47,10 +41,8 @@ export default function Home() {
           <nav className="drawer" aria-label="Sections">
             <ul>
               {tabs.map(([id, label], n) => {
-                const slip = mentors.find(m => m.name === slips[n]);
                 return (
                   <li key={id} className={`leaf c${n}`} style={{ '--n': n }}>
-                    {slip && <a className="slip" href="#mentors" style={open < 0 ? undefined : { visibility: 'hidden' }} onClick={() => ask(slip.name)}><span><b className="hand">{slip.ask}</b> <small>{slip.name}, mentor</small></span></a>}
                     <a className="tab" href={'#' + id} aria-current={open === n ? 'true' : undefined}>{label}</a>
                   </li>
                 );
@@ -63,44 +55,36 @@ export default function Home() {
               {facts.map(([k, v, more]) => (
                 <div className="fact" key={k}>
                   <dt>{k}</dt>
-                  <dd><span className="fact-answer"><span>{v}</span></span><i className="fact-line" /><span className="fact-more">{more}</span></dd>
+                  <dd><span className="fact-answer"><span>{v}</span></span><span className="fact-more">{more}</span></dd>
                 </div>
               ))}
             </dl>
           </Folder>
 
           <Folder n={1} title="Three programs" intro="Pick the one that matches where you are.">
-            <div className="sheets" ref={pile}>
-              {programs.map((p, i) => (
-                <article className="sheet" key={p.id} style={{ '--i': i }}>
-                  <div><div className="sheet-in">
+            <div className="sheets">
+              {programs.map(p => (
+                <article className="sheet" key={p.id}>
                     <h3>{p.name}</h3>
                     <p className="cue">{p.cue}</p>
                     <p>{p.lead}</p>
                     <dl><div className="finish"><dt>You finish with</dt><dd>{p.finish}</dd></div>{p.time && <div><dt>Time</dt><dd>{p.time}</dd></div>}</dl>
-                    <div className="sheet-learn"><h4>You work on</h4><ul>{p.learn.map(l => <li key={l}>{l}</li>)}</ul></div>
-                  </div></div>
                 </article>
               ))}
             </div>
           </Folder>
 
-          <Folder n={2} title="The mentors" intro="Flip through the cards or pick a name, then ask for them when you apply.">
-            <Mentors front={front} setFront={setFront} />
+          <Folder n={2} title="The mentors" intro="Pick a name to read about a mentor. You can ask for one when you apply.">
+            <Mentors />
           </Folder>
 
           <Folder n={3} title="How to apply" intro="One short Google Form, then you’re matched by email.">
-            <div className="act"><Form href={links.student}>Open the student form</Form><p>This opens the real Project MARS form.</p></div>
-            <figure className="paper" id="form">
-              <figcaption>The form, with sample answers</figcaption>
-              <dl>{formAsks(mentors[front]).map(([k, v], i) => <div key={k} style={{ '--i': i }}><dt>{k}</dt><dd><span className="hand" key={v}>{v}</span></dd></div>)}</dl>
-            </figure>
-            <div className="act again"><Form href={links.student}>Open the student form</Form><p>The sample won’t carry over, so write {mentors[front].name} on the real one.</p></div>
+            <div className="act"><Form href={links.student}>Open the student form</Form><p>This is Project MARS’s own Google Form.</p></div>
             <ol className="steps">
               {steps.map(([t, d], i) => (
                 <li className="step" key={t}>
                   <b className="num" aria-hidden="true">{i + 1}</b>
-                  <div><h3>{i === 2 ? <>Reply within <b className="huge">48 hours.</b></> : t}</h3><p>{d}</p></div>
+                  <div><h3>{t}</h3><p>{d}</p></div>
                 </li>
               ))}
             </ol>
@@ -121,19 +105,16 @@ export default function Home() {
       </main>
 
       <footer className="foot">
-        <h2>Not a student? Help run it.</h2>
+        <h2>Help run Project MARS</h2>
         <ul className="roles">
           {roles.map(r => <li key={r.id}><h3>{r.name}</h3><p>{r.body}</p><Out href={r.href} className="button">{r.cta}</Out></li>)}
         </ul>
         <div className="foot-end">
-          <p><b>Medical Association of Research and Science</b><br />An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia, and run by a student Executive Council. 40+ recruitment hubs.</p>
+          <p><b>Medical Association of Research and Science</b><br />An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia, and run by a student Executive Council.</p>
           <p><Mail /><br /><Out href={links.instagram}>@project_mars09 on Instagram</Out></p>
           <p><Out href={links.blog}>Research blog</Out><br /><Out href={links.official}>Official website</Out></p>
           <p className="foot-note">This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
         </div>
-        <nav className="back" aria-label="Back to a section">
-          <ul>{tabs.map(([id, label], n) => <li key={id} className={`leaf c${n}`} style={{ '--n': n }}><a className="tab" href={'#' + id}>{label}</a></li>)}</ul>
-        </nav>
       </footer>
     </div>
   );

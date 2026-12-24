@@ -19,37 +19,31 @@ export const email = 'med.assoc.research.science@gmail.com';
 
 export const programs = [
   {
-    id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', time: 'Ask when you apply', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', time: 'Ask when you apply',
     lead: 'Learn how research works by building a first project of your own in science, public health or medicine.',
-    learn: ['Asking a question, reading studies', 'Designing a study', 'Making sense of data, and ethics'],
     finish: 'A first research project'
   },
   {
-    id: 'fair', name: 'Science Fair', cue: 'You have an idea to test', time: '6–8 weeks, or at your own pace', short: 'You have an idea to test. Build a lab or computational project and get it ready for judges.',
+    id: 'fair', name: 'Science Fair', cue: 'You have an idea to test', time: '6–8 weeks, or at your own pace',
     lead: 'Take an idea to a local or state science fair. Your project can be lab-based or computational, and your mentor works with you from the plan to the display board.',
-    learn: ['Planning the experiment', 'Analyzing and charting results', 'The display board and judging'],
-    finish: 'An abstract, a research paper and an online symposium talk'
+    finish: 'A research paper, an abstract and an online symposium talk'
   },
   {
-    id: 'journal', name: 'High School Journals', cue: 'You have findings to write up', time: '6–8 weeks, adjustable', short: 'You have findings to share. Write the paper, get feedback and prepare to submit it.',
+    id: 'journal', name: 'High School Journals', cue: 'You have findings to write up', time: '6–8 weeks, adjustable',
     lead: 'Turn research into a paper and prepare it for a high school science journal. The journal decides what it publishes, so publication isn’t guaranteed. Strong work may also appear in Project MARS’s own online journal.',
-    learn: ['Writing a manuscript', 'Peer review and mentor feedback', 'Presenting, and publishing ethics'],
     finish: 'A manuscript ready to submit'
   }
 ];
 
 // Label, answer, detail.
 export const facts = [
-  ['Cost', 'Free', 'One-on-one sessions cost nothing. You can also ask for a small group.'],
+  ['Cost', 'Free', 'One-on-one sessions cost nothing.'],
   ['Who', 'Grades 9 to 12', 'High school students, from anywhere.'],
   ['Experience', 'None needed', 'A rough question or just an interest is enough.'],
-  ['Where', 'Online', 'You and your mentor meet from home.'],
-  ['Time', '6 to 8 weeks', 'For Science Fair and Journals projects.'],
-  ['Mentor', 'A student ahead of you', 'In high school, college or graduate school, with research experience.']
+  ['Where', 'Online', 'You and your mentor meet from home, one-on-one. You can also ask for a small group.'],
+  ['Time', '6 to 8 weeks', 'For Science Fair and Journals projects. Ask about Introduction to Research when you apply.'],
+  ['Mentor', 'Someone who has done research', 'Usually a student in high school, college or graduate school.']
 ];
-
-// Which mentor's question sticks out of which folder in the hero.
-export const slips = { 0: 'Zarreen', 1: 'Iccha', 3: 'Fiza', 4: 'Sarah' };
 
 export const steps = [
   ['Fill in the student form.', 'Give your grade, your interests and the times you’re free. You can name the mentor you’d like.'],
@@ -58,26 +52,16 @@ export const steps = [
   ['Set a time and start.', 'You and your mentor schedule sessions and begin the research.']
 ];
 
-// What the student form asks, with made-up sample answers. The mentor and question follow the card you last looked at.
-export const formAsks = mentor => [
-  ['Your grade', '10th'],
-  ['What you’d like to research', mentor.ask],
-  ['A mentor you’d like', mentor.name],
-  ['One-on-one or a small group', 'one-on-one'],
-  ['Times you’re free', 'Tuesdays after school']
-];
-
-// `ask` is what each mentor has worked on or studies, as one plain question.
 export const mentors = [
-  { name: 'Sarah', ask: 'What can organoids teach us?', field: 'Regenerative medicine, computational biology, neuroscience', body: 'Wrote a review of organoids in Alzheimer’s disease, diabetes and cancer with a PhD student, then studied mitochondrial genetics in C. elegans worms at UC Santa Barbara.' },
-  { name: 'Fiza', ask: 'What makes a brain human?', field: 'Psychology, cognitive neuroscience, comparative neurobiology', body: 'Ran a wet-lab study of Lactobacillus as a treatment for lupus. Now compares primate and human brains using computational neural networks.' },
-  { name: 'Razan', ask: 'Can single atoms do the math?', field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.' },
-  { name: 'Kateryna', ask: 'How do you plan a radiation treatment?', field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.' },
-  { name: 'Meron', ask: 'What goes wrong in Alzheimer’s?', field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.' },
-  { name: 'Ariana', ask: 'How does a young brain develop?', field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.' },
-  { name: 'Aneesa', ask: 'Who gets left out of good care?', field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.' },
-  { name: 'Iccha', ask: 'Can we break up biofilms?', field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.' },
-  { name: 'Zarreen', ask: 'Can we pull lead out of water?', field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.' }
+  { name: 'Sarah', field: 'Regenerative medicine, computational biology, neuroscience', body: 'Wrote a review of organoids in Alzheimer’s disease, diabetes and cancer with a PhD student, then studied mitochondrial genetics in C. elegans worms at UC Santa Barbara.' },
+  { name: 'Fiza', field: 'Psychology, cognitive neuroscience, comparative neurobiology', body: 'Ran a wet-lab study of Lactobacillus as a treatment for lupus. Now compares primate and human brains using computational neural networks.' },
+  { name: 'Razan', field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.' },
+  { name: 'Kateryna', field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.' },
+  { name: 'Meron', field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.' },
+  { name: 'Ariana', field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.' },
+  { name: 'Aneesa', field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.' },
+  { name: 'Iccha', field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.' },
+  { name: 'Zarreen', field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.' }
 ];
 
 const people = (...names) => names.map(n => mentors.find(m => m.name === n));
@@ -95,10 +79,10 @@ export const roles = [
 
 export const faqs = [
   ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences, and other scientific interests are welcome too.'],
-  ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Mentors are high school, undergraduate and graduate students. How mentors are screened and sessions are supervised isn’t published, so ask before the first one:', ['Who checks the mentors?', 'Who can see sessions and messages?', 'Can a parent sit in?', 'Who do we contact with a concern?']],
+  ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Most mentors are high school, undergraduate or graduate students, and professors can apply too. How mentors are screened and sessions are supervised isn’t published, so ask before the first one:', ['Who checks the mentors?', 'Who can see sessions and messages?', 'Can a parent sit in?', 'Who do we contact with a concern?']],
   ['Can I choose my mentor?', 'You can name one on the form. Mentors only take as many students as they have time for, so you may be offered someone else, or you can choose to wait.'],
   ['Will my work be published?', 'It can be. Strong work may appear in the Project MARS online journal, or you can submit to an outside high school journal, which makes its own decision.'],
-  ['Does it count as volunteering?', 'Project MARS says participants receive documented volunteer hours for their contributions.'],
+  ['Does it count as volunteering?', 'Yes. Project MARS says it documents volunteer hours for participants.'],
   ['Is Project MARS part of a school?', 'No. It is an independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia.'],
   ['What about safety and approval?', 'Mentoring is educational. It isn’t medical advice or permission to run a study. Work with people, animals, private data or hazardous materials needs the right approvals and supervision first.']
 ];
