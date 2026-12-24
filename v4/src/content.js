@@ -19,7 +19,7 @@ export const email = 'med.assoc.research.science@gmail.com';
 
 export const programs = [
   {
-    id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', time: 'Ask when you apply', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Learn how research works by building a first project of your own in science, public health or medicine.',
     learn: ['Asking a question, reading studies', 'Designing a study', 'Making sense of data, and ethics'],
     finish: 'A first research project'

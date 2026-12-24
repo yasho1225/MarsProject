@@ -25,7 +25,7 @@ export default function Mentors({ front, setFront }) {
     if (!by) return;
     const names = [...e.currentTarget.querySelectorAll('button')];
     const next = (names.indexOf(e.target) + by + names.length) % names.length;
-    names[next].focus();
+    names[next].focus({ preventScroll: true });
     pick(next);
   };
   return (

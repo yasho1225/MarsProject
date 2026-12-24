@@ -21,7 +21,8 @@ for (const [file, html] of Object.entries(pages)) {
 // All content is in the static HTML, and every destination is linked.
 assert.equal(groups.flatMap(g => g.people).filter(Boolean).length, mentors.length, 'A mentor is missing from the groups');
 const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...formAsks(groups[0].people[0]).flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body, m.ask]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
-for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
+const plain = text.replace(/<\/?b\b[^>]*>/g, '');
+for (const s of must) assert(plain.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
