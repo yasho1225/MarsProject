@@ -6,7 +6,7 @@ import { grow, useScenes } from '../motion.js';
 import ProgramPicker from '../components/ProgramPicker.jsx';
 
 export default function Programs() {
-  const asks = useScenes((gsap, el) => { const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 78%', once: true } }); el.querySelectorAll('.plant').forEach((p, i) => grow(tl, p, i * .15, 1.1)); });
+  const asks = useScenes((gsap, el) => { const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 78%', once: true } }); el.querySelectorAll('.plant').forEach((p, i) => grow(tl, p, i * .25, [1.9, 1.4, 1][i])); });
   return <>
     <ProgramPicker title="Choose a program." page>Project MARS runs its programs online. No prior research experience required.</ProgramPicker>
     <section className="ideas t-cream" aria-labelledby="ideas-title"><div className="wrap">

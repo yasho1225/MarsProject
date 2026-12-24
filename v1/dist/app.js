@@ -300,23 +300,39 @@ function Hero() {
       }, 0);
       // The picture becomes a printed figure on a page, with the question it could start.
       const phone = innerWidth < 681;
-      gsap.fromTo('.hero-photo', {
+      if (phone) gsap.fromTo('.hero-photo', {
         '--page': 0
       }, {
         '--page': 1,
         ease: 'none',
-        scrollTrigger: phone ? {
+        scrollTrigger: {
           trigger: '.hero-photo',
           start: 'top 60%',
           end: 'top 24%',
           scrub: .4
-        } : {
-          trigger: '.hero-scene',
-          start: 'top 40px',
-          end: '+=230',
-          scrub: .3
         }
-      });
+      });else {
+        gsap.fromTo('.hero-photo', {
+          '--page': 0
+        }, {
+          '--page': 1,
+          duration: 1.3,
+          delay: .55,
+          ease: 'power3.inOut'
+        });
+        gsap.fromTo('.hero-photo', {
+          '--lift': 0
+        }, {
+          '--lift': 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-scene',
+            start: 'top 76px',
+            end: 'bottom top',
+            scrub: .4
+          }
+        });
+      }
     }, ref);
     return () => ctx.revert();
   }, [reduced]);
@@ -328,13 +344,7 @@ function Hero() {
     className: "hero-scene"
   }, /*#__PURE__*/React.createElement("div", {
     className: "shell hero-primary"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "concept-note"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "site-notes.html"
-  }, "Design concept by BotWeb"), " \xB7 ", /*#__PURE__*/React.createElement("a", {
-    href: links.official
-  }, "Official MARS site")), /*#__PURE__*/React.createElement("h1", {
+  }, /*#__PURE__*/React.createElement("h1", {
     id: "hero-title"
   }, /*#__PURE__*/React.createElement("span", {
     className: "hero-title-window"
@@ -356,13 +366,19 @@ function Hero() {
     href: links.student
   }, "Apply on the official site")), /*#__PURE__*/React.createElement("p", {
     className: "hero-reassurance"
-  }, "For grades 9 to 12. No prior research experience required.")), /*#__PURE__*/React.createElement("figure", {
+  }, "For grades 9 to 12. No prior research experience required."), /*#__PURE__*/React.createElement("p", {
+    className: "concept-note"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "site-notes.html"
+  }, "Design concept by BotWeb"), " \xB7 ", /*#__PURE__*/React.createElement("a", {
+    href: links.official
+  }, "Official MARS site"))), /*#__PURE__*/React.createElement("figure", {
     className: "hero-photo"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hero-lens"
   }, /*#__PURE__*/React.createElement("p", {
     className: "hero-question"
-  }, "What can tiny algae tell us about a river?"), /*#__PURE__*/React.createElement("div", {
+  }, "What lives in a drop of river water?"), /*#__PURE__*/React.createElement("div", {
     className: "hero-figure"
   }, /*#__PURE__*/React.createElement("img", {
     className: "hero-image",
@@ -393,7 +409,9 @@ function Hero() {
     "aria-label": "Project MARS impact"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "150+"), /*#__PURE__*/React.createElement("span", null, "researchers")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "32"), /*#__PURE__*/React.createElement("span", null, "states reached")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "40+"), /*#__PURE__*/React.createElement("span", null, "recruitment hubs"))))));
 }
-function ResearchExplorer() {
+function ResearchExplorer({
+  onPick
+}) {
   const [selected, setSelected] = useState(0),
     topic = topics[selected];
   const reduced = useReducedMotion(),
@@ -475,6 +493,7 @@ function ResearchExplorer() {
     onClick: e => {
       keyboard.current = e.detail === 0;
       setSelected(i);
+      onPick(t.question);
     }
   }, t.name)))), /*#__PURE__*/React.createElement("div", {
     className: "archive-panel"
@@ -560,7 +579,7 @@ function ResearchJourney() {
       gsap.fromTo('.draft-sheet', {
         rotate: -5
       }, {
-        rotate: 2,
+        rotate: 0,
         ease: 'none',
         scrollTrigger: {
           trigger: '.journey-steps',
@@ -581,7 +600,9 @@ function ResearchJourney() {
     className: "shell mission-statement"
   }, /*#__PURE__*/React.createElement("h2", {
     id: "mission-heading"
-  }, "Opening research to more students."), /*#__PURE__*/React.createElement("p", null, "High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.")), /*#__PURE__*/React.createElement("div", {
+  }, "Opening research to more students."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "mission-story"
+  }, "High school students in Cumming, Georgia started the Medical Association of Research and Science."), /*#__PURE__*/React.createElement("p", null, "Project MARS is a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings."))), /*#__PURE__*/React.createElement("div", {
     className: "shell journey-route",
     id: "how"
   }, /*#__PURE__*/React.createElement("h2", null, "How it works"), /*#__PURE__*/React.createElement("div", {
@@ -714,7 +735,9 @@ function FAQs() {
     hidden: !open.includes(i)
   }, /*#__PURE__*/React.createElement("p", null, a)))))));
 }
-function Involved() {
+function Involved({
+  question
+}) {
   const ref = useRef(null),
     reduced = useReducedMotion();
   useLayoutEffect(() => {
@@ -746,7 +769,7 @@ function Involved() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "finished"
   }, /*#__PURE__*/React.createElement(Paper, {
-    blank: true
+    blank: question || 'Your question here.'
   })), /*#__PURE__*/React.createElement("div", {
     className: "involved-apply"
   }, /*#__PURE__*/React.createElement("h2", {
@@ -790,6 +813,7 @@ function Footer() {
   }, "Privacy, accessibility & credits")));
 }
 function App() {
+  const [question, setQuestion] = useState('');
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(MotionSystem, null), /*#__PURE__*/React.createElement("div", {
     id: "top",
     "aria-hidden": "true"
@@ -799,6 +823,10 @@ function App() {
   }, "Skip to content"), /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement("main", {
     id: "main",
     tabIndex: -1
-  }, /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(Programs, null), /*#__PURE__*/React.createElement(ResearchExplorer, null), /*#__PURE__*/React.createElement(ResearchJourney, null), /*#__PURE__*/React.createElement(ResearchFields, null), /*#__PURE__*/React.createElement(FAQs, null), /*#__PURE__*/React.createElement(Involved, null)), /*#__PURE__*/React.createElement(Footer, null));
+  }, /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(Programs, null), /*#__PURE__*/React.createElement(ResearchExplorer, {
+    onPick: setQuestion
+  }), /*#__PURE__*/React.createElement(ResearchJourney, null), /*#__PURE__*/React.createElement(ResearchFields, null), /*#__PURE__*/React.createElement(FAQs, null), /*#__PURE__*/React.createElement(Involved, {
+    question: question
+  })), /*#__PURE__*/React.createElement(Footer, null));
 }
 window.ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));

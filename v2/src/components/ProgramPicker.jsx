@@ -5,8 +5,8 @@ import { Apply } from './Layout.jsx';
 import { Plant } from './Flora.jsx';
 import { MOVE, useScenes } from '../motion.js';
 
-// One sample question runs through all three pictures, so they read as question, experiment, paper.
-const question = 'How does water quality shape ecosystems?';
+// Each picture has its own sample question, answered by the plants in it.
+const questions = { intro: 'How does water quality shape ecosystems?', fair: 'How much light does a seedling need?', journal: 'Which flowers bring the most bees?' };
 
 const Pots = () => <svg viewBox="0 0 300 172">{[[52, 58, .26], [150, 82, .36], [248, 106, .48]].map(([x, h, size], i) => <g key={x}>
   <Plant x={x} base={136} h={h - 14} lean={3} kind="tulip" size={size * 1.1} leaves={3} leafScale={.72} width={4.5} />
@@ -20,17 +20,17 @@ const Plot = () => <svg viewBox="0 0 300 210"><path d="M34 8V190H292" fill="none
 </svg>;
 
 const Notebook = () => <div className="thing book">
-  <div className="book-page"><b>My question</b><strong>{question}</strong></div>
+  <div className="book-page"><b>My question</b><strong>{questions.intro}</strong></div>
   <div className="book-cover"><div className="book-front"><b>Research notes</b></div>
     <div className="book-inside"><svg viewBox="0 0 200 270"><Plant x={96} base={222} h={150} lean={8} kind="poppy" size={.85} leaves={4} leafScale={.95} width={5} /><g fill="none" stroke="#253122" strokeWidth="2.5" strokeLinecap="round"><path d="M96 222C94 234 98 244 93 258M96 222C84 230 74 232 64 246M96 222C108 230 118 232 130 246" /></g></svg></div></div>
 </div>;
 const Board = () => <div className="thing board">
-  <div className="board-centre"><strong>{question}</strong><Pots /></div>
+  <div className="board-centre"><strong>{questions.fair}</strong><Pots /></div>
   <div className="board-wing board-left"><div className="board-face"><b>Question</b><b>Method</b></div><div className="board-back" /></div>
   <div className="board-wing board-right"><div className="board-face"><b>Evidence</b><b>Findings</b></div><div className="board-back" /></div>
 </div>;
 const Paper = () => <div className="thing paper"><div className="sheet sheet-2" />
-  <div className="sheet sheet-1"><strong>{question}</strong><Plot /></div>
+  <div className="sheet sheet-1"><strong>{questions.journal}</strong><Plot /></div>
 </div>;
 // Wide enough for names on the left and the picture on the right. The same test is in the CSS.
 const SIDE = '(min-width: 900px), (min-width: 640px) and (max-height: 500px)';

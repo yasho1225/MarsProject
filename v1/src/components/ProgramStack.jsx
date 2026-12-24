@@ -23,7 +23,7 @@ function Board(){
   </div></div>;
 }
 export function Paper({blank}){
-  if(blank)return <div className="thing" role="img" aria-label="Illustration of a blank first page, headed Your question here"><div className="paper"><div className="sheet sheet-3"/><div className="sheet sheet-2"/><div className="sheet sheet-1 sheet-blank"><h4>Your question here.</h4></div></div></div>;
+  if(blank)return <div className="thing" role="img" aria-label="Illustration of a blank first page, headed with your question"><div className="paper"><div className="sheet sheet-3"/><div className="sheet sheet-2"/><div className="sheet sheet-1 sheet-blank"><h4>{blank}</h4></div></div></div>;
   return <div className="thing" role="img" aria-label="Illustration of a research paper with an 1854 London map as its figure"><div className="paper">
     <div className="sheet sheet-3"/><div className="sheet sheet-2"/>
     <div className="sheet sheet-1"><h4>How does place influence health?</h4><div className="sheet-columns"><div><h5>Abstract</h5><i className="lines"/><h5>Methods</h5><i className="lines lines-short"/></div><div><img src="assets/snow-map.jpg" alt="" loading="lazy" decoding="async"/><small>Figure 1. London, 1854. John Snow</small><i className="lines lines-short"/></div></div></div>

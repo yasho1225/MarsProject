@@ -78,7 +78,7 @@ export function Paper({
   if (blank) return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",
-    "aria-label": "Illustration of a blank first page, headed Your question here"
+    "aria-label": "Illustration of a blank first page, headed with your question"
   }, /*#__PURE__*/React.createElement("div", {
     className: "paper"
   }, /*#__PURE__*/React.createElement("div", {
@@ -87,7 +87,7 @@ export function Paper({
     className: "sheet sheet-2"
   }), /*#__PURE__*/React.createElement("div", {
     className: "sheet sheet-1 sheet-blank"
-  }, /*#__PURE__*/React.createElement("h4", null, "Your question here."))));
+  }, /*#__PURE__*/React.createElement("h4", null, blank))));
   return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",

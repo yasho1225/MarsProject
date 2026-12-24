@@ -39,9 +39,9 @@ const field = [
 ];
 // Garden markers, pushed in among the flowers. Three of the fields that mentors work in.
 const tags = [[352, 'Neuroscience', -4], [892, 'Ecology', 3], [1190, 'Public health', -3]];
-// The same garden, later on: a few flowers seen close up, tallest at the right.
+// The end of the story: the flower that grew from one question, and the next ones already coming up beside it.
 export const lateField = [
-  [70, 215, -8, 'daisy', 1.9], [370, 150, 10, 'lavender', 1.9], [640, 235, -14, 'cosmos', 1.95, 'cornflower'], [930, 130, 10, 'tulip', 1.5], [1180, 270, 14, 'poppy', 2.3], [1500, 235, -12, 'allium', 2]
+  [110, 105, 10, 'tulip', .34], [310, 150, -10, 'tulip', .42], [520, 128, 8, 'tulip', .5], [715, 185, -10, 'tulip', .62], [925, 235, 10, 'tulip', .85], [1275, 325, 26, 'poppy', 3.1]
 ];
 // Three large flowers, one for each question on the programs page, cut off by the footer.
 export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 285, 14, 'poppy', 2.05], [1370, 225, 18, 'tulip', 2.2]];

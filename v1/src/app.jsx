@@ -103,28 +103,32 @@ function Hero(){
         .from('.hero-image',{scale:1.05,duration:1.2,ease:'power2.out'},0);
       // The picture becomes a printed figure on a page, with the question it could start.
       const phone=innerWidth<681;
-      gsap.fromTo('.hero-photo',{'--page':0},{'--page':1,ease:'none',scrollTrigger:phone?{trigger:'.hero-photo',start:'top 60%',end:'top 24%',scrub:.4}:{trigger:'.hero-scene',start:'top 40px',end:'+=230',scrub:.3}});
+      if(phone)gsap.fromTo('.hero-photo',{'--page':0},{'--page':1,ease:'none',scrollTrigger:{trigger:'.hero-photo',start:'top 60%',end:'top 24%',scrub:.4}});
+      else {
+        gsap.fromTo('.hero-photo',{'--page':0},{'--page':1,duration:1.3,delay:.55,ease:'power3.inOut'});
+        gsap.fromTo('.hero-photo',{'--lift':0},{'--lift':1,ease:'none',scrollTrigger:{trigger:'.hero-scene',start:'top 76px',end:'bottom top',scrub:.4}});
+      }
     },ref);
     return()=>ctx.revert();
   },[reduced]);
   return <section ref={ref} className="hero" aria-labelledby="hero-title">
     <div className="hero-scene">
       <div className="shell hero-primary">
-        <p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a> · <a href={links.official}>Official MARS site</a></p>
         <h1 id="hero-title"><span className="hero-title-window"><span className="hero-title-line">Real research.</span></span><span className="hero-title-window"><span className="hero-title-line hero-serif">Before college.</span></span></h1>
         <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students.</p>
         <div className="hero-actions"><Button href="#programs" style="light">Explore research programs</Button><a className="text-link" href={links.student}>Apply on the official site</a></div>
         <p className="hero-reassurance">For grades 9 to 12. No prior research experience required.</p>
+        <p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a> · <a href={links.official}>Official MARS site</a></p>
       </div>
       <figure className="hero-photo">
-        <div className="hero-lens"><p className="hero-question">What can tiny algae tell us about a river?</p><div className="hero-figure"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div></div>
+        <div className="hero-lens"><p className="hero-question">What lives in a drop of river water?</p><div className="hero-figure"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div></div>
         <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain</a></figcaption>
       </figure>
     </div>
     <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
   </section>
 }
-function ResearchExplorer(){
+function ResearchExplorer({onPick}){
   const [selected,setSelected]=useState(0),topic=topics[selected];
   const reduced=useReducedMotion(),spread=useRef(null),first=useRef(true),keyboard=useRef(false);
   useLayoutEffect(()=>{
@@ -148,7 +152,7 @@ function ResearchExplorer(){
   return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread" ref={spread}>
     <AnimatedContent className="explorer-intro" {...reveal}>
       <h2 id="explore-title">What makes you curious?</h2>
-      <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i)}}>{t.name}</button>)}</div>
+      <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i);onPick(t.question)}}>{t.name}</button>)}</div>
     </AnimatedContent>
     <div className="archive-panel">
       <div className="archive-text" aria-live="polite">
@@ -182,12 +186,12 @@ function ResearchJourney(){
       // The sheet straightens on the desk as the work goes on.
       // The map and the text are drawn by the scroll itself.
       [['--map',2],['--text',3]].forEach(([name,i])=>gsap.fromTo('.draft-sheet',{[name]:0},{[name]:1,ease:'none',scrollTrigger:{trigger:items[i],start:phone?'top 92%':'top 78%',end:phone?'top 62%':'top 38%',scrub:.4}}));
-      gsap.fromTo('.draft-sheet',{rotate:-5},{rotate:2,ease:'none',scrollTrigger:{trigger:'.journey-steps',start:'top 70%',end:'bottom 70%',scrub:.6}});
+      gsap.fromTo('.draft-sheet',{rotate:-5},{rotate:0,ease:'none',scrollTrigger:{trigger:'.journey-steps',start:'top 70%',end:'bottom 70%',scrub:.6}});
     },section);
     return()=>ctx.revert();
   },[reduced]);
   return <section className="journey dark" ref={section} id="mission" aria-labelledby="mission-heading">
-    <div className="shell mission-statement"><h2 id="mission-heading">Opening research to more students.</h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></div>
+    <div className="shell mission-statement"><h2 id="mission-heading">Opening research to more students.</h2><div><p className="mission-story">High school students in Cumming, Georgia started the Medical Association of Research and Science.</p><p>Project MARS is a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></div></div>
     <div className="shell journey-route" id="how"><h2>How it works</h2>
       <div className="draft"><div className={'draft-sheet at-'+active} role="img" aria-label="Illustration of a research page that fills in, step by step, from one question to a finished paper">
         <p className="draft-question">How does place influence <span>health?</span></p>
@@ -222,7 +226,7 @@ function FAQs(){
   useLayoutEffect(refreshLayout,[open]);
   return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Common questions</h2><a href={links.email} className="text-link">Contact Project MARS</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(open.includes(i)?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'faq-answer-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={!open.includes(i)}><p>{a}</p></div></div>)}</div></div></section>
 }
-function Involved(){
+function Involved({question}){
   const ref=useRef(null),reduced=useReducedMotion();
   useLayoutEffect(()=>{
     if(reduced)return;
@@ -232,12 +236,12 @@ function Involved(){
   },[reduced]);
   return <section className="involved dark" id="involved" aria-labelledby="involved-title" ref={ref}><div className="shell section">
     <div className="involved-heading">
-      <div className="finished"><Paper blank/></div>
+      <div className="finished"><Paper blank={question||'Your question here.'}/></div>
       <div className="involved-apply"><h2 id="involved-title">Make your next discovery.</h2><p>You apply on the official Project MARS site. Tell them your grade, your interests and when you’re free.</p><Button href={links.student} style="light">Apply on the official site</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></div>
     </div>
     <div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience. Mentoring takes about 2 hours a month.</p><a className="text-link" href={links.mentor}>See mentor details</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>See chapter details</a></article></div>
   </div></section>
 }
 function Footer(){return <footer className="footer dark"><div className="shell footer-main"><Brand/><div><p>Medical Association of Research and Science</p><a href={links.official}>Official Project MARS website</a><a href={links.email}>med.assoc.research.science@gmail.com</a><a href="https://www.instagram.com/project_mars09/">@project_mars09 on Instagram</a></div><div className="footer-nav">{navigation.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div></div><div className="shell footer-bottom"><div><p>Independent design concept by BotWeb.</p><p>Not the official MARS website. Visit the official site for current information.</p></div><a className="footer-notes" href="site-notes.html">Privacy, accessibility &amp; credits</a></div></footer>}
-function App(){return <><MotionSystem/><div id="top" aria-hidden="true"/><a className="skip" href="#main">Skip to content</a><Header/><main id="main" tabIndex={-1}><Hero/><Programs/><ResearchExplorer/><ResearchJourney/><ResearchFields/><FAQs/><Involved/></main><Footer/></>}
+function App(){const [question,setQuestion]=useState('');return <><MotionSystem/><div id="top" aria-hidden="true"/><a className="skip" href="#main">Skip to content</a><Header/><main id="main" tabIndex={-1}><Hero/><Programs/><ResearchExplorer onPick={setQuestion}/><ResearchJourney/><ResearchFields/><FAQs/><Involved question={question}/></main><Footer/></>}
 window.ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
