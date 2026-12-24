@@ -19,7 +19,7 @@ export const email = 'med.assoc.research.science@gmail.com';
 
 export const programs = [
   {
-    id: 'intro', name: 'Introduction to Research', time: 'No set length is published, so ask when you’re matched', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', name: 'Introduction to Research', time: 'Ask when you’re matched', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Start here if you have never done research. You learn how it works by building a first project of your own in science, public health or medicine.',
     learn: ['Asking a research question', 'Reading studies and writing a literature review', 'Designing a study', 'Making sense of data', 'Research ethics'],
     finish: 'A first research project'
@@ -44,7 +44,7 @@ export const facts = [
   ['Who', 'Grades 9 to 12', 'High school students, from anywhere.'],
   ['Experience', 'None needed', 'A rough question or just an interest is enough.'],
   ['Where', 'Online', 'You and your mentor meet from home.'],
-  ['Time', '6 to 8 weeks', 'For Science Fair and Journals. No set length is published for the introduction.'],
+  ['Time', '6 to 8 weeks', 'For Science Fair and Journals projects.'],
   ['Mentor', 'A student ahead of you', 'In high school, college or graduate school, with research experience.']
 ];
 
@@ -61,6 +61,15 @@ export const steps = [
   ['Watch your email.', 'Project MARS writes to connect you with a mentor.'],
   ['Reply within 48 hours.', 'If you miss that window, your place goes to someone else.'],
   ['Set a time and start.', 'You and your mentor schedule sessions and begin the research.']
+];
+
+// What the student form asks, with made-up sample answers.
+export const formAsks = [
+  ['Your grade', '10th'],
+  ['What you’d like to research', 'what’s living in our creek'],
+  ['A mentor you’d like', 'Zarreen'],
+  ['One-on-one or a small group', 'one-on-one'],
+  ['Times you’re free', 'Tuesdays after school']
 ];
 
 export const mentors = [
@@ -89,9 +98,9 @@ export const roles = [
 ];
 
 export const faqs = [
+  ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences, and other scientific interests are welcome too.'],
   ['I’m a parent. What should I know?', 'One-on-one mentoring is free and happens online. Mentors are high school, undergraduate and graduate students. How mentors are screened and sessions are supervised isn’t published, so ask before the first one:', ['Who checks the mentors?', 'Who can see sessions and messages?', 'Can a parent sit in?', 'Who do we contact with a concern?']],
   ['Can I choose my mentor?', 'You can name one on the form. Mentors only take as many students as they have time for, so you may be offered someone else, or you can choose to wait.'],
-  ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences, and other scientific interests are welcome too.'],
   ['Will my work be published?', 'It can be. Strong work may appear in the Project MARS online journal, or you can submit to an outside high school journal, which makes its own decision.'],
   ['Does it count as volunteering?', 'Project MARS says participants receive documented volunteer hours for their contributions.'],
   ['Is Project MARS part of a school?', 'No. It is an independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia.'],

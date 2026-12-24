@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -23,6 +23,19 @@ export function useSmoothScroll() {
   }, []);
 }
 
+/** Sets --tall on a pile of paper to the height of its longest sheet, at any width and text size. */
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+export function useTallest(pile, selector) {
+  useIsoLayoutEffect(() => {
+    const sheets = [...pile.current.querySelectorAll(selector)];
+    const fit = () => pile.current?.style.setProperty('--tall', Math.max(...sheets.map(s => s.offsetHeight)) + 'px');
+    const watch = new ResizeObserver(fit);
+    sheets.forEach(s => watch.observe(s));
+    fit();
+    return () => watch.disconnect();
+  }, []);
+}
+
 /** Everything that follows the scroll. `scope` is the page. */
 export function useFolders(scope, setOpen) {
   useGSAP(() => {
@@ -34,10 +47,13 @@ export function useFolders(scope, setOpen) {
 
     // The tab of the folder you are reading stands up.
     q('.folder').forEach((folder, i) => ScrollTrigger.create({
-      trigger: folder, start: 'top 45%', end: 'bottom 45%',
+      trigger: folder, start: 'top 110px', end: 'bottom 110px',
       onToggle: self => { if (self.isActive) setOpen(i); }
     }));
-    ScrollTrigger.create({ trigger: q('.folder')[0], start: 'top 45%', onLeaveBack: () => setOpen(-1) });
+    ScrollTrigger.create({ trigger: q('.folder')[0], start: 'top 110px', onLeaveBack: () => setOpen(-1) });
+
+    // At the end the folders fan out again, as a way back up.
+    gsap.fromTo(q('.back'), { '--shut': 1 }, { '--shut': 0, ease: 'none', scrollTrigger: { trigger: q('.foot-end')[0], start: 'top bottom', end: 'max', scrub: true } });
 
     const mm = gsap.matchMedia();
     mm.add(MOVE, () => {
@@ -50,10 +66,10 @@ export function useFolders(scope, setOpen) {
       }));
 
       // Its label fades just before it docks under the same tab in the row.
-      q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 160px', end: 'top 105px', scrub: true } }));
+      q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 230px', end: 'top 130px', scrub: true } }));
 
       // Each answer rises off its line, like filling in a form.
-      q('.fact').forEach(fact => gsap.timeline({ scrollTrigger: { trigger: fact, start: 'top 96%', end: 'top 72%', scrub: .4 } })
+      q('.fact').forEach(fact => gsap.timeline({ scrollTrigger: { trigger: fact, start: 'top bottom', end: 'top 82%', scrub: true } })
         .from(fact.querySelector('.fact-line'), { scaleX: 0, ease: 'none', duration: 1 })
         .from(fact.querySelector('.fact-answer span'), { yPercent: 105, ease: 'power2.out', duration: .8 }, .15));
 
@@ -63,6 +79,10 @@ export function useFolders(scope, setOpen) {
         const page = sheet.firstElementChild;
         gsap.fromTo(page, { rotate: i % 2 ? 2.4 : -2.4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 25%', scrub: true } });
       });
+
+      // The sample form is filled in, one answer after the other.
+      gsap.timeline({ scrollTrigger: { trigger: '.paper', start: 'top 75%', end: 'top 15%', scrub: .5 } })
+        .fromTo(q('.paper .hand'), { clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -5% -20% 0)', ease: 'none', duration: 1, stagger: .8 });
 
       // The numbered slips straighten up as you reach each step.
       q('.num').forEach(num => gsap.from(num, { rotate: -14, scale: .9, duration: .5, ease: 'power3.out', scrollTrigger: { trigger: num, start: 'top 80%', toggleActions: 'play none none reverse' } }));

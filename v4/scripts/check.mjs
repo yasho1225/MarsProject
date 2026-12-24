@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { routes } from '../src/routes.js';
-import { facts, faqs, groups, links, mentors, programs, questions, roles, steps } from '../src/content.js';
+import { facts, faqs, formAsks, groups, links, mentors, programs, questions, roles, steps } from '../src/content.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
@@ -20,14 +20,14 @@ for (const [file, html] of Object.entries(pages)) {
 }
 // All content is in the static HTML, and every destination is linked.
 assert.equal(groups.flatMap(g => g.people).filter(Boolean).length, mentors.length, 'A mentor is missing from the groups');
-const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...questions.flatMap(q => [q.text, q.by]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
+const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...formAsks.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...questions.flatMap(q => [q.text, q.by]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
 for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const src = walk(join(root, 'src'));
 for (const f of src.filter(f => /\.jsx?$/.test(f))) assert(!/(localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest)/.test(readFileSync(f, 'utf8')), 'Unexpected data handling: ' + f);
-for (const f of ['licenses/react.txt', 'licenses/lenis.txt', 'licenses/react-bits.txt', 'licenses/motion.txt', 'fonts/funnel-display-OFL.txt', 'fonts/funnel-sans-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
+for (const f of ['licenses/react.txt', 'licenses/lenis.txt', 'licenses/react-bits.txt', 'licenses/motion.txt', 'fonts/funnel-display-OFL.txt', 'fonts/funnel-sans-OFL.txt', 'fonts/nanum-pen-OFL.txt']) assert(existsSync(join(dist, f)), 'Missing license: ' + f);
 
 // Contrast, including text dimmed over the ground.
 const css = readFileSync(join(root, 'src/styles/index.css'), 'utf8');

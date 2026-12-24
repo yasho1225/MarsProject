@@ -1,4 +1,4 @@
-// React Bits: Stack (https://reactbits.dev/components/stack), MIT + Commons Clause. Changes: sample images removed, `front` and `label` added.
+// React Bits: Stack (https://reactbits.dev/components/stack), MIT + Commons Clause. Changes: sample images removed, `front` and `label` added, the front card of a pile lies nearly straight, and a swipe to the right brings back the previous card.
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, motionValue, useReducedMotion } from 'motion/react';
@@ -42,6 +42,7 @@ const placement = (layout, position, card, spread, depth) => {
     return { x: 0, y: -position * spread * 32, rotate: 0, scale: 1 - position * depth * 0.1 };
   }
   if (layout === 'pile') {
+    if (!position) return { x: 0, y: 0, rotate: (noise(card + 3) - 0.5) * spread * 8, scale: 1 };
     return {
       x: (noise(card + 1) - 0.5) * spread * 56,
       y: (noise(card + 2) - 0.5) * spread * 44,
@@ -348,6 +349,19 @@ export default function Stack({
       drag.vy = 0;
       lean(drag);
     }, 70);
+    const back = dx > 0 && Math.abs(dx) > Math.abs(dy);
+    if (s.count > 2 && back !== !!drag.back) {
+      // The previous card waits under the one being dragged right.
+      drag.back = back;
+      const [, next, ...rest] = orderRef.current;
+      const last = valuesFor(rest[rest.length - 1]);
+      last.opacity.stop();
+      last.shade.stop();
+      last.z.set(back ? s.count - 1 : 1);
+      last.opacity.set(back ? 1 : 0);
+      last.shade.set(0);
+      valuesFor(next).z.set(back ? s.count - 2 : s.count - 1);
+    }
     const progress = clamp(Math.hypot(dx, dy) / Math.max(s.threshold, 1), 0, 1);
     if (Math.abs(progress - drag.progress) > 0.02) {
       drag.progress = progress;
@@ -382,6 +396,11 @@ export default function Stack({
     const pace = Math.hypot(vx, vy);
     const flick = pace > FLICK_SPEED && distance > 16 && vx * dx + vy * dy > 0;
     if (event.type === 'pointerup' && s.count > 1 && (distance > s.threshold || flick)) {
+      if (drag.back) {
+        const current = orderRef.current;
+        commit([current[current.length - 1], ...current.slice(0, -1)]);
+        return;
+      }
       sendToBack(pace > 300 ? [vx, vy] : [dx, dy], [vx, vy]);
     } else {
       placeAll({ released: drag.card, velocity: [clamp(vx, -3000, 3000), clamp(vy, -3000, 3000)] });

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { groups } from './content.js';
+import { useTallest } from './motion.js';
 import Stack from './react-bits/Stack.jsx';
 
 const mentors = groups.flatMap(g => g.people);
@@ -15,6 +16,8 @@ const cards = mentors.map(m => (
 export default function Mentors() {
   const [front, setFront] = useState(0);
   const deck = useRef(null);
+  // The pile is as tall as its longest card, at any width and text size.
+  useTallest(deck, '.card');
   // On a phone the names sit under the cards, so a picked card is brought back into view.
   const pick = i => { setFront(i); deck.current.scrollIntoView({ block: 'nearest' }); };
   return (
