@@ -50,10 +50,10 @@ export const facts = [
 
 // Questions the mentors have worked on, put in plain words. `tab` is the folder each one sticks out of.
 export const questions = [
-  { tab: 0, by: 'Zarreen', text: 'Can a cheap material pull lead out of water?' },
-  { tab: 1, by: 'Iccha', text: 'How do you break up a bacterial biofilm?' },
-  { tab: 3, by: 'Fiza', text: 'What makes a human brain human?' },
-  { tab: 4, by: 'Sarah', text: 'What can organoids tell us about Alzheimer’s?' }
+  { tab: 0, by: 'Zarreen', text: 'Can we pull lead out of water?' },
+  { tab: 1, by: 'Iccha', text: 'Can we break up biofilms?' },
+  { tab: 3, by: 'Fiza', text: 'What makes a brain human?' },
+  { tab: 4, by: 'Sarah', text: 'What can organoids teach us?' }
 ];
 
 export const steps = [
@@ -85,8 +85,7 @@ export const groups = [
 export const roles = [
   { id: 'mentor', name: 'Mentor', body: 'Guide a student or a small group. High schoolers, undergraduates, graduate students and professors can all apply. Each student or group takes about two hours a month.', cta: 'Apply to mentor', href: links.mentor },
   { id: 'chapter', name: 'Start a chapter', body: 'Bring Project MARS to your school or city: recruit students and mentors, form research groups and run local events. You get a guide by email after you apply.', cta: 'Apply to start a chapter', href: links.chapter },
-  { id: 'ambassador', name: 'Ambassador', body: 'For high schoolers who want to spread the word at school, host peer events and help other students get started with research.', cta: 'Apply as an ambassador', href: links.ambassador },
-  { id: 'council', name: 'Executive Council', body: 'The student team that runs Project MARS, across mentorship, research programs, outreach and communications.', cta: 'Visit the official site', href: links.official }
+  { id: 'ambassador', name: 'Ambassador', body: 'For high schoolers who want to spread the word at school, host peer events and help other students get started with research.', cta: 'Apply as an ambassador', href: links.ambassador }
 ];
 
 export const faqs = [

@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { groups, mentors } from './content.js';
+import { useRef, useState } from 'react';
+import { groups } from './content.js';
 import Stack from './react-bits/Stack.jsx';
 
+const mentors = groups.flatMap(g => g.people);
 const cards = mentors.map(m => (
   <div className="card" key={m.name}>
     <h3>{m.name}</h3>
@@ -13,6 +14,9 @@ const cards = mentors.map(m => (
 /** Pick a name and that card comes to the top, or swipe through the pile. */
 export default function Mentors() {
   const [front, setFront] = useState(0);
+  const deck = useRef(null);
+  // On a phone the names sit under the cards, so a picked card is brought back into view.
+  const pick = i => { setFront(i); deck.current.scrollIntoView({ block: 'nearest' }); };
   return (
     <div className="mentors">
       <div className="names">
@@ -21,12 +25,12 @@ export default function Mentors() {
             <p>{g.name}</p>
             <ul>{g.people.map(m => {
               const i = mentors.indexOf(m);
-              return <li key={m.name}><button type="button" aria-pressed={front === i} onClick={() => setFront(i)}>{m.name}</button></li>;
+              return <li key={m.name}><button type="button" aria-pressed={front === i} onClick={() => pick(i)}>{m.name}</button></li>;
             })}</ul>
           </div>
         ))}
       </div>
-      <div className="deck">
+      <div className="deck" ref={deck}>
         <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Press the right arrow for the next one." layout="pile" visible={4} spread={.32} depth={0} radius={6} shadow={false} tilt={10} threshold={70} />
       </div>
     </div>

@@ -10,7 +10,7 @@ const tabs = [['basics', 'Basics'], ['programs', 'Programs'], ['mentors', 'Mento
 /** One section of the page: a folder with its tab, a title and what is inside. */
 function Folder({ n, title, intro, children }) {
   return (
-    <section className={`folder c${n}`} id={tabs[n][0]} style={{ '--n': n }} aria-labelledby={tabs[n][0] + '-title'}>
+    <section className={`folder c${n}`} id={tabs[n][0]} style={{ '--n': n }} data-tab={tabs[n][1]} aria-labelledby={tabs[n][0] + '-title'}>
       <div className="inside">
         <header><h2 id={tabs[n][0] + '-title'}>{title}</h2>{intro && <p className="lead">{intro}</p>}</header>
         {children}
@@ -29,11 +29,11 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <main id="main" tabIndex={-1}>
         <div className="hero">
-          <div className="top"><span className="mark">Project MARS</span><a className="top-link" href="#apply">Apply</a></div>
+          <div className="top"><span className="mark">Project MARS</span></div>
           <SplitText tag="h1" text="Research your own question, with a mentor." splitType="words" mask trigger="load" delay={45} duration={.8} textAlign="left" className="title" />
           <div className="hero-text">
-            <p className="lead">Project MARS pairs high school students with someone who has done research before. It’s free, online and one-on-one.</p>
-            <div className="hero-act"><a className="button" href="#apply">Apply as a student</a><p>A student-started nonprofit. 150+ researchers in 32 states.</p></div>
+            <p className="lead">Project MARS gives high school students a mentor who has done research. Sessions are free, online and one-on-one.</p>
+            <div className="hero-act"><a className="button" href="#apply">Apply as a student</a><p>Student-started. 150+ researchers in 32 states.</p></div>
           </div>
         </div>
 
@@ -69,28 +69,28 @@ export default function Home() {
                 <article className="sheet" key={p.id} style={{ '--i': i }}>
                   <div>
                     <div className="sheet-main"><h3>{p.name}</h3><p>{p.lead}</p></div>
-                    <div className="sheet-learn"><h4>You work on</h4><ul>{p.learn.map(l => <li key={l}>{l}</li>)}</ul></div>
                     <dl><div><dt>You finish with</dt><dd>{p.finish}</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div></dl>
+                    <div className="sheet-learn"><h4>You work on</h4><ul>{p.learn.map(l => <li key={l}>{l}</li>)}</ul></div>
                   </div>
                 </article>
               ))}
             </div>
           </Folder>
 
-          <Folder n={2} title="The mentors" intro="Pick a name, or swipe through the cards. You can ask for someone when you apply.">
+          <Folder n={2} title="The mentors" intro="Swipe through the cards or pick a name. You can ask for someone when you apply.">
             <Mentors />
           </Folder>
 
           <Folder n={3} title="How to apply" intro="One short form, then you’re matched by email.">
+            <div className="act"><Form href={links.student}>Open the student form</Form><p>It’s a Google Form run by Project MARS.</p></div>
             <ol className="steps">
-              {steps.map(([t, d]) => (
+              {steps.map(([t, d], i) => (
                 <li className="step" key={t}>
-                  <svg className="tick" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="30" height="30" rx="3" /><path pathLength="1" d="M10 21 18 30 37 4" /></svg>
+                  <b className="num" aria-hidden="true">{i + 1}</b>
                   <div><h3>{t}</h3><p>{d}</p></div>
                 </li>
               ))}
             </ol>
-            <div className="act"><Form href={links.student}>Open the student form</Form><p>It’s a Google Form run by Project MARS.</p></div>
           </Folder>
 
           <Folder n={4} title="Questions">
@@ -113,9 +113,9 @@ export default function Home() {
           {roles.map(r => <li key={r.id}><h3>{r.name}</h3><p>{r.body}</p><Out href={r.href}>{r.cta}</Out></li>)}
         </ul>
         <div className="foot-end">
-          <p><b>Medical Association of Research and Science</b><br />An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia, with 40+ recruitment hubs.</p>
+          <p><b>Medical Association of Research and Science</b><br />An independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia, and run by a student Executive Council. 40+ recruitment hubs.</p>
           <p><Mail /><br /><Out href={links.instagram}>@project_mars09 on Instagram</Out></p>
-          <p><Out href={links.blog}>Research blog</Out><br /><Out href={links.official}>Official website</Out></p>
+          <p><Out href={links.blog}>Research blog</Out><br /><Out href={links.official}>Official website</Out><br /><a href="#main">Back to top</a></p>
           <p className="foot-note">This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
         </div>
       </footer>

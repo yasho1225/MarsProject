@@ -46,8 +46,11 @@ export function useFolders(scope, setOpen) {
 
       // The next folder covers the last one, which falls back a little slower.
       q('.folder').slice(0, -1).forEach(folder => gsap.to(folder.firstElementChild, {
-        y: 130, ease: 'none', scrollTrigger: { trigger: folder, start: 'bottom bottom', end: 'bottom top', scrub: true }
+        y: 90, ease: 'none', scrollTrigger: { trigger: folder, start: 'bottom bottom', end: 'bottom top', scrub: true }
       }));
+
+      // Its label fades just before it docks under the same tab in the row.
+      q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 160px', end: 'top 105px', scrub: true } }));
 
       // Each answer rises off its line, like filling in a form.
       q('.fact').forEach(fact => gsap.timeline({ scrollTrigger: { trigger: fact, start: 'top 96%', end: 'top 72%', scrub: .4 } })
@@ -61,12 +64,16 @@ export function useFolders(scope, setOpen) {
         gsap.fromTo(page, { rotate: i % 2 ? 2.4 : -2.4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 25%', scrub: true } });
       });
 
-      // Ticks are drawn as you pass each step.
-      q('.step').forEach(step => gsap.from(step.querySelector('.tick path'), {
-        strokeDashoffset: 1, duration: .5, ease: 'power2.out', scrollTrigger: { trigger: step, start: 'top 62%', toggleActions: 'play none none reverse' }
-      }));
+      // The numbered slips straighten up as you reach each step.
+      q('.num').forEach(num => gsap.from(num, { rotate: -14, scale: .9, duration: .5, ease: 'power3.out', scrollTrigger: { trigger: num, start: 'top 80%', toggleActions: 'play none none reverse' } }));
     });
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    // Sizes are final once the fonts are in. Arriving on a link to a section then goes straight to it.
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'instant' });
+      requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+    });
   }, { scope });
 }
 
