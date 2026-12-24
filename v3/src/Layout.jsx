@@ -14,7 +14,9 @@ function useHeader() {
   const ref = useRef(null);
   useEffect(() => {
     let y = 0, calm = performance.now() + 700; // Arriving on a link to a section keeps the header in view.
-    const arrive = () => { calm = performance.now() + 700; ref.current.classList.remove('away'); };
+    // A jump link keeps it too: the section lands right under it.
+    const arrive = () => { calm = performance.now() + 1600; ref.current.classList.remove('away'); };
+    const jump = e => { if (e.target.closest?.('a[href^="#"]')) arrive(); };
     const move = () => {
       const now = scrollY, top = ref.current;
       top.classList.toggle('over', now > 0);
@@ -22,8 +24,11 @@ function useHeader() {
       top.classList.toggle('away', now > y && now > 80 && performance.now() > calm);
       y = now;
     };
-    move(); addEventListener('scroll', move, { passive: true }); addEventListener('hashchange', arrive);
-    return () => { removeEventListener('scroll', move); removeEventListener('hashchange', arrive); };
+    // Sections land exactly under the header, however tall it is on this screen.
+    const size = new ResizeObserver(() => document.documentElement.style.setProperty('--top', `${ref.current.offsetHeight - 1}px`));
+    size.observe(ref.current);
+    move(); addEventListener('scroll', move, { passive: true }); addEventListener('hashchange', arrive); addEventListener('click', jump);
+    return () => { size.disconnect(); removeEventListener('scroll', move); removeEventListener('hashchange', arrive); removeEventListener('click', jump); };
   }, []);
   return ref;
 }

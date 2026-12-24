@@ -35,4 +35,4 @@ export function PageHead({ title, lead, jump, picture, children }) {
 
 /** Label and value, one per row. */
 export const Rows = ({ rows }) => <dl className="rows">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
-export const Steps = ({ steps }) => <ol className="steps">{steps.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ol>;
+export const Steps = ({ steps }) => <ol className="steps">{steps.map(([a, b]) => <li key={a}><h3>{a}</h3>{b && <p>{b}</p>}</li>)}</ol>;

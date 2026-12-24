@@ -221,8 +221,10 @@ def render(name, out, size, samples, frames, span):
     r.resolution_x = size; r.resolution_y = round(size / aspect); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True
     s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = -.42
     for i in range(frames):
+        r.filepath = os.path.join(out, name + (f'-{i:02d}' if frames > 1 else '') + '.png')
+        if os.path.exists(r.filepath): continue  # Frames that are already there are kept.
         g.rotation_euler.z = radians(turn + (i / (frames - 1) - .5) * span if frames > 1 else turn)
-        r.filepath = os.path.join(out, name + (f'-{i:02d}' if frames > 1 else '') + '.png'); bpy.ops.render.render(write_still=True)
+        bpy.ops.render.render(write_still=True)
 
 
 if __name__ == '__main__':

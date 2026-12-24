@@ -11,11 +11,11 @@ export default function Join() {
       </PageHead>
       <Section id="steps" title="How it works" tone="paper">
         <Steps steps={steps} />
-        <p className="after-steps">No closing date or matching time is published. If you’re working toward a fair, <a href={links.email}>write first</a>.</p>
+        <p className="after-steps">Working toward a science fair? <a href={links.email}>Ask about timing first</a>.</p>
       </Section>
       <Section id="faq" title="Questions">
         <div className="faq">
-          {faqs.map(([q, a, list], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p>{list && <><ul>{list.map(x => <li key={x}>{x}</li>)}</ul><p><a href={`${links.email}?subject=${encodeURIComponent('Questions from a parent')}&body=${encodeURIComponent(list.join('\n\n'))}`}>Email these questions</a> to {email}</p></>}</details>)}
+          {faqs.map(([q, a, list], i) => <details key={q} open={i === 0} id={i === 0 ? 'parents' : undefined}><summary>{q}</summary><p>{a}{/safety/.test(q) && <> Start with the <Out href={links.rules}>ISEF rules for all projects</Out>.</>}</p>{list && <><ul>{list.map(x => <li key={x}>{x}</li>)}</ul><p><a href={`${links.email}?subject=${encodeURIComponent('Questions from a parent')}&body=${encodeURIComponent(list.join('\n\n'))}`}>Email these questions</a> to <span className="mail">{email}</span></p></>}</details>)}
         </div>
         <p className="after-steps">Something else? Write to <a href={links.email}>{email}</a>.</p>
       </Section>

@@ -25,7 +25,7 @@ for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 
 // Every picture the pages can ask for is there, and none is heavy.
-for (const f of [...programs.map(p => p.picture), 'glassware', 'clipboard', ...[['microscope', 21], ['notebook', 11], ['board', 11], ['journals', 11], ['clipboard', 11]].flatMap(([n, k]) => Array.from({ length: k }, (_, i) => `${n}-${String(i).padStart(2, '0')}`))]) {
+for (const f of [...programs.map(p => p.picture), 'glassware', 'clipboard', ...[['microscope', 41], ['notebook', 21], ['board', 21], ['journals', 21], ['clipboard', 21], ['glassware', 21]].flatMap(([n, k]) => Array.from({ length: k }, (_, i) => `${n}-${String(i).padStart(2, '0')}`))]) {
   const p = join(dist, 'objects', f + '.webp');
   assert(existsSync(p), 'Picture missing: ' + f); assert(statSync(p).size < 160000, 'Picture too heavy: ' + f);
 }

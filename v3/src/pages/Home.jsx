@@ -12,7 +12,7 @@ export default function Home() {
         <div className="hero-text">
           <p className="lead">Bring a question. Project MARS matches you with someone who has done research and will help you do yours, online and <span className="keep">one-on-one</span>.</p>
           <Apply />
-          <p>Run by a nonprofit that high school students started. <b>150+ researchers, 32 states reached.</b></p>
+          <p>Run by a nonprofit that high school students started. <b><span className="keep">150+ researchers,</span> <span className="keep">32 states reached.</span></b></p>
         </div>
         <Picture name="microscope" className="microscope" alt="A microscope" eager />
       </section>
@@ -32,9 +32,9 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section title="How it works" tone="paper"><Steps steps={steps} /></Section>
+      <Section title="How it works" tone="paper"><Steps steps={steps.map(([a]) => [a])} /></Section>
 
-      <Section title="The mentors" intro="Name one when you apply." aside={<Picture name="glassware" />}>
+      <Section title="The mentors" intro="Name one when you apply.">
         <ul className="list">
           {groups.map(g => <li key={g.id}><h3><a href={`mentors.html#${g.id}`}>{g.name}</a></h3><p>{g.people.map(m => m.name).join(', ')}</p></li>)}
         </ul>
