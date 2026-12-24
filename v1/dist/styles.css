@@ -597,3 +597,9 @@ h1{letter-spacing:-.05em}h2{letter-spacing:-.035em}h2 em{letter-spacing:-.03em}
  .involved .thing{width:56vw}.draft{padding-bottom:16px}.section{padding-block:52px}
 }
 @media(min-width:681px){.program-intro h2{font-size:clamp(44px,5vw,80px)}.stack-panel h3{font-size:clamp(36px,3.9vw,62px)}}
+/* Mentors and team page */
+.people-page .notes-main>.button{margin-top:28px}.people-page .mentor{border-top:1px solid var(--line);padding:clamp(18px,2vw,26px) 0;align-items:start;grid-template-columns:minmax(0,3fr) minmax(0,9fr)}.people-page .mentor h3{margin:0}.people-page .mentor p{margin:0;max-width:62ch}.people-page .mentor strong{display:block;color:var(--ink)}
+.notes-main .team{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,80px)}.notes-main .team li{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line);margin:0}
+@media(max-width:680px){.people-page .mentor,.notes-main .team{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.involved-secondary{grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,64px)}}
+.people-page .notes-main>.button{color:var(--ground);text-decoration:none}

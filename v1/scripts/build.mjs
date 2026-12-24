@@ -20,4 +20,6 @@ for (const file of readdirSync(join(base,'vendor-source/lenis')).filter(f=>f.end
 }
 const buildJs=(dir,out)=>{for(const ent of readdirSync(dir,{withFileTypes:true})){const source=join(dir,ent.name),target=join(out,ent.name);if(ent.isDirectory()){mkdirSync(target,{recursive:true});buildJs(source,target);}else if(ent.name.endsWith('.jsx')){const text=readFileSync(source,'utf8');const transformed=Babel.transform(text,{presets:[['react',{runtime:'classic'}]],sourceType:'module',filename:source,comments:true,compact:false}).code;writeFileSync(target.replace(/\.jsx$/,'.js'),transformed+'\n');}else cpSync(source,target);}};
 buildJs(join(base,'src'),dist);
+// Search engines stay out of previews. `npm run build:live` is the build for the real address.
+if(process.argv.includes('--live'))for(const page of ['index.html','people.html','site-notes.html']){const file=join(dist,page);writeFileSync(file,readFileSync(file,'utf8').replace(/ *<meta name="robots"[^>]*>\n/,''));}
 console.log('Built self-contained React site:',dist);

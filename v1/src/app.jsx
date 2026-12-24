@@ -27,7 +27,7 @@ const reveal={distance:12,initialOpacity:1,duration:.55,threshold:.12,ease:'powe
 function Button({href,children,style='primary',className='',label}) {
   return <a className={'button '+(style==='light'?'light-button':style==='outline'?'outline':'')+' '+className} href={href} aria-label={label}>{children}</a>;
 }
-function Brand(){return <a href="#top" className="brand" aria-label="Project MARS design concept home"><span className="brand-mark" aria-hidden="true"/><span className="brand-word">PROJECT <b>MARS<span>.</span></b></span></a>}
+function Brand(){return <a href="#top" className="brand" aria-label="Project MARS home"><span className="brand-mark" aria-hidden="true"/><span className="brand-word">PROJECT <b>MARS<span>.</span></b></span></a>}
 function MotionSystem(){
   const reduced=useReducedMotion();
   useLayoutEffect(()=>{
@@ -92,7 +92,7 @@ function Header(){
     document.addEventListener('keydown',esc);document.addEventListener('pointerdown',outside);
     return()=>{behind.forEach(el=>el.inert=false);document.documentElement.classList.remove('menu-open');document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',outside)};
   },[open]);
-  return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on the official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply on the official site">Apply</Button></div></header>
+  return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply now</a></nav><Button className="nav-apply button-small" href={links.student} style="light" >Apply</Button></div></header>
 }
 function Hero(){
   const ref=useRef(null),reduced=useReducedMotion();
@@ -118,7 +118,7 @@ function Hero(){
       <div className="shell hero-primary">
         <h1 id="hero-title"><span className="hero-title-window"><span className="hero-title-line">Real research.</span></span><span className="hero-title-window"><span className="hero-title-line hero-serif">Before college.</span></span></h1>
         <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students.</p>
-        <div className="hero-actions"><Button href="#programs" style="light">Explore research programs</Button><a className="text-link" href={links.student}>Apply on the official site</a></div>
+        <div className="hero-actions"><Button href="#programs" style="light">Explore research programs</Button><a className="text-link" href={links.student}>Apply now</a></div>
         <p className="hero-reassurance">For grades 9 to 12. No prior research experience required.</p>
       </div>
       <figure className="hero-photo">
@@ -126,7 +126,7 @@ function Hero(){
         <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. G. T. Taylor / NOAA</a></figcaption>
       </figure>
     </div>
-    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
+    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Project MARS so far</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
   </section>
 }
 function ResearchExplorer({onPick}){
@@ -173,7 +173,7 @@ function Programs(){
   return <section className="programs" id="programs" aria-labelledby="program-heading">
     <div className="shell program-intro"><h2 id="program-heading">Three research programs</h2><p>All online, from getting started to presenting your findings.</p></div>
     <ProgramStack tracks={tracks} reduced={reduced}/>
-    <div className="shell program-foot"><Button href={links.student}>Apply on the official site</Button></div>
+    <div className="shell program-foot"><Button href={links.student}>Apply now</Button></div>
   </section>
 }
 function ResearchJourney(){
@@ -217,7 +217,7 @@ function ResearchFields(){
     <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>Research fields</h2><p>Six areas mentors work in. Another scientific interest is welcome too.</p></AnimatedContent>
     <div className="mentor-directory">
       <div className="mentor-grid">{fields.map(([name,description])=><article className="mentor" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div>
-      <div className="mentor-footer"><a className="text-link" href={links.profiles}>Meet the mentors on the official site</a></div>
+      <div className="mentor-footer"><a className="text-link" href={links.people}>Meet the mentors and team</a></div>
     </div>
   </div></section>
 }
@@ -225,7 +225,7 @@ function FAQs(){
   // Answers stay open until you close them, so the question you tap never moves.
   const [open,setOpen]=useState([]);
   useLayoutEffect(refreshLayout,[open]);
-  return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Common questions</h2><a href={links.email} className="text-link">Contact Project MARS</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(open.includes(i)?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'faq-answer-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={!open.includes(i)}><p>{a}</p></div></div>)}</div></div></section>
+  return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Common questions</h2><a href={links.email} className="text-link">Email us</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(open.includes(i)?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'faq-answer-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={!open.includes(i)}><p>{a}</p></div></div>)}</div></div></section>
 }
 function Involved({question}){
   const ref=useRef(null),reduced=useReducedMotion();
@@ -238,11 +238,11 @@ function Involved({question}){
   return <section className="involved dark" id="involved" aria-labelledby="involved-title" ref={ref}><div className="shell section">
     <div className="involved-heading">
       <div className="finished"><Paper blank={question||'Your question here.'}/></div>
-      <div className="involved-apply"><h2 id="involved-title">Make your next discovery.</h2><p>You apply on the official Project MARS site. Tell them your grade, your interests and when you’re free.</p><Button href={links.student} style="light">Apply on the official site</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></div>
+      <div className="involved-apply"><h2 id="involved-title">Make your next discovery.</h2><p>Tell us your grade, your interests and when you’re free. The application is a Google Form.</p><Button href={links.student} style="light">Apply now</Button><p className="application-note">Under 18? Go through the form with a parent or guardian before you share personal information.</p></div>
     </div>
-    <div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience. Mentoring takes about 2 hours a month.</p><a className="text-link" href={links.mentor}>See mentor details</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>See chapter details</a></article></div>
+    <div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience. Mentoring takes about 2 hours a month.</p><a className="text-link" href={links.mentor}>Apply to mentor</a></article><article><h3>Start a chapter</h3><p>Bring Project MARS to your school or community.</p><a className="text-link" href={links.chapter}>Apply to start a chapter</a></article><article><h3>Be an ambassador</h3><p>Spread the word at your high school and help other students get started with research.</p><a className="text-link" href={links.ambassador}>Apply as an ambassador</a></article></div>
   </div></section>
 }
-function Footer(){return <footer className="footer dark"><div className="shell footer-main"><Brand/><div><p>Medical Association of Research and Science</p><a href={links.official}>Official Project MARS website</a><a href={links.email}>med.assoc.research.science@gmail.com</a><a href="https://www.instagram.com/project_mars09/">@project_mars09 on Instagram</a></div><div className="footer-nav">{navigation.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div></div><div className="shell footer-bottom"><div><p>Independent design concept by BotWeb.</p><p>Not the official MARS website. Visit the official site for current information.</p></div><a className="footer-notes" href="site-notes.html">Privacy, accessibility &amp; credits</a></div></footer>}
+function Footer(){return <footer className="footer dark"><div className="shell footer-main"><Brand/><div><p>Medical Association of Research and Science</p><a href={links.email}>med.assoc.research.science@gmail.com</a><a href={links.instagram}>@project_mars09 on Instagram</a><a href={links.blog}>Research blog</a><a href={links.people}>Mentors and team</a></div><div className="footer-nav">{navigation.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div></div><div className="shell footer-bottom"><div><p>© 2026 Project MARS, a 501(c)(3) nonprofit.</p></div><a className="footer-notes" href="site-notes.html">Privacy, accessibility &amp; credits</a></div></footer>}
 function App(){const [question,setQuestion]=useState('');return <><MotionSystem/><div id="top" aria-hidden="true"/><a className="skip" href="#main">Skip to content</a><Header/><main id="main" tabIndex={-1}><Hero/><Programs/><ResearchExplorer onPick={setQuestion}/><ResearchJourney/><ResearchFields/><FAQs/><Involved question={question}/></main><Footer/></>}
 window.ReactDOM.createRoot(document.getElementById('root')).render(<App/>);

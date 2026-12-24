@@ -1,5 +1,5 @@
-# Project MARS — site concept
-A responsive React research-mentorship website designed by BotWeb.
+# Project MARS website
+The new official Project MARS website, designed by BotWeb. It replaces projectmars.squarespace.com, so every page and form it needs is linked here. Preview builds are hidden from search engines; use `npm run build:live` for the real address.
 
 ## Development
 Use Node 24+. Run `npm run build`, `npm test` and `npm run dev`. Dependencies are locally vendored. The static deploy directory is `dist/`. Edit `src/app.jsx` for React and interactions, `src/content.js` for content/official application destinations, and `public/styles.css` for design tokens and responsive styling.

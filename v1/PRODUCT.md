@@ -1,6 +1,6 @@
 # Project MARS
 
-Medical Association of Research and Science is a student-led research mentorship organization serving high school students. The website explains verified existing research programs, virtual mentorship, mentor expertise and participation opportunities. It is a BotWeb concept and remains privately shared with the owner pending organizational review.
+Medical Association of Research and Science is a student-led research mentorship organization serving high school students. The website explains verified existing research programs, virtual mentorship, mentor expertise and participation opportunities. It is the new official website, and remains privately shared with the owner pending organizational review.
 
 Primary user: a curious high school student, including a first-time researcher.
 Primary action: apply using the existing student application.

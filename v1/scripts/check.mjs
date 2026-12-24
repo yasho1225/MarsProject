@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 assert(html.includes('id="root"'));
-const notes=readFileSync(join(dist,'site-notes.html'),'utf8');
+const notes=readFileSync(join(dist,'site-notes.html'),'utf8')+readFileSync(join(dist,'people.html'),'utf8');
 for (const [,path] of (html+'\n'+notes).matchAll(/(?:href|src)="((?!https?:|#|mailto:)[^"]+)"/g)) {
   assert(existsSync(join(dist,path.split("?")[0])), 'Missing local resource: '+path);
 }
@@ -19,10 +19,10 @@ function check(dir) {
 check(dist);
 for (const file of ['app.js','components/AnimatedContent.js','vendor/lenis/lenis.js','vendor/gsap.min.js','vendor/ScrollTrigger.min.js']) assert(existsSync(join(dist,file)),file);
 const content=readFileSync(join(dist,'content.js'),'utf8');
-assert(content.includes('https://projectmars.squarespace.com/services'));
+for(const form of ['1FAIpQLScg_24','1FAIpQLSfD_J9','1FAIpQLScXwOl','1qy2s4TU5cjG'])assert(content.includes(form),'Missing application form: '+form);
 for(const fact of ['grades 9 to 12','48 hours','not guaranteed'])assert(content.includes(fact),'Missing applicant fact: '+fact);
-assert(!content.includes('docs.google.com/forms'),'No direct application-data forms in private preview');
-assert(html.includes('noindex') && html.includes('no-referrer') && html.includes('form-action \'none\''),'Missing privacy/security protections');
+for(const text of [content,html,notes,readFileSync(join(dist,'app.js'),'utf8')])assert(!/squarespace\.com|independent (design|website)|official (site|MARS|Project)/i.test(text),'Still sends people to the old site, or says it is a concept');
+assert(html.includes('no-referrer') && html.includes('form-action \'none\''),'Missing privacy/security protections');
 for(const f of ['site-notes.html','licenses/react.txt','licenses/react-bits.txt','licenses/lenis.txt','licenses/modernizr.txt'])assert(existsSync(join(dist,f)), 'Missing site notice or license: '+f);
 const app=readFileSync(join(dist,'app.js'),'utf8');
 assert(!/(localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest)/.test(app),'Unexpected custom data handling');

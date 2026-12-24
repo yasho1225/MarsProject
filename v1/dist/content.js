@@ -1,13 +1,12 @@
-// The private concept points to the organization, not directly to applicant-data forms.
+// Applications are Project MARS's own Google Forms.
 export const links = {
-  official: 'https://projectmars.squarespace.com/',
-  student: 'https://projectmars.squarespace.com/services',
-  mentor: 'https://projectmars.squarespace.com/services',
-  chapter: 'https://projectmars.squarespace.com/start-a-chapter',
-  services: 'https://projectmars.squarespace.com/services',
-  profiles: 'https://projectmars.squarespace.com/team',
-  faq: 'https://projectmars.squarespace.com/faqs-3',
-  researchRules: 'https://www.societyforscience.org/isef/international-rules/rules-for-all-projects/',
+  student: 'https://docs.google.com/forms/d/e/1FAIpQLScg_24mhhUQUErXQmWX2_bS4yf56eLhugYZ_lTrLzNLHwO4vg/viewform',
+  mentor: 'https://docs.google.com/forms/d/e/1FAIpQLSfD_J9ztaExkVHoC-wOjoe6PBdG1pZkQZ8cDFxmQWGeTwS9iw/viewform',
+  chapter: 'https://docs.google.com/forms/d/e/1FAIpQLScXwOl2Kcri_By_tqvePYkEMwpG2jvj3US2NzTKxDUQNVLDGw/viewform',
+  ambassador: 'https://docs.google.com/forms/d/1qy2s4TU5cjGS1uD12VRSmYfDVK3UsDu68ttJ9KdrTmw/viewform',
+  people: 'people.html',
+  blog: 'https://144234.github.io/Project-Mars-Blog/',
+  instagram: 'https://www.instagram.com/project_mars09/',
   email: 'mailto:med.assoc.research.science@gmail.com'
 };
 export const tracks = [
@@ -32,7 +31,7 @@ export const fields = [
 export const faqs = [
   ['Who can apply?','High school students in grades 9 to 12, from anywhere. You don’t need any research experience.'],
   ['Is it free?','Yes. One-on-one mentorship is free.'],
-  ['What happens after I apply?','Project MARS emails you to connect you with a mentor. Reply within 48 hours, or your place goes to someone else.'],
+  ['What happens after I apply?','We email you to connect you with a mentor. Reply within 48 hours, or your place goes to someone else.'],
   ['Do I need to attend in person?','No. All three programs run online.'],
   ['What is a research pod?','A small group of students with similar interests who work on one project together, often a literature review or a study of existing data. Pods open in cycles, and the application shows whether one is open.'],
   ['Can I choose my mentor?','You can name a mentor when you apply. Mentors only take as many students as they have time for, so you may be offered someone else.'],

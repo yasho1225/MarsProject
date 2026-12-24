@@ -246,8 +246,8 @@ export default function ProgramStack({
     }, t.meta), /*#__PURE__*/React.createElement("a", {
       className: "text-link",
       href: links.student,
-      "aria-label": 'Apply for ' + t.name + ' on the official site'
-    }, "Apply on the official site")), /*#__PURE__*/React.createElement(Thing, null))));
+      "aria-label": 'Apply now for ' + t.name
+    }, "Apply now")), /*#__PURE__*/React.createElement(Thing, null))));
   }), /*#__PURE__*/React.createElement("div", {
     className: "stack-hold",
     "aria-hidden": "true"
