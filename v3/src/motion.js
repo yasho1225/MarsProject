@@ -31,7 +31,9 @@ export function useSectionMotion(ref) {
     mm.add(MOVE, () => {
       const q = gsap.utils.selector(ref.current);
       // Rows already on screen are left alone, so nothing the reader can see blinks away.
-      const rows = q('.rows > div, .list > li, .picks > li, .faq > details').filter(el => el.getBoundingClientRect().top > innerHeight * .96);
+      // Only the first list on a page does this. Everywhere else the rows are simply there.
+      const first = document.querySelector('main .sec') === ref.current;
+      const rows = (first ? q('.rows > div, .list > li') : []).filter(el => el.getBoundingClientRect().top > innerHeight * .96);
       const inside = el => [...el.children];
       rows.forEach(el => { gsap.set(el, { '--line': 0 }); gsap.set(inside(el), { opacity: 0, y: 22 }); });
       ScrollTrigger.batch(rows, {
@@ -55,6 +57,18 @@ export function useSectionMotion(ref) {
         if (items[i + 1]) gsap.fromTo(li, { '--walked': 0 }, { '--walked': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 66%', endTrigger: items[i + 1], end: 'top 66%', scrub: true } });
       });
       return () => { stop(); steps.classList.remove('live'); };
+    });
+    return () => mm.revert();
+  }, []);
+}
+
+/** The closing question starts narrow and widens to fill the page. */
+export function useWidening(ref) {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add(MOVE, () => {
+      gsap.fromTo(ref.current.querySelector('h2'), { '--wide': '75%' }, { '--wide': '100%', ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'top 10%', scrub: .4 } });
     });
     return () => mm.revert();
   }, []);

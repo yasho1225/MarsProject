@@ -1,8 +1,24 @@
+import { useRef } from 'react';
 import { Apply } from '../Layout.jsx';
 import { Picture } from '../Picture.jsx';
 import { Rows, Section, Steps } from '../Section.jsx';
+import { useWidening } from '../motion.js';
 import ScrollReveal from '../react-bits/ScrollReveal.jsx';
-import { facts, groups, programs, steps } from '../content.js';
+import SplitText from '../react-bits/SplitText.jsx';
+import { facts, programs, steps, studies } from '../content.js';
+
+/** The last thing on the page: the question, and a slide ready for the microscope. */
+function Question() {
+  const ref = useRef(null);
+  useWidening(ref);
+  return (
+    <section className="ask" ref={ref} aria-label="What’s your question?">
+      <ScrollReveal tag="h2" mode="enter" effect="rise" baseRotation={0} enableBlur={false} stagger={.12} duration={.7}>What’s your question?</ScrollReveal>
+      <div className="ask-text"><p>A rough one is fine, and so is just an interest.</p><Apply /></div>
+      <Picture name="slide" />
+    </section>
+  );
+}
 
 export default function Home() {
   return (
@@ -12,38 +28,39 @@ export default function Home() {
         <div className="hero-text">
           <p className="lead">Bring a question. Project MARS matches you with someone who has done research and will help you do yours, online and <span className="keep">one-on-one</span>.</p>
           <Apply />
-          <p>Run by a nonprofit that high school students started. <b><span className="keep">150+ researchers,</span> <span className="keep">32 states reached.</span></b></p>
         </div>
         <Picture name="microscope" className="microscope" alt="A microscope" eager />
+        <p className="hero-by">Run by a nonprofit that high school students started. <b><span className="keep">150+ researchers,</span> <span className="keep">32 states reached.</span></b></p>
       </section>
 
       <Section title="The basics" tone="paper">
         <Rows rows={facts.map(([k, v]) => [k, k === 'Your mentor' ? <>{v} <a className="keep" href="join.html#parents">Parents: what to ask first</a></> : v])} />
       </Section>
 
-      <Section title="Three programs" intro="Pick the one that matches where you are.">
-        <ul className="picks">
-          {programs.map(p => (
-            <li key={p.id}>
-              <Picture name={p.picture} />
-              <div><h3><a href={`programs.html#${p.id}`}>{p.name}</a></h3><p>{p.short}</p></div>
+      <section className="shows" aria-label="Three programs">
+        <div className="shows-head"><SplitText tag="h2" text="Three programs" splitType="words" mask delay={30} duration={.5} rootMargin="60px" textAlign="left" className="title" /><p>Pick the one that matches where you are.</p></div>
+        <ul>
+          {programs.map((p, i) => (
+            <li key={p.id} className={i === 1 ? 'show ink' : 'show'}>
+              <div className="show-in">
+                <Picture name={p.picture} hold />
+                <div className="show-text"><h3>{p.name}</h3><p className="lead">{p.short}</p><a href={`programs.html#${p.id}`}>What you’ll do<span className="sr"> in {p.name}</span></a></div>
+              </div>
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
 
-      <Section title="How it works" tone="paper"><Steps steps={steps.map(([a]) => [a])} /></Section>
+      <Section title="How it works" tone="paper"><Steps steps={steps.map(([a, b], i) => [a, i === 2 && b])} /></Section>
 
       <Section title="The mentors" intro="Name one when you apply.">
-        <ul className="list">
-          {groups.map(g => <li key={g.id}><h3><a href={`mentors.html#${g.id}`}>{g.name}</a></h3><p>{g.people.map(m => m.name).join(', ')}</p></li>)}
+        <ul className="studies">
+          {studies.map(([name, what]) => <li key={name}><h3><a href={`mentors.html#${name.toLowerCase()}`}>{name}</a></h3><p>{what}</p></li>)}
         </ul>
+        <p className="after-steps"><a href="mentors.html">Meet nine of the mentors</a></p>
       </Section>
 
-      <Section title="What’s your question?" tone="ink">
-        <ScrollReveal tag="p" baseRotation={0} enableBlur={false} baseOpacity={.28} stagger={.12} wordAnimationEnd="top 58%" containerClassName="big">A rough one is fine, and so is just an interest. You don’t need any research experience.</ScrollReveal>
-        <Apply />
-      </Section>
+      <Question />
     </>
   );
 }

@@ -3,11 +3,11 @@ import { useSectionMotion } from './motion.js';
 import SplitText from './react-bits/SplitText.jsx';
 
 /** Every section on every page: its title on the left, its content on the right. On a phone the title sits on top. */
-export function Section({ id, title, intro, tone = 'ground', aside, children }) {
+export function Section({ id, title, intro, tone = 'ground', className = '', aside, children }) {
   const ref = useRef(null);
   useSectionMotion(ref);
   return (
-    <section ref={ref} id={id} className={`sec ${tone}`} aria-label={title}>
+    <section ref={ref} id={id} className={`sec ${tone} ${className}`} aria-label={title}>
       <div className="sec-head">
         <SplitText tag="h2" text={title} splitType="words" mask delay={30} duration={.5} rootMargin="60px" textAlign="left" className="title" />
         {intro && <p>{intro}</p>}
@@ -19,9 +19,9 @@ export function Section({ id, title, intro, tone = 'ground', aside, children }) 
 }
 
 /** The top of every inner page: what it is, one line about it, and what is on it. */
-export function PageHead({ title, lead, jump, picture, children }) {
+export function PageHead({ title, lead, jump, picture, className = '', children }) {
   return (
-    <header className={`head${picture ? ' head-picture' : ''}`}>
+    <header className={`head${picture ? ' head-picture' : ''} ${className}`}>
       <div>
         <h1>{title}</h1>
         <p className="lead">{lead}</p>

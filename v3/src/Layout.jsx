@@ -42,7 +42,7 @@ export default function Layout({ id, children }) {
       <header className="top" ref={top}>
         <a className="mark" href="index.html" aria-current={id === 'home' ? 'page' : undefined}>Project MARS</a>
         <nav aria-label="Main">
-          {nav.map(([key, href, label]) => <a key={key} href={href} aria-current={id === key ? 'page' : undefined}>{label}</a>)}
+          {nav.map(([key, href, label]) => <a key={key} href={href} className={key === 'join' ? 'top-apply' : undefined} aria-current={id === key ? 'page' : undefined}>{label}</a>)}
         </nav>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>

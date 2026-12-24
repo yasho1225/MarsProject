@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { routes } from '../src/routes.js';
-import { facts, faqs, groups, links, mentors, programs, roles, steps } from '../src/content.js';
+import { facts, faqs, groups, links, mentors, programs, roles, steps, studies } from '../src/content.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
@@ -20,14 +20,14 @@ for (const [file, html] of Object.entries(pages)) {
 }
 // All content is in the static HTML, and every destination is linked.
 assert.equal(groups.flatMap(g => g.people).filter(Boolean).length, mentors.length, 'A mentor is missing from the groups');
-const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.short, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
+const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.short, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...faqs.flat(2), ...studies.flat(), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
 for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 
 // Every picture the pages can ask for is there, and none is heavy.
-for (const f of [...programs.map(p => p.picture), 'glassware', 'clipboard', ...[['microscope', 41], ['notebook', 21], ['board', 21], ['journals', 21], ['clipboard', 21], ['glassware', 21]].flatMap(([n, k]) => Array.from({ length: k }, (_, i) => `${n}-${String(i).padStart(2, '0')}`))]) {
-  const p = join(dist, 'objects', f + '.webp');
-  assert(existsSync(p), 'Picture missing: ' + f); assert(statSync(p).size < 160000, 'Picture too heavy: ' + f);
+for (const [n, k] of [['microscope', 41], ['notebook', 33], ['board', 25], ['journals', 25], ['clipboard', 17], ['slide', 17], ['glassware', 21]]) for (let i = 0; i < k; i++) for (const d of ['', 'small/']) {
+  const f = `${d}${n}-${String(i).padStart(2, '0')}.webp`, p = join(dist, 'objects', f);
+  assert(existsSync(p), 'Picture missing: ' + f); assert(statSync(p).size < (d ? 60000 : 130000), 'Picture too heavy: ' + f);
 }
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const src = walk(join(root, 'src'));

@@ -30,6 +30,10 @@ def ink(): return material('ink', INK)
 def red(): return material('red', RED, .38)
 def paper(): return material('paper', PAPER, .6, .08)
 def steel(): return material('steel', '#e9d9c4', .28, .3, .35)
+def film():  # Thin clear glass: a faint sheet that hardly shades what is under it.
+    m = material('film', '#ffffff', .3, 0); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = .07; return m
+
+
 def glass(): return material('glass', '#ffffff', .02, 0, 0, 1)
 
 
@@ -189,7 +193,7 @@ def journals(g):
         g.rotation_euler.z = radians(mix(4, 40, t))
         for b, a, i in books:
             k = ease(t, .04 + i * .13, .5 + i * .13); b.location.z = .06 + i * mix(.95, .46, k); b.rotation_euler.z = radians(a + (1 - k) * (-34 if i % 2 else 30))
-        k = ease(t, .55, .95); p.location.z = 2.02 + (1 - k) * 1.1; p.rotation_euler.z = radians(62 + (1 - k) * 50)
+        k = ease(t, .5, .95); p.location.z = 2.02 + (1 - k) * .8; p.rotation_euler.z = radians(62 + (1 - k) * 60); v = min(1, k * 5); p.scale = (v, v, v)
         for o in p.children: o.hide_render = k == 0
     return pose
 
@@ -233,6 +237,20 @@ def clipboard(g):
     return pose
 
 
+def slide(g):
+    g.location.z = .55; g.rotation_euler = (radians(16), 0, 0)
+    slab(6.6, 2.3, .16, .1, (0, 0, 0), paper(), .04, parent=g)
+    slab(1.7, 2.3, .17, .1, (-2.45, 0, .012), ink(), .04, parent=g)
+    for i, w in enumerate((1.0, 1.0, .6)): box((w, .09, .02), (-2.95 + w / 2, .38 - i * .34, .105), paper(), .008, parent=g)
+    cyl(.66, .05, (.95, 0, .1), red(), .02, parent=g); cyl(.2, .05, (1.08, .1, .13), ink(), .02, parent=g)
+    c = empty((.95, 0, .2), parent=g); slab(2.0, 2.0, .035, .05, (0, 0, 0), film(), .01, parent=c)
+    for a in range(4): b = box((2.0, .03, .045), (0, 1.0, 0), steel(), .01, parent=c); b.matrix_local = Matrix.Rotation(a * pi / 2, 4, 'Z') @ Matrix.Translation((0, 1.0, 0))
+
+    def pose(t):  # The cover glass comes down over something red.
+        k = ease(t); c.location.z = mix(1.5, .17, k); c.rotation_euler = (radians(mix(-24, 0, k)), radians(mix(14, 0, k)), 0); g.rotation_euler.z = radians(mix(34, 12, t))
+    return pose
+
+
 # name: (build, aspect, camera height angle, point looked at, width of the view)
 OBJECTS = {
     'microscope': (microscope, 1, 14, (0, 0, 2.05), 5.6),
@@ -240,6 +258,7 @@ OBJECTS = {
     'board': (board, 1.4, 11, (.02, .1, 1.32), 5.1),
     'journals': (journals, 1.05, 27, (0, 0, 1.4), 6.1),
     'glassware': (glassware, 1.15, 14, (.2, 0, 1.45), 5.5),
+    'slide': (slide, 1.6, 38, (-.1, 0, .7), 7.8),
     'clipboard': (clipboard, 1, 50, (.1, -.1, .1), 5.6),
 }
 
@@ -261,7 +280,7 @@ def render(name, out, size, samples, frames, only):
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera = cam
     cam.data.lens = 85; dist = width * 85 / 36; a = radians(up)
     cam.location = Vector(at) + Vector((0, -cos(a), sin(a))) * dist; cam.rotation_euler = (Vector(at) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.film_transparent_glass = True; c.max_bounces = 10 if name in ('glassware', 'notebook') else 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.caustics_reflective = c.caustics_refractive = False
+    r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.film_transparent_glass = True; c.max_bounces = 10 if name in ('glassware', 'notebook', 'slide') else 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.caustics_reflective = c.caustics_refractive = False
     r.resolution_x = size; r.resolution_y = round(size / aspect); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True
     s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = -.42
     for i in only or range(frames):

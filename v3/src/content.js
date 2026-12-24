@@ -73,6 +73,13 @@ export const groups = [
   { id: 'physics', name: 'Physics, environment and public health', people: people('Razan', 'Zarreen', 'Aneesa') }
 ];
 
+// What three of them have worked on, in one line each.
+export const studies = [
+  ['Zarreen', 'Tested a low-cost composite for pulling lead and chromium out of polluted water.'],
+  ['Fiza', 'Compares primate and human brains using computational neural networks.'],
+  ['Iccha', 'Won a regional science fair, and now engineers proteins aimed at pulmonary fibrosis.']
+];
+
 export const roles = [
   { id: 'mentor', name: 'Mentor', body: 'Guide a student or a small group. High schoolers, undergraduates, graduate students and professors can all apply. Each student or group takes about two hours a month.', cta: 'Apply to mentor', href: links.mentor },
   { id: 'chapter', name: 'Start a chapter', body: 'Bring Project MARS to your school or city: recruit students and mentors, form research groups and run local events. You get a guide by email after you apply.', cta: 'Apply to start a chapter', href: links.chapter },

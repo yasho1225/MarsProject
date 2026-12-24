@@ -6,9 +6,9 @@ import { links, programs } from '../content.js';
 export default function Programs() {
   return (
     <>
-      <PageHead title="Programs" lead="There are three, all online, and every one comes with a mentor. If you’ve never done research, start with the first." jump={[...programs.map(p => [p.id, p.name]), ['work', 'How you’ll work']]} />
+      <PageHead title="Programs" lead="There are three, all online, and every one comes with a mentor. If you’ve never done research, start with the first." className="head-plain" jump={[...programs.map(p => [p.id, p.name]), ['work', 'How you’ll work']]} />
       {programs.map((p, i) => (
-        <Section key={p.id} id={p.id} title={p.name} tone={i % 2 ? 'ground' : 'paper'} aside={<Picture name={p.picture} eager={!i} />}>
+        <Section key={p.id} id={p.id} title={p.name} className="program" tone={i % 2 ? 'ground' : 'paper'} aside={<Picture name={p.picture} eager={!i} />}>
           <p className="lead">{p.lead}</p>
           <Rows rows={[
             ['You work on', <ul key="learn">{p.learn.map(x => <li key={x}>{x}</li>)}</ul>],
