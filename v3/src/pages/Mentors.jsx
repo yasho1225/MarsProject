@@ -6,7 +6,7 @@ import { groups, links } from '../content.js';
 export default function Mentors() {
   return (
     <>
-      <PageHead title="Mentors" lead="Meet nine of the people who mentor. They are high school, undergraduate and graduate students, and you can name one when you apply." jump={groups.map(g => [g.id, g.name])} picture={<Picture name="glassware" eager />} />
+      <PageHead title="Mentors" lead="Meet nine of the people who mentor. They are high school, undergraduate and graduate students, and you can name one when you apply." jump={groups.map(g => [g.id, g.name])} picture={<Picture name="draft" eager />} />
       {groups.map((g, i) => (
         <Section key={g.id} id={g.id} title={g.name} tone={i % 2 ? 'ground' : 'paper'}>
           <ul className="list people">

@@ -136,6 +136,15 @@ h3 { font-size: var(--h3); }
 @media (max-width: 420px) { .top nav { gap: 0; font-size: .94rem; } .top nav .top-apply { padding-inline: 15px; margin-left: 5px; } .top { gap: 10px; } .mark { font-size: 1rem; } }
 /* The people are set like the programs: their names are what you scan for. */
 .people h3 { font-size: clamp(2.5rem, 4vw, 4.4rem); font-weight: 680; font-stretch: 75%; line-height: .95; letter-spacing: -.018em; } .show a { font-size: var(--h3); }
+/* The deadline gets a band to itself and widens as you reach it. */
+.sec.red { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); } .huge { --wide: 100%; font-size: 21vw; font-stretch: var(--wide); margin-left: -.03em; } .sec.red .lead { max-width: 26em; }
+.studies h3 { font-size: var(--h2); } .studies h3 a { text-decoration: none; } .studies a:hover { text-decoration: underline; }
+span.keep { white-space: nowrap; } .foot-main a { display: inline-block; padding: 3px 0; }
+@media (min-width: 821px) {
+  .hero .microscope { bottom: -8.4vw; } .program .picture, .program:nth-of-type(2n) .picture { width: 37vw; margin-left: -2vw; }
+  .basics .rows dd { font-size: var(--h3); line-height: 1.32; letter-spacing: -.012em; }
+}
+@media (max-width: 820px) { .huge { font-size: 23.5vw; } .foot-main > :last-child:is(p, div, ul) { display: flex; flex-wrap: wrap; column-gap: 22px; } .foot-main > :last-child br { display: none; } .foot-note { margin-top: 26px; } }
 /* Text enlarged to 200%: the header wraps and long words break. */
 .top { flex-wrap: wrap; row-gap: 0; } .top nav { flex-wrap: wrap; } .foot a, .mail { overflow-wrap: anywhere; } @media (max-width: 820px) { .keep { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }

@@ -33,7 +33,7 @@ export default function Home() {
         <p className="hero-by">Run by a nonprofit that high school students started. <b><span className="keep">150+ researchers,</span> <span className="keep">32 states reached.</span></b></p>
       </section>
 
-      <Section title="The basics" tone="paper">
+      <Section title="The basics" tone="paper" className="basics">
         <Rows rows={facts.map(([k, v]) => [k, k === 'Your mentor' ? <>{v} <a className="keep" href="join.html#parents">Parents: what to ask first</a></> : v])} />
       </Section>
 
@@ -51,7 +51,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <Section title="How it works" tone="paper"><Steps steps={steps.map(([a, b], i) => [a, i === 2 && b])} /></Section>
+      <Section title="How it works" tone="paper"><Steps steps={steps} /></Section>
 
       <Section title="The mentors" intro="Name one when you apply.">
         <ul className="studies">

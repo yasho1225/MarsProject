@@ -2,7 +2,7 @@
 
 An independent design concept by BotWeb for Project MARS, the Medical Association of Research and Science. Not the official website.
 
-**Idea.** Say it plainly, and show one simple object at a time: a microscope, a notebook, a display board, journals, lab glass, a clipboard and a slide. They are modeled in Blender in the same three colors as the page.
+**Idea.** Say it plainly, and show one simple object at a time: a microscope, a notebook, a display board, journals, a marked-up draft, a clipboard and a slide. They are modeled in Blender in the same three colors as the page.
 
 - `npm ci`, `npm run dev`, `npm run build` (writes `dist/`, which is what gets deployed), `npm test`
 - Words and links are in `src/content.js`, pages in `src/pages/`, styles in `src/styles/index.css`.

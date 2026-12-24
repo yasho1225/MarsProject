@@ -62,13 +62,13 @@ export function useSectionMotion(ref) {
   }, []);
 }
 
-/** The closing question starts narrow and widens to fill the page. */
-export function useWidening(ref) {
+/** A line that starts narrow and widens as it is reached: the closing question, and the 48 hours. */
+export function useWidening(ref, what = 'h2', from = '75%', to = '100%') {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add(MOVE, () => {
-      gsap.fromTo(ref.current.querySelector('h2'), { '--wide': '75%' }, { '--wide': '100%', ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'top 10%', scrub: .4 } });
+      gsap.fromTo(ref.current.querySelector(what), { '--wide': from }, { '--wide': to, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'top 10%', scrub: .4 } });
     });
     return () => mm.revert();
   }, []);

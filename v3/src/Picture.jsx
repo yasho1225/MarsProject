@@ -10,9 +10,9 @@ const objects = {
   notebook: { width: 900, height: 750, frames: 25, rest: 24 },
   board: { width: 900, height: 643, frames: 25, rest: 24 },
   journals: { width: 900, height: 857, frames: 25, rest: 24 },
-  clipboard: { width: 640, height: 640, frames: 17, rest: 16 },
+  clipboard: { width: 640, height: 640, frames: 17, rest: 0 },
   slide: { width: 900, height: 563, frames: 17, rest: 16 },
-  glassware: { width: 720, height: 626, frames: 21, rest: 10 }
+  draft: { width: 720, height: 626, frames: 21, rest: 0 }
 };
 
 /**
@@ -21,6 +21,7 @@ const objects = {
  * hold: on a wide screen its row stays put for a moment, and the action runs until the row lets go.
  */
 export function Picture({ name, className = '', eager, hold, alt = '' }) {
+  // An object at the top of a page starts at its first moment, and the first scroll sets it going.
   const box = useRef(null), canvas = useRef(null), { width, height, frames, rest } = objects[name];
   useEffect(() => {
     if (!frames) return;
@@ -50,7 +51,7 @@ export function Picture({ name, className = '', eager, hold, alt = '' }) {
       if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
       ScrollTrigger.create(hero
         ? { start: 0, end: () => el.getBoundingClientRect().bottom + scrollY, onUpdate: s => turn(rest + s.progress * (frames - 1 - rest)) }
-        : { ...(row ? { trigger: row, start: 'top 60%', end: 'bottom bottom' } : name === 'glassware' ? { trigger: el, start: 'top bottom', end: 'bottom top' } : { trigger: el, start: 'top 88%', end: innerWidth > 820 ? 'center 44%' : 'bottom 52%' }), onUpdate: s => turn(s.progress * (frames - 1)), onRefresh: s => turn(s.progress * (frames - 1)) });
+        : { ...(eager ? { start: 0, end: () => el.getBoundingClientRect().bottom + scrollY - innerHeight * .3 } : row ? { trigger: row, start: 'top 60%', end: 'bottom bottom' }  : { trigger: el, start: 'top 88%', end: innerWidth > 820 ? 'center 44%' : 'bottom 52%' }), onUpdate: s => turn(s.progress * (frames - 1)), onRefresh: s => turn(s.progress * (frames - 1)) });
       const lean = e => { if (e.pointerType === 'mouse') gsap.to(at, { lean: (.5 - e.clientX / innerWidth) * 10, duration: .9, ease: 'power2.out', overwrite: 'auto', onUpdate: draw }); };
       if (hero) addEventListener('pointermove', lean, { passive: true });
       return () => { live = false; removeEventListener('load', begin); removeEventListener('pointermove', lean); el.classList.remove('turning'); };

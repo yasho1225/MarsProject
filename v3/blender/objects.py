@@ -219,22 +219,37 @@ def journals(g):
     return pose
 
 
-def glassware(g):
-    def vessel(outer, x, y, level, mat, t=.05):
-        inner = [(max(0, r - t), z + (t if i == 0 else 0)) for i, (r, z) in enumerate(outer)]
-        inner[0] = (0, outer[0][1] + t); inner[1] = (outer[1][0] - t, outer[1][1] + t)
-        lathe(outer + inner[::-1], glass(), (x, y, 0), parent=g)
-        # The liquid follows the inside wall up to its level.
-        wall = []
-        for (r, z), (r2, z2) in zip(inner, inner[1:]):
-            if z <= level: wall.append((max(0, r - .006 if r else 0), z + .006))
-            if z < level < z2: wall.append((r + (r2 - r) * (level - z) / (z2 - z) - .006, level))
-        lathe(wall + [(0, level)], mat, (x, y, 0), parent=g)
-    vessel([(0, 0), (1.02, 0), (1.12, .06), (1.14, .16), (1.08, .34), (.42, 1.85), (.36, 2.05), (.36, 2.65), (.44, 2.72)], -.55, 0, .95, red())
-    vessel([(0, 0), (.62, 0), (.7, .05), (.72, .14), (.72, 1.5), (.79, 1.58)], 1.45, -.35, .8, ink())
-    vessel([(0, 0), (.22, .0), (.32, .1), (.34, .3), (.34, 3.0), (.4, 3.06)], 1.05, 1.0, 1.9, paper())
+def draft(g):
+    """A student's page, and a mentor's red pencil going over it."""
+    b = empty((0, 0, 0), (0, 0, radians(8)), g); line = material('rule', '#d9bfa0', .7, 0)
+    slab(3.2, 4.1, .05, .06, (.22, -.12, .03), ink(), .01, (0, 0, radians(-7)), b); slab(3.2, 4.1, .05, .06, (0, 0, .09), paper(), .01, parent=b)
+    words('My first\ndraft', .72, (-1.3, 1.2, .118), ink(), parent=b, depth=.003)
+    rows = [(-1.3, .1, 2.6), (-1.3, -.22, 2.35), (-1.3, -.54, 2.6), (-1.3, -.86, 1.5), (-1.3, -1.32, 2.5), (-1.3, -1.64, 1.9)]
+    for x, y, w in rows: box((w, .1, .012), (x + w / 2, y, .118), line, .004, parent=b)
+    # Three marks: a loop round a phrase, an underline, a tick. Each is drawn from start to end.
+    loop = [(.25 + .62 * cos(a), -.22 + .27 * sin(a), .14) for a in [2.3 + i * 2 * pi / 11 for i in range(13)]]
+    marks = [(loop, .04, .42), ([(-1.25, -1.06, .14), (-.7, -1.01, .14), (-.1, -1.07, .14), (.25, -1.02, .14)], .5, .68), ([(.82, -1.5, .14), (1.0, -1.72, .14), (1.4, -1.15, .14)], .78, .95)]
+    drawn = []
+    for pts, t0, t1 in marks:
+        o = tube(pts, .034, red(), b)
+        if len(pts) == 3:  # The tick keeps its corner.
+            for q in o.data.splines[0].bezier_points: q.handle_left_type = q.handle_right_type = 'VECTOR'
+        drawn.append((o, pts, t0, t1))
+    p = empty((0, 0, 0), (0, radians(152), radians(152)), b)  # The tip is the origin.
+    z = -1.52; lathe([(.11, 1.1 + z), (.038, 1.4 + z)], material('wood', '#e6bd8e', .7, 0), parent=p); lathe([(.038, 1.4 + z), (0, 1.52 + z)], red(), parent=p)
+    cyl(.11, 2.2, (0, 0, z), red(), .01, parent=p); cyl(.115, .18, (0, 0, -1.15 + z), steel(), .01, parent=p); cyl(.11, .22, (0, 0, -1.32 + z), paper(), .05, parent=p)
 
-    def pose(t): g.rotation_euler.z = radians(mix(-18, 18, t))
+    def along(pts, k):
+        k *= len(pts) - 1; i = min(int(k), len(pts) - 2); return Vector(pts[i]).lerp(Vector(pts[i + 1]), k - i)
+
+    def pose(t):  # The pencil draws a mark, lifts, and moves to the next.
+        g.rotation_euler.z = radians(mix(-16, 6, t)); at = None
+        for i, (o, pts, t0, t1) in enumerate(drawn):
+            k = min(1, max(0, (t - t0) / (t1 - t0))); o.data.bevel_factor_end = k; o.hide_render = k == 0
+            if k > 0: at = along(pts, k)
+            if k == 1 and i + 1 < len(drawn):
+                m = ease(t, t1, drawn[i + 1][2]); at = at.lerp(Vector(drawn[i + 1][1][0]), m); at.z += .5 * sin(pi * m)
+        p.location = at or Vector(loop[0]) + Vector((0, 0, .4 * (1 - t / .04)))
     return pose
 
 
@@ -278,7 +293,7 @@ OBJECTS = {
     'notebook': (notebook, 1.2, 40, (-.1, -.25, .1), 5.9),
     'board': (board, 1.4, 11, (.02, .1, 1.32), 5.1),
     'journals': (journals, 1.05, 27, (0, 0, 1.4), 6.1),
-    'glassware': (glassware, 1.15, 14, (.2, 0, 1.45), 5.5),
+    'draft': (draft, 1.15, 44, (.62, .1, .3), 6.5),
     'slide': (slide, 1.6, 38, (-.1, 0, .7), 7.8),
     'clipboard': (clipboard, 1, 50, (.1, -.1, .1), 5.6),
 }
@@ -301,7 +316,7 @@ def render(name, out, size, samples, frames, only):
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera = cam
     cam.data.lens = 85; dist = width * 85 / 36; a = radians(up)
     cam.location = Vector(at) + Vector((0, -cos(a), sin(a))) * dist; cam.rotation_euler = (Vector(at) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.film_transparent_glass = True; c.max_bounces = 10 if name in ('glassware', 'notebook', 'slide') else 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.caustics_reflective = c.caustics_refractive = False
+    r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.film_transparent_glass = True; c.max_bounces = 10 if name in ('notebook', 'slide') else 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.caustics_reflective = c.caustics_refractive = False
     r.resolution_x = size; r.resolution_y = round(size / aspect); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True
     s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = -.42
     for i in only or range(frames):
