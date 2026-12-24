@@ -99,6 +99,7 @@ export default function Stack({
   const flyingRef = useRef(new Map());
   const dragRef = useRef(null);
   const returningRef = useRef(-1);
+  const coveredRef = useRef(-1);
   const aliveRef = useRef(true);
   const mountedRef = useRef(false);
   const settingsRef = useRef(null);
@@ -150,7 +151,7 @@ export default function Stack({
         lift: motionValue(1),
         grabX: motionValue(0.5),
         grabY: motionValue(0.5),
-        z: motionValue(s.count - position),
+        z: motionValue((s.count - position) * 2),
         opacity: motionValue(position < s.visible ? 1 : 0),
         shade: motionValue(0)
       };
@@ -193,8 +194,8 @@ export default function Stack({
       target.scale = mix(target.scale, ahead.scale, lift);
     }
     const motionSpring = springFor(s, kind, { delay });
-    const fade = { duration: s.reduceMotion ? 0.2 : 0.35 / s.speed, ease: 'easeOut', delay };
-    if (!keepZ) values.z.set(s.count - position);
+    const fade = { duration: s.reduceMotion ? 0.2 : 0.35 / s.speed, ease: 'easeOut', delay: coveredRef.current === index ? 0.4 : delay };
+    if (!keepZ) values.z.set(coveredRef.current === index ? s.count * 2 - 1 : (s.count - position) * 2);
     animate(values.x, target.x, velocity ? { ...motionSpring, velocity: velocity[0] } : motionSpring);
     animate(values.y, target.y, velocity ? { ...motionSpring, velocity: velocity[1] } : motionSpring);
     animate(values.rotate, target.rotate, motionSpring);
@@ -246,7 +247,18 @@ export default function Stack({
     values.opacity.stop();
     values.opacity.set(1);
     values.shade.set(0);
-    commit([index, ...current.filter(other => other !== index)]);
+    // The card it lands on stays put until it is covered. The deck keeps its order and turns to the dealt card.
+    const covered = current[0];
+    if (!s.reduceMotion) {
+      coveredRef.current = covered;
+      setTimeout(() => {
+        if (coveredRef.current !== covered || !aliveRef.current) return;
+        coveredRef.current = -1;
+        const position = orderRef.current.indexOf(covered);
+        if (position > 0 && !flyingRef.current.has(covered)) valuesFor(covered).z.set((s.count - position) * 2);
+      }, 450);
+    }
+    commit([...current.slice(current.indexOf(index)), ...current.slice(0, current.indexOf(index))]);
   };
   const previous = () => orderRef.current[orderRef.current.length - 1];
 
@@ -262,7 +274,7 @@ export default function Stack({
       values.scale.set(1);
       values.opacity.set(1);
       values.shade.set(0);
-      values.z.set(settingsRef.current.count + 2);
+      values.z.set(settingsRef.current.count * 2 + 2);
     }
     const reach = away();
     const x = Math.min(0, dx * 1.4 - reach);
@@ -310,7 +322,7 @@ export default function Stack({
     const launch = springFor(s, 'fling');
     const flight = { turned: false };
     flyingRef.current.set(top, flight);
-    values.z.set(s.count + 1);
+    values.z.set(s.count * 2 + 1);
     animate(values.x, out[0], velocity ? { ...launch, velocity: velocity[0] } : launch);
     animate(values.y, out[1], velocity ? { ...launch, velocity: velocity[1] } : launch);
     settleFace(values, s);
@@ -326,7 +338,7 @@ export default function Stack({
       landed = true;
       if (flyingRef.current.get(top) === flight) flyingRef.current.delete(top);
       const position = orderRef.current.indexOf(top);
-      if (position >= 0) values.z.set(settingsRef.current.count - position);
+      if (position >= 0) values.z.set((settingsRef.current.count - position) * 2);
     };
     const fallback = setTimeout(() => {
       if (!flight.turned) turn();

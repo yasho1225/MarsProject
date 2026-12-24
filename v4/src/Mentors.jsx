@@ -43,7 +43,7 @@ export default function Mentors({ front, setFront }) {
       </div>
       <div className="pile"><div className="deck" ref={deck}>
         <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Use the left and right arrow keys to change card." layout="pile" visible={4} spread={.32} depth={0} radius={6} shadow={false} tilt={10} threshold={70} />
-      </div><a className="ask" href="#apply">Ask for {mentors[front].name}</a></div>
+      </div><a className="ask" href="#form">Ask for {mentors[front].name}</a></div>
     </div>
   );
 }

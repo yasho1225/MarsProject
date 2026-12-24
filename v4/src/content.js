@@ -21,19 +21,19 @@ export const programs = [
   {
     id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Learn how research works by building a first project of your own in science, public health or medicine.',
-    learn: ['Asking a research question', 'Reading studies and writing a literature review', 'Designing a study', 'Making sense of data', 'Research ethics'],
+    learn: ['Asking a question and reading studies', 'Designing a study', 'Making sense of data, and ethics'],
     finish: 'A first research project'
   },
   {
     id: 'fair', name: 'Science Fair', cue: 'You have an idea to test', time: '6–8 weeks, or at your own pace', short: 'You have an idea to test. Build a lab or computational project and get it ready for judges.',
     lead: 'Take an idea to a local or state science fair. Your project can be lab-based or computational, and your mentor works with you from the plan to the display board.',
-    learn: ['Planning the project and its forms', 'Designing the experiment', 'Analyzing and charting results', 'Building the display', 'Practicing for judges'],
+    learn: ['Planning the experiment and its forms', 'Analyzing and charting results', 'The display board and judging'],
     finish: 'An abstract, a research paper and an online symposium talk'
   },
   {
     id: 'journal', name: 'High School Journals', cue: 'You have findings to write up', time: '6–8 weeks, adjustable', short: 'You have findings to share. Write the paper, get feedback and prepare to submit it.',
     lead: 'Turn research into a paper and prepare it for a high school science journal. The journal decides what it publishes, so publication isn’t guaranteed. Strong work may also appear in Project MARS’s own online journal.',
-    learn: ['Writing a manuscript', 'Peer review workshops', 'Feedback from your mentor', 'Presenting your work', 'Publishing ethics'],
+    learn: ['Writing a manuscript', 'Peer review and mentor feedback', 'Presenting, and publishing ethics'],
     finish: 'A manuscript ready to submit'
   }
 ];

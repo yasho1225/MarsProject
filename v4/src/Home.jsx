@@ -91,15 +91,15 @@ export default function Home() {
 
           <Folder n={3} title="How to apply" intro="One short Google Form, then you’re matched by email.">
             <div className="act"><Form href={links.student}>Open the student form</Form><p>This opens the real Project MARS form.</p></div>
-            <figure className="paper">
+            <figure className="paper" id="form">
               <figcaption>What the form asks, with sample answers</figcaption>
-              <dl>{formAsks(mentors[front]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd><span className="hand">{v}</span></dd></div>)}</dl>
+              <dl>{formAsks(mentors[front]).map(([k, v], i) => <div key={k} style={{ '--i': i }}><dt>{k}</dt><dd><span className="hand" key={v}>{v}</span></dd></div>)}</dl>
             </figure>
             <ol className="steps">
               {steps.map(([t, d], i) => (
                 <li className="step" key={t}>
                   <b className="num" aria-hidden="true">{i + 1}</b>
-                  <div><h3>{t}</h3><p>{d}</p></div>
+                  <div><h3>{i ? t : <Out href={links.student}>{t}</Out>}</h3><p>{d}</p></div>
                 </li>
               ))}
             </ol>

@@ -80,9 +80,8 @@ export function useFolders(scope, setOpen) {
         gsap.fromTo(page, { rotate: i % 2 ? 2.4 : -2.4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 25%', scrub: true } });
       });
 
-      // The sample form is filled in, one answer after the other.
-      gsap.timeline({ scrollTrigger: { trigger: '.paper', start: 'top 75%', end: 'top 15%', scrub: .5 } })
-        .fromTo(q('.paper .hand'), { clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -5% -20% 0)', ease: 'none', duration: 1, stagger: .8 });
+      // The sample form is filled in, one answer after the other. The writing itself is in the stylesheet.
+      q('.paper dl > div').forEach(row => ScrollTrigger.create({ trigger: row, start: 'top 82%', once: true, onEnter: () => { row.dataset.written = ''; } }));
 
       // The numbered slips straighten up as you reach each step.
       q('.num').forEach(num => gsap.from(num, { rotate: -14, scale: .9, duration: .5, ease: 'power3.out', scrollTrigger: { trigger: num, start: 'top 80%', toggleActions: 'play none none reverse' } }));
