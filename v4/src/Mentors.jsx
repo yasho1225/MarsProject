@@ -1,0 +1,34 @@
+import { useState } from 'react';
+import { groups, mentors } from './content.js';
+import Stack from './react-bits/Stack.jsx';
+
+const cards = mentors.map(m => (
+  <div className="card" key={m.name}>
+    <h3>{m.name}</h3>
+    <p className="card-field">{m.field}</p>
+    <p>{m.body}</p>
+  </div>
+));
+
+/** Pick a name and that card comes to the top, or swipe through the pile. */
+export default function Mentors() {
+  const [front, setFront] = useState(0);
+  return (
+    <div className="mentors">
+      <div className="names">
+        {groups.map(g => (
+          <div key={g.id} role="group" aria-label={g.name}>
+            <p>{g.name}</p>
+            <ul>{g.people.map(m => {
+              const i = mentors.indexOf(m);
+              return <li key={m.name}><button type="button" aria-pressed={front === i} onClick={() => setFront(i)}>{m.name}</button></li>;
+            })}</ul>
+          </div>
+        ))}
+      </div>
+      <div className="deck">
+        <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Press the right arrow for the next one." layout="pile" visible={4} spread={.32} depth={0} radius={6} shadow={false} tilt={10} threshold={70} />
+      </div>
+    </div>
+  );
+}
