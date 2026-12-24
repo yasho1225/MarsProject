@@ -10,11 +10,68 @@ const {
 const {
   gsap
 } = window;
+
+// What a student might draw from the eyepiece: one pennate diatom, its rows of pores and two labels.
+function Sketch() {
+  const half = y => 42 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(y) / 112, 2.2)), .75);
+  const rows = Array.from({
+    length: 23
+  }, (_, i) => (i - 11) * 9);
+  const side = s => Array.from({
+    length: 33
+  }, (_, i) => {
+    const y = -112 + i * 7;
+    return `${(s * half(y)).toFixed(1)} ${y}`;
+  });
+  return /*#__PURE__*/React.createElement("svg", {
+    className: "sketch",
+    viewBox: "38 14 196 236",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("g", {
+    transform: "translate(112 132) rotate(17)",
+    fill: "none",
+    stroke: "#031634",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: 'M' + [...side(1), ...side(-1).reverse()].join('L') + 'Z',
+    strokeWidth: "3"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M0-98C3-60-2-30 0-10M0 98C-3 60 2 30 0 10",
+    strokeWidth: "2.4"
+  }), /*#__PURE__*/React.createElement("ellipse", {
+    rx: "6",
+    ry: "8",
+    fill: "#cdb380",
+    strokeWidth: "2.4"
+  }), rows.filter(y => Math.abs(y) > 9).map(y => {
+    const w = half(y) - 7;
+    return w > 9 && /*#__PURE__*/React.createElement("path", {
+      key: y,
+      d: `M7 ${y}L${w.toFixed(1)} ${y - 3}M-7 ${y}L${(-w).toFixed(1)} ${y - 3}`,
+      strokeWidth: "1.7"
+    });
+  })), /*#__PURE__*/React.createElement("g", {
+    fill: "none",
+    stroke: "#031634",
+    strokeWidth: "1.5"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M118 132H176M147 60L176 48"
+  })), /*#__PURE__*/React.createElement("g", {
+    className: "sketch-words"
+  }, /*#__PURE__*/React.createElement("text", {
+    x: "181",
+    y: "137"
+  }, "center"), /*#__PURE__*/React.createElement("text", {
+    x: "181",
+    y: "52"
+  }, "pores")));
+}
 function Notebook() {
   return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",
-    "aria-label": "Illustration of an open research notebook with a photo of algae and a question to investigate"
+    "aria-label": "Illustration of an open research notebook with an ink drawing of a diatom and a question to investigate"
   }, /*#__PURE__*/React.createElement("div", {
     className: "book"
   }, /*#__PURE__*/React.createElement("div", {
@@ -27,12 +84,7 @@ function Notebook() {
     className: "book-front"
   }, /*#__PURE__*/React.createElement("span", null, "Research notes")), /*#__PURE__*/React.createElement("div", {
     className: "book-inside"
-  }, /*#__PURE__*/React.createElement("img", {
-    src: "assets/diatoms.jpg",
-    alt: "",
-    loading: "lazy",
-    decoding: "async"
-  })))));
+  }, /*#__PURE__*/React.createElement(Sketch, null)))));
 }
 // The board's result, printed again as the paper's figure.
 function Chart() {

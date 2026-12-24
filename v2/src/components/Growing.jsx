@@ -28,7 +28,7 @@ function draw(el, p, near = 1) {
 }
 
 /** How MARS works: one flower grows from sprout to bloom while the four steps scroll past it. */
-export default function Growing() {
+export default function Growing({ question }) {
   const ref = useScenes((gsap, el) => {
     const plant = el.querySelector('.plant-big'), now = { p: 0, near: 1 }, triggers = [];
     const update = () => gsap.to(now, { p: triggers.reduce((sum, t) => sum + t.progress, 0), duration: .45, ease: 'power2.out', overwrite: true, onUpdate: () => draw(plant, now.p, now.near) });
@@ -56,7 +56,7 @@ export default function Growing() {
   }, []);
   return <section className="growing t-cream" id="how" aria-labelledby="how-title" ref={ref}>
     <h2 id="how-title">From a question to your own research.</h2>
-    <div className="plot" aria-hidden="true"><div className="plot-view"><svg className="plant-big" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax meet">
+    <div className="plot" aria-hidden="true"><div className="plot-view"><p className="plot-sign" key={question}><span>{question}</span></p><svg className="plant-big" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax meet">
       <path className="g-stem" d={`M${S[0]}C${S[1]} ${S[2]} ${S[3]}`} fill="none" stroke="#437742" strokeWidth="13" strokeLinecap="round" />
       {leaves.map(([t, side, size], i) => <g key={t} transform={`translate(${at(t)}) scale(${side * size} ${size}) rotate(-34)`}><g className="g-leaf"><path d={leaf} fill={i % 2 ? '#345532' : '#437742'} /><path d="M4-1C24-4 46-4 66-2" stroke="#a5c8d1" strokeWidth="1" fill="none" opacity=".5" /></g></g>)}
       <g className="g-tip" transform={`translate(${S[3]})`}>

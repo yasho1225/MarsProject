@@ -585,3 +585,14 @@ h1{letter-spacing:-.05em}h2{letter-spacing:-.035em}h2 em{letter-spacing:-.03em}
 }
 @media(max-width:680px){.board-face p{display:none}.draft::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:linear-gradient(#031634,#03163400);pointer-events:none}}
 @media(min-width:1700px){.hero-lens{transform:translate(0,calc(var(--page)*1vh + var(--lift)*4vh)) rotate(calc(var(--page)*-1.6deg + var(--lift)*3deg))}}
+
+/* Seventh review */
+.sketch{display:block;width:100%;height:100%}.sketch-words{font:italic 500 19px var(--serif);fill:#031634}.impact-intro .concept-note{margin-top:4px}
+@media(min-width:681px){
+ .involved-heading{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}.involved .paper{width:76cqw;height:100cqw;margin:2cqw auto 2cqw 4cqw}
+ #mentors-heading{font-size:clamp(52px,6.4vw,100px)}.mentor h3{font-size:clamp(32px,4.3vw,68px)}
+}
+@media(max-width:680px){
+ .archive-spread{grid-template-areas:"intro" "panel" "art"}.archive-question{min-height:3.15em}.archive-panel{padding-top:0}.archive-art{margin-top:18px}
+ .involved .thing{width:56vw}.draft{padding-bottom:16px}.section{padding-block:52px}
+}

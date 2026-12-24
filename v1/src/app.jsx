@@ -118,14 +118,13 @@ function Hero(){
         <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students.</p>
         <div className="hero-actions"><Button href="#programs" style="light">Explore research programs</Button><a className="text-link" href={links.student}>Apply on the official site</a></div>
         <p className="hero-reassurance">For grades 9 to 12. No prior research experience required.</p>
-        <p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a> · <a href={links.official}>Official MARS site</a></p>
       </div>
       <figure className="hero-photo">
         <div className="hero-lens"><p className="hero-question">What lives in a drop of river water?</p><div className="hero-figure"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div></div>
         <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain</a></figcaption>
       </figure>
     </div>
-    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
+    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p><p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a></p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
   </section>
 }
 function ResearchExplorer({onPick}){
@@ -149,7 +148,7 @@ function ResearchExplorer({onPick}){
     },spread);
     return()=>ctx.revert();
   },[selected,reduced]);
-  return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread" ref={spread}>
+  return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread" ref={spread} style={{'--asks':topics.length}}>
     <AnimatedContent className="explorer-intro" {...reveal}>
       <h2 id="explore-title">What makes you curious?</h2>
       <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i);onPick(t.question)}}>{t.name}</button>)}</div>
@@ -231,7 +230,7 @@ function Involved({question}){
   useLayoutEffect(()=>{
     if(reduced)return;
     // The loose sheets from the last program settle into one finished paper.
-    const ctx=gsap.context(()=>gsap.fromTo('.thing',{'--open':1.7},{'--open':0,ease:'power1.inOut',scrollTrigger:{trigger:'.finished',start:'top 85%',end:'center 45%',scrub:.5}}),ref);
+    const ctx=gsap.context(()=>gsap.fromTo('.thing',{'--open':1.15},{'--open':0,ease:'power1.inOut',scrollTrigger:{trigger:'.finished',start:'top 85%',end:'center 45%',scrub:.5}}),ref);
     return()=>ctx.revert();
   },[reduced]);
   return <section className="involved dark" id="involved" aria-labelledby="involved-title" ref={ref}><div className="shell section">

@@ -195,7 +195,7 @@ main:focus { outline: 0; }
 @media (min-width: 640px) and (max-width: 899px) and (max-height: 500px) { .choice-about > .scene { bottom: auto; height: calc(100svh - var(--bar) - 1rem); } }
 @media (min-width: 900px) { .close .wrap { padding-top: clamp(3rem, 8svh, 5rem); } }
 @media (max-width: 359px) { .hero h1 { font-size: 2.35rem; } }
-.mission { position: relative; z-index: 2; overflow-x: clip; } @media (max-width: 859px) and (min-height: 501px) { .hero .meadow { left: auto; right: 0; width: auto; aspect-ratio: 2.5; } .hero .tags a:nth-child(2) { display: none; } } .petal { position: absolute; width: calc(var(--size) * clamp(2.4rem, 5vw, 5.2rem)); overflow: visible; pointer-events: none; } .hero .tags { font-family: var(--sans); }
+.mission { position: relative; z-index: 2; overflow-x: clip; } @media (max-width: 859px) and (min-height: 501px) { .hero .meadow { left: auto; right: 0; width: auto; aspect-ratio: 2.5; } .hero .tags a:nth-child(3) { display: none; } } .petal { position: absolute; width: calc(var(--size) * clamp(2.4rem, 5vw, 5.2rem)); overflow: visible; pointer-events: none; } .hero .tags { font-family: var(--sans); }
 @media (max-width: 899px) { .petal { margin-top: -1.5rem; } .petal:nth-of-type(n+5) { display: none; } }
 /* The program picture has no frame: its ground runs to the edge of the window, and one strip of grass carries the whole section. */
 .programs { position: relative; overflow: hidden; } .programs > .turf { height: clamp(2.6rem, 5vw, 5rem); overflow: hidden; } .scene > .turf { height: 2.4rem; overflow: hidden; }
@@ -236,4 +236,11 @@ main:focus { outline: 0; }
 @media (max-width: 639px) { .plot { height: 38svh; } .plot::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 20px; background: linear-gradient(var(--cream), transparent); } }
 @media (max-height: 500px) { .growing > h2 { font-size: 2.2rem; } }
 @media (min-width: 800px) { .ideas .asks { grid-template-columns: repeat(3, 1fr); } } .programs-lead { margin-top: 1.1rem; }
+.plot-view { position: relative; } .plot-sign { position: absolute; z-index: 1; left: clamp(1rem, 3vw, 3.5rem); bottom: 0; margin: 0; padding-bottom: clamp(2.6rem, 9svh, 6.5rem); transform: rotate(-2deg); transform-origin: 20% 100%; animation: plant-sign .7s cubic-bezier(.2, 1.2, .4, 1) both; }
+.plot-sign span { display: block; position: relative; z-index: 1; width: min-content; min-width: 7.2em; padding: .55em .7em .6em; background: var(--forest); color: #f1f7f8; font: 400 clamp(1.05rem, 1.75vw, 2rem)/1.12 var(--serif); } .plot-sign::after { content: ''; position: absolute; left: 2.2rem; bottom: 0; width: .55rem; height: 60%; background: var(--forest); }
+@keyframes plant-sign { from { transform: translateY(60%) rotate(5deg); } }
+.hero .tags .tag-face { transition: fill .2s; } @media (hover: hover) { .hero .tags a:hover .tag-face { fill: #437742; } } .hero .tags a:focus-visible .tag-face { fill: #437742; stroke: #f1f7f8; stroke-width: 4; }
+@media (min-width: 900px) and (min-height: 501px) { .plot-view { position: sticky; } .steps h3 { font-size: clamp(3rem, min(5.8vw, 12svh), 6rem); } .steps.lit li h3 { transform-origin: 0 100%; transition: color .3s, transform .45s cubic-bezier(.23, 1, .32, 1); } .steps.lit li:not(.is-now) h3 { transform: scale(.62); } .programs .thing, .programs .thing.book { margin-bottom: 7cqh; } .programs .thing.paper { scale: 1.1; transform-origin: 50% 100%; } }
+@media (max-width: 639px) { .plot-sign { padding-bottom: 1.9rem; left: .9rem; } .plot-sign span { min-width: 7.4em; font-size: .98rem; padding: .45em .6em .5em; } .plot-sign::after { left: 1.6rem; width: .4rem; } }
+@media (max-height: 500px) { .hero .meadow > .plant:nth-child(n + 7):nth-child(-n + 11) { display: none; } .plot-sign span { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

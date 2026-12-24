@@ -369,13 +369,7 @@ function Hero() {
     href: links.student
   }, "Apply on the official site")), /*#__PURE__*/React.createElement("p", {
     className: "hero-reassurance"
-  }, "For grades 9 to 12. No prior research experience required."), /*#__PURE__*/React.createElement("p", {
-    className: "concept-note"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "site-notes.html"
-  }, "Design concept by BotWeb"), " \xB7 ", /*#__PURE__*/React.createElement("a", {
-    href: links.official
-  }, "Official MARS site"))), /*#__PURE__*/React.createElement("figure", {
+  }, "For grades 9 to 12. No prior research experience required.")), /*#__PURE__*/React.createElement("figure", {
     className: "hero-photo"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hero-lens"
@@ -407,7 +401,11 @@ function Hero() {
     className: "impact-source"
   }, "Figures reported by ", /*#__PURE__*/React.createElement("a", {
     href: links.official
-  }, "Project MARS"), ".")), /*#__PURE__*/React.createElement("div", {
+  }, "Project MARS"), "."), /*#__PURE__*/React.createElement("p", {
+    className: "concept-note"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "site-notes.html"
+  }, "Design concept by BotWeb"))), /*#__PURE__*/React.createElement("div", {
     className: "hero-impact",
     "aria-label": "Project MARS impact"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "150+"), /*#__PURE__*/React.createElement("span", null, "researchers")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "32"), /*#__PURE__*/React.createElement("span", null, "states reached")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "40+"), /*#__PURE__*/React.createElement("span", null, "recruitment hubs"))))));
@@ -480,7 +478,10 @@ function ResearchExplorer({
     "aria-labelledby": "explore-title"
   }, /*#__PURE__*/React.createElement("div", {
     className: "archive-spread",
-    ref: spread
+    ref: spread,
+    style: {
+      '--asks': topics.length
+    }
   }, /*#__PURE__*/React.createElement(AnimatedContent, _extends({
     className: "explorer-intro"
   }, reveal), /*#__PURE__*/React.createElement("h2", {
@@ -743,7 +744,7 @@ function Involved({
     if (reduced) return;
     // The loose sheets from the last program settle into one finished paper.
     const ctx = gsap.context(() => gsap.fromTo('.thing', {
-      '--open': 1.7
+      '--open': 1.15
     }, {
       '--open': 0,
       ease: 'power1.inOut',

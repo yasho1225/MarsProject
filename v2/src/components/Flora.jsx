@@ -1,3 +1,5 @@
+import { topics } from '../content.js';
+
 /* Every plant on the site, drawn in code. A plant is a stem, some leaves and a bloom.
    Parts marked `sprout` scale from their own base, so grow() in motion.js can open them. */
 const spin = (n, draw) => Array.from({ length: n }, (_, i) => <g key={i} transform={`rotate(${(i * 360 / n).toFixed(1)})`}>{draw(i)}</g>);
@@ -37,17 +39,17 @@ const field = [
   [640, 225, -12, 'poppy', .95, 'coral'], [742, 130, 6, 'cosmos', .72], [850, 190, -8, 'tulip', .85], [950, 125, 10, 'allium', .75],
   [1048, 245, 12, 'daisy', 1], [1150, 330, -12, 'cosmos', 1.15, 'cornflower'], [1262, 235, 10, 'tulip', 1.05], [1352, 400, -14, 'lavender', 1.15], [1496, 335, 20, 'poppy', 2.5]
 ];
-// Garden markers, pushed in among the flowers. Three of the fields that mentors work in.
-const tags = [[352, 'Neuroscience', -4], [892, 'Ecology', 3], [1190, 'Public health', -3]];
+// Garden markers, pushed in among the flowers: x, tilt. Choosing one plants its question beside the flower in "how it works".
+const tags = [[352, -4], [1190, -3], [892, 3]];
 // The end of the story: the flower that grew from one question, and the next ones already coming up beside it.
 export const lateField = [
   [110, 105, 10, 'tulip', .34], [310, 150, -10, 'tulip', .42], [520, 128, 8, 'tulip', .5], [715, 185, -10, 'tulip', .62], [925, 235, 10, 'tulip', .85], [1275, 325, 26, 'poppy', 3.1]
 ];
 // Three large flowers, one for each question on the programs page, cut off by the footer.
 export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 285, 14, 'poppy', 2.05], [1370, 225, 18, 'tulip', 2.2]];
-/** A meadow for the foot of a section. marked: with the garden markers. */
-export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice', marked }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden="true">
-  <g className="grass">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>
+/** A meadow for the foot of a section. onPlant: with the garden markers, called with the one chosen. */
+export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice', onPlant }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden={onPlant ? undefined : true}>
+  <g className="grass" aria-hidden="true">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>
   {plants.map(([x, h, lean, kind, size, tint], i) => <Plant key={i} x={x} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={h > 260 ? 4 : 2} green={i % 3 ? '#437742' : '#345532'} width={h > 300 ? 6 : 4.5} />)}
-  {marked && <g className="tags">{tags.map(([x, name, tilt]) => { const w = name.length * 12.4 + 34; return <a key={name} href="programs.html#fields" tabIndex={-1} transform={`translate(${x} 640) rotate(${tilt})`}><path d="M-7 10V-60H7V10Z" fill="#253122" /><path d={`M${-w / 2} -104H${w / 2}V-58H${-w / 2}Z`} fill="#253122" /><text y="-73" textAnchor="middle" fontSize="23" fontWeight="600" fill="#f1f7f8">{name}</text></a>; })}</g>}
+  {onPlant && <g className="tags">{topics.map(({ name }, i) => { const [x, tilt] = tags[i], w = name.length * 12.4 + 34; return <a key={name} href="#how" onClick={() => onPlant(i)} aria-label={`${name}: see how a question grows`} transform={`translate(${x} 640) rotate(${tilt})`}><rect x={-w / 2} y="-124" width={w} height="130" fill="transparent" /><path d="M-7 10V-60H7V10Z" fill="#253122" /><path className="tag-face" d={`M${-w / 2} -104H${w / 2}V-58H${-w / 2}Z`} fill="#253122" /><text y="-73" textAnchor="middle" fontSize="23" fontWeight="600" fill="#f1f7f8">{name}</text></a>; })}</g>}
 </svg>;

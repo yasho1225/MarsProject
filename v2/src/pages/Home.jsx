@@ -1,10 +1,10 @@
-import { links } from '../content.js';
+import { links, topics } from '../content.js';
 import { Apply } from '../components/Layout.jsx';
 import Close from '../components/Close.jsx';
 import { Meadow } from '../components/Flora.jsx';
 import Growing from '../components/Growing.jsx';
 import ProgramPicker from '../components/ProgramPicker.jsx';
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import ScrollReveal from '../components/bits/ScrollReveal.jsx';
 import { grow, useScenes } from '../motion.js';
 
@@ -23,7 +23,7 @@ function settle(hero) {
   });
 }
 
-function Hero() {
+function Hero({ onPlant }) {
   const ref = useScenes((gsap, el) => {
     const tl = gsap.timeline();
     // The meadow comes up from the middle outwards, once.
@@ -42,7 +42,7 @@ function Hero() {
       <p className="lead">Free <span className="nowrap">one-on-one</span> research mentorship, online, <span className="nowrap">for grades 9 to 12.</span> <span className="nowrap">No experience needed.</span></p>
       <div className="actions"><Apply /><a className="more" href="#how">See how it works</a></div>
     </div>
-    <Meadow marked />
+    <Meadow onPlant={onPlant} />
   </section>;
 }
 
@@ -62,4 +62,7 @@ function Mission() {
   </div></section>;
 }
 
-export default function Home() { return <><Hero /><Growing /><Mission /><ProgramPicker title="Choose a program." /><Close title="What will you grow?"><a className="more" href="join.html">Mentor or start a chapter</a></Close></>; }
+export default function Home() {
+  const [planted, plant] = useState(0);
+  return <><Hero onPlant={plant} /><Growing question={topics[planted].question} /><Mission /><ProgramPicker title="Choose a program." /><Close title="What will you grow?"><a className="more" href="join.html">Mentor or start a chapter</a></Close></>;
+}

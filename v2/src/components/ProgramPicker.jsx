@@ -66,6 +66,9 @@ export default function ProgramPicker({ title, page = false, children }) {
     const { button, top } = held.current;
     held.current = null;
     window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+    // On a phone the picture can sit below the screen: bring it up, but never scroll the tapped name away.
+    const below = ref.current.querySelector('.choice.is-open .scene').getBoundingClientRect().bottom + 12 - innerHeight, room = button.getBoundingClientRect().top - document.querySelector('header').offsetHeight - 8;
+    if (below > 0 && room > 0) window.scrollBy({ top: Math.min(below, room), behavior: matchMedia(MOVE).matches ? 'smooth' : 'instant' });
   }, [chosen]);
   // Keyboard choices switch at once; a click or tap plays the object opening.
   const choose = (i, e) => { if (i === chosen) return; moved.current = e.detail > 0; if (!matchMedia(SIDE).matches) held.current = { button: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top }; setChosen(i); };
@@ -78,7 +81,7 @@ export default function ProgramPicker({ title, page = false, children }) {
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
         {page && <ul className="learn">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>}
-        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <a href={links.email}>Ask how long it runs</a> : null)}</p></div>
+        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{page && t.time || (page ? <a href={links.email}>Ask how long it runs</a> : null)}</p></div>
       </div>
     </article>; })}</div>
   </div></div><Grass /></section>;
