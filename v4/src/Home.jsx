@@ -35,7 +35,7 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <main id="main" tabIndex={-1}>
         <div className="hero">
-          <div className="top"><span className="mark">Project MARS</span></div>
+          <div className="top"><span className="mark">Project MARS</span><span>Design preview</span></div>
           <SplitText tag="h1" text="Research your own question, with a mentor." splitType="words" mask trigger="load" delay={45} duration={.8} textAlign="left" className="title" />
           <div className="hero-text">
             <p className="lead">Project MARS gives high school students a mentor who has done research. One‑on‑one sessions are free and online.</p>
@@ -95,11 +95,12 @@ export default function Home() {
               <figcaption>What the form asks, with sample answers</figcaption>
               <dl>{formAsks(mentors[front]).map(([k, v], i) => <div key={k} style={{ '--i': i }}><dt>{k}</dt><dd><span className="hand" key={v}>{v}</span></dd></div>)}</dl>
             </figure>
+            <div className="act again"><Form href={links.student}>Open the student form</Form></div>
             <ol className="steps">
               {steps.map(([t, d], i) => (
                 <li className="step" key={t}>
                   <b className="num" aria-hidden="true">{i + 1}</b>
-                  <div><h3>{i ? t : <Out href={links.student}>{t}</Out>}</h3><p>{d}</p></div>
+                  <div><h3>{t}</h3><p>{d}</p></div>
                 </li>
               ))}
             </ol>

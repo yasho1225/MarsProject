@@ -21,13 +21,13 @@ export const programs = [
   {
     id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Learn how research works by building a first project of your own in science, public health or medicine.',
-    learn: ['Asking a question and reading studies', 'Designing a study', 'Making sense of data, and ethics'],
+    learn: ['Asking a question, reading studies', 'Designing a study', 'Making sense of data, and ethics'],
     finish: 'A first research project'
   },
   {
     id: 'fair', name: 'Science Fair', cue: 'You have an idea to test', time: '6–8 weeks, or at your own pace', short: 'You have an idea to test. Build a lab or computational project and get it ready for judges.',
     lead: 'Take an idea to a local or state science fair. Your project can be lab-based or computational, and your mentor works with you from the plan to the display board.',
-    learn: ['Planning the experiment and its forms', 'Analyzing and charting results', 'The display board and judging'],
+    learn: ['Planning the experiment', 'Analyzing and charting results', 'The display board and judging'],
     finish: 'An abstract, a research paper and an online symposium talk'
   },
   {

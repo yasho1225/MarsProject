@@ -230,7 +230,7 @@ export default function Stack({
 
   // Added for Project MARS: a card slides in from one side and lands on top of the pile.
   const away = () => (rootRef.current?.offsetWidth || 300) * 1.12 + 24;
-  const deal = (index, side) => {
+  const deal = (index, side, tell = false) => {
     const s = settingsRef.current;
     const current = orderRef.current;
     if (current[0] === index) return;
@@ -259,6 +259,7 @@ export default function Stack({
       }, 450);
     }
     commit([...current.slice(current.indexOf(index)), ...current.slice(0, current.indexOf(index))]);
+    if (tell) onChangeRef.current?.(index);
   };
   const previous = () => orderRef.current[orderRef.current.length - 1];
 
@@ -303,6 +304,8 @@ export default function Stack({
     const top = current[0];
     if (flyingRef.current.has(top)) return;
     const next = [...current.slice(1), top];
+    // Only a swipe or a key reports back, so `front` and the pile can't chase each other.
+    onChangeRef.current?.(next[0]);
     if (s.reduceMotion) {
       commit(next);
       return;
@@ -460,7 +463,7 @@ export default function Stack({
     const flick = pace > FLICK_SPEED && distance > 16 && vx * dx + vy * dy > 0;
     if (event.type === 'pointerup' && s.count > 1 && (distance > s.threshold || flick)) {
       if (dx > 0 && Math.abs(dx) > Math.abs(dy)) {
-        deal(previous(), -1);
+        deal(previous(), -1, true);
         return;
       }
       sendToBack(pace > 300 ? [vx, vy] : [dx, dy], [vx, vy]);
@@ -510,7 +513,7 @@ export default function Stack({
       sendToBack(null);
     } else if (['ArrowLeft', 'ArrowUp'].includes(event.key)) {
       event.preventDefault();
-      deal(previous(), -1);
+      deal(previous(), -1, true);
     }
   };
 
@@ -532,16 +535,6 @@ export default function Stack({
   useEffect(() => {
     if (front !== undefined) deal(front, 1);
   }, [front]);
-
-  const top = order[0];
-  const changedRef = useRef(false);
-  useEffect(() => {
-    if (!changedRef.current) {
-      changedRef.current = true;
-      return;
-    }
-    if (top !== undefined) onChangeRef.current?.(top);
-  }, [top]);
 
   useEffect(() => {
     if (!autoplay || count < 2 || dragging || (pauseOnHover && hovered)) return undefined;

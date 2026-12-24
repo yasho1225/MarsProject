@@ -28,7 +28,13 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 export function useTallest(pile, selector) {
   useIsoLayoutEffect(() => {
     const sheets = [...pile.current.querySelectorAll(selector)];
-    const fit = () => pile.current?.style.setProperty('--tall', Math.max(...sheets.map(s => s.offsetHeight)) + 'px');
+    const fit = () => {
+      if (!pile.current) return;
+      const heights = sheets.map(s => s.offsetHeight), tall = Math.max(...heights);
+      pile.current.style.setProperty('--tall', tall + 'px');
+      // How much shorter each sheet is than the longest, so the next one can follow at an even distance.
+      [...pile.current.children].slice(1).forEach((el, i) => el.style.setProperty('--lap', tall - heights[i] + 'px'));
+    };
     const watch = new ResizeObserver(fit);
     sheets.forEach(s => watch.observe(s));
     fit();
