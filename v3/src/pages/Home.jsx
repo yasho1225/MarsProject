@@ -1,6 +1,7 @@
 import { Apply } from '../Layout.jsx';
-import { Microscope, Picture } from '../Picture.jsx';
+import { Picture } from '../Picture.jsx';
 import { Rows, Section, Steps } from '../Section.jsx';
+import ScrollReveal from '../react-bits/ScrollReveal.jsx';
 import { facts, groups, programs, steps } from '../content.js';
 
 export default function Home() {
@@ -13,7 +14,7 @@ export default function Home() {
           <Apply />
           <p>Run by a nonprofit that high school students started. <b>150+ researchers, 32 states reached.</b></p>
         </div>
-        <Microscope />
+        <Picture name="microscope" className="microscope" alt="A microscope" eager />
       </section>
 
       <Section title="The basics" tone="paper">
@@ -40,7 +41,7 @@ export default function Home() {
       </Section>
 
       <Section title="What’s your question?" tone="ink">
-        <p className="lead">A rough one is fine, and so is just an interest. You don’t need any research experience.</p>
+        <ScrollReveal tag="p" baseRotation={0} enableBlur={false} baseOpacity={.28} stagger={.12} wordAnimationEnd="top 58%" containerClassName="big">A rough one is fine, and so is just an interest. You don’t need any research experience.</ScrollReveal>
         <Apply />
       </Section>
     </>

@@ -1,9 +1,13 @@
+import { useRef } from 'react';
+import { useSectionMotion } from './motion.js';
 import SplitText from './react-bits/SplitText.jsx';
 
 /** Every section on every page: its title on the left, its content on the right. On a phone the title sits on top. */
 export function Section({ id, title, intro, tone = 'ground', aside, children }) {
+  const ref = useRef(null);
+  useSectionMotion(ref);
   return (
-    <section id={id} className={`sec ${tone}`} aria-label={title}>
+    <section ref={ref} id={id} className={`sec ${tone}`} aria-label={title}>
       <div className="sec-head">
         <SplitText tag="h2" text={title} splitType="words" mask delay={30} duration={.5} rootMargin="60px" textAlign="left" className="title" />
         {intro && <p>{intro}</p>}

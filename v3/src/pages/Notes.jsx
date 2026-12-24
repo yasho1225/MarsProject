@@ -14,7 +14,7 @@ export default function Notes() {
       <h2>Accessibility</h2>
       <p>The site works with a keyboard, a screen reader and text enlarged to 200%. If your device is set to reduce motion, the objects stay still and text appears without animation.</p>
       <h2>Credits</h2>
-      <p>Typeface: Special Gothic by Alistair McCready, <a href="fonts/special-gothic-OFL.txt">SIL Open Font License</a>. Color: combination 232 in Sanzo Wada’s <cite>A Dictionary of Colour Combinations</cite>. Built with <a href="licenses/react.txt">React</a>, <a href="licenses/lenis.txt">Lenis</a>, <Out href="https://gsap.com/community/standard-license/">GSAP</Out>, and SplitText from <a href="licenses/react-bits.txt">React Bits</a>. The objects were modeled and rendered in <Out href="https://www.blender.org/">Blender</Out> for this site; there are no stock images.</p>
+      <p>Typeface: Special Gothic by Alistair McCready, <a href="fonts/special-gothic-OFL.txt">SIL Open Font License</a>. Color: combination 232 in Sanzo Wada’s <cite>A Dictionary of Colour Combinations</cite>. Built with <a href="licenses/react.txt">React</a>, <a href="licenses/lenis.txt">Lenis</a>, <Out href="https://gsap.com/community/standard-license/">GSAP</Out>, and SplitText and ScrollReveal from <a href="licenses/react-bits.txt">React Bits</a>. The objects were modeled and rendered in <Out href="https://www.blender.org/">Blender</Out> for this site; there are no stock images.</p>
     </div>
   );
 }

@@ -4,15 +4,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export const MOVE = '(prefers-reduced-motion: no-preference)';
 
-/** Light wheel smoothing for mice. Touch, keyboard and reduced motion keep the browser's own scrolling. */
+/** Lenis smooths the mouse wheel and the jump links. A finger on a phone keeps the phone's own scrolling. */
 export function useSmoothScroll() {
   useEffect(() => {
-    if (!matchMedia(MOVE).matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!matchMedia(MOVE).matches) return;
     let lenis, gone = false, tick;
     import('lenis').then(({ default: Lenis }) => {
       if (gone) return;
       gsap.registerPlugin(ScrollTrigger);
-      lenis = new Lenis({ lerp: .14, anchors: true });
+      lenis = new Lenis({ lerp: .14, anchors: { duration: 1.1 } });
       lenis.on('scroll', ScrollTrigger.update);
       tick = time => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
@@ -20,5 +20,42 @@ export function useSmoothScroll() {
       ScrollTrigger.addEventListener('refresh', () => lenis.resize());
     });
     return () => { gone = true; if (tick) gsap.ticker.remove(tick); lenis?.destroy(); };
+  }, []);
+}
+
+/** Inside a section: each row is ruled off and set down as you reach it, and the steps are ticked off one by one. */
+export function useSectionMotion(ref) {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add(MOVE, () => {
+      const q = gsap.utils.selector(ref.current);
+      // Rows already on screen are left alone, so nothing the reader can see blinks away.
+      const rows = q('.rows > div, .list > li, .picks > li, .faq > details').filter(el => el.getBoundingClientRect().top > innerHeight * .96);
+      const inside = el => [...el.children];
+      rows.forEach(el => { gsap.set(el, { '--line': 0 }); gsap.set(inside(el), { opacity: 0, y: 22 }); });
+      ScrollTrigger.batch(rows, {
+        start: 'top 93%', once: true, interval: .08, batchMax: 4,
+        onEnter: els => els.forEach((el, i) => {
+          gsap.to(el, { '--line': 1, duration: .8, delay: i * .09, ease: 'power3.inOut' });
+          gsap.to(inside(el), { opacity: 1, y: 0, duration: .6, delay: .08 + i * .09, stagger: .07, ease: 'power3.out', clearProps: 'opacity,transform' });
+        })
+      });
+      // Opening or closing an answer moves everything below it, so the positions are measured again.
+      const remeasure = () => ScrollTrigger.refresh();
+      ref.current.addEventListener('toggle', remeasure, true);
+      const stop = () => ref.current?.removeEventListener('toggle', remeasure, true);
+      const steps = q('.steps')[0];
+      if (!steps) return stop;
+      steps.classList.add('live');
+      const items = [...steps.children];
+      items.forEach((li, i) => {
+        ScrollTrigger.create({ trigger: li, start: 'top 66%', end: 'max', toggleClass: { targets: li, className: 'done' } });
+        // The line reaches the next number just as that number fills in.
+        if (items[i + 1]) gsap.fromTo(li, { '--walked': 0 }, { '--walked': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 66%', endTrigger: items[i + 1], end: 'top 66%', scrub: true } });
+      });
+      return () => { stop(); steps.classList.remove('live'); };
+    });
+    return () => mm.revert();
   }, []);
 }

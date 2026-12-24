@@ -1,6 +1,6 @@
 """The objects on the site, modeled and rendered with Blender (pip install bpy==5.3.1 pillow).
 
-python objects.py OUT [--only name] [--size 1600] [--samples 128] [--turn FRAMES]
+python objects.py OUT [--only name] [--size 1600] [--samples 128] [--turn FRAMES --span DEGREES]
 """
 import argparse, math, os
 import bpy
@@ -206,7 +206,7 @@ def light(loc, size, power, color=(1, 1, 1)):
     o.rotation_euler = (Vector((0, 0, 1)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return d
 
 
-def render(name, out, size, samples, frames):
+def render(name, out, size, samples, frames, span):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     build, aspect, up, turn, at, width = OBJECTS[name]; s = bpy.context.scene
     g = empty(); build(g)
@@ -221,11 +221,11 @@ def render(name, out, size, samples, frames):
     r.resolution_x = size; r.resolution_y = round(size / aspect); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True
     s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = -.42
     for i in range(frames):
-        g.rotation_euler.z = radians(turn + (i / (frames - 1) - .5) * 50 if frames > 1 else turn)
+        g.rotation_euler.z = radians(turn + (i / (frames - 1) - .5) * span if frames > 1 else turn)
         r.filepath = os.path.join(out, name + (f'-{i:02d}' if frames > 1 else '') + '.png'); bpy.ops.render.render(write_still=True)
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--only', action='append'); p.add_argument('--size', type=int, default=1600); p.add_argument('--samples', type=int, default=128); p.add_argument('--turn', type=int, default=1)
+    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--only', action='append'); p.add_argument('--size', type=int, default=1600); p.add_argument('--samples', type=int, default=128); p.add_argument('--turn', type=int, default=1); p.add_argument('--span', type=float, default=50)
     o = p.parse_args(); os.makedirs(o.out, exist_ok=True)
-    for n in o.only or OBJECTS: render(n, os.path.abspath(o.out), o.size, o.samples, o.turn)
+    for n in o.only or OBJECTS: render(n, os.path.abspath(o.out), o.size, o.samples, o.turn, o.span)
