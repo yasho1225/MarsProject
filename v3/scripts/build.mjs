@@ -1,5 +1,5 @@
 import { build } from 'vite';
-import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { html } from './html.mjs';
@@ -19,6 +19,13 @@ const tags = [
   ...entry.css.map(f => `<link rel="stylesheet" href="${f}">`),
   `<script type="module" src="${entry.file}"></script>`
 ].join('\n  ');
+// Each object's renders become one file. Only the still that the page itself shows stays a picture.
+const pages = [];
 const { render, routes } = await import(pathToFileURL(join(ssr, 'entry-server.js')).href);
-for (const route of routes) writeFileSync(join(dist, route.file), html({ route, body: render(route.id), head: { tags, csp: true } }));
+for (const route of routes) { const page = html({ route, body: render(route.id), head: { tags, csp: true } }); pages.push(page); writeFileSync(join(dist, route.file), page); }
+for (const dir of ['objects', 'objects/small']) {
+  const files = readdirSync(join(dist, dir)).filter(f => f.endsWith('.webp')).sort(), read = f => readFileSync(join(dist, dir, f));
+  for (const name of new Set(files.map(f => f.replace(/-\d+\.webp$/, '')))) writeFileSync(join(dist, dir, `${name}.js`), `export default ${JSON.stringify(files.filter(f => f.startsWith(name + '-')).map(f => 'data:image/webp;base64,' + read(f).toString('base64')))};\n`);
+  for (const f of files) if (!pages.some(p => p.includes(`${dir}/${f}`))) rmSync(join(dist, dir, f));
+}
 console.log(`Built ${routes.length} prerendered pages in dist/`);

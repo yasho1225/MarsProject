@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { routes } from '../src/routes.js';
 import { facts, faqs, groups, links, mentors, programs, roles, steps, studies } from '../src/content.js';
@@ -25,9 +26,10 @@ for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 
 // Every picture the pages can ask for is there, and none is heavy.
-for (const [n, k] of [['microscope', 31], ['notebook', 25], ['board', 25], ['journals', 25], ['clipboard', 17], ['slide', 17], ['draft', 21]]) for (let i = 0; i < k; i++) for (const d of ['', 'small/']) {
-  const f = `${d}${n}-${String(i).padStart(2, '0')}.webp`, p = join(dist, 'objects', f);
-  assert(existsSync(p), 'Picture missing: ' + f); assert(statSync(p).size < (d ? 60000 : 130000), 'Picture too heavy: ' + f);
+for (const [n, k] of [['microscope', 31], ['notebook', 25], ['board', 25], ['journals', 25], ['clipboard', 17], ['slide', 17], ['draft', 21]]) for (const d of ['', 'small/']) {
+  const p = join(dist, 'objects', `${d}${n}.js`); assert(existsSync(p), 'Pictures missing: ' + d + n);
+  const list = (await import(pathToFileURL(p).href)).default; assert.equal(list.length, k, 'Wrong number of pictures: ' + d + n);
+  for (const x of list) assert(x.startsWith('data:image/webp;base64,') && x.length * .75 < (d ? 60000 : 130000), 'Picture missing or too heavy: ' + d + n);
 }
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const src = walk(join(root, 'src'));

@@ -4,8 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MOVE } from './motion.js';
 
 const pad = i => String(i).padStart(2, '0');
+// The build puts all the renders of an object in one file, so a phone makes one request for it instead of 25.
+const renders = (name, small, frames) => import.meta.env.DEV
+  ? Promise.resolve(Array.from({ length: frames }, (_, i) => `objects/${small}${name}-${pad(i)}.webp`))
+  : import(/* @vite-ignore */ new URL(`objects/${small}${name}.js`, document.baseURI).href).then(m => m.default);
 // frames: how many moments of its action were rendered. rest: the one the still picture shows.
-const objects = {
+export const objects = {
   microscope: { width: 960, height: 960, frames: 31, rest: 4 },
   notebook: { width: 900, height: 750, frames: 25, rest: 24 },
   board: { width: 900, height: 643, frames: 25, rest: 24 },
@@ -39,7 +43,7 @@ export function Picture({ name, className = '', eager, hold, alt = '' }) {
       };
       const load = async () => {
         if (asked) return; asked = true;
-        const all = await Promise.all(Array.from({ length: frames }, async (_, i) => { const im = new Image(); im.src = `objects/${small}${name}-${pad(i)}.webp`; await im.decode(); return im; })).catch(() => []);
+        const all = await renders(name, small, frames).then(list => Promise.all(list.map(async src => { const im = new Image(); im.src = src; await im.decode(); return im; }))).catch(() => []);
         if (!live || !all.length) return;
         images = all; c.width = all[0].naturalWidth; c.height = all[0].naturalHeight; draw(); el.classList.add('turning');
       };
