@@ -53,7 +53,7 @@ export default function Home() {
 
       <Section title="How it works" tone="paper"><Steps steps={steps} /></Section>
 
-      <Section title="The mentors" intro="Name one when you apply.">
+      <Section title="The mentors">
         <ul className="studies">
           {studies.map(([name, what]) => <li key={name}><h3><a href={`mentors.html#${name.toLowerCase()}`}>{name}</a></h3><p>{what}</p></li>)}
         </ul>

@@ -47,6 +47,8 @@ export function useSectionMotion(ref) {
       const remeasure = () => ScrollTrigger.refresh();
       ref.current.addEventListener('toggle', remeasure, true);
       const stop = () => ref.current?.removeEventListener('toggle', remeasure, true);
+      // The mentors' names are underlined in red pencil as you reach them.
+      q('.studies li').forEach(li => gsap.fromTo(li, { '--mark': 0 }, { '--mark': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 82%', end: 'top 52%', scrub: .3 } }));
       const steps = q('.steps')[0];
       if (!steps) return stop;
       steps.classList.add('live');

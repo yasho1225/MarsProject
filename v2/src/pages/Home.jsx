@@ -64,5 +64,5 @@ function Mission() {
 
 export default function Home() {
   const [planted, plant] = useState(0);
-  return <><Hero onPlant={plant} /><Growing question={topics[planted].question} /><Mission /><ProgramPicker title="Choose a program." /><Close title="What will you grow?"><a className="more" href="join.html">Mentor or start a chapter</a></Close></>;
+  return <><Hero onPlant={plant} /><Growing question={topics[planted].question} /><Mission /><ProgramPicker title="Choose a program." /><Close title="What will you grow?" question={topics[planted].question}><a className="more" href="join.html">Mentor or start a chapter</a></Close></>;
 }

@@ -77,7 +77,9 @@ function Header(){
   useEffect(()=>{if(!mobile)setOpen(false)},[mobile]);
   useEffect(()=>{
     let pending=false;
-    const update=()=>{pending=false;const top=header.current?.offsetHeight||80;let active='';for(const [,hash] of navigation){const el=document.querySelector(hash);if(el&&el.getBoundingClientRect().top<=top+130)active=hash;}if(window.scrollY>10&&window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=navigation.at(-1)[1];setCurrent(active);setAway(window.scrollY>document.querySelector('.hero').offsetHeight*.83)};
+    const update=()=>{pending=false;const top=header.current?.offsetHeight||80;let active='';for(const [,hash] of navigation){const el=document.querySelector(hash);if(el&&el.getBoundingClientRect().top<=top+130)active=hash;}
+      // A part of the page that the menu doesn't name leaves nothing underlined.
+      const past=active&&document.querySelector(active).getBoundingClientRect();if(past&&past.bottom<top+130)active='';if(window.scrollY>10&&window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=navigation.at(-1)[1];setCurrent(active);setAway(window.scrollY>document.querySelector('.hero').offsetHeight*.83)};
     const handle=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
     update();window.addEventListener('scroll',handle,{passive:true});window.addEventListener('resize',handle);
     return()=>{window.removeEventListener('scroll',handle);window.removeEventListener('resize',handle)};
@@ -121,10 +123,10 @@ function Hero(){
       </div>
       <figure className="hero-photo">
         <div className="hero-lens"><p className="hero-question">What lives in a drop of river water?</p><div className="hero-figure"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div></div>
-        <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain</a></figcaption>
+        <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. G. T. Taylor / NOAA</a></figcaption>
       </figure>
     </div>
-    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p><p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a></p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
+    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
   </section>
 }
 function ResearchExplorer({onPick}){

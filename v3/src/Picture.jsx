@@ -55,7 +55,7 @@ export function Picture({ name, className = '', eager, hold, alt = '' }) {
       if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
       ScrollTrigger.create(hero
         ? { start: 0, end: () => el.getBoundingClientRect().bottom + scrollY, onUpdate: s => turn(rest + s.progress * (frames - 1 - rest)) }
-        : { ...(eager ? { start: 0, end: () => el.getBoundingClientRect().bottom + scrollY - innerHeight * .3 } : row ? { trigger: row, start: 'top 60%', end: 'bottom bottom' }  : { trigger: el, start: 'top 88%', end: innerWidth > 820 ? 'center 44%' : 'bottom 52%' }), onUpdate: s => turn(s.progress * (frames - 1)), onRefresh: s => turn(s.progress * (frames - 1)) });
+        : { ...(eager ? { start: 0, end: () => el.getBoundingClientRect().bottom + scrollY - innerHeight * .3 } : row ? { trigger: row, start: 'top 60%', end: 'bottom bottom' }  : { trigger: el, start: 'top 88%', end: innerWidth > 820 ? 'center 44%' : 'bottom 44%' }), onUpdate: s => turn(s.progress * (frames - 1)), onRefresh: s => turn(s.progress * (frames - 1)) });
       const lean = e => { if (e.pointerType === 'mouse') gsap.to(at, { lean: (.5 - e.clientX / innerWidth) * 10, duration: .9, ease: 'power2.out', overwrite: 'auto', onUpdate: draw }); };
       if (hero) addEventListener('pointermove', lean, { passive: true });
       return () => { live = false; removeEventListener('load', begin); removeEventListener('pointermove', lean); el.classList.remove('turning'); };

@@ -196,6 +196,9 @@ function Header() {
         const el = document.querySelector(hash);
         if (el && el.getBoundingClientRect().top <= top + 130) active = hash;
       }
+      // A part of the page that the menu doesn't name leaves nothing underlined.
+      const past = active && document.querySelector(active).getBoundingClientRect();
+      if (past && past.bottom < top + 130) active = '';
       if (window.scrollY > 10 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = navigation.at(-1)[1];
       setCurrent(active);
       setAway(window.scrollY > document.querySelector('.hero').offsetHeight * .83);
@@ -391,7 +394,7 @@ function Hero() {
     className: "hero-credit"
   }, /*#__PURE__*/React.createElement("a", {
     href: "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg"
-  }, "Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain")))), /*#__PURE__*/React.createElement("div", {
+  }, "Diatoms, 1983. G. T. Taylor / NOAA")))), /*#__PURE__*/React.createElement("div", {
     className: "impact-band"
   }, /*#__PURE__*/React.createElement("div", {
     className: "shell impact-layout"
@@ -401,11 +404,7 @@ function Hero() {
     className: "impact-source"
   }, "Figures reported by ", /*#__PURE__*/React.createElement("a", {
     href: links.official
-  }, "Project MARS"), "."), /*#__PURE__*/React.createElement("p", {
-    className: "concept-note"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "site-notes.html"
-  }, "Design concept by BotWeb"))), /*#__PURE__*/React.createElement("div", {
+  }, "Project MARS"), ".")), /*#__PURE__*/React.createElement("div", {
     className: "hero-impact",
     "aria-label": "Project MARS impact"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "150+"), /*#__PURE__*/React.createElement("span", null, "researchers")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "32"), /*#__PURE__*/React.createElement("span", null, "states reached")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "40+"), /*#__PURE__*/React.createElement("span", null, "recruitment hubs"))))));

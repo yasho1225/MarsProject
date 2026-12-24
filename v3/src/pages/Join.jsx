@@ -18,7 +18,7 @@ export default function Join() {
         <Form href={links.student}>Fill in the student form</Form>
       </PageHead>
       <Section id="steps" title="How it works" tone="paper">
-        <Steps steps={steps.map(([a, b], i) => [a, i !== 2 && b])} />
+        <Steps steps={steps.map(([a, b], i) => [a, i === 2 ? 'Miss it and your place goes to someone else.' : b])} />
         <p className="after-steps">Working toward a science fair? <a href={links.email}>Ask about timing first</a>.</p>
       </Section>
       <Deadline />
