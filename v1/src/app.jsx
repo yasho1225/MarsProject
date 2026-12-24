@@ -1,6 +1,6 @@
 import { Lenis } from './vendor/lenis/lenis.js';
 import AnimatedContent from './components/AnimatedContent.js';
-import ProgramStack from './components/ProgramStack.js';
+import ProgramStack, {Paper} from './components/ProgramStack.js';
 import { links, tracks, steps, fields, faqs } from './content.js';
 
 const React = window.React;
@@ -12,8 +12,8 @@ const refreshLayout=()=>{if(refreshFrame)return;refreshFrame=requestAnimationFra
 
 const navigation = [['Programs','#programs'],['Sample questions','#explore'],['Mission','#mission'],['Fields','#mentors'],['FAQs','#faq'],['Get involved','#involved']];
 const topics = [
-  {name:'Neuroscience',question:'How do brain cells change as we learn?',note:'Compare findings from published neuroscience studies.',file:'cajal.jpg',alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper',title:'Purkinje neurons, 1899',credit:'Santiago Ramón y Cajal · Public domain',source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg'},
   {name:'Public health',question:'Can a map show how a disease spreads?',note:'Start with public health reports and published maps.',file:'snow-map.jpg',alt:'Historical London cholera map showing streets and marked locations',title:'London cholera map, 1854',credit:'John Snow · Public domain',source:'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg'},
+  {name:'Neuroscience',question:'How do brain cells change as we learn?',note:'Compare findings from published neuroscience studies.',file:'cajal.jpg',alt:'Santiago Ramón y Cajal’s ink drawing of branching Purkinje neurons on aged paper',title:'Purkinje neurons, 1899',credit:'Santiago Ramón y Cajal · Public domain',source:'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg'},
   {name:'Environment',question:'What can tiny algae tell us about a river?',note:'Compare public water-quality reports with published ecology research.',file:'diatoms.jpg',alt:'Microscopic photograph of diverse diatoms with intricate silica structures',title:'Diatoms under a microscope, 1983',credit:'Gordon T. Taylor / NOAA · US public domain',source:'https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg'}
 ];
 const useMedia = query => {
@@ -114,7 +114,7 @@ function Hero(){
       <div className="shell hero-primary">
         <p className="concept-note"><a href="site-notes.html">Design concept by BotWeb</a> · <a href={links.official}>Official MARS site</a></p>
         <h1 id="hero-title"><span className="hero-title-window"><span className="hero-title-line">Real research.</span></span><span className="hero-title-window"><span className="hero-title-line hero-serif">Before college.</span></span></h1>
-        <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students. Learn how research works, develop a project, and share your findings.</p>
+        <p className="hero-summary">Project MARS offers free one-on-one virtual STEM research mentorship for high school students.</p>
         <div className="hero-actions"><Button href="#programs" style="light">Explore research programs</Button><a className="text-link" href={links.student}>Apply on the official site</a></div>
         <p className="hero-reassurance">For grades 9 to 12. No prior research experience required.</p>
       </div>
@@ -132,7 +132,8 @@ function ResearchExplorer(){
   useLayoutEffect(()=>{
     if(reduced)return;
     const ctx=gsap.context(()=>{
-      gsap.fromTo('.archive-art .plate-mask',{y:16},{y:-8,ease:'none',scrollTrigger:{trigger:spread.current,start:'top bottom',end:'bottom top',scrub:.7}});
+      // Like turning down a microscope: it starts close in and draws back to the whole picture.
+      gsap.fromTo('.plate-zoom',{scale:1.9},{scale:1,ease:'none',scrollTrigger:{trigger:'.archive-art',start:'top 95%',end:'top 12%',scrub:.4}});
     },spread);
     return()=>ctx.revert()
   },[reduced]);
@@ -142,30 +143,23 @@ function ResearchExplorer(){
     if(reduced||keyboard.current)return;
     const ctx=gsap.context(()=>{
       gsap.fromTo('.archive-question,.archive-caption,.research-note',{y:4,opacity:.94},{y:0,opacity:1,duration:.25,ease:'power3.out'});
-      gsap.fromTo('.archive-image',{clipPath:'inset(0% 0% 0% 12%)',opacity:.75,scale:1.035},{clipPath:'inset(0% 0% 0% 0%)',opacity:1,scale:1,duration:.48,ease:'power3.out',clearProps:'clipPath,transform'});
+      gsap.fromTo('.archive-image',{clipPath:'inset(0% 0% 0% 14%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.5,ease:'power3.out',clearProps:'clipPath'});
     },spread);
     return()=>ctx.revert();
   },[selected,reduced]);
-  return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread shell" ref={spread}>
+  return <section className="explorer" id="explore" aria-labelledby="explore-title"><div className="archive-spread" ref={spread}>
     <AnimatedContent className="explorer-intro" {...reveal}>
       <h2 id="explore-title">What makes you curious?</h2>
-      <p>Pick a field to see a sample question and a real scientific image.</p>
     </AnimatedContent>
     <div className="archive-panel">
       <div className="topic-tabs" role="group" aria-label="Choose a research field">{topics.map((t,i)=><button type="button" key={t.name} aria-pressed={selected===i} onClick={e=>{keyboard.current=e.detail===0;setSelected(i)}}>{t.name}</button>)}</div>
       <div className="archive-text" aria-live="polite">
-        <p className="question-label">Example research question</p>
         <p className="archive-question">{topic.question}</p><aside className="research-note" aria-label="Starting point"><p>{topic.note}</p></aside>
-        <div className="research-match">
-          <a className="brief-link" href="#mentors">See all six fields</a>
-        </div>
       </div>
     </div>
     <div className="archive-art" data-field={topic.name}>
       <figure>
-        <div className="plate-mask"><AnimatedContent className="archive-mat" distance={16} initialOpacity={.96} duration={.65} threshold={.14}>
-          <img className="archive-image" src={'assets/'+topic.file} alt={topic.alt} loading="lazy" decoding="async"/>
-        </AnimatedContent></div>
+        <div className="plate-mask"><div className="plate-zoom"><img className="archive-image" src={'assets/'+topic.file} alt={topic.alt} loading="lazy" decoding="async"/></div></div>
         <figcaption className="archive-caption"><strong>{topic.title}</strong><a href={topic.source}>{topic.credit}</a></figcaption>
         </figure>
     </div>
@@ -197,21 +191,24 @@ function ResearchJourney(){
   },[reduced]);
   return <section className="journey dark" ref={section} id="mission" aria-labelledby="mission-heading"><div className="shell section journey-layout">
     <div className="mission-statement">
-      <AnimatedContent {...reveal}><h2 id="mission-heading">Opening research <em>to more students.</em></h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p><a className="text-link" href="#involved">Get involved</a></AnimatedContent>
+      <AnimatedContent {...reveal}><h2 id="mission-heading">Opening research <em>to more students.</em></h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></AnimatedContent>
     </div>
     <div className="journey-route">
       <div className="journey-heading"><h3>Your research journey</h3><p>From your first question to sharing your findings.</p></div>
       <div className="journey-rail"><span className="route-progress" aria-hidden="true"/><ol className="journey-steps" aria-label="How the program works">
-        {steps.map((s,i)=><li key={s.word} className={i===active?'is-current':''}><AnimatedContent distance={25} initialOpacity={1} duration={.7} threshold={.20}><p className="step-word">{s.word}</p><h4>{s.title}</h4><p>{s.desc}</p></AnimatedContent></li>)}
+        {steps.map((s,i)=><li key={s.word} className={active<0||i<=active?'is-done':''}><AnimatedContent distance={25} initialOpacity={1} duration={.7} threshold={.20}><p className="step-word">{s.word}</p><h4>{s.title}</h4><p>{s.desc}</p></AnimatedContent></li>)}
       </ol></div>
     </div>
   </div></section>
 }
 function ResearchFields(){
+  // On a phone the six names come first; a tap opens the description.
+  const phone=useMedia('(max-width:680px)'),[open,setOpen]=useState([]);
+  useLayoutEffect(refreshLayout,[open,phone]);
   return <section className="mentors" id="mentors" aria-labelledby="mentors-heading"><div className="shell section">
     <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>Research fields</h2><p>Six areas mentors work in. Another scientific interest is welcome too.</p></AnimatedContent>
     <div className="mentor-directory">
-      <div className="mentor-grid">{fields.map(([name,description])=><article className="mentor" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div>
+      <div className="mentor-grid">{fields.map(([name,description],i)=><article className="mentor" key={name}>{phone?<><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'field-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{name}<span aria-hidden="true">+</span></button></h3><p id={'field-'+i} hidden={!open.includes(i)}>{description}</p></>:<><h3>{name}</h3><p>{description}</p></>}</article>)}</div>
       <div className="mentor-footer"><a className="text-link" href={links.profiles}>Meet the mentors on the official site</a></div>
     </div>
   </div></section>
@@ -223,7 +220,20 @@ function FAQs(){
   return <section className="faq-section" id="faq" aria-labelledby="faq-heading"><div className="shell section faq-grid"><div className="faq-heading"><AnimatedContent {...reveal}><h2 id="faq-heading">Common questions</h2><p>What to know before applying.</p><a href={links.email} className="text-link">Contact Project MARS</a></AnimatedContent></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={'faq-item '+(open.includes(i)?'faq-active':'')} key={q}><h3><button type="button" className="faq-trigger" aria-expanded={open.includes(i)} aria-controls={'faq-answer-'+i} onClick={()=>setOpen(o=>o.includes(i)?o.filter(n=>n!==i):[...o,i])}>{q}<span aria-hidden="true">+</span></button></h3><div id={'faq-answer-'+i} className="faq-answer" hidden={!open.includes(i)}><p>{a}</p></div></div>)}</div></div></section>
 }
 function Involved(){
-  return <section className="involved dark" id="involved" aria-labelledby="involved-title"><div className="shell section"><div className="involved-heading"><AnimatedContent {...reveal}><h2 id="involved-title">Make your next<br/>discovery.</h2><p>You apply on the official Project MARS site. Tell them your grade, your interests and when you’re free.</p><Button href={links.student} style="light">Apply on the official site</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></AnimatedContent><div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience. Mentoring takes about 2 hours a month.</p><a className="text-link" href={links.mentor}>See mentor details</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>See chapter details</a></article></div></div></div></section>
+  const ref=useRef(null),reduced=useReducedMotion();
+  useLayoutEffect(()=>{
+    if(reduced)return;
+    // The loose sheets from the last program settle into one finished paper.
+    const ctx=gsap.context(()=>gsap.fromTo('.thing',{'--open':1.7},{'--open':0,ease:'power1.inOut',scrollTrigger:{trigger:'.finished',start:'top 85%',end:'center 45%',scrub:.5}}),ref);
+    return()=>ctx.revert();
+  },[reduced]);
+  return <section className="involved dark" id="involved" aria-labelledby="involved-title" ref={ref}><div className="shell section">
+    <div className="involved-heading">
+      <div className="finished"><Paper/></div>
+      <div className="involved-apply"><h2 id="involved-title">Make your next <em>discovery.</em></h2><p>You apply on the official Project MARS site. Tell them your grade, your interests and when you’re free.</p><Button href={links.student} style="light">Apply on the official site</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></div>
+    </div>
+    <div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience. Mentoring takes about 2 hours a month.</p><a className="text-link" href={links.mentor}>See mentor details</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>See chapter details</a></article></div>
+  </div></section>
 }
 function Footer(){return <footer className="footer dark"><div className="shell footer-main"><Brand/><div><p>Medical Association of Research and Science</p><a href={links.official}>Official Project MARS website</a><a href={links.email}>med.assoc.research.science@gmail.com</a><a href="https://www.instagram.com/project_mars09/">@project_mars09 on Instagram</a></div><div className="footer-nav">{navigation.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div></div><div className="shell footer-bottom"><div><p>Independent design concept by BotWeb.</p><p>Not the official MARS website. Visit the official site for current information.</p></div><a className="footer-notes" href="site-notes.html">Privacy, accessibility &amp; credits</a></div></footer>}
 function App(){return <><MotionSystem/><div id="top" aria-hidden="true"/><a className="skip" href="#main">Skip to content</a><Header/><main id="main" tabIndex={-1}><Hero/><Programs/><ResearchExplorer/><ResearchJourney/><ResearchFields/><FAQs/><Involved/></main><Footer/></>}

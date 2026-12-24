@@ -1,7 +1,6 @@
 // Three full-screen panels stack as you scroll (native sticky, smoothed by Lenis).
 // Each panel carries the thing a student works with, and it opens as the panel arrives (GSAP ScrollTrigger drives --open).
 // The stacking idea follows React Bits' ScrollStack; this is an original, lighter implementation.
-import { links } from '../content.js';
 const React = window.React;
 const {useRef,useLayoutEffect} = React;
 const {gsap} = window;
@@ -22,7 +21,7 @@ function Board(){
     <div className="board-wing board-right"><div className="board-face"><h5>Evidence</h5><p>What does the evidence tell you?</p><h5>Findings</h5><p>Share your reasoning, results, and next questions.</p></div><div className="board-back"/></div>
   </div></div>;
 }
-function Paper(){
+export function Paper(){
   return <div className="thing" role="img" aria-label="Illustration of a research paper with an 1854 London map as its figure"><div className="paper">
     <div className="sheet sheet-3"/><div className="sheet sheet-2"/>
     <div className="sheet sheet-1"><h4>How does place influence health?</h4><div className="sheet-columns"><div><h5>Abstract</h5><i className="lines"/><h5>Methods</h5><i className="lines lines-short"/></div><div><img src="assets/snow-map.jpg" alt="" loading="lazy" decoding="async"/><small>Figure 1. London, 1854. John Snow</small><i className="lines lines-short"/></div></div></div>
@@ -35,21 +34,30 @@ export default function ProgramStack({tracks,reduced}){
   useLayoutEffect(()=>{
     if(reduced)return;
     const ctx=gsap.context(()=>{
-      const phone=innerWidth<901;
       const marks=gsap.utils.toArray('.stack-mark'),panels=gsap.utils.toArray('.stack-panel');
       panels.forEach((panel,i)=>{
-        gsap.fromTo(panel.querySelector('.thing'),{'--open':0},{'--open':1,ease:'power1.inOut',scrollTrigger:{trigger:marks[i],start:phone?'top 100%':i?'top 62%':'top 72%',end:phone?'top 25%':i?'top 0%':'top 2%',scrub:.5}});
+        // It cracks open on the way in, then opens fully while the panel holds still.
+        const pinned=getComputedStyle(panel).position==='sticky';
+        gsap.timeline({scrollTrigger:{trigger:marks[i],start:pinned?'top 72%':'top 88%',end:pinned?'top -38%':'top 18%',scrub:.4}})
+          .fromTo(panel.querySelector('.thing'),{'--open':0},{'--open':pinned?.3:.45,duration:.55,ease:'none'}).to(panel.querySelector('.thing'),{'--open':1,duration:.45,ease:'power1.out'});
         // The covered panel settles back so the new one reads as arriving on top.
         if(i<panels.length-1)gsap.to(panel.querySelector('.stack-inner'),{scale:.93,ease:'none',scrollTrigger:{trigger:marks[i+1],start:'top bottom',end:'top top',scrub:true}});
       });
     },ref);
     return()=>ctx.revert();
   },[reduced]);
+  // Tabbing into a panel that another one covers brings it back into view.
+  const uncover=e=>{
+    const panel=e.currentTarget,mark=panel.previousElementSibling;
+    if(!e.target.matches(':focus-visible')||getComputedStyle(panel).position!=='sticky')return;
+    const top=mark.getBoundingClientRect().top-parseFloat(getComputedStyle(panel).top);
+    if(Math.abs(top)>innerHeight*.3)window.scrollBy({top:top+8,behavior:'instant'});
+  };
   return <div className="stack" ref={ref}>
     {tracks.map((t,i)=>{const Thing=things[i];return <React.Fragment key={t.id}>
       <div className="stack-mark" aria-hidden="true"/>
-      <article className={'stack-panel'+(i===1?' stack-dark':'')}><div className="shell stack-inner">
-        <div className="stack-text"><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p><a className="text-link" href={links.services} aria-label={t.name+': program details'}>Program details</a></div>
+      <article className={'stack-panel stack-'+t.id+(i===1?' stack-dark':'')} onFocus={uncover}><div className="shell stack-inner">
+        <div className="stack-text"><p className="stack-type">{t.type}</p><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p></div>
         <Thing/>
       </div></article>
     </React.Fragment>})}
