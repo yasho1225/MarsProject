@@ -15,9 +15,13 @@ function Notebook(){
     </div>
   </div></div>;
 }
+// The board's result, printed again as the paper's figure.
+function Chart(){
+  return <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 6V106H194" fill="none" stroke="#031634" strokeWidth="2.5"/>{[[30,34],[62,52],[94,46],[126,74],[158,90]].map(([x,h],i)=><rect key={x} x={x} y={105-h} width="20" height={h} fill={i===4?'#cdb380':'#1c2d49'}/>)}</svg>;
+}
 function Board(){
   return <div className="thing" role="img" aria-label="Illustration of a three-panel science fair board about streams and the algae in them"><div className="board">
-    <div className="board-centre"><h4>Do cleaner streams hold more kinds of algae?</h4><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 6V106H194" fill="none" stroke="#031634" strokeWidth="2.5"/>{[[30,34],[62,52],[94,46],[126,74],[158,90]].map(([x,h],i)=><rect key={x} x={x} y={105-h} width="20" height={h} fill={i===4?'#cdb380':'#1c2d49'}/>)}</svg></div>
+    <div className="board-centre"><h4>Do cleaner streams hold more kinds of algae?</h4><Chart/></div>
     <div className="board-wing board-left"><div className="board-face"><h5>Question</h5><p>Does clean water hold more life?</p><h5>Method</h5><p>Sample five streams. Count species and test the water.</p></div><div className="board-back"/></div>
     <div className="board-wing board-right"><div className="board-face"><h5>Evidence</h5><p>Kinds of algae counted at each stream.</p><h5>Findings</h5><p>What did you see? What else could explain it?</p></div><div className="board-back"/></div>
   </div></div>;
@@ -26,7 +30,7 @@ export function Paper({blank}){
   if(blank)return <div className="thing" role="img" aria-label="Illustration of a blank first page, headed with your question"><div className="paper"><div className="sheet sheet-3"/><div className="sheet sheet-2"/><div className="sheet sheet-1 sheet-blank"><h4>{blank}</h4></div></div></div>;
   return <div className="thing" role="img" aria-label="Illustration of a research paper about algae in streams"><div className="paper">
     <div className="sheet sheet-3"/><div className="sheet sheet-2"/>
-    <div className="sheet sheet-1"><h4>Do cleaner streams hold more kinds of algae?</h4><div className="sheet-columns"><div><h5>Abstract</h5><p>We counted algae from five streams under a microscope.</p></div><div><img src="assets/diatoms.jpg" alt="" loading="lazy" decoding="async"/></div></div></div>
+    <div className="sheet sheet-1"><h4>Do cleaner streams hold more kinds of algae?</h4><div className="sheet-columns"><div><h5>Abstract</h5><p>We counted algae from five streams under a microscope.</p></div><div><Chart/></div></div></div>
   </div></div>;
 }
 const things=[Notebook,Board,Paper];

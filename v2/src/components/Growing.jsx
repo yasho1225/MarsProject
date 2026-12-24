@@ -35,14 +35,11 @@ export default function Growing() {
     draw(plant, 0);
     gsap.matchMedia().add({ wide: '(min-width: 900px), (min-width: 640px) and (max-height: 500px)', narrow: '(max-width: 899px) and (min-height: 501px), (max-width: 639px)' }, ({ conditions: { wide } }) => {
       triggers.length = 0; now.near = wide ? 1 : 1.75;
-      el.querySelectorAll('.steps li').forEach(li => triggers.push(gsap.timeline({ scrollTrigger: { trigger: li, start: wide ? 'top 95%' : 'top bottom', end: wide ? 'center 58%' : 'center 76%', onUpdate: update, onRefresh: update } }).scrollTrigger));
+      el.querySelectorAll('.steps li').forEach((li, i) => triggers.push(gsap.timeline({ scrollTrigger: { trigger: li, start: wide ? 'top 95%' : 'top bottom', end: wide ? 'center 58%' : i < 3 ? 'center 76%' : 'top 68%', onUpdate: update, onRefresh: update } }).scrollTrigger));
       update();
       // The step being read is in full ink; the others wait in a lighter one.
       el.querySelector('.steps').classList.add('lit');
       el.querySelectorAll('.steps li').forEach((li, i, all) => ScrollTrigger.create({ trigger: li, start: i ? (wide ? 'top 62%' : 'top 70%') : 'top bottom+=9999', end: i < all.length - 1 ? (wide ? 'bottom 62%' : 'bottom 70%') : 'bottom top-=9999', toggleClass: 'is-now' }));
-      // On phones a finished step fades out before it reaches the picture.
-      const edge = () => el.querySelector('.plot').offsetHeight + parseFloat(getComputedStyle(el.querySelector('.plot')).top);
-      if (!wide) [...el.querySelectorAll('.steps li')].slice(0, -1).forEach(li => gsap.to(li.children, { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: li.firstElementChild, start: () => `top ${edge() + 46}px`, end: () => `top ${edge() + 4}px`, scrub: true, invalidateOnRefresh: true } }));
       // While the panel is still coming into view, lift the plant so it is seen growing from the start.
       const view = el.querySelector('.plot-view');
       if (wide) gsap.fromTo(plant, { y: () => -.8 * view.offsetHeight }, { y: 0, ease: 'none', scrollTrigger: { trigger: el.querySelector('.plot'), start: 'top bottom', end: () => '+=' + view.offsetHeight, scrub: true, invalidateOnRefresh: true } });

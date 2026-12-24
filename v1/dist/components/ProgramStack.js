@@ -34,16 +34,9 @@ function Notebook() {
     decoding: "async"
   })))));
 }
-function Board() {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "thing",
-    role: "img",
-    "aria-label": "Illustration of a three-panel science fair board about streams and the algae in them"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "board"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "board-centre"
-  }, /*#__PURE__*/React.createElement("h4", null, "Do cleaner streams hold more kinds of algae?"), /*#__PURE__*/React.createElement("svg", {
+// The board's result, printed again as the paper's figure.
+function Chart() {
+  return /*#__PURE__*/React.createElement("svg", {
     viewBox: "0 0 200 120",
     "aria-hidden": "true"
   }, /*#__PURE__*/React.createElement("path", {
@@ -58,7 +51,18 @@ function Board() {
     width: "20",
     height: h,
     fill: i === 4 ? '#cdb380' : '#1c2d49'
-  })))), /*#__PURE__*/React.createElement("div", {
+  })));
+}
+function Board() {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "thing",
+    role: "img",
+    "aria-label": "Illustration of a three-panel science fair board about streams and the algae in them"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "board"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "board-centre"
+  }, /*#__PURE__*/React.createElement("h4", null, "Do cleaner streams hold more kinds of algae?"), /*#__PURE__*/React.createElement(Chart, null)), /*#__PURE__*/React.createElement("div", {
     className: "board-wing board-left"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
@@ -102,12 +106,7 @@ export function Paper({
     className: "sheet sheet-1"
   }, /*#__PURE__*/React.createElement("h4", null, "Do cleaner streams hold more kinds of algae?"), /*#__PURE__*/React.createElement("div", {
     className: "sheet-columns"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h5", null, "Abstract"), /*#__PURE__*/React.createElement("p", null, "We counted algae from five streams under a microscope.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("img", {
-    src: "assets/diatoms.jpg",
-    alt: "",
-    loading: "lazy",
-    decoding: "async"
-  }))))));
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h5", null, "Abstract"), /*#__PURE__*/React.createElement("p", null, "We counted algae from five streams under a microscope.")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Chart, null))))));
 }
 const things = [Notebook, Board, Paper];
 export default function ProgramStack({

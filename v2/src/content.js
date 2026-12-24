@@ -12,8 +12,8 @@ export const links = {
 };
 export const tracks = [
   { id: 'intro', name: 'Introduction to Research', time: null, weeks: 'Length varies', desc: 'New to this? Learn to read studies, ask a question you can investigate and choose a method.', outcomes: ['Scientific literature & literature reviews', 'Research questions & study design', 'Data interpretation & ethical practice'] },
-  { id: 'fair', name: 'Science Fair', time: 'About 6–8 weeks, flexible', weeks: '6–8 weeks', desc: 'Build an experiment or a computer project, then practice presenting it to judges.', outcomes: ['Project planning & science fair forms', 'Experiment design & data visualization', 'Presentation & judging preparation'] },
-  { id: 'journal', name: 'High School Journal Research', time: 'About 6–8 weeks, flexible', weeks: '6–8 weeks', desc: 'Write a research paper with guidance and get it ready to submit. Publication isn’t guaranteed.', outcomes: ['Research proposal & data analysis', 'Manuscript writing & feedback', 'Publication and peer-review guidance'] }
+  { id: 'fair', name: 'Science Fair', time: 'Flexible pacing', weeks: '6–8 weeks', desc: 'Build an experiment or a computer project, then practice presenting it to judges.', outcomes: ['Project planning & science fair forms', 'Experiment design & data visualization', 'Presentation & judging preparation'] },
+  { id: 'journal', name: 'High School Journal Research', time: 'Flexible pacing', weeks: '6–8 weeks', desc: 'Write a research paper with guidance and get it ready to submit. Publication isn’t guaranteed.', outcomes: ['Research proposal & data analysis', 'Manuscript writing & feedback', 'Publication and peer-review guidance'] }
 ];
 export const steps = [
   {word:'Question', title:'Choose a research path.', desc:'Explore your interests and apply as a researcher. Select the topics and mentorship format that work for you.', short:'Pick a topic you care about and apply. The form asks for your grade, your topic and whether you want one-on-one or a small group.', prompt:'What do you want to understand?', note:'Start with curiosity. Refine an idea into a question you can investigate.'},

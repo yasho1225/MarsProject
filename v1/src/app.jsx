@@ -186,8 +186,6 @@ function ResearchJourney(){
       // The sheet straightens on the desk as the work goes on.
       // The map and the text are drawn by the scroll itself.
       [['--map',1],['--text',2]].forEach(([name,i])=>gsap.fromTo('.draft-sheet',{[name]:0},{[name]:1,ease:'none',scrollTrigger:{trigger:items[i],start:phone?'top 66%':'top 55%',end:phone?'top 44%':'top 14%',scrub:.4}}));
-      // On phones a step fades out before it reaches the sheet.
-      if(phone){const edge=()=>document.querySelector('.draft').offsetHeight+64;items.forEach(li=>gsap.to(li.children,{autoAlpha:0,ease:'none',scrollTrigger:{trigger:li,start:()=>'top '+(edge()+44)+'px',end:()=>'top '+(edge()+6)+'px',scrub:true,invalidateOnRefresh:true}}))}
       gsap.fromTo('.draft-sheet',{rotate:-5},{rotate:0,ease:'none',scrollTrigger:{trigger:'.journey-steps',start:'top 70%',end:'bottom 70%',scrub:.6}});
     },section);
     return()=>ctx.revert();

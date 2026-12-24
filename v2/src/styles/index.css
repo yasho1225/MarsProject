@@ -232,4 +232,8 @@ main:focus { outline: 0; }
   .choices { display: grid; } .choice { display: contents; } .choice > :is(h2, h3) { border-top: 1px solid var(--line); } .choice:first-child > :is(h2, h3) { border-top: 0; }
   .choice:nth-child(2) > :is(h2, h3) { grid-row: 2; } .choice:nth-child(3) > :is(h2, h3) { grid-row: 3; border-bottom: 1px solid var(--line); } .choice > .choice-about { grid-row: 4; padding-top: 1.1rem; } .choice.is-open button::after { content: ''; position: absolute; right: .2rem; top: 50%; margin-top: -.4rem; border-radius: 50%; background: #f48067; } .choice button { position: relative; padding-right: 2rem; }
 }
+.steps.lit li, .steps.lit li.is-now { opacity: 1; } .steps.lit li h3 { transition: color .3s; } @media (min-width: 900px) { .steps.lit li:not(.is-now) h3 { color: color-mix(in srgb, var(--fg) 72%, var(--bg)); } }
+@media (max-width: 639px) { .plot { height: 38svh; } .plot::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 20px; background: linear-gradient(var(--cream), transparent); } }
+@media (max-height: 500px) { .growing > h2 { font-size: 2.2rem; } }
+@media (min-width: 800px) { .ideas .asks { grid-template-columns: repeat(3, 1fr); } } .programs-lead { margin-top: 1.1rem; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

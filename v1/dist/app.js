@@ -579,21 +579,6 @@ function ResearchJourney() {
           scrub: .4
         }
       }));
-      // On phones a step fades out before it reaches the sheet.
-      if (phone) {
-        const edge = () => document.querySelector('.draft').offsetHeight + 64;
-        items.forEach(li => gsap.to(li.children, {
-          autoAlpha: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: li,
-            start: () => 'top ' + (edge() + 44) + 'px',
-            end: () => 'top ' + (edge() + 6) + 'px',
-            scrub: true,
-            invalidateOnRefresh: true
-          }
-        }));
-      }
       gsap.fromTo('.draft-sheet', {
         rotate: -5
       }, {

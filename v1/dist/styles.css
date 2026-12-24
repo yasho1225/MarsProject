@@ -541,7 +541,7 @@ h1{letter-spacing:-.05em}h2{letter-spacing:-.035em}h2 em{letter-spacing:-.03em}
  .draft-question{font-size:8.6cqw;top:7%;width:80%}.draft-note{top:31%;font-size:6cqw}.draft-figure{top:45%;height:46%;right:50%}.draft-text{left:55%;top:45%;grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;gap:1.4cqw}.draft-text .lines{height:12cqw}
  .hero-photo{height:88vw}
 }
-.menu-open,.menu-open body{overflow:hidden}
+.menu-open{overflow:hidden}
 @media(max-width:1120px) and (min-height:451px){.header nav.open{height:calc(100dvh - 100%);max-height:none;align-content:start;padding-top:20px;overflow-y:auto}.header nav.open a:not(.mobile-apply){font:500 32px/1.15 var(--serif);letter-spacing:-.02em;padding-block:12px;border:0}.header nav.open .mobile-apply{margin-top:24px}}
 @media(min-width:681px) and (prefers-reduced-motion:reduce){.draft{position:sticky;top:calc(76px + 6vh)}}
 @media(max-width:680px) and (prefers-reduced-motion:reduce){.draft{position:relative;top:0}}
@@ -573,3 +573,15 @@ h1{letter-spacing:-.05em}h2{letter-spacing:-.035em}h2 em{letter-spacing:-.03em}
 .draft-figure img{mix-blend-mode:normal;transform:none}.book-inside img{object-fit:cover}
 @media(max-width:680px){.draft{box-shadow:none}.draft-text p{font-size:3.5cqw;line-height:1.22}.sheet-1 p{font-size:2.9cqw}}
 @media(max-width:365px){.footer-main div>a{font-size:13.5px!important}}
+
+/* Sixth review */
+.at-0 .draft-note{opacity:1;transform:rotate(-7deg)}.draft-sheet .draft-question span::after{transform:none}
+.lit .mentor h3{color:#3d4a60}.mentor::before{transition:height .3s}.lit .mentor.is-now::before{height:3px;background:#031634}
+.sheet-1 .sheet-columns svg{display:block;width:100%;margin-top:1cqw}
+.board-wing{width:calc(50% + 3px)}
+@media(max-width:900px),(max-height:450px){
+ /* Too small to read here, so the words are drawn as lines. */
+ .sheet-1 p,.draft-text p,.board-face p{color:transparent;background:repeating-linear-gradient(#5d6a78 0 1.5px,transparent 1.5px 2.4cqw);height:9cqw;overflow:hidden;user-select:none}.draft-text p{height:12cqw}
+}
+@media(max-width:680px){.board-face p{display:none}.draft::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:linear-gradient(#031634,#03163400);pointer-events:none}}
+@media(min-width:1700px){.hero-lens{transform:translate(0,calc(var(--page)*1vh + var(--lift)*4vh)) rotate(calc(var(--page)*-1.6deg + var(--lift)*3deg))}}
