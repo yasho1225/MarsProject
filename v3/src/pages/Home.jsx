@@ -38,7 +38,7 @@ export default function Home() {
       </Section>
 
       <section className="shows" aria-label="Three programs">
-        <div className="shows-head"><SplitText tag="h2" text="Three programs" splitType="words" mask delay={30} duration={.5} rootMargin="60px" textAlign="left" className="title" /><p>Pick the one that matches where you are.</p></div>
+        <div className="shows-head"><SplitText tag="h2" text="Three programs" splitType="words" mask delay={30} duration={.5} rootMargin="60px" textAlign="left" className="title" /></div>
         <ul>
           {programs.map((p, i) => (
             <li key={p.id} className={i === 1 ? 'show ink' : 'show'}>

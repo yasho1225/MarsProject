@@ -13,7 +13,7 @@ export default function Programs() {
           <Rows rows={[
             ['You work on', <ul key="learn">{p.learn.map(x => <li key={x}>{x}</li>)}</ul>],
             ['You finish with', p.finish],
-            ['Time', p.time || <a key="time" className="keep" href={links.email}>Ask how long it runs</a>],
+            ['Time', p.time || <span key="time">Length varies. <a className="keep" href={links.email}>Ask how long it runs</a></span>],
             ...(p.id === 'journal' ? [['Examples', <Out key="blog" href={links.blog}>The Project MARS research blog</Out>]] : [])
           ]} />
         </Section>

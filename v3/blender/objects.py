@@ -26,10 +26,21 @@ def material(name, color, rough=.42, coat=.25, metal=0, glass=0):
     return m
 
 
-def ink(): return material('ink', INK)
-def red(): return material('red', RED, .38)
-def paper(): return material('paper', PAPER, .6, .08)
-def steel(): return material('steel', '#e9d9c4', .28, .3, .35)
+def grain(m, scale, strength):
+    """A fine tooth on the surface, like uncoated card."""
+    t = m.node_tree
+    if 'Bump' in t.nodes: return m
+    n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = 3
+    b = t.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = strength; b.inputs['Distance'].default_value = .02
+    c = t.nodes.new('ShaderNodeTexCoord'); t.links.new(c.outputs['Object'], n.inputs['Vector'])
+    t.links.new(n.outputs[0], b.inputs['Height']); t.links.new(b.outputs['Normal'], t.nodes['Principled BSDF'].inputs['Normal']); return m
+
+
+# Matte on purpose: painted card and paper, not plastic.
+def ink(): return grain(material('ink', INK, .78, 0), 45, .22)
+def red(): return grain(material('red', RED, .72, 0), 45, .16)
+def paper(): return grain(material('paper', PAPER, .9, 0), 60, .22)
+def steel(): return material('steel', '#e9d9c4', .5, 0, .2)
 def film():  # Thin clear glass: a faint sheet that hardly shades what is under it.
     m = material('film', '#ffffff', .3, 0); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = .07; return m
 
@@ -97,6 +108,15 @@ def lathe(profile, mat, loc=(0, 0, 0), steps=128, parent=None):
     return o
 
 
+def words(text, size, loc, mat, rot=(0, 0, 0), parent=None, align='LEFT', depth=.008):
+    """Printed words, in the site's own title type. FONT is a .ttf cut from it (see README)."""
+    c = bpy.data.curves.new('words', 'FONT'); c.body = text; c.size = size; c.align_x = align; c.extrude = depth; c.space_line = .82
+    if os.environ.get('FONT'): c.font = bpy.data.fonts.load(os.environ['FONT'], check_existing=True)
+    o = bpy.data.objects.new('words', c); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; c.materials.append(mat)
+    if parent: o.parent = parent
+    return o
+
+
 def ease(t, a=0, b=1):
     """How far along t is between a and b, starting and stopping softly."""
     t = min(1, max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t)
@@ -126,7 +146,7 @@ def microscope(g):
     cyl(.24, .26, (x, 0, .3), steel(), .04, parent=t)
     cyl(.34, 1.25, (x, 0, 2.25), ink(), .06, parent=t); cyl(.36, .12, (x, 0, 1.62), steel(), .03, parent=t)
     cyl(.13, .3, (x, 0, 1.0), ink(), .03, parent=t); cyl(.2, .3, (x, 0, 1.2), steel(), .03, parent=t); cyl(.27, .3, (x, 0, 1.45), steel(), .04, parent=t)
-    cyl(.27, .62, (x, 0, 3.1), paper(), .04, parent=t); cyl(.33, .2, (x, 0, 3.44), ink(), .07, parent=t)
+    cyl(.27, .62, (x, 0, 3.1), paper(), .04, parent=t); cyl(.33, .2, (x, 0, 3.44), red(), .05, parent=t)
     for y in (-1, 1):
         cyl(.3, .2, (.32, y * .42, 1.1), red(), .06, (pi / 2, 0, 0), t); cyl(.12, .3, (.32, y * .3, 1.1), steel(), .02, (pi / 2, 0, 0), t)
 
@@ -137,7 +157,8 @@ def microscope(g):
 def notebook(g):
     n = empty((-.1, 0, 0), (0, 0, radians(14)), g)
     slab(3.0, 3.9, .1, .16, (0, 0, .05), ink(), .03, parent=n); slab(2.84, 3.74, .26, .1, (.02, 0, .22), paper(), .02, parent=n)
-    for i in range(6): box((2.0 if i != 5 else 1.2, .05, .012), (.12 if i != 5 else -.28, 1.2 - i * .42, .355), material('rule', '#d9bfa0', .7, 0), .004, parent=n)
+    words('What if?', .62, (-.9, 1.12, .356), ink(), parent=n, depth=.003)
+    for i in range(1, 6): box((2.0 if i != 5 else 1.2, .05, .012), (.12 if i != 5 else -.28, 1.05 - i * .42, .355), material('rule', '#d9bfa0', .7, 0), .004, parent=n)
     for i in range(9): ring(.16, .035, (-1.46, -1.6 + i * .4, .2), steel(), (pi / 2, 0, 0), n)
     m = empty((.55, -.5, .52), (radians(4), radians(-3), radians(-38)), g)
     ring(.95, .13, (0, 0, 0), ink(), parent=m)
@@ -156,13 +177,13 @@ def board(g):
     mid = panel(2.5, 0, .5, 0)
     side = [panel(1.25, 0, 0, 0) for s in (-1, 1)]; bars = []
     f = -.065
-    box((1.7, .05, .26), (0, f, 2.5), ink(), .02, parent=mid)
-    for i, h in enumerate((.45, .8, 1.2, .95, .6)):
-        b = empty((-.72 + i * .36, f, .52), parent=mid); box((.26, .08, h), (0, 0, h / 2), red() if i == 2 else ink(), .02, parent=b); bars.append(b)
-    box((2.0, .05, .05), (0, f, .5), ink(), .01, parent=mid)
+    up = (pi / 2, 0, 0); words('Can a cheap filter\ntake lead out of water?', .29, (-1.08, f + .016, 2.46), ink(), up, mid, depth=.002)
+    for i, h in enumerate((1.25, 1.0, .74, .48, .24)):
+        b = empty((-.72 + i * .36, f, .52), parent=mid); box((.26, .08, h), (0, 0, h / 2), red() if i == 4 else ink(), .02, parent=b); bars.append(b)
+    box((2.0, .05, .05), (0, f, .5), ink(), .01, parent=mid); words('Lead left after each pass', .17, (0, f + .016, .24), ink(), up, mid, 'CENTER', .002)
     line = material('rule', '#d9bfa0', .7, 0)
     for s, p in zip((-1, 1), side):
-        box((.8, .05, .16), (0, f, 2.42), ink(), .02, parent=p)
+        words('Method' if s < 0 else 'Results', .27, (-.43, f + .016, 2.4), ink(), up, p, depth=.002)
         if s < 0:
             for i in range(7): box((.85 if i % 3 != 2 else .5, .04, .06), (0 if i % 3 != 2 else -.175, f, 2.05 - i * .22), line, .01, parent=p)
         else:
@@ -183,7 +204,7 @@ def journals(g):
         slab(w, d, .05, .06, (0, 0, 0), c, .015, parent=b); slab(w, d, .05, .06, (0, 0, h), c, .015, parent=b)
         box((.06, d - .08, h), (-w / 2 + .03, 0, h / 2), c, .02, parent=b); box((w - .14, d - .16, h - .05), (.01, 0, h / 2), material('pages', '#ffe9cf', .8, 0), .01, parent=b)
         if i == 3:
-            box((1.7, .2, .02), (-.2, 1.15, h + .03), paper(), .005, parent=b); box((1.1, .09, .02), (-.5, .82, h + .03), paper(), .005, parent=b)
+            words('Student\nResearch', .62, (-1.1, 1.05, h + .028), paper(), parent=b, depth=.004)
             cyl(.42, .02, (-.55, -1.0, h + .03), red(), .005, parent=b)
     p = empty((1.0, -.9, 2.02), (0, radians(90), radians(62)), g)
     cyl(.1, 2.0, (0, 0, 0), red(), .01, parent=p); cyl(.105, .16, (0, 0, -1.05), steel(), .01, parent=p); cyl(.1, .2, (0, 0, -1.2), paper(), .05, parent=p)

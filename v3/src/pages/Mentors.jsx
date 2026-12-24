@@ -9,7 +9,7 @@ export default function Mentors() {
       <PageHead title="Mentors" lead="Meet nine of the people who mentor. They are high school, undergraduate and graduate students, and you can name one when you apply." jump={groups.map(g => [g.id, g.name])} picture={<Picture name="glassware" eager />} />
       {groups.map((g, i) => (
         <Section key={g.id} id={g.id} title={g.name} tone={i % 2 ? 'ground' : 'paper'}>
-          <ul className="list">
+          <ul className="list people">
             {g.people.map(m => <li key={m.name} id={m.name.toLowerCase()}><h3>{m.name}</h3><div><p><b>{m.field}</b></p><p>{m.body}</p></div></li>)}
           </ul>
         </Section>

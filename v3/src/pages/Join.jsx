@@ -6,11 +6,11 @@ import { email, faqs, links, roles, steps } from '../content.js';
 export default function Join() {
   return (
     <>
-      <PageHead title="Apply" lead={<>For students in grades 9 to 12. <span className="keep">One-on-one</span> mentoring is free. Come with a question, or just an interest.</>} jump={[['steps', 'How it works'], ['faq', 'Questions'], ['roles', 'Other ways to help']]} picture={<Picture name="clipboard" eager />}>
+      <PageHead title="Apply" lead={<>For students in grades 9 to 12. <span className="keep">One-on-one</span> mentoring is free.</>} jump={[['steps', 'How it works'], ['faq', 'Questions'], ['roles', 'Other ways to help']]} picture={<Picture name="clipboard" eager />}>
         <Form href={links.student}>Fill in the student form</Form>
       </PageHead>
       <Section id="steps" title="How it works" tone="paper">
-        <Steps steps={steps} />
+        <Steps steps={steps.map(([a, b], i) => [a, i !== 2 && b])} />
         <p className="after-steps">Working toward a science fair? <a href={links.email}>Ask about timing first</a>.</p>
       </Section>
       <section className="sec red" aria-label="48 hours"><p className="huge">48 hours</p><p className="lead">That’s how long you have to answer the email that matches you with a mentor. Check your spam folder too.</p></section>

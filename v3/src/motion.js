@@ -31,8 +31,8 @@ export function useSectionMotion(ref) {
     mm.add(MOVE, () => {
       const q = gsap.utils.selector(ref.current);
       // Rows already on screen are left alone, so nothing the reader can see blinks away.
-      // Only the first list on a page does this. Everywhere else the rows are simply there.
-      const first = document.querySelector('main .sec') === ref.current;
+      // Only the first list on a page does this, and the mentors as you meet them. Everywhere else the rows are simply there.
+      const first = document.querySelector('main .sec') === ref.current || q('.people').length;
       const rows = (first ? q('.rows > div, .list > li') : []).filter(el => el.getBoundingClientRect().top > innerHeight * .96);
       const inside = el => [...el.children];
       rows.forEach(el => { gsap.set(el, { '--line': 0 }); gsap.set(inside(el), { opacity: 0, y: 22 }); });
