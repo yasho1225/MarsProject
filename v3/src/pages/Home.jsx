@@ -1,9 +1,7 @@
 import { Apply } from '../Layout.jsx';
 import { Microscope, Picture } from '../Picture.jsx';
-import SplitText from '../react-bits/SplitText.jsx';
-import { facts, programs } from '../content.js';
-
-export const Title = ({ text }) => <SplitText tag="h2" text={text} splitType="words" mask delay={30} duration={.5} rootMargin="60px" textAlign="left" className="title" />;
+import { Rows, Section, Steps } from '../Section.jsx';
+import { facts, groups, programs, steps } from '../content.js';
 
 export default function Home() {
   return (
@@ -18,40 +16,33 @@ export default function Home() {
         <Microscope />
       </section>
 
-      <section className="choose" aria-label="Programs">
-        <Title text="Three ways to start" />
-        <ul>
+      <Section title="The basics" tone="paper">
+        <Rows rows={facts.map(([k, v]) => [k, k === 'Your mentor' ? <>{v} <a className="keep" href="join.html#parents">Parents: what to ask first</a></> : v])} />
+      </Section>
+
+      <Section title="Three programs" intro="Pick the one that matches where you are.">
+        <ul className="picks">
           {programs.map(p => (
             <li key={p.id}>
               <Picture name={p.picture} />
-              <h3><a href={`programs.html#${p.id}`}>{p.name}</a></h3>
-              <p>{p.short}</p>
+              <div><h3><a href={`programs.html#${p.id}`}>{p.name}</a></h3><p>{p.short}</p></div>
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      <section className="facts" aria-labelledby="facts-title">
-        <h2 id="facts-title">Before you apply</h2>
-        <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}{k === 'Your mentor' && <> <a className="keep" href="join.html#parents">Parents: what to ask first</a></>}</dd></div>)}</dl>
-      </section>
+      <Section title="How it works" tone="paper"><Steps steps={steps} /></Section>
 
-      <section className="meet" aria-label="Mentors">
-        <Picture name="glassware" />
-        <div>
-          <Title text="Pick a mentor who studies what you like" />
-          <p className="lead">Neuroscience, oncology, quantum physics, health disparities, environmental chemistry. Read about nine mentors and name one when you apply.</p>
-          <p className="lead"><a href="mentors.html">Meet the mentors</a></p>
-        </div>
-      </section>
+      <Section title="The mentors" intro="Name one when you apply." aside={<Picture name="glassware" />}>
+        <ul className="list">
+          {groups.map(g => <li key={g.id}><h3><a href={`mentors.html#${g.id}`}>{g.name}</a></h3><p>{g.people.map(m => m.name).join(', ')}</p></li>)}
+        </ul>
+      </Section>
 
-      <section className="close" aria-label="Apply">
-        <Title text="What’s your question?" />
-        <div>
-          <p className="lead">A rough one is fine, and so is just an interest. You don’t need any research experience.</p>
-          <Apply />
-        </div>
-      </section>
+      <Section title="What’s your question?" tone="ink">
+        <p className="lead">A rough one is fine, and so is just an interest. You don’t need any research experience.</p>
+        <Apply />
+      </Section>
     </>
   );
 }

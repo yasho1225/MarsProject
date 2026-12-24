@@ -6,6 +6,7 @@ An independent design concept by BotWeb for Project MARS, the Medical Associatio
 
 - `npm ci`, `npm run dev`, `npm run build` (writes `dist/`, which is what gets deployed), `npm test`
 - Words and links are in `src/content.js`, pages in `src/pages/`, styles in `src/styles/index.css`.
+- Every section uses the one layout in `src/Section.jsx`: title on the left (on top on a phone), content on the right, on an apricot, cream or indigo band.
 - `src/Picture.jsx` shows the objects. The microscope is 21 renders from different angles, and it turns with the scroll and the pointer.
 - To change an object, edit `blender/objects.py` and run (Python 3.13, `pip install bpy==5.3.1 pillow`):
   - `python blender/objects.py renders --only board --size 1300 --samples 48`
