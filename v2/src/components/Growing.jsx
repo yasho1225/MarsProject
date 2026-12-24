@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { blooms, colors, leaf } from './Flora.jsx';
 import { useScenes } from '../motion.js';
 import { steps } from '../content.js';
@@ -50,6 +51,6 @@ export default function Growing() {
         <g className="g-bloom" transform="scale(2.95)">{blooms.poppy(colors.poppy)}</g>
       </g>
     </svg></div></div>
-    <ol className="steps">{steps.map(s => <li key={s.title}><h3>{s.title}</h3><p>{s.short}</p></li>)}</ol>
+    <ol className="steps">{steps.map(s => <li key={s.title}><h3>{s.title}</h3><p>{s.short.split('one-on-one').map((t, i) => <Fragment key={i}>{i > 0 && <span className="nowrap">one-on-one</span>}{t}</Fragment>)}</p></li>)}</ol>
   </section>;
 }

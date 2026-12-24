@@ -56,7 +56,7 @@ function Mission() {
 
 const Close = () => <section className="close t-sun"><div className="wrap">
   <h2>What will you grow?</h2>
-  <div><div className="actions"><Apply /><a className="more" href="join.html">Mentor or start a chapter</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div>
+  <div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p><div className="actions"><Apply /><a className="more" href="join.html">Mentor or start a chapter</a></div></div>
 </div></section>;
 
 export default function Home() { return <><Hero /><Growing /><Mission /><ProgramPicker title="Choose a program." /><Close /></>; }

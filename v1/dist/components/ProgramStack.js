@@ -109,6 +109,7 @@ export default function ProgramStack({
   useLayoutEffect(() => {
     if (reduced) return;
     const ctx = gsap.context(() => {
+      const phone = innerWidth < 901;
       const marks = gsap.utils.toArray('.stack-mark'),
         panels = gsap.utils.toArray('.stack-panel');
       panels.forEach((panel, i) => {
@@ -119,8 +120,8 @@ export default function ProgramStack({
           ease: 'power1.inOut',
           scrollTrigger: {
             trigger: marks[i],
-            start: i ? 'top 62%' : 'top 72%',
-            end: i ? 'top -22%' : 'top 2%',
+            start: phone ? 'top 100%' : i ? 'top 62%' : 'top 72%',
+            end: phone ? 'top 25%' : i ? 'top 0%' : 'top 2%',
             scrub: .5
           }
         });

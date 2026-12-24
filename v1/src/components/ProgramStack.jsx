@@ -35,9 +35,10 @@ export default function ProgramStack({tracks,reduced}){
   useLayoutEffect(()=>{
     if(reduced)return;
     const ctx=gsap.context(()=>{
+      const phone=innerWidth<901;
       const marks=gsap.utils.toArray('.stack-mark'),panels=gsap.utils.toArray('.stack-panel');
       panels.forEach((panel,i)=>{
-        gsap.fromTo(panel.querySelector('.thing'),{'--open':0},{'--open':1,ease:'power1.inOut',scrollTrigger:{trigger:marks[i],start:i?'top 62%':'top 72%',end:i?'top -22%':'top 2%',scrub:.5}});
+        gsap.fromTo(panel.querySelector('.thing'),{'--open':0},{'--open':1,ease:'power1.inOut',scrollTrigger:{trigger:marks[i],start:phone?'top 100%':i?'top 62%':'top 72%',end:phone?'top 25%':i?'top 0%':'top 2%',scrub:.5}});
         // The covered panel settles back so the new one reads as arriving on top.
         if(i<panels.length-1)gsap.to(panel.querySelector('.stack-inner'),{scale:.93,ease:'none',scrollTrigger:{trigger:marks[i+1],start:'top bottom',end:'top top',scrub:true}});
       });

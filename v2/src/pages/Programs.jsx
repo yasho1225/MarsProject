@@ -20,6 +20,6 @@ export default function Programs() {
       <ul className="fields">{fields.map(([name, about]) => <li key={name}><b>{name}</b><span>{about}</span></li>)}</ul>
       <p className="small"><a href={links.profiles}>See who is mentoring now</a></p>
     </div></section>
-    <section className="close t-sun"><div className="wrap"><h2>Ready to plant one?</h2><div><div className="actions"><Apply /><a className="more" href="join.html#questions">Read the questions first</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div></div></section>
+    <section className="close t-sun"><div className="wrap"><h2>Ready to plant one?</h2><div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p><div className="actions"><Apply /><a className="more" href="join.html#questions">Read the questions first</a></div></div></div></section>
   </>;
 }
