@@ -74,7 +74,7 @@ export default function Home() {
             </div>
           </Folder>
 
-          <Folder n={2} title="The mentors" intro="Pick a name to read about a mentor. You can ask for one when you apply.">
+          <Folder n={2} title="The mentors" intro="Some of the people you could work with. You can ask for one when you apply.">
             <Mentors />
           </Folder>
 

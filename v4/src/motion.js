@@ -49,12 +49,10 @@ export function useFolders(scope, setOpen) {
     // The fanned-out folders close up into the row of tabs. This is the navigation arriving, so it runs for everyone.
     gsap.fromTo(drawer, { '--shut': 0 }, { '--shut': 1, ease: 'none', scrollTrigger: { trigger: drawer, start: () => 'top ' + Math.min(innerHeight, drawer.getBoundingClientRect().top + scrollY), end: 'top top', scrub: true, invalidateOnRefresh: true } });
 
-    // The tab of the folder you are reading stands up.
-    q('.folder').forEach((folder, i) => ScrollTrigger.create({
-      trigger: folder, start: 'top 110px', end: 'bottom 110px',
-      onToggle: self => { if (self.isActive) setOpen(i); }
-    }));
-    ScrollTrigger.create({ trigger: q('.folder')[0], start: 'top 110px', onLeaveBack: () => setOpen(-1) });
+    // The tab of the folder you are reading is marked: the last one that has reached the row of tabs.
+    const folders = q('.folder');
+    const mark = () => setOpen(folders.findLastIndex(folder => folder.getBoundingClientRect().top < 110));
+    ScrollTrigger.create({ trigger: scope.current, start: 'top top', end: 'max', onUpdate: mark, onRefresh: mark });
 
     // A folder's own tab fades as it reaches the same tab in the row, so the name isn't shown twice.
     q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 150px', end: 'top 105px', scrub: true } }));

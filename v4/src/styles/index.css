@@ -36,7 +36,7 @@ main:focus { outline: none; }
 
 /* Hero: the words, then the front of the drawer. */
 .hero { min-height: calc(100svh - var(--bar) - 20px); padding: 0 var(--side) calc(var(--gap) * 4 + 40px); display: flex; flex-direction: column; }
-.top { display: flex; justify-content: space-between; align-items: center; height: 64px; font-size: 1rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 20px; min-height: 64px; font-size: 1rem; }
 .mark { font: 600 1.3rem var(--display); }
 .title { font-size: clamp(2.45rem, 6.6vw, 5.2rem); letter-spacing: -.025em; line-height: 1.06; max-width: 11.5em; margin: clamp(20px, 7vh, 88px) 0 clamp(16px, 3vh, 30px); overflow: visible !important; }
 html:not(.js) .title { visibility: visible !important; }
@@ -45,7 +45,7 @@ html:not(.js) .title { visibility: visible !important; }
 @media (min-width: 760px) { .hero-act { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 22px; } }
 
 @media (max-width: 599px) and (max-height: 700px) { .title { margin-top: 10px; } .hero-text { gap: 18px; } .hero { padding-bottom: calc(var(--gap) * 4 + 30px); } }
-@media (max-height: 500px) { .top { height: 44px; } .title { font-size: 2.2rem; margin: 6px 0 10px; } .hero-text { gap: 12px; } .hero { --gap: 24px; } .leaf { --gap: 24px; } }
+@media (max-height: 500px) { .top { min-height: 40px; } .title { font-size: 2.2rem; margin: 6px 0 10px; } .hero-text { gap: 12px; } .hero { --gap: 22px; } .leaf { --gap: 22px; } }
 
 /* The tabs. Fanned out in the hero, a row at the top of the screen after that. --shut goes from 0 to 1. */
 .file { position: relative; }
@@ -58,7 +58,7 @@ html:not(.js) .title { visibility: visible !important; }
 :root { --tabs: 6px; --row: calc(100vw - 12px); }
 .c0 { --x: 0; --w: .175; } .c1 { --x: .175; --w: .217; } .c2 { --x: .392; --w: .2; } .c3 { --x: .592; --w: .17; } .c4 { --x: .762; --w: .238; }
 @media (min-width: 760px) { :root { --tabs: var(--side); --row: calc(100vw - 2 * var(--side)); } .c0 { --x: 0; } .c1 { --x: .2; } .c2 { --x: .4; } .c3 { --x: .6; } .c4 { --x: .8; } .c0, .c1, .c2, .c3, .c4 { --w: .2; } }
-.leaf .tab { bottom: 0; pointer-events: auto; text-decoration: none; }
+.leaf .tab { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; bottom: 0; pointer-events: auto; text-decoration: none; }
 .leaf .tab[aria-current] { font-weight: 700; }
 @media (hover: hover) { .leaf .tab:hover { text-decoration: underline; } }
 .leaf .tab:focus-visible { outline-offset: -5px; }
@@ -114,7 +114,7 @@ html:not(.js) .names { display: none; } html:not(.js) .deck { height: auto; } ht
 .faqs summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; } .faqs summary::-webkit-details-marker { display: none; }
 .faqs summary svg { flex: none; width: 18px; stroke: currentColor; stroke-width: 1.8; } .faqs .up { transition: transform .2s var(--out); transform-origin: 50% 50%; } .faqs [open] .up { transform: scaleY(0); }
 .faqs details > div { padding: 0 38px 24px 0; max-width: 40em; } .faqs details ul { margin-top: 10px; padding-left: 1.1em; list-style: disc; }
-.more a { padding: 12px 0; } .more { margin-top: 28px; line-height: 2.4; overflow-wrap: anywhere; }
+.more { margin-top: 28px;  overflow-wrap: anywhere; }
 @media (min-width: 900px) { .c4 > .inside { display: grid; grid-template-columns: 1fr 2fr; column-gap: 64px; } .faqs, .more { grid-column: 2; } }
 
 /* The end of the page */

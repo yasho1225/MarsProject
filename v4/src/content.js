@@ -40,7 +40,7 @@ export const facts = [
   ['Cost', 'Free', 'One-on-one sessions cost nothing.'],
   ['Who', 'Grades 9 to 12', 'High school students, from anywhere.'],
   ['Experience', 'None needed', 'A rough question or just an interest is enough.'],
-  ['Where', 'Online', 'You and your mentor meet from home, one-on-one. You can also ask for a small group.'],
+  ['Where', 'Online', 'You and your mentor meet from home, one-on-one. You can also ask about small groups.'],
   ['Time', '6 to 8 weeks', 'For Science Fair and Journals projects. Ask about Introduction to Research when you apply.'],
   ['Mentor', 'Someone who has done research', 'Usually a student in high school, college or graduate school.']
 ];
