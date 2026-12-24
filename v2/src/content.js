@@ -11,13 +11,13 @@ export const links = {
   email: 'mailto:med.assoc.research.science@gmail.com'
 };
 export const tracks = [
-  { id: 'intro', name: 'Introduction to Research', desc: 'New to this? Learn to read studies, ask a question you can investigate and choose a method.', outcomes: ['Scientific literature & literature reviews', 'Research questions & study design', 'Data interpretation & ethical practice'] },
+  { id: 'intro', name: 'Introduction to Research', time: null, desc: 'New to this? Learn to read studies, ask a question you can investigate and choose a method.', outcomes: ['Scientific literature & literature reviews', 'Research questions & study design', 'Data interpretation & ethical practice'] },
   { id: 'fair', name: 'Science Fair', time: 'About 6–8 weeks, flexible', desc: 'Build an experiment or a computer project, then practice presenting it to judges.', outcomes: ['Project planning & science fair forms', 'Experiment design & data visualization', 'Presentation & judging preparation'] },
   { id: 'journal', name: 'High School Journal Research', time: 'About 6–8 weeks, flexible', desc: 'Write a research paper with guidance and get it ready to submit. Publication isn’t guaranteed.', outcomes: ['Research proposal & data analysis', 'Manuscript writing & feedback', 'Publication and peer-review guidance'] }
 ];
 export const steps = [
   {word:'Question', title:'Choose a research path.', desc:'Explore your interests and apply as a researcher. Select the topics and mentorship format that work for you.', short:'Pick a topic you care about and apply.', prompt:'What do you want to understand?', note:'Start with curiosity. Refine an idea into a question you can investigate.'},
-  {word:'Method', title:'Connect with a mentor.', desc:'Accepted students may receive guidance in individual sessions or research pods, subject to availability.', short:'If you’re accepted, you’re matched with an available mentor, one-on-one or in a small group.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
+  {word:'Method', title:'Connect with a mentor.', desc:'Accepted students may receive guidance in individual sessions or research pods, subject to availability.', short:'If you’re accepted, you’re matched with an available mentor, one-on-one or in a small group. Answer the match email within 48 hours to keep your place.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
   {word:'Evidence', title:'Develop your research.', desc:'Learn to evaluate literature, plan your approach, analyze evidence, and build a project with feedback.', short:'Read, plan and study the evidence, with feedback as you go.', prompt:'What does the evidence tell you?', note:'Collect, analyze, and evaluate information with care.'},
   {word:'Findings', title:'Communicate your findings.', desc:'Work toward an abstract, paper, and virtual presentation. Explore science fairs or journal submission with your mentor.', short:'Work toward a paper and a presentation you can share.', prompt:'What did you discover?', note:'Share your scientific reasoning, results, and next questions.'}
 ];
@@ -31,6 +31,8 @@ export const fields = [
   ['Biomedical research','Regenerative medicine, biomedical engineering and oncology','medicine biomedical science chemistry biology']
 ];
 export const faqs = [
+  ['Who can apply?','High school students in grades 9 to 12, from anywhere.'],
+  ['What happens after I apply?','Project MARS emails you to connect you with a mentor. Reply within 48 hours, or your place goes to someone else.'],
   ['Do I need research experience?','No. Project MARS doesn’t ask high school applicants for prior research experience.'],
   ['Do I need to attend in person?','No. Project MARS runs its research programs online. Check the official site for how each one meets.'],
   ['What is a research pod?','A small group of students with similar interests who work on one project together, often by reviewing published studies or analyzing existing data. Check the official website for current pods.'],

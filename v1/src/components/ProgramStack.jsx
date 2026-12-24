@@ -1,6 +1,7 @@
 // Three full-screen panels stack as you scroll (native sticky, smoothed by Lenis).
 // Each panel carries the thing a student works with, and it opens as the panel arrives (GSAP ScrollTrigger drives --open).
 // The stacking idea follows React Bits' ScrollStack; this is an original, lighter implementation.
+import { links } from '../content.js';
 const React = window.React;
 const {useRef,useLayoutEffect} = React;
 const {gsap} = window;
@@ -16,7 +17,7 @@ function Notebook(){
 }
 function Board(){
   return <div className="thing" role="img" aria-label="Illustration of a three-panel science fair board about water quality and ecosystems"><div className="board">
-    <div className="board-centre"><h4>How does water quality shape ecosystems?</h4><img src="assets/diatoms.jpg" alt="" loading="lazy" decoding="async"/><small>Diatoms. Gordon T. Taylor / NOAA</small></div>
+    <div className="board-centre"><h4>How does water quality shape ecosystems?</h4><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 6V106H194" fill="none" stroke="#031634" strokeWidth="2.5"/>{[[30,34],[62,52],[94,46],[126,74],[158,90]].map(([x,h],i)=><rect key={x} x={x} y={105-h} width="20" height={h} fill={i===4?'#cdb380':'#1c2d49'}/>)}</svg></div>
     <div className="board-wing board-left"><div className="board-face"><h5>Question</h5><p>What do you want to understand?</p><h5>Method</h5><p>Compare public water-quality reports with published ecology research.</p></div><div className="board-back"/></div>
     <div className="board-wing board-right"><div className="board-face"><h5>Evidence</h5><p>What does the evidence tell you?</p><h5>Findings</h5><p>Share your reasoning, results, and next questions.</p></div><div className="board-back"/></div>
   </div></div>;
@@ -47,7 +48,7 @@ export default function ProgramStack({tracks,reduced}){
     {tracks.map((t,i)=>{const Thing=things[i];return <React.Fragment key={t.id}>
       <div className="stack-mark" aria-hidden="true"/>
       <article className={'stack-panel'+(i===1?' stack-dark':'')}><div className="shell stack-inner">
-        <div className="stack-text"><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p></div>
+        <div className="stack-text"><h3>{t.name}</h3><p className="stack-lead">{t.desc}</p><ul>{t.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="stack-meta">{t.meta}</p><a className="text-link" href={links.services} aria-label={t.name+': program details'}>Program details</a></div>
         <Thing/>
       </div></article>
     </React.Fragment>})}

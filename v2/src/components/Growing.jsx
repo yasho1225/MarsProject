@@ -29,7 +29,7 @@ export default function Growing() {
     const plant = el.querySelector('.plant-big'), now = { p: 0 }, triggers = [];
     const update = () => gsap.to(now, { p: triggers.reduce((sum, t) => sum + t.progress, 0), duration: .45, ease: 'power2.out', overwrite: true, onUpdate: () => draw(plant, now.p) });
     draw(plant, 0);
-    gsap.matchMedia().add({ wide: '(min-width: 900px)', narrow: '(max-width: 899px)' }, ({ conditions: { wide } }) => {
+    gsap.matchMedia().add({ wide: '(min-width: 900px), (min-width: 640px) and (max-height: 500px)', narrow: '(max-width: 899px) and (min-height: 501px), (max-width: 639px)' }, ({ conditions: { wide } }) => {
       triggers.length = 0;
       el.querySelectorAll('.steps li').forEach(li => triggers.push(gsap.timeline({ scrollTrigger: { trigger: li, start: wide ? 'top 95%' : 'top bottom', end: wide ? 'center 58%' : 'center 76%', onUpdate: update, onRefresh: update } }).scrollTrigger));
       update();

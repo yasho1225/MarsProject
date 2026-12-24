@@ -1,6 +1,7 @@
 // Three full-screen panels stack as you scroll (native sticky, smoothed by Lenis).
 // Each panel carries the thing a student works with, and it opens as the panel arrives (GSAP ScrollTrigger drives --open).
 // The stacking idea follows React Bits' ScrollStack; this is an original, lighter implementation.
+import { links } from '../content.js';
 const React = window.React;
 const {
   useRef,
@@ -42,12 +43,22 @@ function Board() {
     className: "board"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-centre"
-  }, /*#__PURE__*/React.createElement("h4", null, "How does water quality shape ecosystems?"), /*#__PURE__*/React.createElement("img", {
-    src: "assets/diatoms.jpg",
-    alt: "",
-    loading: "lazy",
-    decoding: "async"
-  }), /*#__PURE__*/React.createElement("small", null, "Diatoms. Gordon T. Taylor / NOAA")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h4", null, "How does water quality shape ecosystems?"), /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 200 120",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M14 6V106H194",
+    fill: "none",
+    stroke: "#031634",
+    strokeWidth: "2.5"
+  }), [[30, 34], [62, 52], [94, 46], [126, 74], [158, 90]].map(([x, h], i) => /*#__PURE__*/React.createElement("rect", {
+    key: x,
+    x: x,
+    y: 105 - h,
+    width: "20",
+    height: h,
+    fill: i === 4 ? '#cdb380' : '#1c2d49'
+  })))), /*#__PURE__*/React.createElement("div", {
     className: "board-wing board-left"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
@@ -150,7 +161,11 @@ export default function ProgramStack({
       key: o
     }, o))), /*#__PURE__*/React.createElement("p", {
       className: "stack-meta"
-    }, t.meta)), /*#__PURE__*/React.createElement(Thing, null))));
+    }, t.meta), /*#__PURE__*/React.createElement("a", {
+      className: "text-link",
+      href: links.services,
+      "aria-label": t.name + ': program details'
+    }, "Program details")), /*#__PURE__*/React.createElement(Thing, null))));
   }), /*#__PURE__*/React.createElement("div", {
     className: "stack-hold",
     "aria-hidden": "true"

@@ -67,7 +67,7 @@ export default function ProgramPicker({ title, page = false, children }) {
       <div className="choice-about" id={`${t.id}-about`}>
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
-        <div className="choice-end"><Apply /><p>{t.time || <a href={links.services}>See how long it takes</a>}</p></div>
+        <div className="choice-end"><Apply /><p>{t.time || <>Length varies. <a href={links.services}>Check the official page</a></>}</p></div>
       </div>
     </article>; })}</div>
   </div></div></section>;

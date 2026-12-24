@@ -17,26 +17,25 @@ export const tracks = [
 ];
 export const steps = [
   {word:'Question', title:'Choose a research path.', desc:'Apply with the topics that interest you, and say which mentorship format you’d prefer.', prompt:'What do you want to understand?', note:'Start with curiosity. Refine an idea into a question you can investigate.'},
-  {word:'Method', title:'Connect with a mentor.', desc:'If you’re accepted, you work with a mentor one-on-one or in a small research pod, depending on availability.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
+  {word:'Method', title:'Connect with a mentor.', desc:'If you’re accepted, you work with a mentor one-on-one or in a small research pod, depending on availability. Answer your match email within 48 hours to keep your place.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
   {word:'Evidence', title:'Develop your research.', desc:'Learn to evaluate literature, plan your approach, analyze evidence, and build a project with feedback.', prompt:'What does the evidence tell you?', note:'Collect, analyze, and evaluate information with care.'},
   {word:'Findings', title:'Communicate your findings.', desc:'Work toward an abstract, paper, and virtual presentation. Explore science fairs or journal submission with your mentor.', prompt:'What did you discover?', note:'Share your scientific reasoning, results, and next questions.'}
 ];
-// Illustrative research fields (not a roster or a promise of placement).
 export const fields = [
-  ['Neuroscience & psychology','Cognition, sleep, memory and behavior','neuroscience brain psychology mental health biology'],
-  ['Public health & health equity','Community health, health disparities and maternal health','public health healthcare epidemiology disease nutrition medicine statistics data'],
-  ['Environmental science','Water quality, ecosystems and environmental chemistry','environmental environment water chemistry climate ecology pollution ocean biology'],
-  ['Molecular biology & biotechnology','Genetics, microbiology and computational biology','biology biotechnology biotech genetics dna medicine computer coding programming bioinformatics ai data'],
-  ['Physical sciences & policy','Physics, quantitative methods and public policy','physics policy computation computer math mathematics statistics data ai engineering astronomy economics'],
-  ['Biomedical research','Regenerative medicine, biomedical engineering and oncology','medicine medical biomedical cancer heart disease chemistry biology']
+  ['Neuroscience & psychology','Cognition, sleep, memory and behavior'],
+  ['Public health & health equity','Community health, health disparities and maternal health'],
+  ['Environmental science','Water quality, ecosystems and environmental chemistry'],
+  ['Molecular biology & biotechnology','Genetics, microbiology and computational biology'],
+  ['Physical sciences & policy','Physics, quantitative methods and public policy'],
+  ['Biomedical research','Regenerative medicine, biomedical engineering and oncology']
 ];
 export const faqs = [
-  ['Do I need research experience?','Project MARS says no prior research experience is required for high-school applicants.'],
-  ['Do I need to attend in person?','Project MARS describes its research programs as virtual; confirm participation arrangements on its official site.'],
-  ['What is a research pod?','Research pods bring students with similar interests together to collaborate on a research project, often using literature reviews or secondary data analysis. Check current pod availability on the official website.'],
-  ['Can I choose my mentor?','The official student form allows applicants to express a mentor preference. Availability and placement are determined by Project MARS.'],
-  ['Can I publish my research?','Mentors can guide manuscript preparation and journal submission. Publication is subject to the journal’s review and acceptance process.'],
-  ['Is there a fee for one-on-one mentorship?','One-on-one research sessions are free. Confirm any other costs or requirements directly with Project MARS.'],
-  ['What about safety and research approval?','Mentorship is educational, not medical advice or authorization to conduct a study. Before working with people, animals, sensitive data or hazardous materials, obtain applicable approvals, consent and supervision.'],
-  ['How do I get involved beyond research?','Visit the official website for mentor and chapter opportunities and eligibility requirements.']
+  ['Who can apply?','High school students in grades 9 to 12, from anywhere. You don’t need any research experience.'],
+  ['Is it free?','Yes. One-on-one mentorship is free.'],
+  ['What happens after I apply?','Project MARS emails you to connect you with a mentor. Reply within 48 hours, or your place goes to someone else.'],
+  ['Do I need to attend in person?','No. All three programs run online.'],
+  ['What is a research pod?','A small group of students with similar interests who work on one project together, often a literature review or a study of existing data. Pods open in cycles, and the application shows whether one is open.'],
+  ['Can I choose my mentor?','You can name a mentor when you apply. Mentors only take as many students as they have time for, so you may be offered someone else.'],
+  ['Can I publish my research?','You can try. A mentor can help you prepare and submit a paper, but the journal makes the decision. Publication is not guaranteed.'],
+  ['What about safety and research approval?','Mentorship is educational, not medical advice or authorization to conduct a study. Before working with people, animals, sensitive data or hazardous materials, obtain applicable approvals, consent and supervision.']
 ];

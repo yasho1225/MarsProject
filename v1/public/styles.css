@@ -361,3 +361,18 @@ h2{font-size:clamp(40px,4.65vw,66px);letter-spacing:-.052em}
 @media(scripting:none){.initial-fallback{animation:none}}
 /* Notes page */
 .notes-page .header{position:static}.notes-page .nav>a:last-child{text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:700;padding-block:10px}.notes-page .footer-main{display:block}
+
+/* After the independent review: steadier program panels, larger small print, full-size tap targets. */
+.stack-panel+.stack-mark{margin-top:20vh}.stack-hold{height:15vh}
+.stack-text .text-link{margin-top:10px}.stack-dark .text-link{color:#cdb380}
+.board-face p,.book-page p:not(.hand){display:none}
+.board-face{display:flex;flex-direction:column;justify-content:space-evenly}.board-face h5{font-size:4.4cqw}.board-face p+h5{margin-top:0}.board-centre h4{font-size:6cqw}.board-centre svg{flex:1;min-height:0;width:100%}.sheet h5{font-size:3cqw}.book-page .hand{font-size:8.4cqw}
+.brand{min-height:44px}.brand-word{font-size:12px;letter-spacing:.06em}.hero-credit{font-size:12px}.impact-source{font-size:13px}.hero-impact span{font-size:14px}
+.concept-note a,.impact-source a,.hero-credit a,.archive-caption a,.footer-notes,.footer-nav a,.footer-main div>a:not(.brand){display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-block:0}.footer-main div:not(.footer-nav)>a:not(.brand){display:flex}
+.impact-source a{min-height:0;padding-block:12px;margin-block:-12px}
+.header nav .mobile-apply{justify-content:center;text-align:center}
+@media(min-width:901px) and (min-height:761px){.stack-lead{font-size:clamp(18px,1.5vw,27px);max-width:36ch}.stack-text ul{font-size:clamp(17px,1.25vw,23px);gap:12px}.stack-meta{font-size:clamp(16px,1.1vw,20px)}}
+@media(max-height:450px){.hero-scene{min-height:0}.hero-primary{padding-block:14px 18px}.concept-note{margin-bottom:0}.hero h1{font-size:40px}.hero-summary{margin-top:8px;font-size:15px;line-height:1.4}.hero-actions{margin-top:8px}.hero-reassurance{margin-top:4px}}
+/* Without this, Manrope turns the (c) in 501(c)(3) into a copyright sign. */
+body{font-variant-ligatures:no-common-ligatures}
+.mentor-directory{border-top:0;padding-top:0}

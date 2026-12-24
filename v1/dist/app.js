@@ -8,8 +8,7 @@ const {
   useEffect,
   useLayoutEffect,
   useRef,
-  useState,
-  useMemo
+  useState
 } = React;
 const {
   gsap,
@@ -27,7 +26,6 @@ const refreshLayout = () => {
 const navigation = [['Programs', '#programs'], ['Sample questions', '#explore'], ['Mission', '#mission'], ['Fields', '#mentors'], ['FAQs', '#faq'], ['Get involved', '#involved']];
 const topics = [{
   name: 'Neuroscience',
-  query: 'neuroscience',
   question: 'How do brain cells change as we learn?',
   note: 'Compare findings from published neuroscience studies.',
   file: 'cajal.jpg',
@@ -37,7 +35,6 @@ const topics = [{
   source: 'https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg'
 }, {
   name: 'Public health',
-  query: 'public health',
   question: 'Can a map show how a disease spreads?',
   note: 'Start with public health reports and published maps.',
   file: 'snow-map.jpg',
@@ -47,7 +44,6 @@ const topics = [{
   source: 'https://commons.wikimedia.org/wiki/File:Snow-cholera-map.jpg'
 }, {
   name: 'Environment',
-  query: 'environmental',
   question: 'What can tiny algae tell us about a river?',
   note: 'Compare public water-quality reports with published ecology research.',
   file: 'diatoms.jpg',
@@ -56,16 +52,6 @@ const topics = [{
   credit: 'Gordon T. Taylor / NOAA · US public domain',
   source: 'https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg'
 }];
-const normalize = text => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-// Every typed word must start a word in the field. Words that describe all six fields are ignored.
-const general = new Set(['stem', 'research', 'science', 'sciences', 'study', 'studies', 'field', 'and', 'of', 'the', 'in']);
-const filterFields = query => {
-  const terms = normalize(query).split(' ').filter(t => t && !general.has(t));
-  return fields.filter(m => {
-    const words = normalize(m.join(' ')).split(' ');
-    return terms.every(t => words.some(w => w.startsWith(t)));
-  });
-};
 const useMedia = query => {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
@@ -296,11 +282,11 @@ function Header() {
   }, label)), /*#__PURE__*/React.createElement("a", {
     className: "mobile-apply",
     href: links.student
-  }, "Apply on official site")), /*#__PURE__*/React.createElement(Button, {
+  }, "Apply on the official site")), /*#__PURE__*/React.createElement(Button, {
     className: "nav-apply button-small",
     href: links.student,
     style: "light",
-    label: "Apply through the official Project MARS website"
+    label: "Apply on the official site"
   }, "Apply")), /*#__PURE__*/React.createElement("div", {
     className: "reading-progress",
     "aria-hidden": "true"
@@ -333,17 +319,6 @@ function Hero() {
       gsap.to('.hero-image', {
         yPercent: 8,
         scale: 1.105,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-scene',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1
-        }
-      });
-      gsap.to('.hero-aperture', {
-        y: -24,
-        scale: .94,
         ease: 'none',
         scrollTrigger: {
           trigger: '.hero-scene',
@@ -389,9 +364,9 @@ function Hero() {
   }, "Explore research programs"), /*#__PURE__*/React.createElement("a", {
     className: "text-link",
     href: links.student
-  }, "Apply on official site")), /*#__PURE__*/React.createElement("p", {
+  }, "Apply on the official site")), /*#__PURE__*/React.createElement("p", {
     className: "hero-reassurance"
-  }, "No prior research experience required.")), /*#__PURE__*/React.createElement("figure", {
+  }, "For grades 9 to 12. No prior research experience required.")), /*#__PURE__*/React.createElement("figure", {
     className: "hero-photo"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hero-lens"
@@ -404,9 +379,6 @@ function Hero() {
     fetchPriority: "high"
   }), /*#__PURE__*/React.createElement("div", {
     className: "hero-film",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "hero-aperture",
     "aria-hidden": "true"
   })), /*#__PURE__*/React.createElement("figcaption", {
     className: "hero-credit"
@@ -422,14 +394,12 @@ function Hero() {
     className: "impact-source"
   }, "Figures reported by ", /*#__PURE__*/React.createElement("a", {
     href: links.official
-  }, "Project MARS"), "; not independently verified.")), /*#__PURE__*/React.createElement("div", {
+  }, "Project MARS"), ".")), /*#__PURE__*/React.createElement("div", {
     className: "hero-impact",
     "aria-label": "Project MARS impact"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "150+"), /*#__PURE__*/React.createElement("span", null, "researchers")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "32"), /*#__PURE__*/React.createElement("span", null, "states impacted")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "40+"), /*#__PURE__*/React.createElement("span", null, "recruitment hubs"))))));
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "150+"), /*#__PURE__*/React.createElement("span", null, "researchers")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "32"), /*#__PURE__*/React.createElement("span", null, "states reached")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "40+"), /*#__PURE__*/React.createElement("span", null, "recruitment hubs"))))));
 }
-function ResearchExplorer({
-  onInterest
-}) {
+function ResearchExplorer() {
   const [selected, setSelected] = useState(0),
     topic = topics[selected];
   const reduced = useReducedMotion(),
@@ -525,13 +495,10 @@ function ResearchExplorer({
     className: "research-match"
   }, /*#__PURE__*/React.createElement("a", {
     className: "brief-link",
-    href: "#mentors",
-    onClick: () => onInterest(topic.query)
-  }, "Explore this field"), /*#__PURE__*/React.createElement("p", {
-    className: "availability"
-  }, "Illustrative idea, not a research assignment.")))), /*#__PURE__*/React.createElement("div", {
+    href: "#mentors"
+  }, "See all six fields")))), /*#__PURE__*/React.createElement("div", {
     className: "archive-art",
-    "data-field": topic.query
+    "data-field": topic.name
   }, /*#__PURE__*/React.createElement("figure", null, /*#__PURE__*/React.createElement("div", {
     className: "plate-mask"
   }, /*#__PURE__*/React.createElement(AnimatedContent, {
@@ -562,16 +529,14 @@ function Programs() {
     className: "shell program-intro"
   }, /*#__PURE__*/React.createElement("h2", {
     id: "program-heading"
-  }, "Find your research path."), /*#__PURE__*/React.createElement("p", null, "Three virtual programs, from getting started to presenting your findings.")), /*#__PURE__*/React.createElement(ProgramStack, {
+  }, "Three research programs"), /*#__PURE__*/React.createElement("p", null, "All online, from getting started to presenting your findings.")), /*#__PURE__*/React.createElement(ProgramStack, {
     tracks: tracks,
     reduced: reduced
   }), /*#__PURE__*/React.createElement("div", {
     className: "shell program-foot"
   }, /*#__PURE__*/React.createElement(Button, {
-    href: links.services
-  }, "See program details"), /*#__PURE__*/React.createElement("p", {
-    className: "external-note"
-  }, "Applications and current details are on the official MARS site.")));
+    href: links.student
+  }, "Apply on the official site")));
 }
 function ResearchJourney() {
   const section = useRef(null),
@@ -625,7 +590,7 @@ function ResearchJourney() {
     className: "mission-statement"
   }, /*#__PURE__*/React.createElement(AnimatedContent, reveal, /*#__PURE__*/React.createElement("h2", {
     id: "mission-heading"
-  }, "Opening research ", /*#__PURE__*/React.createElement("em", null, "to more students.")), /*#__PURE__*/React.createElement("p", null, "The Medical Association of Research and Science (Project MARS) describes itself as a student-led initiative working to remove barriers to scientific research. Its goal is to help high school students investigate questions, evaluate evidence and communicate findings."), /*#__PURE__*/React.createElement("a", {
+  }, "Opening research ", /*#__PURE__*/React.createElement("em", null, "to more students.")), /*#__PURE__*/React.createElement("p", null, "High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings."), /*#__PURE__*/React.createElement("a", {
     className: "text-link",
     href: "#involved"
   }, "Get involved"))), /*#__PURE__*/React.createElement("div", {
@@ -652,12 +617,7 @@ function ResearchJourney() {
     className: "step-word"
   }, s.word), /*#__PURE__*/React.createElement("h4", null, s.title), /*#__PURE__*/React.createElement("p", null, s.desc)))))))));
 }
-function ResearchFields({
-  query,
-  setQuery
-}) {
-  const filtered = useMemo(() => filterFields(query), [query]),
-    searchRef = useRef(null);
+function ResearchFields() {
   return /*#__PURE__*/React.createElement("section", {
     className: "mentors",
     id: "mentors",
@@ -669,45 +629,11 @@ function ResearchFields({
   }, reveal), /*#__PURE__*/React.createElement("h2", {
     id: "mentors-heading",
     tabIndex: -1
-  }, "What students can study."), /*#__PURE__*/React.createElement("p", null, query ? /*#__PURE__*/React.createElement(React.Fragment, null, "Showing example fields matching ", /*#__PURE__*/React.createElement("strong", null, query), ". Clear the search to see them all.") : /*#__PURE__*/React.createElement(React.Fragment, null, "Explore example areas of study, then visit the official mentor directory for current profiles and availability."))), /*#__PURE__*/React.createElement("div", {
+  }, "Research fields"), /*#__PURE__*/React.createElement("p", null, "Six areas mentors work in. Another scientific interest is welcome too.")), /*#__PURE__*/React.createElement("div", {
     className: "mentor-directory"
-  }, /*#__PURE__*/React.createElement("label", {
-    className: "filter-label",
-    htmlFor: "mentor-search"
-  }, "Search example research fields"), /*#__PURE__*/React.createElement("div", {
-    className: "search-row"
-  }, /*#__PURE__*/React.createElement("input", {
-    ref: searchRef,
-    type: "search",
-    id: "mentor-search",
-    placeholder: "Try biology",
-    autoComplete: "off",
-    value: query,
-    onChange: e => setQuery(e.target.value)
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "clear-search",
-    disabled: !query,
-    onClick: () => {
-      setQuery('');
-      searchRef.current?.focus();
-    }
-  }, "Clear")), /*#__PURE__*/React.createElement("div", {
-    role: "group",
-    "aria-label": "Suggested research fields",
-    className: "directory-topics"
-  }, topics.map(t => /*#__PURE__*/React.createElement("button", {
-    key: t.name,
-    type: "button",
-    "aria-pressed": normalize(query) === t.query,
-    onClick: () => setQuery(q => q === t.query ? '' : t.query)
-  }, t.name))), /*#__PURE__*/React.createElement("p", {
-    id: "mentor-count",
-    className: "result-count",
-    "aria-live": "polite"
-  }, !filtered.length ? 'No example field matches that. Try one of the topics above, or clear the search.' : filtered.length === fields.length ? 'All example research fields' : filtered.length + ' ' + (filtered.length === 1 ? 'field' : 'fields') + ' found'), filtered.length > 0 && /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "mentor-grid"
-  }, filtered.map(([name, description]) => /*#__PURE__*/React.createElement("article", {
+  }, fields.map(([name, description]) => /*#__PURE__*/React.createElement("article", {
     className: "mentor",
     key: name
   }, /*#__PURE__*/React.createElement("h3", null, name), /*#__PURE__*/React.createElement("p", null, description)))), /*#__PURE__*/React.createElement("div", {
@@ -715,27 +641,12 @@ function ResearchFields({
   }, /*#__PURE__*/React.createElement("a", {
     className: "text-link",
     href: links.profiles
-  }, "View official mentor profiles"), /*#__PURE__*/React.createElement("p", null, "These examples do not indicate mentor availability.")))));
+  }, "Meet the mentors on the official site")))));
 }
 function FAQs() {
-  const [active, setActive] = useState(-1);
-  const reduced = useReducedMotion(),
-    answer = useRef(null),
-    keyboard = useRef(false);
-  useLayoutEffect(() => {
-    refreshLayout();
-    if (active < 0 || reduced || keyboard.current || !answer.current) return;
-    const ctx = gsap.context(() => gsap.fromTo(answer.current, {
-      opacity: .85,
-      y: 3
-    }, {
-      opacity: 1,
-      y: 0,
-      duration: .18,
-      ease: 'power2.out'
-    }));
-    return () => ctx.revert();
-  }, [active, reduced]);
+  // Answers stay open until you close them, so the question you tap never moves.
+  const [open, setOpen] = useState([]);
+  useLayoutEffect(refreshLayout, [open]);
   return /*#__PURE__*/React.createElement("section", {
     className: "faq-section",
     id: "faq",
@@ -746,30 +657,26 @@ function FAQs() {
     className: "faq-heading"
   }, /*#__PURE__*/React.createElement(AnimatedContent, reveal, /*#__PURE__*/React.createElement("h2", {
     id: "faq-heading"
-  }, "Questions, ", /*#__PURE__*/React.createElement("br", null), "answered."), /*#__PURE__*/React.createElement("p", null, "What to know before applying."), /*#__PURE__*/React.createElement("a", {
+  }, "Common questions"), /*#__PURE__*/React.createElement("p", null, "What to know before applying."), /*#__PURE__*/React.createElement("a", {
     href: links.email,
     className: "text-link"
   }, "Contact Project MARS"))), /*#__PURE__*/React.createElement("div", {
     className: "faq-list"
   }, faqs.map(([q, a], i) => /*#__PURE__*/React.createElement("div", {
-    className: 'faq-item ' + (active === i ? 'faq-active' : ''),
+    className: 'faq-item ' + (open.includes(i) ? 'faq-active' : ''),
     key: q
   }, /*#__PURE__*/React.createElement("h3", null, /*#__PURE__*/React.createElement("button", {
     type: "button",
     className: "faq-trigger",
-    "aria-expanded": active === i,
+    "aria-expanded": open.includes(i),
     "aria-controls": 'faq-answer-' + i,
-    onClick: e => {
-      keyboard.current = e.detail === 0;
-      setActive(active === i ? -1 : i);
-    }
+    onClick: () => setOpen(o => o.includes(i) ? o.filter(n => n !== i) : [...o, i])
   }, q, /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true"
   }, "+"))), /*#__PURE__*/React.createElement("div", {
     id: 'faq-answer-' + i,
     className: "faq-answer",
-    hidden: active !== i,
-    ref: active === i ? answer : null
+    hidden: !open.includes(i)
   }, /*#__PURE__*/React.createElement("p", null, a)))))));
 }
 function Involved() {
@@ -783,20 +690,20 @@ function Involved() {
     className: "involved-heading"
   }, /*#__PURE__*/React.createElement(AnimatedContent, reveal, /*#__PURE__*/React.createElement("h2", {
     id: "involved-title"
-  }, "Make your next", /*#__PURE__*/React.createElement("br", null), "discovery."), /*#__PURE__*/React.createElement("p", null, "Find current opportunities on the official MARS site. Applications are managed separately by the organization."), /*#__PURE__*/React.createElement(Button, {
+  }, "Make your next", /*#__PURE__*/React.createElement("br", null), "discovery."), /*#__PURE__*/React.createElement("p", null, "You apply on the official Project MARS site. Tell them your grade, your interests and when you\u2019re free."), /*#__PURE__*/React.createElement(Button, {
     href: links.student,
     style: "light"
-  }, "Student application information"), /*#__PURE__*/React.createElement("p", {
+  }, "Apply on the official site"), /*#__PURE__*/React.createElement("p", {
     className: "application-note"
   }, "Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.")), /*#__PURE__*/React.createElement("div", {
     className: "involved-secondary"
-  }, /*#__PURE__*/React.createElement("article", null, /*#__PURE__*/React.createElement("h3", null, "Become a mentor"), /*#__PURE__*/React.createElement("p", null, "Share your research experience and support students."), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("article", null, /*#__PURE__*/React.createElement("h3", null, "Become a mentor"), /*#__PURE__*/React.createElement("p", null, "Share your research experience. Mentoring takes about 2 hours a month."), /*#__PURE__*/React.createElement("a", {
     className: "text-link",
     href: links.mentor
-  }, "Mentor application information")), /*#__PURE__*/React.createElement("article", null, /*#__PURE__*/React.createElement("h3", null, "Start a chapter"), /*#__PURE__*/React.createElement("p", null, "Bring the MARS mission to your school or community."), /*#__PURE__*/React.createElement("a", {
+  }, "See mentor details")), /*#__PURE__*/React.createElement("article", null, /*#__PURE__*/React.createElement("h3", null, "Start a chapter"), /*#__PURE__*/React.createElement("p", null, "Bring the MARS mission to your school or community."), /*#__PURE__*/React.createElement("a", {
     className: "text-link",
     href: links.chapter
-  }, "Chapter application information"))))));
+  }, "See chapter details"))))));
 }
 function Footer() {
   return /*#__PURE__*/React.createElement("footer", {
@@ -807,7 +714,9 @@ function Footer() {
     href: links.official
   }, "Official Project MARS website"), /*#__PURE__*/React.createElement("a", {
     href: links.email
-  }, "med.assoc.research.science@gmail.com")), /*#__PURE__*/React.createElement("div", {
+  }, "med.assoc.research.science@gmail.com"), /*#__PURE__*/React.createElement("a", {
+    href: "https://www.instagram.com/project_mars09/"
+  }, "@project_mars09 on Instagram")), /*#__PURE__*/React.createElement("div", {
     className: "footer-nav"
   }, navigation.map(([label, href]) => /*#__PURE__*/React.createElement("a", {
     key: href,
@@ -820,7 +729,6 @@ function Footer() {
   }, "Privacy, accessibility & credits")));
 }
 function App() {
-  const [query, setQuery] = useState('');
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(MotionSystem, null), /*#__PURE__*/React.createElement("div", {
     id: "top",
     "aria-hidden": "true"
@@ -830,11 +738,6 @@ function App() {
   }, "Skip to content"), /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement("main", {
     id: "main",
     tabIndex: -1
-  }, /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(Programs, null), /*#__PURE__*/React.createElement(ResearchExplorer, {
-    onInterest: setQuery
-  }), /*#__PURE__*/React.createElement(ResearchJourney, null), /*#__PURE__*/React.createElement(ResearchFields, {
-    query: query,
-    setQuery: setQuery
-  }), /*#__PURE__*/React.createElement(FAQs, null), /*#__PURE__*/React.createElement(Involved, null)), /*#__PURE__*/React.createElement(Footer, null));
+  }, /*#__PURE__*/React.createElement(Hero, null), /*#__PURE__*/React.createElement(Programs, null), /*#__PURE__*/React.createElement(ResearchExplorer, null), /*#__PURE__*/React.createElement(ResearchJourney, null), /*#__PURE__*/React.createElement(ResearchFields, null), /*#__PURE__*/React.createElement(FAQs, null), /*#__PURE__*/React.createElement(Involved, null)), /*#__PURE__*/React.createElement(Footer, null));
 }
 window.ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));

@@ -20,6 +20,7 @@ check(dist);
 for (const file of ['app.js','components/AnimatedContent.js','vendor/lenis/lenis.js','vendor/gsap.min.js','vendor/ScrollTrigger.min.js']) assert(existsSync(join(dist,file)),file);
 const content=readFileSync(join(dist,'content.js'),'utf8');
 assert(content.includes('https://projectmars.squarespace.com/services'));
+for(const fact of ['grades 9 to 12','48 hours','not guaranteed'])assert(content.includes(fact),'Missing applicant fact: '+fact);
 assert(!content.includes('docs.google.com/forms'),'No direct application-data forms in private preview');
 assert(html.includes('noindex') && html.includes('no-referrer') && html.includes('form-action \'none\''),'Missing privacy/security protections');
 for(const f of ['site-notes.html','licenses/react.txt','licenses/react-bits.txt','licenses/lenis.txt','licenses/modernizr.txt'])assert(existsSync(join(dist,f)), 'Missing site notice or license: '+f);

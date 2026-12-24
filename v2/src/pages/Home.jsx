@@ -3,10 +3,9 @@ import { Apply } from '../components/Layout.jsx';
 import { Meadow } from '../components/Flora.jsx';
 import Growing from '../components/Growing.jsx';
 import ProgramPicker from '../components/ProgramPicker.jsx';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import CountUp from '../components/bits/CountUp.jsx';
+import { useEffect, useLayoutEffect } from 'react';
 import ScrollReveal from '../components/bits/ScrollReveal.jsx';
-import { MOVE, grow, useScenes } from '../motion.js';
+import { grow, useScenes } from '../motion.js';
 
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -21,18 +20,6 @@ function settle(hero) {
     const drop = Math.max(0, (low + 14 + i * 29 % 26 - m.f) / m.d - top);
     p.setAttribute('transform', `translate(0 ${drop.toFixed(1)})`);
   });
-}
-
-/** A reported figure. The real number is always on the page; it counts up once when it comes into view. */
-function Figure({ n, suffix }) {
-  const ref = useRef(null), [counting, setCounting] = useState(false);
-  useEffect(() => {
-    if (!matchMedia(MOVE).matches) return;
-    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); setCounting(true); } }, { rootMargin: '0px 0px -8% 0px' });
-    seen.observe(ref.current);
-    return () => seen.disconnect();
-  }, []);
-  return <dd ref={ref}>{counting ? <CountUp to={n} suffix={suffix} duration={1.4} trigger="load" onEnd={() => setCounting(false)} /> : `${n}${suffix}`}</dd>;
 }
 
 function Hero() {
@@ -50,22 +37,26 @@ function Hero() {
   return <section className="hero t-haze" ref={ref}>
     <div className="hero-text wrap">
       <h1>Grow a question into real research.</h1>
-      <p className="lead">Project MARS offers high school students free <span className="nowrap">one-on-one</span> research mentorship, online. Bring your curiosity. No prior research experience required.</p>
+      <p className="lead">Project MARS offers students in grades 9 to 12 free <span className="nowrap">one-on-one</span> research mentorship, online. Bring your curiosity. No prior research experience required.</p>
       <div className="actions"><Apply /><a className="more" href="#how">See how it works</a></div>
     </div>
     <Meadow />
   </section>;
 }
 
-const Mission = () => <section className="mission t-forest"><div className="wrap">
-  <ScrollReveal baseOpacity={.28} baseRotation={0} enableBlur={false} wordAnimationEnd="center 55%">Project MARS is a student-led initiative working to remove barriers to scientific research, so more high school students can investigate questions, evaluate evidence and communicate findings.</ScrollReveal>
-  <dl>{[[150, '+', 'researchers'], [32, '', 'states impacted'], [40, '+', 'recruitment hubs']].map(([n, plus, what]) => <div key={what}><dt>{what}</dt><Figure n={n} suffix={plus} /></div>)}</dl>
-  <p className="small">MARS stands for Medical Association of Research and Science. Figures reported by <a href={links.official}>Project MARS</a>; not independently verified.</p>
-</div></section>;
+function Mission() {
+  // The three figures rise into place once. The numbers themselves never change.
+  const ref = useScenes((gsap, el) => { gsap.from(el.querySelectorAll('dl > div'), { y: 26, opacity: 0, duration: .7, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: el.querySelector('dl'), start: 'top 88%', once: true } }); });
+  return <section className="mission t-forest" ref={ref}><div className="wrap">
+    <ScrollReveal baseOpacity={.62} baseRotation={0} enableBlur={false} wordAnimationEnd="top 62%">Project MARS is a student-led initiative working to remove barriers to scientific research, so more high school students can investigate questions, evaluate evidence and communicate findings.</ScrollReveal>
+    <dl>{[['150+', 'researchers'], ['32', 'states reached'], ['40+', 'recruitment hubs']].map(([n, what]) => <div key={what}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
+    <p className="small">MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it, and it is a 501(c)(3) nonprofit. Figures reported by <a href={links.official}>Project MARS</a>.</p>
+  </div></section>;
+}
 
 const Close = () => <section className="close t-sun"><div className="wrap">
   <h2>What will you grow?</h2>
-  <div><div className="actions"><Apply /><a className="more" href="join.html">Mentor or start a chapter</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p><p className="small">Design concept by BotWeb.</p></div>
+  <div><div className="actions"><Apply /><a className="more" href="join.html">Mentor or start a chapter</a></div><p className="small">You’ll apply on the official Project MARS website. If you’re under 18, look through the form with a parent or guardian first.</p></div>
 </div></section>;
 
 export default function Home() { return <><Hero /><Growing /><Mission /><ProgramPicker title="Choose a program." /><Close /></>; }
