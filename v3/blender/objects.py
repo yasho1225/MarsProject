@@ -1,6 +1,8 @@
 """The objects on the site, modeled and rendered with Blender (pip install bpy==5.3.1 pillow).
 
-python objects.py OUT [--only name] [--size 1600] [--samples 128] [--turn FRAMES --span DEGREES]
+python objects.py OUT [--only name] [--size 1600] [--samples 128] [--frames 33]
+
+Each object has one action, posed from 0 to 1, which the site plays with the scroll.
 """
 import argparse, math, os
 import bpy
@@ -91,6 +93,14 @@ def lathe(profile, mat, loc=(0, 0, 0), steps=128, parent=None):
     return o
 
 
+def ease(t, a=0, b=1):
+    """How far along t is between a and b, starting and stopping softly."""
+    t = min(1, max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t)
+
+
+def mix(a, b, t): return a + (b - a) * t
+
+
 def empty(loc=(0, 0, 0), rot=(0, 0, 0), parent=None):
     o = bpy.data.objects.new('group', None); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = rot
     if parent: o.parent = parent
@@ -98,6 +108,7 @@ def empty(loc=(0, 0, 0), rot=(0, 0, 0), parent=None):
 
 
 # ---- The objects. x is right, y is away from the camera, z is up.
+# Each returns its action: a function that poses it at t, from 0 to 1.
 
 def microscope(g):
     slab(2.5, 1.7, .3, .5, (.1, 0, .15), ink(), .07, parent=g)
@@ -115,6 +126,9 @@ def microscope(g):
     for y in (-1, 1):
         cyl(.3, .2, (.32, y * .42, 1.1), red(), .06, (pi / 2, 0, 0), t); cyl(.12, .3, (.32, y * .3, 1.1), steel(), .02, (pi / 2, 0, 0), t)
 
+    def pose(t): g.rotation_euler.z = radians(mix(6, 122, t))
+    return pose
+
 
 def notebook(g):
     n = empty((-.1, 0, 0), (0, 0, radians(14)), g)
@@ -126,15 +140,21 @@ def notebook(g):
     lathe([(0, -.06), (.5, -.045), (.9, -.01), (.9, .01), (.5, .045), (0, .06)], glass(), parent=m)
     cyl(.1, .3, (0, -1.2, 0), steel(), .02, (pi / 2, 0, 0), m); cyl(.17, 1.5, (0, -2.05, 0), red(), .09, (pi / 2, 0, 0), m)
 
+    def pose(t):  # The glass reads down the page.
+        k = ease(t); g.rotation_euler.z = radians(mix(-26, 14, t))
+        m.location = (mix(-.75, .75, k), mix(1.0, -.65, k), .52); m.rotation_euler.z = radians(mix(-62, -30, k))
+    return pose
+
 
 def board(g):
     def panel(w, x, y, a):
         p = empty((x, y, 0), (0, 0, a), g); box((w, .09, 2.9), (0, 0, 1.45), paper(), .025, parent=p); return p
-    mid = panel(2.5, 0, .5, 0); a = radians(38)
-    side = [panel(1.25, s * (1.27 + .62 * cos(a)), .5 - .62 * sin(a), s * -a) for s in (-1, 1)]
+    mid = panel(2.5, 0, .5, 0)
+    side = [panel(1.25, 0, 0, 0) for s in (-1, 1)]; bars = []
     f = -.065
     box((1.7, .05, .26), (0, f, 2.5), ink(), .02, parent=mid)
-    for i, h in enumerate((.45, .8, 1.2, .95, .6)): box((.26, .08, h), (-.72 + i * .36, f, .55 + h / 2), red() if i == 2 else ink(), .02, parent=mid)
+    for i, h in enumerate((.45, .8, 1.2, .95, .6)):
+        b = empty((-.72 + i * .36, f, .52), parent=mid); box((.26, .08, h), (0, 0, h / 2), red() if i == 2 else ink(), .02, parent=b); bars.append(b)
     box((2.0, .05, .05), (0, f, .5), ink(), .01, parent=mid)
     line = material('rule', '#d9bfa0', .7, 0)
     for s, p in zip((-1, 1), side):
@@ -145,10 +165,17 @@ def board(g):
             cyl(.34, .05, (0, f, 1.75), ink(), .02, (pi / 2, 0, 0), p)
             for i in range(4): box((.85 if i % 3 != 2 else .5, .04, .06), (0 if i % 3 != 2 else -.175, f, 1.17 - i * .22), line, .01, parent=p)
 
+    def pose(t):  # It unfolds, and the results rise.
+        g.rotation_euler.z = radians(mix(-16, 20, t)); a = radians(mix(152, 34, ease(t, 0, .72)))
+        for s, p in zip((-1, 1), side): p.location = (s * (1.27 + .62 * cos(a)), .5 - .62 * sin(a), 0); p.rotation_euler.z = -s * a
+        for i, b in enumerate(bars): b.scale.z = mix(.06, 1, ease(t, .34 + i * .07, .68 + i * .07))
+    return pose
+
 
 def journals(g):
+    books = []
     for i, (c, a, dx) in enumerate(((ink(), 5, 0), (red(), -7, .06), (paper(), 9, -.05), (ink(), -4, .02))):
-        b = empty((dx, 0, .06 + i * .46), (0, 0, radians(a)), g); w, d, h = 2.7, 3.5, .4
+        b = empty((dx, 0, .06 + i * .46), (0, 0, radians(a)), g); w, d, h = 2.7, 3.5, .4; books.append((b, a, i))
         slab(w, d, .05, .06, (0, 0, 0), c, .015, parent=b); slab(w, d, .05, .06, (0, 0, h), c, .015, parent=b)
         box((.06, d - .08, h), (-w / 2 + .03, 0, h / 2), c, .02, parent=b); box((w - .14, d - .16, h - .05), (.01, 0, h / 2), material('pages', '#ffe9cf', .8, 0), .01, parent=b)
         if i == 3:
@@ -157,6 +184,14 @@ def journals(g):
     p = empty((1.0, -.9, 2.02), (0, radians(90), radians(62)), g)
     cyl(.1, 2.0, (0, 0, 0), red(), .01, parent=p); cyl(.105, .16, (0, 0, -1.05), steel(), .01, parent=p); cyl(.1, .2, (0, 0, -1.2), paper(), .05, parent=p)
     lathe([(.1, 1.0), (.035, 1.28)], material('wood', '#e6bd8e', .7, 0), parent=p); lathe([(.035, 1.28), (0, 1.38)], ink(), parent=p)
+
+    def pose(t):  # Loose volumes settle into one stack, and the pencil lands on top.
+        g.rotation_euler.z = radians(mix(4, 40, t))
+        for b, a, i in books:
+            k = ease(t, .04 + i * .13, .5 + i * .13); b.location.z = .06 + i * mix(.95, .46, k); b.rotation_euler.z = radians(a + (1 - k) * (-34 if i % 2 else 30))
+        k = ease(t, .55, .95); p.location.z = 2.02 + (1 - k) * 1.1; p.rotation_euler.z = radians(62 + (1 - k) * 50)
+        for o in p.children: o.hide_render = k == 0
+    return pose
 
 
 def glassware(g):
@@ -174,8 +209,12 @@ def glassware(g):
     vessel([(0, 0), (.62, 0), (.7, .05), (.72, .14), (.72, 1.5), (.79, 1.58)], 1.45, -.35, .8, ink())
     vessel([(0, 0), (.22, .0), (.32, .1), (.34, .3), (.34, 3.0), (.4, 3.06)], 1.05, 1.0, 1.9, paper())
 
+    def pose(t): g.rotation_euler.z = radians(mix(-18, 18, t))
+    return pose
+
 
 def clipboard(g):
+    ticks = []
     b = empty((0, 0, 0), (0, 0, radians(-9)), g)
     slab(3.0, 4.0, .14, .22, (0, 0, .07), ink(), .04, parent=b); slab(2.6, 3.4, .04, .05, (0, -.16, .17), paper(), .008, parent=b)
     slab(1.3, .42, .16, .12, (0, 1.72, .24), steel(), .05, parent=b); cyl(.2, .2, (0, 1.95, .24), steel(), .05, parent=b)
@@ -183,20 +222,25 @@ def clipboard(g):
         y = .95 - i * .68
         slab(.34, .34, .05, .07, (-.92, y, .205), red() if i == 0 else ink(), .015, parent=b)
         box((1.45, .1, .015), (.22, y + .08, .197), material('rule', '#d9bfa0', .7, 0), .004, parent=b); box((.95, .1, .015), (-.03, y - .12, .197), material('rule', '#d9bfa0', .7, 0), .004, parent=b)
-        tube([(-1.0, y, .245), (-.94, y - .07, .245), (-.82, y + .09, .245)], .022, paper(), b)
+        k = empty((-.92, y, .245), parent=b); tube([(-.08, 0, 0), (-.02, -.07, 0), (.1, .09, 0)], .022, paper(), k); ticks.append(k)
     p = empty((1.15, -.75, .33), (0, radians(90), radians(68)), g)
     cyl(.11, 2.2, (0, 0, 0), red(), .01, parent=p); cyl(.115, .18, (0, 0, -1.15), steel(), .01, parent=p); cyl(.11, .22, (0, 0, -1.32), paper(), .05, parent=p)
     lathe([(.11, 1.1), (.038, 1.4)], material('wood', '#e6bd8e', .7, 0), parent=p); lathe([(.038, 1.4), (0, 1.52)], ink(), parent=p)
 
+    def pose(t):  # The boxes are ticked one by one.
+        g.rotation_euler.z = radians(mix(-14, 8, ease(t)))
+        for i, k in enumerate(ticks): v = ease(t, .12 + i * .2, .26 + i * .2); k.scale = (v, v, v); k.hide_render = v == 0
+    return pose
 
-# name: (build, aspect, camera height angle, turn in degrees, point looked at, width of the view)
+
+# name: (build, aspect, camera height angle, point looked at, width of the view)
 OBJECTS = {
-    'microscope': (microscope, 1, 14, 28, (0, 0, 2.05), 5.6),
-    'notebook': (notebook, 1.15, 48, -8, (.15, -.35, .1), 6),
-    'board': (board, 1.3, 13, 14, (0, .1, 1.35), 6),
-    'journals': (journals, 1.15, 34, 28, (0, 0, .85), 6.2),
-    'glassware': (glassware, 1.15, 14, 0, (.2, 0, 1.45), 5.5),
-    'clipboard': (clipboard, 1, 50, 8, (.1, -.1, .1), 5.6),
+    'microscope': (microscope, 1, 14, (0, 0, 2.05), 5.6),
+    'notebook': (notebook, 1.2, 40, (-.1, -.25, .1), 5.9),
+    'board': (board, 1.4, 11, (.02, .1, 1.32), 5.1),
+    'journals': (journals, 1.05, 27, (0, 0, 1.4), 6.1),
+    'glassware': (glassware, 1.15, 14, (.2, 0, 1.45), 5.5),
+    'clipboard': (clipboard, 1, 50, (.1, -.1, .1), 5.6),
 }
 
 
@@ -206,10 +250,10 @@ def light(loc, size, power, color=(1, 1, 1)):
     o.rotation_euler = (Vector((0, 0, 1)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return d
 
 
-def render(name, out, size, samples, frames, span):
+def render(name, out, size, samples, frames, only):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    build, aspect, up, turn, at, width = OBJECTS[name]; s = bpy.context.scene
-    g = empty(); build(g)
+    build, aspect, up, at, width = OBJECTS[name]; s = bpy.context.scene
+    g = empty(); pose = build(g)
     bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.is_shadow_catcher = True
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True
     bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = linear('#ffe6cc'); bg.inputs[1].default_value = .55
@@ -220,14 +264,14 @@ def render(name, out, size, samples, frames, span):
     r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.film_transparent_glass = True; c.max_bounces = 10 if name in ('glassware', 'notebook') else 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.caustics_reflective = c.caustics_refractive = False
     r.resolution_x = size; r.resolution_y = round(size / aspect); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True
     s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = -.42
-    for i in range(frames):
+    for i in only or range(frames):
         r.filepath = os.path.join(out, name + (f'-{i:02d}' if frames > 1 else '') + '.png')
         if os.path.exists(r.filepath): continue  # Frames that are already there are kept.
-        g.rotation_euler.z = radians(turn + (i / (frames - 1) - .5) * span if frames > 1 else turn)
+        pose(i / (frames - 1) if frames > 1 else 1)
         bpy.ops.render.render(write_still=True)
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--only', action='append'); p.add_argument('--size', type=int, default=1600); p.add_argument('--samples', type=int, default=128); p.add_argument('--turn', type=int, default=1); p.add_argument('--span', type=float, default=50)
+    p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--only', action='append'); p.add_argument('--size', type=int, default=1600); p.add_argument('--samples', type=int, default=128); p.add_argument('--frames', type=int, default=1); p.add_argument('--frame', type=int, action='append')
     o = p.parse_args(); os.makedirs(o.out, exist_ok=True)
-    for n in o.only or OBJECTS: render(n, os.path.abspath(o.out), o.size, o.samples, o.turn, o.span)
+    for n in o.only or OBJECTS: render(n, os.path.abspath(o.out), o.size, o.samples, o.frames, o.frame)

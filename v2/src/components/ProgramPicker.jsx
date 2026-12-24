@@ -26,6 +26,8 @@ const Board = () => <div className="thing board">
 const Paper = () => <div className="thing paper"><div className="sheet sheet-2" />
   <div className="sheet sheet-1"><strong>{question}</strong><Pots /></div>
 </div>;
+// Wide enough for names on the left and the picture on the right. The same test is in the CSS.
+const SIDE = '(min-width: 900px), (min-width: 640px) and (max-height: 500px)';
 const things = { intro: Notebook, fair: Board, journal: Paper };
 
 const Grass = () => <svg className="turf" viewBox="0 0 800 210" preserveAspectRatio="xMidYMax slice">
@@ -36,6 +38,8 @@ const Grass = () => <svg className="turf" viewBox="0 0 800 210" preserveAspectRa
 export default function ProgramPicker({ title, page = false, children }) {
   const [chosen, setChosen] = useState(0), moved = useRef(false);
   const Title = page ? 'h1' : 'h2', Name = page ? 'h2' : 'h3';
+  // A link such as programs.html#fair opens on that program.
+  useEffect(() => { const i = tracks.findIndex(t => '#' + t.id === location.hash); if (i > 0) setChosen(i); }, []);
   const play = root => {
     const item = root.querySelector('.choice.is-open'), tl = gsap.timeline();
     tl.fromTo(item.querySelector('.thing'), { '--open': 0 }, { '--open': 1, duration: 1.1, ease: 'power3.inOut' }, 0);
@@ -58,7 +62,7 @@ export default function ProgramPicker({ title, page = false, children }) {
     window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
   }, [chosen]);
   // Keyboard choices switch at once; a click or tap plays the object opening.
-  const choose = (i, e) => { if (i === chosen) return; moved.current = e.detail > 0; if (innerWidth < 900) held.current = { button: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top }; setChosen(i); };
+  const choose = (i, e) => { if (i === chosen) return; moved.current = e.detail > 0; if (!matchMedia(SIDE).matches) held.current = { button: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top }; setChosen(i); };
   return <section className="programs t-cream" aria-labelledby="programs-title" ref={ref}><div className="wrap"><div className="picker">
     <Title id="programs-title">{title}</Title>
     {children && <p className="programs-lead">{children}</p>}
@@ -67,7 +71,8 @@ export default function ProgramPicker({ title, page = false, children }) {
       <div className="choice-about" id={`${t.id}-about`}>
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
-        <div className="choice-end"><Apply /><p>{t.time || <>Length varies. <a href={links.services}>Check the official page</a></>}</p></div>
+        {page && <ul className="learn">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>}
+        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || <>Length varies. <a href={links.services}>Check the official page</a></>}</p></div>
       </div>
     </article>; })}</div>
   </div></div></section>;

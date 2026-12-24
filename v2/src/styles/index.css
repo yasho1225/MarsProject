@@ -44,7 +44,7 @@ main:focus { outline: 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
 
 /* Header and footer */
-.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.4rem); height: var(--bar); padding-inline: max(var(--edge), calc((100vw - 92rem) / 2 + var(--edge))); font-weight: 600; }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.4rem); height: var(--bar); padding-inline: max(var(--edge), calc((100vw - 92rem) / 2 + var(--edge))); font-weight: 600; transition: background-color .2s, color .2s; }
 .brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; font: 400 1.4rem/1 var(--serif); letter-spacing: -.02em; min-height: 2.75rem; text-decoration: none; white-space: nowrap; } .brand svg { height: 1.7rem; }
 .bar-nav { display: flex; gap: clamp(1rem, 2.4vw, 2.4rem); } .bar-nav a { padding-block: .7rem; text-decoration: none; white-space: nowrap; }
 .bar-nav [aria-current], .menu [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -64,13 +64,13 @@ main:focus { outline: 0; }
 @media (min-width: 900px) { .foot .wrap { grid-template-columns: 1fr 1fr 1fr; } }
 
 /* Home: opening */
-.hero { position: relative; display: flex; flex-direction: column; min-height: max(calc(100svh - var(--bar)), 38rem); overflow: hidden; } /* The bottom padding is always clear for grass and short flowers. */ @media (min-width: 860px) { .hero { min-height: max(calc(100svh - var(--bar)), 26rem); padding-bottom: 5.5rem; } } @media (max-width: 859px) { .hero { padding-bottom: 9rem; } }
+.hero { position: relative; display: flex; flex-direction: column; min-height: max(calc(100svh - var(--bar)), 38rem); overflow: hidden; } /* The bottom padding is always clear for grass and short flowers. */ @media (min-width: 860px) { .hero { min-height: max(calc(100svh - var(--bar)), 26rem); padding-bottom: 5.5rem; } } @media (max-width: 859px) { .hero { min-height: max(calc(100svh - var(--bar)), 34rem); padding-bottom: 9rem; } }
 .hero-text { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; padding-top: clamp(1rem, 4.5svh, 3.5rem); }
 .hero h1 { max-width: 10.5em; font-size: clamp(2.9rem, min(7.3vw, 13svh), 7.6rem); } .hero .lead { margin-top: 1.4rem; max-width: 33em; } .hero .actions { margin-top: 1.5rem; justify-content: center; }
 .meadow { position: absolute; inset: auto 0 0; display: block; width: 100%; height: min(72svh, 44rem); overflow: visible; pointer-events: none; }
 @media (max-width: 859px) { .hero h1 { font-size: clamp(2.7rem, min(12vw, 17svh), 5rem); } .hero .lead { font-size: 1.1rem; } .meadow { height: 54svh; } }
 @media (min-width: 860px) { .hero .lead { max-width: 28em; } }
-@media (prefers-reduced-motion: no-preference) { .anim .hero .meadow { visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) { .anim .hero .plant { visibility: hidden; } }
 
 /* A phone held sideways: a slimmer header and opening, so the button is on the first screen. */
 @media (min-width: 640px) and (max-height: 500px) { :root { --bar: 3.2rem; } .hero { min-height: calc(100svh - var(--bar)); padding-bottom: 5rem; } .hero-text { padding-top: .5rem; } .hero h1 { font-size: 2.3rem; max-width: none; } .hero .lead { margin-top: .6rem; max-width: 36em; } .hero .actions { margin-top: .8rem; } .menu nav { grid-template-columns: 1fr 1fr; gap: 0 2rem; } .menu nav a { font-size: 1.8rem; } }
@@ -108,14 +108,11 @@ main:focus { outline: 0; }
 .choice-about { padding-bottom: clamp(.9rem, 3svh, 2rem); } .choice-end p a { display: inline-block; padding-block: .6rem; } .choice-end { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: clamp(.9rem, 2.6svh, 1.6rem); }
 .scene { position: relative; display: grid; place-items: center; height: 17rem; margin: .5rem 0 1.25rem; overflow: hidden; border-radius: 4px; background: var(--haze); container-type: size; }
 .turf { position: absolute; inset: auto 0 0; width: 100%; height: 26%; overflow: visible; }
-@media (min-width: 900px) {
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
   .picker { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - var(--bar) - 2 * clamp(1.5rem, 5svh, 4.5rem)), 40rem); padding-right: calc(50% + clamp(1.5rem, 3.5vw, 4rem)); }
   .scene { position: absolute; inset: 0 0 0 50%; height: auto; margin: 0; } .choice-about { min-height: clamp(8.6rem, 22svh, 11rem); }
 }
 @media (scripting: none) { .choice:not(.is-open) .choice-about { display: block; } .picker { padding-right: 0; } .scene { position: relative; inset: auto; height: 20rem; margin: .5rem 0 1.25rem; } }
-
-.learn .wrap { padding-block: var(--gap); } .learn h2 { font-size: clamp(2rem, min(3.4vw, 6.5svh), 3.4rem); } .learn dl { display: grid; gap: 2rem 3rem; margin-top: clamp(1.5rem, 3vw, 2.75rem); } .learn dt { margin-bottom: .5rem; font: 400 clamp(1.35rem, 1.8vw, 1.7rem)/1.15 var(--serif); } .learn dd { padding-block: .2rem; }
-@media (min-width: 800px) { .learn dl { grid-template-columns: repeat(3, 1fr); } }
 
 /* The things you make. Everything is sized in --u, so an object always fits its picture; --open runs 0 to 1. */
 .thing { --open: 1; --u: min(.95cqw, 1.24cqh); position: relative; margin-top: -4cqh; color: var(--forest); transform-style: preserve-3d; } .thing b, .thing strong, .thing span { display: block; }
@@ -123,7 +120,7 @@ main:focus { outline: 0; }
 
 .book-front, .book-inside, .board-face, .board-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .book { width: calc(var(--u) * 45); height: calc(var(--u) * 60); transform: perspective(calc(var(--u) * 220)) rotateX(8deg) translateX(calc(var(--open) * 50%)); } .book > *, .book-cover > * { position: absolute; inset: 0; }
-.book-page { display: flex; flex-direction: column; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 6) calc(var(--u) * 4.5) calc(var(--u) * 4) calc(var(--u) * 5.5); background: linear-gradient(90deg, #25312226, transparent 9%), #fff; border-radius: 0 calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * -2) #25312280; } .book-page strong { font-size: calc(var(--u) * 6); }
+.book-page { display: flex; flex-direction: column; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 6) calc(var(--u) * 5.2) calc(var(--u) * 4) calc(var(--u) * 5.5); background: linear-gradient(90deg, #25312226, transparent 9%), #fff; border-radius: 0 calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * -2) #25312280; } .book-page strong { font-size: calc(var(--u) * 6); }
 .book-cover { transform-origin: left; transform-style: preserve-3d; transform: rotateY(calc(var(--open) * -177deg)); }
 .book-front { display: grid; place-items: center; background: var(--forest); border-radius: calc(var(--u) * .4) calc(var(--u) * 1.2) calc(var(--u) * 1.2) calc(var(--u) * .4); } .book-front b { padding: calc(var(--u) * 2.4) calc(var(--u) * 3.4); background: #f48067; font: 400 calc(var(--u) * 4)/1 var(--serif); }
 .book-inside { padding: calc(var(--u) * 5) calc(var(--u) * 6); transform: rotateY(180deg); background: linear-gradient(270deg, #25312226, transparent 9%), #fff; border-radius: calc(var(--u) * 1.2) 0 0 calc(var(--u) * 1.2); } .book-inside svg { height: 100%; }
@@ -161,4 +158,24 @@ main:focus { outline: 0; }
 .notes section { display: grid; gap: 1rem 4rem; padding-block: 2rem; border-top: 1px solid var(--line); } .notes header { padding-bottom: 2.5rem; }
 .notes p { max-width: 42em; } .notes section p + p, .notes section ul { margin-top: 1rem; } .notes li a { display: inline-block; padding-block: .6rem; }
 @media (min-width: 900px) { .notes section { grid-template-columns: 1fr 2.4fr; } }
+/* The four steps, set large. With motion on, the one being read is in full ink. */
+.steps h3 { font-size: clamp(3rem, min(6vw, 12svh), 6rem); line-height: 1; letter-spacing: -.03em; } .steps .step-title { margin-top: .9rem; font-weight: 700; } .steps p { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.42; text-wrap: balance; } .steps .step-title + p { margin-top: .3rem; }
+.steps.lit li { opacity: .62; transition: opacity .3s; } .steps.lit li.is-now { opacity: 1; }
+.mission .scroll-reveal-text { max-width: 13em; font-size: clamp(2.4rem, 5.6vw, 6rem); line-height: 1.06; letter-spacing: -.03em; }
+.small a { padding-block: .5rem; }
+.learn { margin-top: .9rem; font-weight: 600; } .learn li { padding-block: .12rem; }
+
+/* The end of a page: a meadow whose stems run into the dark footer. */
+.close { overflow: hidden; } .close .wrap { padding-bottom: 1.5rem; } .close .late { position: static; height: max(44svh, 27.5vw); }
+@media (max-width: 859px) { .close .late { height: 34svh; min-height: 14rem; } }
+@media (max-height: 500px) { .close .late { height: 13rem; } }
+
+/* Questions to start with: three flowers on one ground line. */
+.ideas .asks { gap: 2.5rem 0; } .asks li { padding: 0; } .asks svg { width: 100%; height: 13rem; margin: 0 0 1.25rem; border-bottom: 2px solid var(--fg); overflow: visible; } .asks h3, .asks p { padding-right: 1.5rem; }
+@media (min-width: 800px) { .asks svg { height: 20rem; margin-bottom: 1.5rem; } .asks h3, .asks p { padding-right: 3rem; } }
+@media (max-width: 639px) { .fields span { display: none; } }
+
+/* Join: a full bed beside the title, with room left in it. It stands on the first line. */
+.join-top { display: grid; gap: 1.5rem 3rem; align-items: end; } .join-top .bed { display: block; width: 100%; height: 11rem; overflow: visible; } .join ul { margin-top: 0; } .join .wrap { padding-top: clamp(1.5rem, 4svh, 3rem); }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) { .join-top { grid-template-columns: 11fr 9fr; } .join-top > div { padding-bottom: clamp(1.5rem, 6svh, 4rem); } .join-top .bed { height: min(30rem, 58svh); } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

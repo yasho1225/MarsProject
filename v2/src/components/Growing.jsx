@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { blooms, colors, leaf } from './Flora.jsx';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useScenes } from '../motion.js';
 import { steps } from '../content.js';
 
@@ -20,7 +21,7 @@ function draw(el, p) {
   el.querySelectorAll('.g-leaf').forEach((n, k) => n.setAttribute('transform', `scale(${soft((tall - leaves[k][0]) * 5)})`));
   el.querySelector('.g-tip').setAttribute('transform', `translate(${x} ${y})`);
   el.querySelector('.g-young').setAttribute('transform', `scale(${soft(.75 + p) * (1 - soft((p - 2) * 1.6))})`);
-  el.querySelector('.g-bud').setAttribute('transform', `scale(${soft((p - 2.15) * 1.3)})`);
+  el.querySelector('.g-bud').setAttribute('transform', `scale(${soft((p - 2.15) * 1.3) * (1 - soft((p - 3.08) * 2.4))})`);
   el.querySelector('.g-bloom').setAttribute('transform', `scale(${2.95 * soft((p - 3.08) * 1.15)}) rotate(${-50 * (1 - clamp(p - 3))})`);
 }
 
@@ -34,11 +35,14 @@ export default function Growing() {
       triggers.length = 0;
       el.querySelectorAll('.steps li').forEach(li => triggers.push(gsap.timeline({ scrollTrigger: { trigger: li, start: wide ? 'top 95%' : 'top bottom', end: wide ? 'center 58%' : 'center 76%', onUpdate: update, onRefresh: update } }).scrollTrigger));
       update();
+      // The step being read is in full ink; the others wait in a lighter one.
+      el.querySelector('.steps').classList.add('lit');
+      el.querySelectorAll('.steps li').forEach((li, i, all) => ScrollTrigger.create({ trigger: li, start: i ? (wide ? 'top 62%' : 'top 84%') : 'top bottom+=9999', end: i < all.length - 1 ? (wide ? 'bottom 62%' : 'bottom 84%') : 'bottom top-=9999', toggleClass: 'is-now' }));
       // While the panel is still coming into view, lift the plant so it is seen growing from the start.
       const view = el.querySelector('.plot-view');
       if (wide) gsap.fromTo(plant, { y: () => -.8 * view.offsetHeight }, { y: 0, ease: 'none', scrollTrigger: { trigger: el.querySelector('.plot'), start: 'top bottom', end: () => '+=' + view.offsetHeight, scrub: true, invalidateOnRefresh: true } });
     });
-    return () => { gsap.killTweensOf(now); draw(plant, 4); };
+    return () => { el.querySelector('.steps').classList.remove('lit'); gsap.killTweensOf(now); draw(plant, 4); };
   });
   return <section className="growing t-cream" id="how" aria-labelledby="how-title" ref={ref}>
     <h2 id="how-title">From a question to your own research.</h2>
@@ -51,6 +55,6 @@ export default function Growing() {
         <g className="g-bloom" transform="scale(2.95)">{blooms.poppy(colors.poppy)}</g>
       </g>
     </svg></div></div>
-    <ol className="steps">{steps.map(s => <li key={s.title}><h3>{s.title}</h3><p>{s.short.split('one-on-one').map((t, i) => <Fragment key={i}>{i > 0 && <span className="nowrap">one-on-one</span>}{t}</Fragment>)}</p></li>)}</ol>
+    <ol className="steps">{steps.map(s => <li key={s.title}><h3>{s.word}</h3><p className="step-title">{s.title}</p><p>{s.short.split('one-on-one').map((t, i) => <Fragment key={i}>{i > 0 && <span className="nowrap">one-on-one</span>}{t}</Fragment>)}</p></li>)}</ol>
   </section>;
 }
