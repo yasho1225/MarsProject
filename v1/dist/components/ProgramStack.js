@@ -62,13 +62,21 @@ function Board() {
     className: "board-wing board-left"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
-  }, /*#__PURE__*/React.createElement("h5", null, "Question"), /*#__PURE__*/React.createElement("p", null, "What do you want to understand?"), /*#__PURE__*/React.createElement("h5", null, "Method"), /*#__PURE__*/React.createElement("p", null, "Compare public water-quality reports with published ecology research.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h5", null, "Question"), /*#__PURE__*/React.createElement("i", {
+    className: "lines"
+  }), /*#__PURE__*/React.createElement("h5", null, "Method"), /*#__PURE__*/React.createElement("i", {
+    className: "lines"
+  })), /*#__PURE__*/React.createElement("div", {
     className: "board-back"
   })), /*#__PURE__*/React.createElement("div", {
     className: "board-wing board-right"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
-  }, /*#__PURE__*/React.createElement("h5", null, "Evidence"), /*#__PURE__*/React.createElement("p", null, "What does the evidence tell you?"), /*#__PURE__*/React.createElement("h5", null, "Findings"), /*#__PURE__*/React.createElement("p", null, "Share your reasoning, results, and next questions.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h5", null, "Evidence"), /*#__PURE__*/React.createElement("i", {
+    className: "lines"
+  }), /*#__PURE__*/React.createElement("h5", null, "Findings"), /*#__PURE__*/React.createElement("i", {
+    className: "lines"
+  })), /*#__PURE__*/React.createElement("div", {
     className: "board-back"
   }))));
 }

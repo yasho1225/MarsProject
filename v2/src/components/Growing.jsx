@@ -37,7 +37,7 @@ export default function Growing() {
       update();
       // The step being read is in full ink; the others wait in a lighter one.
       el.querySelector('.steps').classList.add('lit');
-      el.querySelectorAll('.steps li').forEach((li, i, all) => ScrollTrigger.create({ trigger: li, start: i ? (wide ? 'top 62%' : 'top 84%') : 'top bottom+=9999', end: i < all.length - 1 ? (wide ? 'bottom 62%' : 'bottom 84%') : 'bottom top-=9999', toggleClass: 'is-now' }));
+      el.querySelectorAll('.steps li').forEach((li, i, all) => ScrollTrigger.create({ trigger: li, start: i ? (wide ? 'top 62%' : 'top 70%') : 'top bottom+=9999', end: i < all.length - 1 ? (wide ? 'bottom 62%' : 'bottom 70%') : 'bottom top-=9999', toggleClass: 'is-now' }));
       // While the panel is still coming into view, lift the plant so it is seen growing from the start.
       const view = el.querySelector('.plot-view');
       if (wide) gsap.fromTo(plant, { y: () => -.8 * view.offsetHeight }, { y: 0, ease: 'none', scrollTrigger: { trigger: el.querySelector('.plot'), start: 'top bottom', end: () => '+=' + view.offsetHeight, scrub: true, invalidateOnRefresh: true } });

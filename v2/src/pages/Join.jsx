@@ -19,7 +19,7 @@ export default function Join() {
       <p className="join-note">These links open the official Project MARS website.</p></div>
         <svg className="bed" viewBox="0 0 730 430" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{bed.map(([x, h, lean, kind, size, tint], i) => <Plant key={x} x={x} base={432} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={4} width={6} green={i % 2 ? '#437742' : '#345532'} />)}<Plant x={415} base={432} h={64} size={0} leaves={2} leafScale={1.5} width={6} /></svg></div>
       <ul>{ways.map(([who, text, href, go]) => <li key={go}><h2>{who}</h2><p className="lead">{text}</p><a className="btn" href={href}>{go}<span className="sr">, on the official Project MARS website</span></a></li>)}</ul>
-      <p className="small">Under 18? Review the application and privacy details with a parent or guardian before you share personal information.</p>
+      <p className="small">If you’re under 18, look through the form with a parent or guardian first.</p>
     </div></section>
     <section className="faq t-cream" id="questions" aria-labelledby="faq-title"><div className="wrap">
       <div><h2 id="faq-title">Questions, answered.</h2><p className="ask"><a href={links.email}>Email Project MARS</a><a href={links.faq}>Read the official FAQs</a></p></div>

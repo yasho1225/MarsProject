@@ -115,10 +115,10 @@ function Hero(){
       </div>
       <figure className="hero-photo">
         <div className="hero-lens"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div>
-        <figcaption className="hero-credit"><span>Diatoms · microscopy archive, 1983</span><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Gordon T. Taylor / NOAA · US public domain</a></figcaption>
+        <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain</a></figcaption>
       </figure>
     </div>
-    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><h2>Project MARS so far.</h2><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
+    <div className="impact-band"><div className="shell impact-layout"><div className="impact-intro"><p className="impact-source">Figures reported by <a href={links.official}>Project MARS</a>.</p></div><div className="hero-impact" aria-label="Project MARS impact"><div><strong>150+</strong><span>researchers</span></div><div><strong>32</strong><span>states reached</span></div><div><strong>40+</strong><span>recruitment hubs</span></div></div></div></div>
   </section>
 }
 function ResearchExplorer(){
@@ -177,6 +177,8 @@ function ResearchJourney(){
       setActive(0);
       items.forEach((li,i)=>i&&ScrollTrigger.create({trigger:li,start:phone?'top 82%':'top 60%',onEnter:()=>setActive(i),onLeaveBack:()=>setActive(i-1)}));
       // The sheet straightens on the desk as the work goes on.
+      // The map and the text are drawn by the scroll itself.
+      [['--map',2],['--text',3]].forEach(([name,i])=>gsap.fromTo('.draft-sheet',{[name]:0},{[name]:1,ease:'none',scrollTrigger:{trigger:items[i],start:phone?'top 92%':'top 78%',end:phone?'top 62%':'top 38%',scrub:.4}}));
       gsap.fromTo('.draft-sheet',{rotate:-5},{rotate:2,ease:'none',scrollTrigger:{trigger:'.journey-steps',start:'top 70%',end:'bottom 70%',scrub:.6}});
     },section);
     return()=>ctx.revert();
@@ -186,16 +188,22 @@ function ResearchJourney(){
     <div className="shell journey-route" id="how"><h2>How it works</h2>
       <div className="draft"><div className={'draft-sheet at-'+active} role="img" aria-label="Illustration of a research page that fills in, step by step, from one question to a finished paper">
         <p className="draft-question">How does place influence <span>health?</span></p>
-        <p className="draft-note">Try the 1854 map!</p>
+        <p className="draft-note">Start with the 1854 map.</p>
         <div className="draft-figure"><img src="assets/snow-map.jpg" alt="" loading="lazy" decoding="async"/></div>
         <div className="draft-text"><b>Abstract</b><i className="lines"/><b>Findings</b><i className="lines"/></div>
       </div></div>
-      <ol className="journey-steps" aria-label="How the program works">{steps.map((s,i)=><li key={s.word} className={i<=active?'is-done':''}><h3 className="step-word">{s.word}</h3><p>{s.desc}</p></li>)}</ol>
+      <ol className="journey-steps" aria-label="How the program works">{steps.map((s,i)=><li key={s.word} className={i<=active?'is-done':''}><h3 className="step-word">{s.word}</h3><p>{s.desc.trim()}</p>{s.rule&&<p className="step-rule">{s.rule}</p>}</li>)}</ol>
     </div>
   </section>
 }
 function ResearchFields(){
-  return <section className="mentors" id="mentors" aria-labelledby="mentors-heading"><div className="shell section">
+  const ref=useRef(null),reduced=useReducedMotion();
+  useLayoutEffect(()=>{
+    if(reduced)return;
+    const ctx=gsap.context(()=>gsap.utils.toArray('.mentor').forEach(row=>gsap.fromTo(row,{'--rule':.12},{'--rule':1,ease:'none',scrollTrigger:{trigger:row,start:'top 100%',end:'top 62%',scrub:.4}})),ref);
+    return()=>ctx.revert();
+  },[reduced]);
+  return <section className="mentors" ref={ref} id="mentors" aria-labelledby="mentors-heading"><div className="shell section">
     <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>Research fields</h2><p>Six areas mentors work in. Another scientific interest is welcome too.</p></AnimatedContent>
     <div className="mentor-directory">
       <div className="mentor-grid">{fields.map(([name,description])=><article className="mentor" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div>

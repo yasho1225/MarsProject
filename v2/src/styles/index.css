@@ -76,8 +76,8 @@ main:focus { outline: 0; }
 @media (min-width: 640px) and (max-height: 500px) { :root { --bar: 3.2rem; } .hero { min-height: calc(100svh - var(--bar)); padding-bottom: 5rem; } .hero-text { padding-top: .5rem; } .hero h1 { font-size: 2.3rem; max-width: none; } .hero .lead { margin-top: .6rem; max-width: 36em; } .hero .actions { margin-top: .8rem; } .menu nav { grid-template-columns: 1fr 1fr; gap: 0 2rem; } .menu nav a { font-size: 1.8rem; } }
 
 /* Home: how it works. The plant's panel stays put (native sticky) while the four steps scroll past it. */
-.growing > h2 { padding: 2.75rem var(--edge) 1.5rem; font-size: clamp(2.3rem, min(5.2vw, 10.5svh), 5.2rem); line-height: 1.02; }
-.plot { position: sticky; z-index: 1; top: var(--bar); height: 36svh; background: var(--haze); } .plot-view { height: 100%; overflow: hidden; } .plot svg { display: block; width: 100%; height: 100%; }
+.growing > h2 { padding: 2.75rem var(--edge) 1.5rem; font-size: clamp(2.1rem, min(3.7vw, 7.5svh), 3.6rem); line-height: 1.02; }
+.plot { position: sticky; z-index: 1; top: var(--bar); height: 33svh; background: var(--haze); } .plot-view { height: 100%; overflow: hidden; } .plot svg { display: block; width: 100%; height: 100%; }
 .steps { padding: 0 var(--edge) 2rem; } .steps li { padding-block: 2rem; }
 .steps h3 { font-size: clamp(1.8rem, min(3.3vw, 7.4svh), 3.3rem); line-height: 1.08; } .steps p { max-width: 24em; margin-top: .75rem; font-size: clamp(1.1rem, 1.45vw, 1.4rem); line-height: 1.45; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .steps li { min-height: 38svh; } }
@@ -185,4 +185,17 @@ main:focus { outline: 0; }
 @media (max-width: 639px) { .choice button { flex-wrap: wrap; position: relative; padding-right: 2rem; gap: .15rem 1rem; } .choice small { width: 100%; margin: 0; } .choice:not(.is-open) button::after { position: absolute; right: 0; top: .75em; } }
 .mission-facts p { font-size: 1.1rem; line-height: 1.45; } .mission-facts a { padding-block: .5rem; }
 @media (min-width: 1000px) { .mission-facts { display: grid; grid-template-columns: 6fr 5fr; gap: 4rem; align-items: end; margin-top: clamp(3rem, 6vw, 5.5rem); } .mission .mission-facts dl { margin: 0; gap: 1.5rem clamp(2rem, 4vw, 4.5rem); } .mission dd { font-size: clamp(3.2rem, 5.4vw, 5.6rem); } .mission-facts p { font-size: 1.2rem; } }
+/* The three names keep their places; the chosen description opens under them. */
+.choice-about { display: flex; flex-direction: column; } .choice-about > p { order: -1; } .choice-about > .scene { margin: 1rem 0 .25rem; height: 15rem; } .choice small { white-space: nowrap; flex: none; } .book { margin-bottom: 17cqh; }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
+  .picker { justify-content: flex-start; padding-top: clamp(0rem, 5svh, 3rem); } .choices { display: grid; } .choice { display: contents; } .choice > :is(h2, h3) { border-top: 1px solid var(--line); } .choice:first-child > :is(h2, h3) { border-top: 0; }
+  .choice:nth-child(2) > :is(h2, h3) { grid-row: 2; } .choice:nth-child(3) > :is(h2, h3) { grid-row: 3; border-bottom: 1px solid var(--line); } .choice > .choice-about { grid-row: 4; padding-top: 1.4rem; } .choice-about > .scene { margin: 0; height: auto; }
+  .choice.is-open button::after { content: ''; width: .5em; height: .5em; border-radius: 50%; background: #f48067; }
+  .is-open small { display: block; } .choice-about > p { font-size: clamp(1.05rem, 1.45vw, 1.4rem); }
+}
+@media (min-width: 640px) and (max-width: 899px) and (max-height: 500px) { .choice-about > .scene { bottom: auto; height: calc(100svh - var(--bar) - 1rem); } }
+@media (min-width: 900px) { .close .wrap { padding-top: clamp(3rem, 8svh, 5rem); } }
+@media (max-width: 359px) { .hero h1 { font-size: 2.35rem; } }
+.mission { position: relative; z-index: 2; overflow-x: clip; } @media (max-width: 859px) and (min-height: 501px) { .hero .meadow { left: auto; right: 0; width: auto; aspect-ratio: 2.5; } } .petal { position: absolute; width: calc(var(--size) * clamp(2.4rem, 5vw, 5.2rem)); overflow: visible; pointer-events: none; } .hero .tags { font-family: var(--sans); }
+@media (max-width: 899px) { .petal { margin-top: -1.5rem; } .petal:nth-of-type(n+5) { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

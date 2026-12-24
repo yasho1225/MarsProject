@@ -18,8 +18,8 @@ function Notebook(){
 function Board(){
   return <div className="thing" role="img" aria-label="Illustration of a three-panel science fair board about water quality and ecosystems"><div className="board">
     <div className="board-centre"><h4>How does water quality shape ecosystems?</h4><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M14 6V106H194" fill="none" stroke="#031634" strokeWidth="2.5"/>{[[30,34],[62,52],[94,46],[126,74],[158,90]].map(([x,h],i)=><rect key={x} x={x} y={105-h} width="20" height={h} fill={i===4?'#cdb380':'#1c2d49'}/>)}</svg></div>
-    <div className="board-wing board-left"><div className="board-face"><h5>Question</h5><p>What do you want to understand?</p><h5>Method</h5><p>Compare public water-quality reports with published ecology research.</p></div><div className="board-back"/></div>
-    <div className="board-wing board-right"><div className="board-face"><h5>Evidence</h5><p>What does the evidence tell you?</p><h5>Findings</h5><p>Share your reasoning, results, and next questions.</p></div><div className="board-back"/></div>
+    <div className="board-wing board-left"><div className="board-face"><h5>Question</h5><i className="lines"/><h5>Method</h5><i className="lines"/></div><div className="board-back"/></div>
+    <div className="board-wing board-right"><div className="board-face"><h5>Evidence</h5><i className="lines"/><h5>Findings</h5><i className="lines"/></div><div className="board-back"/></div>
   </div></div>;
 }
 export function Paper(){

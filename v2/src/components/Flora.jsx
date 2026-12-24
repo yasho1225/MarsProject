@@ -33,19 +33,22 @@ export function Plant({ x = 0, base = 0, h = 300, lean = 0, kind = 'daisy', tint
 }
 
 const field = [
-  [40, 500, -26, 'allium', 1.35], [128, 330, 16, 'poppy', 1.1], [205, 470, 24, 'cosmos', 1.25], [282, 250, -10, 'daisy', 1], [345, 370, 18, 'lavender', 1.15], [420, 205, -14, 'poppy', .95, 'coral'], [492, 285, 14, 'allium', .85], [560, 170, 8, 'cosmos', .8],
-  [632, 225, -12, 'tulip', .8], [702, 130, 6, 'daisy', .72], [770, 185, -8, 'lavender', .75], [842, 120, 8, 'poppy', .7], [908, 200, 12, 'cosmos', .78, 'cornflower'], [975, 150, -6, 'tulip', .72], [1040, 240, 12, 'daisy', .9], [1108, 180, -10, 'allium', .72],
-  [1176, 300, 14, 'poppy', 1], [1245, 215, -8, 'lavender', .95], [1318, 390, -22, 'cosmos', 1.15], [1392, 270, 12, 'tulip', 1.15], [1468, 480, -24, 'daisy', 1.35], [1560, 380, 10, 'allium', 1.25]
+  [46, 470, -20, 'allium', 1.4], [150, 300, 14, 'cosmos', 1.15], [262, 420, 18, 'daisy', 1.3], [356, 215, -10, 'tulip', .95], [440, 330, 12, 'lavender', 1.1], [530, 165, 8, 'daisy', .8],
+  [640, 225, -12, 'poppy', .95, 'coral'], [742, 130, 6, 'cosmos', .72], [850, 190, -8, 'tulip', .85], [950, 125, 10, 'allium', .75],
+  [1048, 245, 12, 'daisy', 1], [1150, 330, -12, 'cosmos', 1.15, 'cornflower'], [1262, 235, 10, 'tulip', 1.05], [1352, 400, -14, 'lavender', 1.15], [1496, 335, 20, 'poppy', 2.5]
 ];
+// Garden markers, pushed in among the flowers. Three of the fields that mentors work in.
+const tags = [[352, 'Neuroscience', -4], [892, 'Ecology', 3], [1190, 'Public health', -3]];
 // The same garden, later on: it stands along the foot of the closing section, tallest at the right.
 export const lateField = [
   [36, 150, -8, 'lavender', .8], [112, 205, 12, 'daisy', .85], [196, 120, -8, 'tulip', .75], [276, 185, 10, 'cosmos', .85, 'cornflower'], [352, 95, 6, 'daisy', .62], [430, 160, -10, 'allium', .8], [520, 225, 12, 'poppy', .95, 'coral'], [604, 130, -6, 'lavender', .72], [684, 190, 10, 'cosmos', .9], [764, 110, -8, 'tulip', .72], [846, 215, 14, 'daisy', .95],
-  [930, 145, -8, 'poppy', .78], [1006, 240, 12, 'allium', .95], [1084, 165, -10, 'cosmos', .82, 'cornflower'], [1156, 280, -14, 'tulip', 1.05], [1232, 180, 10, 'daisy', .85], [1330, 318, 22, 'poppy', 1.7], [1424, 215, -8, 'lavender', .95], [1492, 300, 10, 'cosmos', 1.05], [1566, 170, -8, 'allium', .85]
+  [930, 145, -8, 'poppy', .78], [1006, 240, 12, 'allium', .95], [1084, 165, -10, 'cosmos', .82, 'cornflower'], [1156, 280, -14, 'tulip', 1.05], [1226, 205, 6, 'lavender', .9], [1330, 318, 22, 'poppy', 1.6], [1492, 300, 10, 'cosmos', 1.05], [1566, 170, -8, 'allium', .85]
 ];
 // Three large flowers, one for each question on the programs page, cut off by the footer.
-export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 200, 14, 'poppy', 2.4], [1370, 225, 18, 'tulip', 2.2]];
-/** A meadow for the foot of a section. */
-export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice' }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden="true">
+export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 285, 14, 'poppy', 2.05], [1370, 225, 18, 'tulip', 2.2]];
+/** A meadow for the foot of a section. marked: with the garden markers. */
+export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice', marked }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden="true">
   <g className="grass">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>
   {plants.map(([x, h, lean, kind, size, tint], i) => <Plant key={i} x={x} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={h > 260 ? 4 : 2} green={i % 3 ? '#437742' : '#345532'} width={h > 300 ? 6 : 4.5} />)}
+  {marked && <g className="tags">{tags.map(([x, name, tilt]) => { const w = name.length * 12.4 + 34; return <g key={name} transform={`translate(${x} 640) rotate(${tilt})`}><path d="M-7 10V-60H7V10Z" fill="#253122" /><path d={`M${-w / 2} -104H${w / 2}V-58H${-w / 2}Z`} fill="#253122" /><text y="-73" textAnchor="middle" fontSize="23" fontWeight="600" fill="#f1f7f8">{name}</text></g>; })}</g>}
 </svg>;

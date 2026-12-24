@@ -362,15 +362,15 @@ function Hero() {
     "aria-hidden": "true"
   })), /*#__PURE__*/React.createElement("figcaption", {
     className: "hero-credit"
-  }, /*#__PURE__*/React.createElement("span", null, "Diatoms \xB7 microscopy archive, 1983"), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("a", {
     href: "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg"
-  }, "Gordon T. Taylor / NOAA \xB7 US public domain")))), /*#__PURE__*/React.createElement("div", {
+  }, "Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain")))), /*#__PURE__*/React.createElement("div", {
     className: "impact-band"
   }, /*#__PURE__*/React.createElement("div", {
     className: "shell impact-layout"
   }, /*#__PURE__*/React.createElement("div", {
     className: "impact-intro"
-  }, /*#__PURE__*/React.createElement("h2", null, "Project MARS so far."), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("p", {
     className: "impact-source"
   }, "Figures reported by ", /*#__PURE__*/React.createElement("a", {
     href: links.official
@@ -524,6 +524,19 @@ function ResearchJourney() {
         onLeaveBack: () => setActive(i - 1)
       }));
       // The sheet straightens on the desk as the work goes on.
+      // The map and the text are drawn by the scroll itself.
+      [['--map', 2], ['--text', 3]].forEach(([name, i]) => gsap.fromTo('.draft-sheet', {
+        [name]: 0
+      }, {
+        [name]: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: items[i],
+          start: phone ? 'top 92%' : 'top 78%',
+          end: phone ? 'top 62%' : 'top 38%',
+          scrub: .4
+        }
+      }));
       gsap.fromTo('.draft-sheet', {
         rotate: -5
       }, {
@@ -561,7 +574,7 @@ function ResearchJourney() {
     className: "draft-question"
   }, "How does place influence ", /*#__PURE__*/React.createElement("span", null, "health?")), /*#__PURE__*/React.createElement("p", {
     className: "draft-note"
-  }, "Try the 1854 map!"), /*#__PURE__*/React.createElement("div", {
+  }, "Start with the 1854 map."), /*#__PURE__*/React.createElement("div", {
     className: "draft-figure"
   }, /*#__PURE__*/React.createElement("img", {
     src: "assets/snow-map.jpg",
@@ -582,11 +595,32 @@ function ResearchJourney() {
     className: i <= active ? 'is-done' : ''
   }, /*#__PURE__*/React.createElement("h3", {
     className: "step-word"
-  }, s.word), /*#__PURE__*/React.createElement("p", null, s.desc))))));
+  }, s.word), /*#__PURE__*/React.createElement("p", null, s.desc.trim()), s.rule && /*#__PURE__*/React.createElement("p", {
+    className: "step-rule"
+  }, s.rule))))));
 }
 function ResearchFields() {
+  const ref = useRef(null),
+    reduced = useReducedMotion();
+  useLayoutEffect(() => {
+    if (reduced) return;
+    const ctx = gsap.context(() => gsap.utils.toArray('.mentor').forEach(row => gsap.fromTo(row, {
+      '--rule': .12
+    }, {
+      '--rule': 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: row,
+        start: 'top 100%',
+        end: 'top 62%',
+        scrub: .4
+      }
+    })), ref);
+    return () => ctx.revert();
+  }, [reduced]);
   return /*#__PURE__*/React.createElement("section", {
     className: "mentors",
+    ref: ref,
     id: "mentors",
     "aria-labelledby": "mentors-heading"
   }, /*#__PURE__*/React.createElement("div", {

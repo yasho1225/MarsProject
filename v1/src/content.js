@@ -17,7 +17,7 @@ export const tracks = [
 ];
 export const steps = [
   {word:'Apply', title:'Choose a research path.', desc:'Apply with the topics that interest you, and say which mentorship format you’d prefer.', prompt:'What do you want to understand?', note:'Start with curiosity. Refine an idea into a question you can investigate.'},
-  {word:'Match', title:'Connect with a mentor.', desc:'If you’re accepted, you’re matched with an available mentor. Meet one-on-one, or ask to join a small research pod. Answer your match email within 48 hours to keep your place.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
+  {word:'Match', title:'Connect with a mentor.', desc:'If you’re accepted, you’re matched with an available mentor. Meet one-on-one, or ask to join a small research pod. ', rule:'Reply to your match email within 48 hours to keep your place.', prompt:'How will you investigate it?', note:'With guidance, choose a thoughtful approach and make a plan.'},
   {word:'Research', title:'Develop your research.', desc:'Learn to evaluate literature, plan your approach, analyze evidence, and build a project with feedback.', prompt:'What does the evidence tell you?', note:'Collect, analyze, and evaluate information with care.'},
   {word:'Share', title:'Communicate your findings.', desc:'Work toward an abstract, paper, and virtual presentation. Explore science fairs or journal submission with your mentor.', prompt:'What did you discover?', note:'Share your scientific reasoning, results, and next questions.'}
 ];

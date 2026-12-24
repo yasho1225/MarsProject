@@ -497,3 +497,25 @@ h1{letter-spacing:-.05em}h2{letter-spacing:-.035em}h2 em{letter-spacing:-.03em}
 @media(max-width:680px){.draft-sheet{top:0;transition:top .7s var(--ease)}.draft-sheet.at-3{top:-29%}}
 .draft-question{width:86%;font-size:10.2cqw}
 .draft-note{top:27%;width:auto;white-space:nowrap}
+
+/* Second review: one clear order of sizes, a big index of fields, and the question before the picture on phones. */
+@media(min-width:1121px){.hero h1{font-size:clamp(59px,6.4vw,106px)}}
+.explorer-intro h2,.section-intro h2,.faq-heading h2,.journey-route>h2,.program-intro h2{font-size:clamp(36px,4.1vw,64px)}
+.step-word{font-size:clamp(60px,6.6vw,96px)}.involved h2{font-size:clamp(52px,6.4vw,100px)}
+.journey-steps .step-rule:not(.step-word){margin-top:12px;font-weight:750;color:#e8ddcb}
+.mentor-grid{grid-template-columns:minmax(0,1fr);border-bottom:0}.mentor{position:relative;display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:6px 40px;align-items:baseline;border-top:0;padding:clamp(12px,1.3vw,20px) 0}
+.mentor::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:#5d6a78;transform:scaleX(var(--rule,1));transform-origin:left}
+.mentor h3{font-size:clamp(30px,3.9vw,60px);line-height:1.08;letter-spacing:-.03em}.mentor p{margin:0;font-size:17px}
+.draft-figure{clip-path:inset(0 calc((1 - var(--map,1))*100%) 0 0)!important;transition:none}.draft-text{clip-path:inset(0 0 calc((1 - var(--text,1))*100%) 0)!important;transition:none}
+.board-face{align-items:stretch;padding:4cqw 3cqw;justify-content:flex-start}.board-face h5{font-size:3.7cqw}.board-face .lines{height:13cqw;margin:1.6cqw 0 4.6cqw}
+.impact-intro{align-self:center}.impact-source{margin:0;font-size:15px}
+.footer-bottom{border-top:0;position:relative}.footer-bottom::before{content:"";position:absolute;top:0;left:var(--space);right:var(--space);height:1px;background:#5d6a78}
+@media(max-width:680px){
+ .archive-spread{grid-template-areas:"intro" "panel" "art"}.archive-panel{padding-top:4px;padding-bottom:26px}.archive-text{padding-top:14px}
+ .explorer-intro h2,.journey-route>h2{font-size:44px}.section-intro h2,.faq-heading h2,.program-intro h2{font-size:36px}.step-word{font-size:64px}
+ .mentor{grid-template-columns:minmax(0,1fr);padding:16px 0}.mentor h3{font-size:30px}.draft{background:#031634}.draft-sheet{box-shadow:0 20px 40px -12px #000}
+}
+@media(max-width:560px) and (min-height:620px){.stack-text .text-link{display:inline-flex;margin-top:2px}.program-foot{display:none}.stack .thing{width:min(100%,46vh)}.stack-inner{gap:clamp(8px,1.8vh,26px)}.stack-lead{margin-top:8px}.stack-text ul{margin-top:10px;gap:2px}.stack-meta{margin-top:8px}}
+@media(max-width:365px){.concept-note a{white-space:nowrap}.concept-note{font-size:12px}.topic-tabs button{font-size:12.5px;padding-inline:2px;white-space:nowrap}}
+@media(max-height:450px) and (min-width:640px){.hero-actions .button{min-height:46px}.hero-actions{gap:0 18px;margin-top:4px}}
+@media(min-width:681px){.mentor{grid-template-columns:minmax(0,65fr) minmax(0,35fr)}.mentor h3{font-size:clamp(28px,3.7vw,57px)}}

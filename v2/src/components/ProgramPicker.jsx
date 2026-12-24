@@ -9,14 +9,14 @@ import { MOVE, useScenes } from '../motion.js';
 const question = 'How does water quality shape ecosystems?';
 
 const Pots = () => <svg viewBox="0 0 300 172">{[[52, 58, .26], [150, 82, .36], [248, 106, .48]].map(([x, h, size], i) => <g key={x}>
-  <Plant x={x} base={136} h={h - 14} lean={3} kind="poppy" size={size} leaves={3} leafScale={.72} width={4.5} />
+  <Plant x={x} base={136} h={h - 14} lean={3} kind="tulip" size={size * 1.1} leaves={3} leafScale={.72} width={4.5} />
   <path d={`M${x - 27} 128H${x + 27}L${x + 20} 170H${x - 20}Z`} fill="#253122" /><rect x={x - 31} y="122" width="62" height="11" rx="2" fill="#253122" />
 </g>)}</svg>;
 
 // The result, drawn as a chart: the same three plants, measured.
 const Plot = () => <svg viewBox="0 0 300 210"><path d="M34 8V190H292" fill="none" stroke="#253122" strokeWidth="3" />
   {[40, 90, 140].map(y => <path key={y} d={`M26 ${y}H34`} stroke="#253122" strokeWidth="3" />)}
-  {[[82, 58, .34], [166, 104, .42], [250, 148, .5]].map(([x, h, size]) => <Plant key={x} x={x} base={189} h={h - 14} kind="poppy" size={size} leaves={2} leafScale={.8} width={9} />)}
+  {[[82, 58, .34], [166, 104, .42], [250, 148, .5]].map(([x, h, size]) => <Plant key={x} x={x} base={189} h={h - 14} kind="cosmos" size={size} leaves={2} leafScale={.8} width={9} />)}
 </svg>;
 
 const Notebook = () => <div className="thing book">
@@ -78,7 +78,7 @@ export default function ProgramPicker({ title, page = false, children }) {
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
         {page && <ul className="learn">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>}
-        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <>Length varies. <a href={links.services}>Check the official page</a></> : 'Length varies.')}</p></div>
+        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <>Length varies. <a href={links.services}>Check the official page</a></> : null)}</p></div>
       </div>
     </article>; })}</div>
   </div></div></section>;
