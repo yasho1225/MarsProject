@@ -48,13 +48,8 @@ export const facts = [
   ['Mentor', 'A student ahead of you', 'In high school, college or graduate school, with research experience.']
 ];
 
-// Questions the mentors have worked on, put in plain words. `tab` is the folder each one sticks out of.
-export const questions = [
-  { tab: 0, by: 'Zarreen', text: 'Can we pull lead out of water?' },
-  { tab: 1, by: 'Iccha', text: 'Can we break up biofilms?' },
-  { tab: 3, by: 'Fiza', text: 'What makes a brain human?' },
-  { tab: 4, by: 'Sarah', text: 'What can organoids teach us?' }
-];
+// Which mentor's question sticks out of which folder in the hero.
+export const slips = { 0: 'Zarreen', 1: 'Iccha', 3: 'Fiza', 4: 'Sarah' };
 
 export const steps = [
   ['Fill in the student form.', 'Give your grade, your interests and the times you’re free. You can name the mentor you’d like.'],
@@ -63,25 +58,26 @@ export const steps = [
   ['Set a time and start.', 'You and your mentor schedule sessions and begin the research.']
 ];
 
-// What the student form asks, with made-up sample answers.
-export const formAsks = [
+// What the student form asks, with made-up sample answers. The mentor and question follow the card you last looked at.
+export const formAsks = mentor => [
   ['Your grade', '10th'],
-  ['What you’d like to research', 'what’s living in our creek'],
-  ['A mentor you’d like', 'Zarreen'],
+  ['What you’d like to research', mentor.ask],
+  ['A mentor you’d like', mentor.name],
   ['One-on-one or a small group', 'one-on-one'],
   ['Times you’re free', 'Tuesdays after school']
 ];
 
+// `ask` is what each mentor has worked on or studies, as one plain question.
 export const mentors = [
-  { name: 'Sarah', field: 'Regenerative medicine, computational biology, neuroscience', body: 'Wrote a review of organoids in Alzheimer’s disease, diabetes and cancer with a PhD student, then studied mitochondrial genetics in C. elegans worms at UC Santa Barbara.' },
-  { name: 'Fiza', field: 'Psychology, cognitive neuroscience, comparative neurobiology', body: 'Ran a wet-lab study of Lactobacillus as a treatment for lupus. Now compares primate and human brains using computational neural networks.' },
-  { name: 'Razan', field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.' },
-  { name: 'Kateryna', field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.' },
-  { name: 'Meron', field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.' },
-  { name: 'Ariana', field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.' },
-  { name: 'Aneesa', field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.' },
-  { name: 'Iccha', field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.' },
-  { name: 'Zarreen', field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.' }
+  { name: 'Sarah', ask: 'What can organoids teach us?', field: 'Regenerative medicine, computational biology, neuroscience', body: 'Wrote a review of organoids in Alzheimer’s disease, diabetes and cancer with a PhD student, then studied mitochondrial genetics in C. elegans worms at UC Santa Barbara.' },
+  { name: 'Fiza', ask: 'What makes a brain human?', field: 'Psychology, cognitive neuroscience, comparative neurobiology', body: 'Ran a wet-lab study of Lactobacillus as a treatment for lupus. Now compares primate and human brains using computational neural networks.' },
+  { name: 'Razan', ask: 'Can single atoms do the math?', field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.' },
+  { name: 'Kateryna', ask: 'How do you plan a radiation treatment?', field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.' },
+  { name: 'Meron', ask: 'What goes wrong in Alzheimer’s?', field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.' },
+  { name: 'Ariana', ask: 'How does a young brain develop?', field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.' },
+  { name: 'Aneesa', ask: 'Who gets left out of good care?', field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.' },
+  { name: 'Iccha', ask: 'Can we break up biofilms?', field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.' },
+  { name: 'Zarreen', ask: 'Can we pull lead out of water?', field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.' }
 ];
 
 const people = (...names) => names.map(n => mentors.find(m => m.name === n));

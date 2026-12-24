@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { routes } from '../src/routes.js';
-import { facts, faqs, formAsks, groups, links, mentors, programs, questions, roles, steps } from '../src/content.js';
+import { facts, faqs, formAsks, groups, links, mentors, programs, roles, steps } from '../src/content.js';
 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const pages = Object.fromEntries(routes.map(r => [r.file, readFileSync(join(dist, r.file), 'utf8')]));
@@ -20,7 +20,7 @@ for (const [file, html] of Object.entries(pages)) {
 }
 // All content is in the static HTML, and every destination is linked.
 assert.equal(groups.flatMap(g => g.people).filter(Boolean).length, mentors.length, 'A mentor is missing from the groups');
-const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...formAsks.flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body]), ...questions.flatMap(q => [q.text, q.by]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
+const must = [...groups.map(g => g.name), ...programs.flatMap(p => [p.name, p.lead, p.finish, p.time || '', ...p.learn]), ...steps.flat(), ...facts.flat(), ...formAsks(groups[0].people[0]).flat(), ...faqs.flat(2), ...mentors.flatMap(m => [m.name, m.field, m.body, m.ask]), ...roles.flatMap(r => [r.name, r.body]), 'not independently verified', 'not the official Project MARS website'];
 for (const s of must) assert(text.includes(s), 'Content missing: ' + s);
 for (const [k, url] of Object.entries(links)) assert(text.includes(url), 'Destination missing: ' + k);
 

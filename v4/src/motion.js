@@ -66,7 +66,7 @@ export function useFolders(scope, setOpen) {
       }));
 
       // Its label fades just before it docks under the same tab in the row.
-      q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 230px', end: 'top 130px', scrub: true } }));
+      q('.folder').slice(1).forEach(folder => gsap.fromTo(folder, { '--label': 1 }, { '--label': 0, ease: 'none', scrollTrigger: { trigger: folder, start: 'top 108px', end: 'top 92px', scrub: true } }));
 
       // Each answer rises off its line, like filling in a form.
       q('.fact').forEach(fact => gsap.timeline({ scrollTrigger: { trigger: fact, start: 'top bottom', end: 'top 82%', scrub: true } })
@@ -78,8 +78,6 @@ export function useFolders(scope, setOpen) {
       sheets.forEach((sheet, i) => {
         const page = sheet.firstElementChild;
         gsap.fromTo(page, { rotate: i % 2 ? 2.4 : -2.4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 25%', scrub: true } });
-        // A covered sheet keeps its title and loses its text, so nothing is sliced mid-line.
-        if (sheets[i + 1]) gsap.to(page.querySelectorAll('.sheet-in > :not(h3, .cue)'), { opacity: 0, ease: 'none', scrollTrigger: { trigger: sheets[i + 1], start: 'top 62%', end: 'top 34%', scrub: true } });
       });
 
       // The sample form is filled in, one answer after the other.

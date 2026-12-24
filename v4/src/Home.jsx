@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Form, Mail, Out } from './parts.jsx';
-import Mentors from './Mentors.jsx';
+import Mentors, { mentors } from './Mentors.jsx';
 import SplitText from './react-bits/SplitText.jsx';
-import { facts, faqs, formAsks, links, programs, questions, roles, steps } from './content.js';
+import { facts, faqs, formAsks, links, programs, roles, slips, steps } from './content.js';
 import { remeasure, useFolders, useSmoothScroll, useTallest } from './motion.js';
 
 const tabs = [['basics', 'Basics'], ['programs', 'Programs'], ['mentors', 'Mentors'], ['apply', 'Apply'], ['questions', 'Questions']];
@@ -23,8 +23,10 @@ export default function Home() {
   const page = useRef(null);
   const [open, setOpen] = useState(-1);
   const pile = useRef(null);
-  // A question in the hero opens the card of the mentor who worked on it.
-  const [asked, setAsked] = useState(null);
+  // The mentor on top of the pile. Their question is in the hero, on their card and in the sample form.
+  const [front, setFront] = useState(0);
+  // Dealt a moment after the jump, so the card lands while you are looking at the pile.
+  const ask = name => setTimeout(() => setFront(mentors.findIndex(m => m.name === name)), 900);
   useTallest(pile, '.sheet-in');
   useSmoothScroll();
   useFolders(page, setOpen);
@@ -45,10 +47,10 @@ export default function Home() {
           <nav className="drawer" aria-label="Sections">
             <ul>
               {tabs.map(([id, label], n) => {
-                const slip = questions.find(x => x.tab === n);
+                const slip = mentors.find(m => m.name === slips[n]);
                 return (
                   <li key={id} className={`leaf c${n}`} style={{ '--n': n }}>
-                    {slip && <a className="slip" href="#mentors" style={open < 0 ? undefined : { visibility: 'hidden' }} onClick={() => setAsked({ name: slip.by })}><span><b className="hand">{slip.text}</b> <small>{slip.by}, mentor</small></span></a>}
+                    {slip && <a className="slip" href="#mentors" style={open < 0 ? undefined : { visibility: 'hidden' }} onClick={() => ask(slip.name)}><span><b className="hand">{slip.ask}</b> <small>{slip.name}, mentor</small></span></a>}
                     <a className="tab" href={'#' + id} aria-current={open === n ? 'true' : undefined}>{label}</a>
                   </li>
                 );
@@ -84,14 +86,14 @@ export default function Home() {
           </Folder>
 
           <Folder n={2} title="The mentors" intro="Flip through the cards or pick a name, then ask for them when you apply.">
-            <Mentors asked={asked} />
+            <Mentors front={front} setFront={setFront} />
           </Folder>
 
           <Folder n={3} title="How to apply" intro="One short Google Form, then you’re matched by email.">
             <div className="act"><Form href={links.student}>Open the student form</Form><p>This opens the real Project MARS form.</p></div>
             <figure className="paper">
               <figcaption>What the form asks, with sample answers</figcaption>
-              <dl>{formAsks.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><span className="hand">{v}</span></dd></div>)}</dl>
+              <dl>{formAsks(mentors[front]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd><span className="hand">{v}</span></dd></div>)}</dl>
             </figure>
             <ol className="steps">
               {steps.map(([t, d], i) => (
