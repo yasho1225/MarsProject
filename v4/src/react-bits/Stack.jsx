@@ -1,4 +1,4 @@
-// React Bits: Stack (https://reactbits.dev/components/stack), MIT + Commons Clause. Changes: sample images removed, `front` and `label` added, the front card of a pile lies nearly straight, and a swipe to the right brings back the previous card.
+// React Bits: Stack (https://reactbits.dev/components/stack), MIT + Commons Clause. Changes: sample images removed, `front` and `label` added, the front card of a pile lies nearly straight, and a swipe to the right pulls the previous card back in from the left.
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, motionValue, useReducedMotion } from 'motion/react';
@@ -98,6 +98,7 @@ export default function Stack({
   const elementsRef = useRef(new Map());
   const flyingRef = useRef(new Map());
   const dragRef = useRef(null);
+  const returningRef = useRef(-1);
   const aliveRef = useRef(true);
   const mountedRef = useRef(false);
   const settingsRef = useRef(null);
@@ -209,6 +210,7 @@ export default function Stack({
       const flight = flyingRef.current.get(index);
       if (flight && !flight.turned) return;
       if (drag && drag.moved && drag.card === index) return;
+      if (returningRef.current === index) return;
       const isReleased = index === released;
       placeCard(index, position, {
         delay: position * stagger,
@@ -225,6 +227,63 @@ export default function Stack({
     setOrder(next);
   };
 
+  // Added for Project MARS: a card slides in from one side and lands on top of the pile.
+  const away = () => (rootRef.current?.offsetWidth || 300) * 1.12 + 24;
+  const deal = (index, side) => {
+    const s = settingsRef.current;
+    const current = orderRef.current;
+    if (current[0] === index) return;
+    const values = valuesFor(index);
+    flyingRef.current.delete(index);
+    if (returningRef.current === index) returningRef.current = -1;
+    else if (!s.reduceMotion) {
+      values.x.stop();
+      values.y.stop();
+      values.x.set(side * away());
+      values.y.set(0);
+      values.rotate.set(side * 5);
+    }
+    values.opacity.stop();
+    values.opacity.set(1);
+    values.shade.set(0);
+    commit([index, ...current.filter(other => other !== index)]);
+  };
+  const previous = () => orderRef.current[orderRef.current.length - 1];
+
+  // The previous card follows the finger in from the left, over a front card that barely moves.
+  const pullBack = (drag, dx) => {
+    const last = previous();
+    const values = valuesFor(last);
+    if (returningRef.current !== last) {
+      returningRef.current = last;
+      flyingRef.current.delete(last);
+      ['x', 'y', 'rotate', 'scale', 'opacity', 'shade'].forEach(key => values[key].stop());
+      values.y.set(0);
+      values.scale.set(1);
+      values.opacity.set(1);
+      values.shade.set(0);
+      values.z.set(settingsRef.current.count + 2);
+    }
+    const reach = away();
+    const x = Math.min(0, dx * 1.4 - reach);
+    values.x.set(x);
+    values.rotate.set((x / reach) * 5);
+  };
+  const letGo = () => {
+    const last = returningRef.current;
+    if (last < 0) return;
+    const s = settingsRef.current;
+    animate(valuesFor(last).x, -away(), {
+      ...springFor(s, 'settle'),
+      onComplete: () => {
+        if (returningRef.current !== last || !aliveRef.current) return;
+        returningRef.current = -1;
+        valuesFor(last).opacity.set(0);
+        placeCard(last, orderRef.current.indexOf(last));
+      }
+    });
+  };
+
   const sendToBack = (direction, velocity = null) => {
     const s = settingsRef.current;
     const current = orderRef.current;
@@ -236,7 +295,7 @@ export default function Stack({
       commit(next);
       return;
     }
-    let [dx, dy] = direction || EXITS[s.layout] || [Math.cos(noise(top + 9) * 6.283), Math.sin(noise(top + 9) * 6.283)];
+    let [dx, dy] = direction || (s.layout === 'pile' && [-1, -0.06]) || EXITS[s.layout] || [Math.cos(noise(top + 9) * 6.283), Math.sin(noise(top + 9) * 6.283)];
     const length = Math.hypot(dx, dy) || 1;
     dx /= length;
     dy /= length;
@@ -336,8 +395,12 @@ export default function Stack({
       }
       setDragging(true);
     }
-    values.x.set(drag.originX + dx);
-    values.y.set(drag.originY + dy);
+    const back = s.count > 2 && !s.reduceMotion && dx > 0 && (drag.back || Math.abs(dx) > Math.abs(dy));
+    if (drag.back && !back) letGo();
+    drag.back = back;
+    values.x.set(drag.originX + (back ? dx * 0.1 : dx));
+    values.y.set(drag.originY + (back ? 0 : dy));
+    if (back) pullBack(drag, dx);
     drag.samples.push([event.clientX, event.clientY, event.timeStamp]);
     if (drag.samples.length > 12) drag.samples.shift();
     [drag.vx, drag.vy] = releaseVelocity(drag.samples, event.timeStamp);
@@ -349,19 +412,7 @@ export default function Stack({
       drag.vy = 0;
       lean(drag);
     }, 70);
-    const back = dx > 0 && Math.abs(dx) > Math.abs(dy);
-    if (s.count > 2 && back !== !!drag.back) {
-      // The previous card waits under the one being dragged right.
-      drag.back = back;
-      const [, next, ...rest] = orderRef.current;
-      const last = valuesFor(rest[rest.length - 1]);
-      last.opacity.stop();
-      last.shade.stop();
-      last.z.set(back ? s.count - 1 : 1);
-      last.opacity.set(back ? 1 : 0);
-      last.shade.set(0);
-      valuesFor(next).z.set(back ? s.count - 2 : s.count - 1);
-    }
+    if (back) return;
     const progress = clamp(Math.hypot(dx, dy) / Math.max(s.threshold, 1), 0, 1);
     if (Math.abs(progress - drag.progress) > 0.02) {
       drag.progress = progress;
@@ -396,13 +447,13 @@ export default function Stack({
     const pace = Math.hypot(vx, vy);
     const flick = pace > FLICK_SPEED && distance > 16 && vx * dx + vy * dy > 0;
     if (event.type === 'pointerup' && s.count > 1 && (distance > s.threshold || flick)) {
-      if (drag.back) {
-        const current = orderRef.current;
-        commit([current[current.length - 1], ...current.slice(0, -1)]);
+      if (dx > 0 && Math.abs(dx) > Math.abs(dy)) {
+        deal(previous(), -1);
         return;
       }
       sendToBack(pace > 300 ? [vx, vy] : [dx, dy], [vx, vy]);
     } else {
+      letGo();
       placeAll({ released: drag.card, velocity: [clamp(vx, -3000, 3000), clamp(vy, -3000, 3000)] });
     }
   };
@@ -445,6 +496,9 @@ export default function Stack({
     if (['ArrowRight', 'ArrowDown', 'Enter', ' '].includes(event.key)) {
       event.preventDefault();
       sendToBack(null);
+    } else if (['ArrowLeft', 'ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      deal(previous(), -1);
     }
   };
 
@@ -462,11 +516,9 @@ export default function Stack({
     mountedRef.current = true;
   }, [order, shape, visible, spread, depth, speed, count]);
 
-  // Added for Project MARS: `front` brings one card to the top, so names outside the stack can pick a card.
+  // Added for Project MARS: `front` brings one card to the top, so names outside the stack can deal a card.
   useEffect(() => {
-    const current = orderRef.current;
-    if (front === undefined || current[0] === front || flyingRef.current.has(front)) return;
-    commit([front, ...current.filter(index => index !== front)]);
+    if (front !== undefined) deal(front, 1);
   }, [front]);
 
   const top = order[0];

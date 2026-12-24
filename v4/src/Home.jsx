@@ -71,6 +71,7 @@ export default function Home() {
                 <article className="sheet" key={p.id} style={{ '--i': i }}>
                   <div><div className="sheet-in">
                     <h3>{p.name}</h3>
+                    <p className="cue">{p.cue}</p>
                     <p>{p.lead}</p>
                     <dl><div><dt>You finish with</dt><dd>{p.finish}</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div></dl>
                     <div className="sheet-learn"><h4>You work on</h4><ul>{p.learn.map(l => <li key={l}>{l}</li>)}</ul></div>

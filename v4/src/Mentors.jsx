@@ -34,7 +34,7 @@ export default function Mentors() {
         ))}
       </div>
       <div className="deck" ref={deck}>
-        <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Press the right arrow for the next one." layout="pile" visible={4} spread={.32} depth={0} radius={6} shadow={false} tilt={10} threshold={70} />
+        <Stack cards={cards} front={front} onChange={setFront} label="Mentor cards. Use the left and right arrow keys to change card." layout="pile" visible={4} spread={.32} depth={0} radius={6} shadow={false} tilt={10} threshold={70} />
       </div>
     </div>
   );
