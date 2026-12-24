@@ -78,6 +78,8 @@ export function useFolders(scope, setOpen) {
       sheets.forEach((sheet, i) => {
         const page = sheet.firstElementChild;
         gsap.fromTo(page, { rotate: i % 2 ? 2.4 : -2.4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 25%', scrub: true } });
+        // A covered sheet keeps its title and loses its text, so nothing is sliced mid-line.
+        if (sheets[i + 1]) gsap.to(page.querySelectorAll('.sheet-in > :not(h3, .cue)'), { opacity: 0, ease: 'none', scrollTrigger: { trigger: sheets[i + 1], start: 'top 62%', end: 'top 34%', scrub: true } });
       });
 
       // The sample form is filled in, one answer after the other.

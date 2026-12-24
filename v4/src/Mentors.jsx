@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { groups } from './content.js';
 import { useTallest } from './motion.js';
 import Stack from './react-bits/Stack.jsx';
@@ -13,9 +13,15 @@ const cards = mentors.map(m => (
 ));
 
 /** Pick a name and that card comes to the top, or swipe through the pile. */
-export default function Mentors() {
+export default function Mentors({ asked }) {
   const [front, setFront] = useState(0);
   const deck = useRef(null);
+  // Dealt a moment after the jump, so the card lands while you are looking at the pile.
+  useEffect(() => {
+    if (!asked) return;
+    const wait = setTimeout(() => setFront(mentors.findIndex(m => m.name === asked.name)), 900);
+    return () => clearTimeout(wait);
+  }, [asked]);
   // The pile is as tall as its longest card, at any width and text size.
   useTallest(deck, '.card');
   // On a phone the names sit under the cards, so a picked card is brought back into view.

@@ -23,6 +23,8 @@ export default function Home() {
   const page = useRef(null);
   const [open, setOpen] = useState(-1);
   const pile = useRef(null);
+  // A question in the hero opens the card of the mentor who worked on it.
+  const [asked, setAsked] = useState(null);
   useTallest(pile, '.sheet-in');
   useSmoothScroll();
   useFolders(page, setOpen);
@@ -34,7 +36,7 @@ export default function Home() {
           <div className="top"><span className="mark">Project MARS</span></div>
           <SplitText tag="h1" text="Research your own question, with a mentor." splitType="words" mask trigger="load" delay={45} duration={.8} textAlign="left" className="title" />
           <div className="hero-text">
-            <p className="lead">Project MARS gives high school students a mentor who has done research. Sessions are free, online and one-on-one.</p>
+            <p className="lead">Project MARS gives high school students a mentor who has done research. One‑on‑one sessions are free and online.</p>
             <div className="hero-act"><a className="button" href="#apply">Apply as a student</a><p>Student-started. 150+ researchers in 32 states.</p></div>
           </div>
         </div>
@@ -46,8 +48,8 @@ export default function Home() {
                 const slip = questions.find(x => x.tab === n);
                 return (
                   <li key={id} className={`leaf c${n}`} style={{ '--n': n }}>
-                    {slip && <p className="slip"><span><b className="hand">{slip.text}</b> <small>{slip.by}, mentor</small></span></p>}
-                    <a href={'#' + id} aria-current={open === n ? 'true' : undefined}>{label}</a>
+                    {slip && <a className="slip" href="#mentors" style={open < 0 ? undefined : { visibility: 'hidden' }} onClick={() => setAsked({ name: slip.by })}><span><b className="hand">{slip.text}</b> <small>{slip.by}, mentor</small></span></a>}
+                    <a className="tab" href={'#' + id} aria-current={open === n ? 'true' : undefined}>{label}</a>
                   </li>
                 );
               })}
@@ -73,7 +75,7 @@ export default function Home() {
                     <h3>{p.name}</h3>
                     <p className="cue">{p.cue}</p>
                     <p>{p.lead}</p>
-                    <dl><div><dt>You finish with</dt><dd>{p.finish}</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div></dl>
+                    <dl><div className="finish"><dt>You finish with</dt><dd>{p.finish}</dd></div>{p.time && <div><dt>Time</dt><dd>{p.time}</dd></div>}</dl>
                     <div className="sheet-learn"><h4>You work on</h4><ul>{p.learn.map(l => <li key={l}>{l}</li>)}</ul></div>
                   </div></div>
                 </article>
@@ -81,12 +83,12 @@ export default function Home() {
             </div>
           </Folder>
 
-          <Folder n={2} title="The mentors" intro="Swipe the cards or pick a name, then ask for them when you apply.">
-            <Mentors />
+          <Folder n={2} title="The mentors" intro="Flip through the cards or pick a name, then ask for them when you apply.">
+            <Mentors asked={asked} />
           </Folder>
 
           <Folder n={3} title="How to apply" intro="One short Google Form, then you’re matched by email.">
-            <div className="act"><Form href={links.student}>Open the student form</Form></div>
+            <div className="act"><Form href={links.student}>Open the student form</Form><p>This opens the real Project MARS form.</p></div>
             <figure className="paper">
               <figcaption>What the form asks, with sample answers</figcaption>
               <dl>{formAsks.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><span className="hand">{v}</span></dd></div>)}</dl>
@@ -127,7 +129,7 @@ export default function Home() {
           <p className="foot-note">This is an independent design preview, not the official Project MARS website. <a href="site-notes.html">Sources, privacy and credits</a></p>
         </div>
         <nav className="back" aria-label="Back to a section">
-          <ul>{tabs.map(([id, label], n) => <li key={id} className={`leaf c${n}`} style={{ '--n': n }}><a href={'#' + id}>{label}</a></li>)}</ul>
+          <ul>{tabs.map(([id, label], n) => <li key={id} className={`leaf c${n}`} style={{ '--n': n }}><a className="tab" href={'#' + id}>{label}</a></li>)}</ul>
         </nav>
       </footer>
     </div>

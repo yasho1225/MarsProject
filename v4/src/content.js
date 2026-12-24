@@ -19,7 +19,7 @@ export const email = 'med.assoc.research.science@gmail.com';
 
 export const programs = [
   {
-    id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', time: 'Ask when you’re matched', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
+    id: 'intro', name: 'Introduction to Research', cue: 'You’ve never done research', short: 'You’re new to this. Learn to read studies, ask a question you can answer and choose a method.',
     lead: 'Learn how research works by building a first project of your own in science, public health or medicine.',
     learn: ['Asking a research question', 'Reading studies and writing a literature review', 'Designing a study', 'Making sense of data', 'Research ethics'],
     finish: 'A first research project'
@@ -40,7 +40,7 @@ export const programs = [
 
 // Label, answer, detail.
 export const facts = [
-  ['Cost', 'Free', 'One-on-one sessions cost nothing.'],
+  ['Cost', 'Free', 'One-on-one sessions cost nothing. You can also ask for a small group.'],
   ['Who', 'Grades 9 to 12', 'High school students, from anywhere.'],
   ['Experience', 'None needed', 'A rough question or just an interest is enough.'],
   ['Where', 'Online', 'You and your mentor meet from home.'],
