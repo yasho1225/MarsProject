@@ -13,10 +13,12 @@ const soft = v => { const c = clamp(v); return c * c * (3 - 2 * c); };
 const heights = [.36, .48, .74, 1, 1];
 
 /** Draws the plant at p, from 0 (a young sprout) to 4 (full bloom). One whole number per step. */
-function draw(el, p) {
+function draw(el, p, near = 1) {
   const i = Math.min(3, Math.floor(p)), tall = heights[i] + (heights[i + 1] - heights[i]) * soft(p - i), [x, y] = at(tall);
   // Bézier time and drawn length differ, so the stem is cut to the exact curve instead of dashed.
   const mix = (a, b) => a.map((v, k) => v + (b[k] - v) * tall), a = mix(S[0], S[1]), m = mix(S[1], S[2]), b = mix(a, m);
+  // On phones the young plant is drawn closer, and the view draws back as it grows.
+  el.style.scale = 1 + (near - 1) * (1 - soft(p / 2.4));
   el.querySelector('.g-stem').setAttribute('d', `M${S[0]}C${a} ${b} ${x},${y}`);
   el.querySelectorAll('.g-leaf').forEach((n, k) => n.setAttribute('transform', `scale(${soft((tall - leaves[k][0]) * 5)})`));
   el.querySelector('.g-tip').setAttribute('transform', `translate(${x} ${y})`);
@@ -28,11 +30,11 @@ function draw(el, p) {
 /** How MARS works: one flower grows from sprout to bloom while the four steps scroll past it. */
 export default function Growing() {
   const ref = useScenes((gsap, el) => {
-    const plant = el.querySelector('.plant-big'), now = { p: 0 }, triggers = [];
-    const update = () => gsap.to(now, { p: triggers.reduce((sum, t) => sum + t.progress, 0), duration: .45, ease: 'power2.out', overwrite: true, onUpdate: () => draw(plant, now.p) });
+    const plant = el.querySelector('.plant-big'), now = { p: 0, near: 1 }, triggers = [];
+    const update = () => gsap.to(now, { p: triggers.reduce((sum, t) => sum + t.progress, 0), duration: .45, ease: 'power2.out', overwrite: true, onUpdate: () => draw(plant, now.p, now.near) });
     draw(plant, 0);
     gsap.matchMedia().add({ wide: '(min-width: 900px), (min-width: 640px) and (max-height: 500px)', narrow: '(max-width: 899px) and (min-height: 501px), (max-width: 639px)' }, ({ conditions: { wide } }) => {
-      triggers.length = 0;
+      triggers.length = 0; now.near = wide ? 1 : 1.75;
       el.querySelectorAll('.steps li').forEach(li => triggers.push(gsap.timeline({ scrollTrigger: { trigger: li, start: wide ? 'top 95%' : 'top bottom', end: wide ? 'center 58%' : 'center 76%', onUpdate: update, onRefresh: update } }).scrollTrigger));
       update();
       // The step being read is in full ink; the others wait in a lighter one.

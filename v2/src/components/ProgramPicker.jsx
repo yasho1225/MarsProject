@@ -36,8 +36,8 @@ const Paper = () => <div className="thing paper"><div className="sheet sheet-2" 
 const SIDE = '(min-width: 900px), (min-width: 640px) and (max-height: 500px)';
 const things = { intro: Notebook, fair: Board, journal: Paper };
 
-const Grass = () => <svg className="turf" viewBox="0 0 800 210" preserveAspectRatio="xMidYMax slice">
-  {Array.from({ length: 80 }, (_, i) => { const x = i * 10.4 - 8, h = 22 + (i * 37 % 26), d = (i * 53 % 22) - 11; return <path key={i} d={`M${x - 4} 211Q${x} ${210 - h * .6} ${x + d} ${210 - h}Q${x + 4} ${210 - h * .5} ${x + 5} 211Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}
+const Grass = () => <svg className="turf" viewBox="0 0 1600 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {Array.from({ length: 156 }, (_, i) => { const x = Math.round(i * 10.4 - 8), h = 22 + (i * 37 % 26), d = (i * 53 % 22) - 11; return <path key={i} d={`M${x - 4} 61Q${x} ${(60 - h * .6).toFixed(1)} ${x + d} ${60 - h}Q${x + 4} ${60 - h * .5} ${x + 5} 61Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}
 </svg>;
 
 /** Choose a program and see what you make in it. All three are in the HTML. */
@@ -78,8 +78,8 @@ export default function ProgramPicker({ title, page = false, children }) {
         <div className="scene" aria-hidden="true"><Thing /><Grass /></div>
         <p>{t.desc}</p>
         {page && <ul className="learn">{t.outcomes.map(o => <li key={o}>{o}</li>)}</ul>}
-        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <>Length varies. <a href={links.services}>Check the official page</a></> : null)}</p></div>
+        <div className="choice-end">{page ? <Apply /> : <a className="more" href={`programs.html#${t.id}`}>What you’ll learn<span className="sr"> in {t.name}</span></a>}<p>{t.time || (page ? <a href={links.services}>Ask how long it runs</a> : null)}</p></div>
       </div>
     </article>; })}</div>
-  </div></div></section>;
+  </div></div><Grass /></section>;
 }

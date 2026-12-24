@@ -218,6 +218,7 @@ function Header() {
   }, []);
   useEffect(() => {
     if (!open) return;
+    document.documentElement.classList.add('menu-open');
     const esc = e => {
       if (e.key === 'Escape') {
         setOpen(false);
@@ -230,6 +231,7 @@ function Header() {
     document.addEventListener('keydown', esc);
     document.addEventListener('pointerdown', outside);
     return () => {
+      document.documentElement.classList.remove('menu-open');
       document.removeEventListener('keydown', esc);
       document.removeEventListener('pointerdown', outside);
     };
@@ -296,15 +298,23 @@ function Hero() {
         duration: 1.2,
         ease: 'power2.out'
       }, 0);
-      gsap.to('.hero-image', {
-        yPercent: 8,
-        scale: 1.105,
+      // The picture becomes a printed figure on a page, with the question it could start.
+      const phone = innerWidth < 681;
+      gsap.fromTo('.hero-photo', {
+        '--page': 0
+      }, {
+        '--page': 1,
         ease: 'none',
-        scrollTrigger: {
+        scrollTrigger: phone ? {
+          trigger: '.hero-photo',
+          start: 'top 60%',
+          end: 'top 24%',
+          scrub: .4
+        } : {
           trigger: '.hero-scene',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1
+          start: 'top 40px',
+          end: '+=230',
+          scrub: .3
         }
       });
     }, ref);
@@ -350,6 +360,10 @@ function Hero() {
     className: "hero-photo"
   }, /*#__PURE__*/React.createElement("div", {
     className: "hero-lens"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "hero-question"
+  }, "What can tiny algae tell us about a river?"), /*#__PURE__*/React.createElement("div", {
+    className: "hero-figure"
   }, /*#__PURE__*/React.createElement("img", {
     className: "hero-image",
     src: "assets/diatoms.jpg",
@@ -360,7 +374,7 @@ function Hero() {
   }), /*#__PURE__*/React.createElement("div", {
     className: "hero-film",
     "aria-hidden": "true"
-  })), /*#__PURE__*/React.createElement("figcaption", {
+  }))), /*#__PURE__*/React.createElement("figcaption", {
     className: "hero-credit"
   }, /*#__PURE__*/React.createElement("a", {
     href: "https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg"
@@ -389,18 +403,24 @@ function ResearchExplorer() {
   useLayoutEffect(() => {
     if (reduced) return;
     const ctx = gsap.context(() => {
-      // Like turning down a microscope: it starts close in and draws back to the whole picture.
-      gsap.fromTo('.plate-zoom', {
-        scale: 1.9
-      }, {
-        scale: 1,
-        ease: 'none',
+      // Like a microscope: it starts close in, draws back to the whole picture, then goes in again where the detail is.
+      gsap.timeline({
         scrollTrigger: {
           trigger: '.archive-art',
           start: 'top 95%',
-          end: 'top 12%',
+          end: 'bottom 30%',
           scrub: .4
         }
+      }).fromTo('.plate-zoom', {
+        scale: 1.9
+      }, {
+        scale: 1,
+        duration: .55,
+        ease: 'none'
+      }).to('.plate-zoom', {
+        scale: 1.5,
+        duration: .45,
+        ease: 'power1.in'
       });
     }, spread);
     return () => ctx.revert();
@@ -561,7 +581,7 @@ function ResearchJourney() {
     className: "shell mission-statement"
   }, /*#__PURE__*/React.createElement("h2", {
     id: "mission-heading"
-  }, "Opening research ", /*#__PURE__*/React.createElement("em", null, "to more students.")), /*#__PURE__*/React.createElement("p", null, "High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.")), /*#__PURE__*/React.createElement("div", {
+  }, "Opening research to more students."), /*#__PURE__*/React.createElement("p", null, "High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.")), /*#__PURE__*/React.createElement("div", {
     className: "shell journey-route",
     id: "how"
   }, /*#__PURE__*/React.createElement("h2", null, "How it works"), /*#__PURE__*/React.createElement("div", {
@@ -604,19 +624,33 @@ function ResearchFields() {
     reduced = useReducedMotion();
   useLayoutEffect(() => {
     if (reduced) return;
-    const ctx = gsap.context(() => gsap.utils.toArray('.mentor').forEach(row => gsap.fromTo(row, {
-      '--rule': .12
-    }, {
-      '--rule': 1,
-      ease: 'none',
-      scrollTrigger: {
+    // One field at a time is in full ink as it passes the middle of the window.
+    const ctx = gsap.context(() => gsap.utils.toArray('.mentor').forEach((row, i, all) => {
+      ScrollTrigger.create({
         trigger: row,
-        start: 'top 100%',
-        end: 'top 62%',
-        scrub: .4
-      }
-    })), ref);
-    return () => ctx.revert();
+        start: i ? 'top 58%' : 'top bottom+=9999',
+        end: i < all.length - 1 ? 'bottom 58%' : 'bottom top-=9999',
+        toggleClass: 'is-now'
+      });
+      gsap.fromTo(row, {
+        '--rule': .12
+      }, {
+        '--rule': 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 100%',
+          end: 'top 62%',
+          scrub: .4
+        }
+      });
+    }), ref);
+    const grid = ref.current.querySelector('.mentor-grid');
+    grid.classList.add('lit');
+    return () => {
+      grid.classList.remove('lit');
+      ctx.revert();
+    };
   }, [reduced]);
   return /*#__PURE__*/React.createElement("section", {
     className: "mentors",
@@ -711,11 +745,13 @@ function Involved() {
     className: "involved-heading"
   }, /*#__PURE__*/React.createElement("div", {
     className: "finished"
-  }, /*#__PURE__*/React.createElement(Paper, null)), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(Paper, {
+    blank: true
+  })), /*#__PURE__*/React.createElement("div", {
     className: "involved-apply"
   }, /*#__PURE__*/React.createElement("h2", {
     id: "involved-title"
-  }, "Make your next ", /*#__PURE__*/React.createElement("em", null, "discovery.")), /*#__PURE__*/React.createElement("p", null, "You apply on the official Project MARS site. Tell them your grade, your interests and when you\u2019re free."), /*#__PURE__*/React.createElement(Button, {
+  }, "Make your next discovery."), /*#__PURE__*/React.createElement("p", null, "You apply on the official Project MARS site. Tell them your grade, your interests and when you\u2019re free."), /*#__PURE__*/React.createElement(Button, {
     href: links.student,
     style: "light"
   }, "Apply on the official site"), /*#__PURE__*/React.createElement("p", {

@@ -62,25 +62,32 @@ function Board() {
     className: "board-wing board-left"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
-  }, /*#__PURE__*/React.createElement("h5", null, "Question"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  }), /*#__PURE__*/React.createElement("h5", null, "Method"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  })), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h5", null, "Question"), /*#__PURE__*/React.createElement("p", null, "Do streams near roads support fewer insect species?"), /*#__PURE__*/React.createElement("h5", null, "Method"), /*#__PURE__*/React.createElement("p", null, "Sample five streams. Count species and test the water.")), /*#__PURE__*/React.createElement("div", {
     className: "board-back"
   })), /*#__PURE__*/React.createElement("div", {
     className: "board-wing board-right"
   }, /*#__PURE__*/React.createElement("div", {
     className: "board-face"
-  }, /*#__PURE__*/React.createElement("h5", null, "Evidence"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  }), /*#__PURE__*/React.createElement("h5", null, "Findings"), /*#__PURE__*/React.createElement("i", {
-    className: "lines"
-  })), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h5", null, "Evidence"), /*#__PURE__*/React.createElement("p", null, "Species counted at each of the five streams."), /*#__PURE__*/React.createElement("h5", null, "Findings"), /*#__PURE__*/React.createElement("p", null, "What did you see? What else could explain it?")), /*#__PURE__*/React.createElement("div", {
     className: "board-back"
   }))));
 }
-export function Paper() {
+export function Paper({
+  blank
+}) {
+  if (blank) return /*#__PURE__*/React.createElement("div", {
+    className: "thing",
+    role: "img",
+    "aria-label": "Illustration of a blank first page, headed Your question here"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "paper"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "sheet sheet-3"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "sheet sheet-2"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "sheet sheet-1 sheet-blank"
+  }, /*#__PURE__*/React.createElement("h4", null, "Your question here."))));
   return /*#__PURE__*/React.createElement("div", {
     className: "thing",
     role: "img",

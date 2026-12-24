@@ -84,10 +84,11 @@ function Header(){
   },[]);
   useEffect(()=>{
     if(!open)return;
+    document.documentElement.classList.add('menu-open');
     const esc=e=>{if(e.key==='Escape'){setOpen(false);control.current?.focus()}};
     const outside=e=>{if(!header.current?.contains(e.target))setOpen(false)};
     document.addEventListener('keydown',esc);document.addEventListener('pointerdown',outside);
-    return()=>{document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',outside)};
+    return()=>{document.documentElement.classList.remove('menu-open');document.removeEventListener('keydown',esc);document.removeEventListener('pointerdown',outside)};
   },[open]);
   return <header className={'header '+(away?'header-light':'')} ref={header} onBlur={e=>{if(open&&e.relatedTarget&&!header.current?.contains(e.relatedTarget))setOpen(false)}}><div className="nav shell"><Brand/><button ref={control} className="menu-toggle" aria-expanded={open} aria-controls="navigation" type="button" onClick={()=>setOpen(o=>!o)}><span>{open?'Close':'Menu'}</span><span className="hamburger" aria-hidden="true"><i/><i/></span></button><nav id="navigation" data-lenis-prevent className={open?'open':''} aria-label="Main navigation">{navigation.map(([label,href])=><a key={href} href={href} aria-current={current===href?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}<a className="mobile-apply" href={links.student}>Apply on the official site</a></nav><Button className="nav-apply button-small" href={links.student} style="light" label="Apply on the official site">Apply</Button></div></header>
 }
@@ -100,7 +101,9 @@ function Hero(){
         .from('.hero-title-line',{y:36,duration:.85,stagger:.135},0)
         .from('.hero-summary,.hero-actions,.hero-reassurance',{y:12,opacity:.82,stagger:.09,duration:.6},.26)
         .from('.hero-image',{scale:1.05,duration:1.2,ease:'power2.out'},0);
-      gsap.to('.hero-image',{yPercent:8,scale:1.105,ease:'none',scrollTrigger:{trigger:'.hero-scene',start:'top top',end:'bottom top',scrub:1}});
+      // The picture becomes a printed figure on a page, with the question it could start.
+      const phone=innerWidth<681;
+      gsap.fromTo('.hero-photo',{'--page':0},{'--page':1,ease:'none',scrollTrigger:phone?{trigger:'.hero-photo',start:'top 60%',end:'top 24%',scrub:.4}:{trigger:'.hero-scene',start:'top 40px',end:'+=230',scrub:.3}});
     },ref);
     return()=>ctx.revert();
   },[reduced]);
@@ -114,7 +117,7 @@ function Hero(){
         <p className="hero-reassurance">For grades 9 to 12. No prior research experience required.</p>
       </div>
       <figure className="hero-photo">
-        <div className="hero-lens"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div>
+        <div className="hero-lens"><p className="hero-question">What can tiny algae tell us about a river?</p><div className="hero-figure"><img className="hero-image" src="assets/diatoms.jpg" width="1100" height="722" alt="Magnified diatoms with intricate silica shells" fetchPriority="high"/><div className="hero-film" aria-hidden="true"/></div></div>
         <figcaption className="hero-credit"><a href="https://commons.wikimedia.org/wiki/File:Diatoms_through_the_microscope.jpg">Diatoms, 1983. Gordon T. Taylor / NOAA, US public domain</a></figcaption>
       </figure>
     </div>
@@ -127,8 +130,8 @@ function ResearchExplorer(){
   useLayoutEffect(()=>{
     if(reduced)return;
     const ctx=gsap.context(()=>{
-      // Like turning down a microscope: it starts close in and draws back to the whole picture.
-      gsap.fromTo('.plate-zoom',{scale:1.9},{scale:1,ease:'none',scrollTrigger:{trigger:'.archive-art',start:'top 95%',end:'top 12%',scrub:.4}});
+      // Like a microscope: it starts close in, draws back to the whole picture, then goes in again where the detail is.
+      gsap.timeline({scrollTrigger:{trigger:'.archive-art',start:'top 95%',end:'bottom 30%',scrub:.4}}).fromTo('.plate-zoom',{scale:1.9},{scale:1,duration:.55,ease:'none'}).to('.plate-zoom',{scale:1.5,duration:.45,ease:'power1.in'});
     },spread);
     return()=>ctx.revert()
   },[reduced]);
@@ -184,7 +187,7 @@ function ResearchJourney(){
     return()=>ctx.revert();
   },[reduced]);
   return <section className="journey dark" ref={section} id="mission" aria-labelledby="mission-heading">
-    <div className="shell mission-statement"><h2 id="mission-heading">Opening research <em>to more students.</em></h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></div>
+    <div className="shell mission-statement"><h2 id="mission-heading">Opening research to more students.</h2><p>High school students in Cumming, Georgia started the Medical Association of Research and Science (Project MARS), a 501(c)(3) nonprofit. It works to remove barriers to scientific research, so more students can investigate questions, evaluate evidence and communicate findings.</p></div>
     <div className="shell journey-route" id="how"><h2>How it works</h2>
       <div className="draft"><div className={'draft-sheet at-'+active} role="img" aria-label="Illustration of a research page that fills in, step by step, from one question to a finished paper">
         <p className="draft-question">How does place influence <span>health?</span></p>
@@ -200,8 +203,10 @@ function ResearchFields(){
   const ref=useRef(null),reduced=useReducedMotion();
   useLayoutEffect(()=>{
     if(reduced)return;
-    const ctx=gsap.context(()=>gsap.utils.toArray('.mentor').forEach(row=>gsap.fromTo(row,{'--rule':.12},{'--rule':1,ease:'none',scrollTrigger:{trigger:row,start:'top 100%',end:'top 62%',scrub:.4}})),ref);
-    return()=>ctx.revert();
+    // One field at a time is in full ink as it passes the middle of the window.
+    const ctx=gsap.context(()=>gsap.utils.toArray('.mentor').forEach((row,i,all)=>{ScrollTrigger.create({trigger:row,start:i?'top 58%':'top bottom+=9999',end:i<all.length-1?'bottom 58%':'bottom top-=9999',toggleClass:'is-now'});gsap.fromTo(row,{'--rule':.12},{'--rule':1,ease:'none',scrollTrigger:{trigger:row,start:'top 100%',end:'top 62%',scrub:.4}})}),ref);
+    const grid=ref.current.querySelector('.mentor-grid');grid.classList.add('lit');
+    return()=>{grid.classList.remove('lit');ctx.revert()};
   },[reduced]);
   return <section className="mentors" ref={ref} id="mentors" aria-labelledby="mentors-heading"><div className="shell section">
     <AnimatedContent className="section-intro" {...reveal}><h2 id="mentors-heading" tabIndex={-1}>Research fields</h2><p>Six areas mentors work in. Another scientific interest is welcome too.</p></AnimatedContent>
@@ -227,8 +232,8 @@ function Involved(){
   },[reduced]);
   return <section className="involved dark" id="involved" aria-labelledby="involved-title" ref={ref}><div className="shell section">
     <div className="involved-heading">
-      <div className="finished"><Paper/></div>
-      <div className="involved-apply"><h2 id="involved-title">Make your next <em>discovery.</em></h2><p>You apply on the official Project MARS site. Tell them your grade, your interests and when you’re free.</p><Button href={links.student} style="light">Apply on the official site</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></div>
+      <div className="finished"><Paper blank/></div>
+      <div className="involved-apply"><h2 id="involved-title">Make your next discovery.</h2><p>You apply on the official Project MARS site. Tell them your grade, your interests and when you’re free.</p><Button href={links.student} style="light">Apply on the official site</Button><p className="application-note">Under 18? Review application and privacy requirements with a parent or guardian before sharing personal information.</p></div>
     </div>
     <div className="involved-secondary"><article><h3>Become a mentor</h3><p>Share your research experience. Mentoring takes about 2 hours a month.</p><a className="text-link" href={links.mentor}>See mentor details</a></article><article><h3>Start a chapter</h3><p>Bring the MARS mission to your school or community.</p><a className="text-link" href={links.chapter}>See chapter details</a></article></div>
   </div></section>

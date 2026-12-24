@@ -39,10 +39,9 @@ const field = [
 ];
 // Garden markers, pushed in among the flowers. Three of the fields that mentors work in.
 const tags = [[352, 'Neuroscience', -4], [892, 'Ecology', 3], [1190, 'Public health', -3]];
-// The same garden, later on: it stands along the foot of the closing section, tallest at the right.
+// The same garden, later on: a few flowers seen close up, tallest at the right.
 export const lateField = [
-  [36, 150, -8, 'lavender', .8], [112, 205, 12, 'daisy', .85], [196, 120, -8, 'tulip', .75], [276, 185, 10, 'cosmos', .85, 'cornflower'], [352, 95, 6, 'daisy', .62], [430, 160, -10, 'allium', .8], [520, 225, 12, 'poppy', .95, 'coral'], [604, 130, -6, 'lavender', .72], [684, 190, 10, 'cosmos', .9], [764, 110, -8, 'tulip', .72], [846, 215, 14, 'daisy', .95],
-  [930, 145, -8, 'poppy', .78], [1006, 240, 12, 'allium', .95], [1084, 165, -10, 'cosmos', .82, 'cornflower'], [1156, 280, -14, 'tulip', 1.05], [1226, 205, 6, 'lavender', .9], [1330, 318, 22, 'poppy', 1.6], [1492, 300, 10, 'cosmos', 1.05], [1566, 170, -8, 'allium', .85]
+  [70, 215, -8, 'daisy', 1.9], [370, 150, 10, 'lavender', 1.9], [640, 235, -14, 'cosmos', 1.95, 'cornflower'], [930, 130, 10, 'tulip', 1.5], [1180, 270, 14, 'poppy', 2.3], [1500, 235, -12, 'allium', 2]
 ];
 // Three large flowers, one for each question on the programs page, cut off by the footer.
 export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 285, 14, 'poppy', 2.05], [1370, 225, 18, 'tulip', 2.2]];
@@ -50,5 +49,5 @@ export const threeField = [[690, 268, -20, 'allium', 2.3], [1040, 285, 14, 'popp
 export const Meadow = ({ className = '', field: plants = field, fit = 'xMidYMax slice', marked }) => <svg className={`meadow ${className}`} viewBox="0 0 1600 640" preserveAspectRatio={fit} aria-hidden="true">
   <g className="grass">{Array.from({ length: 90 }, (_, i) => { const x = i * 18, h = 60 + (i * 37 % 70) + Math.abs(x - 800) * .09, d = (i * 53 % 50) - 25; return <path key={i} d={`M${x - 5} 640Q${x} ${n1(640 - h * .6)} ${x + d} ${n1(640 - h)}Q${x + 5} ${n1(640 - h * .5)} ${x + 6} 640Z`} fill={i % 3 ? '#437742' : '#7fa37e'} />; })}</g>
   {plants.map(([x, h, lean, kind, size, tint], i) => <Plant key={i} x={x} base={645} h={h} lean={lean} kind={kind} tint={tint} size={size} leaves={h > 260 ? 4 : 2} green={i % 3 ? '#437742' : '#345532'} width={h > 300 ? 6 : 4.5} />)}
-  {marked && <g className="tags">{tags.map(([x, name, tilt]) => { const w = name.length * 12.4 + 34; return <g key={name} transform={`translate(${x} 640) rotate(${tilt})`}><path d="M-7 10V-60H7V10Z" fill="#253122" /><path d={`M${-w / 2} -104H${w / 2}V-58H${-w / 2}Z`} fill="#253122" /><text y="-73" textAnchor="middle" fontSize="23" fontWeight="600" fill="#f1f7f8">{name}</text></g>; })}</g>}
+  {marked && <g className="tags">{tags.map(([x, name, tilt]) => { const w = name.length * 12.4 + 34; return <a key={name} href="programs.html#fields" tabIndex={-1} transform={`translate(${x} 640) rotate(${tilt})`}><path d="M-7 10V-60H7V10Z" fill="#253122" /><path d={`M${-w / 2} -104H${w / 2}V-58H${-w / 2}Z`} fill="#253122" /><text y="-73" textAnchor="middle" fontSize="23" fontWeight="600" fill="#f1f7f8">{name}</text></a>; })}</g>}
 </svg>;

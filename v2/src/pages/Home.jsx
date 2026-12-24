@@ -46,19 +46,19 @@ function Hero() {
   </section>;
 }
 
-// Petals from the finished flower, blown across into the next section: x and y in percent, turn, size.
-const petals = [[74, 10, 200, 1], [83, 26, -140, .8], [91, 9, 260, 1.15], [96, 33, -210, .7], [79, 43, 170, .9], [88, 52, 230, .65]];
+// Petals from the finished flower, dropping from its outer edge into the next section, always behind the words: x and y in percent, turn, size.
+const petals = [[74, 10, 200, 1], [83, 26, -140, .8], [91, 9, 260, 1.15], [96, 33, -210, .7], [79, 36, 170, .9], [88, 38, 230, .65]];
 
 function Mission() {
   // The three figures rise into place once. The numbers themselves never change.
   const ref = useScenes((gsap, el) => { gsap.from(el.querySelectorAll('dl > div'), { y: 26, opacity: 0, duration: .7, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: el.querySelector('dl'), start: 'top 88%', once: true } });
-    el.querySelectorAll('.petal').forEach((p, i) => gsap.fromTo(p, { x: () => innerWidth * (-.12 - i % 3 * .05), y: () => -innerHeight * (.5 + i % 4 * .1), rotate: petals[i][2] - 200 }, { x: 0, y: 0, rotate: petals[i][2], ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: () => `top ${18 - i % 3 * 8}%`, scrub: .6, invalidateOnRefresh: true } })); });
+    el.querySelectorAll('.petal').forEach((p, i) => gsap.fromTo(p, { x: () => innerWidth * (.9 + i % 3 * .025 - petals[i][0] / 100), y: () => -innerHeight * (.3 + i % 4 * .09), rotate: petals[i][2] - 200 }, { x: 0, y: 0, rotate: petals[i][2], ease: 'none', scrollTrigger: { trigger: el, start: 'top 75%', end: () => `top ${14 - i % 3 * 8}%`, scrub: .6, invalidateOnRefresh: true } })); });
   return <section className="mission t-forest" ref={ref}>
     {petals.map(([x, y, turn, size], i) => <svg key={x} className="petal" viewBox="-56 -72 112 80" aria-hidden="true" style={{ left: `${x}%`, top: `${y}%`, '--size': size, transform: `rotate(${turn}deg)` }}><path fill={i % 2 ? '#e36f57' : '#f48067'} d="M0 4C-52-8-54-66-14-68C-4-72 6-70 14-68C54-66 52-8 0 4Z" /></svg>)}
     <div className="wrap">
     <ScrollReveal baseOpacity={.35} baseRotation={0} enableBlur={false} wordAnimationEnd="top 66%">Student-led, and working to remove the barriers to scientific research.</ScrollReveal>
     <div className="mission-facts"><dl>{[['150+', 'researchers'], ['32', 'states reached'], ['40+', 'recruitment hubs']].map(([n, what]) => <div key={what}><dt>{what}</dt><dd>{n}</dd></div>)}</dl>
-    <p>MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it so that more students can investigate questions, evaluate evidence and communicate findings. It is a 501(c)(3) nonprofit. Figures reported by <a href={links.official}>Project MARS</a>.</p></div>
+    <p>MARS stands for Medical Association of Research and Science. High school students in Cumming, Georgia started it so that more students can investigate questions, evaluate evidence and communicate findings. It is a <span className="nowrap">501(c)(3)</span> nonprofit. Figures reported by <a href={links.official}>Project MARS</a>.</p></div>
   </div></section>;
 }
 
