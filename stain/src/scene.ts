@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { stains, type PageId } from './palettes';
-import { Stage, clamp, mixView, smooth, type Layer, type Shot } from './stage';
+import { Stage, clamp, lerp, mixView, smooth, type Layer, type Shot } from './stage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,7 +14,7 @@ const corner = (off: number, deep: number, phoneDeep = 0.4): Place => (w, h, pho
 };
 
 const beside = (look: Shot['look']): Place => (w, h, phone) => phone
-  ? { cx: w / 2, cy: -w / 2, r: w / 2 + 60 + h * 0.29, dir: 90, look }
+  ? { cx: w / 2, cy: -w / 2, r: w / 2 + 60 + h * 0.21, dir: 90, look }
   : { cx: -h / 2 - 20, cy: h / 2, r: h / 2 + 20 + w * 0.45, dir: 0, look };
 
 /** Where the specimen sits for each section that names it in data-shot. */
@@ -25,20 +25,20 @@ const places: Record<string, Place> = {
   steps: (w, h) => ({ cx: w / 2, cy: h + w / 2, r: w / 2 + h * 0.4, dir: -90, look: 'rim', sweep: true }),
   outline: beside('outline'), rings: beside('rings'), full: beside('full'),
   weeks: (w, h) => ({ cx: w / 2, cy: h + w / 2, r: w / 2 + h * 0.36, dir: -90, look: 'rim', sweep: true }),
-  list: (w, h) => ({ cx: w + h / 2 + 20, cy: h / 2, r: h / 2 + 20 + w * 0.36, dir: 180, look: 'rim', sweep: true }),
+  list: (w, h) => ({ cx: w + h / 2 + 20, cy: h / 2, r: h / 2 + 20 + w * 0.36, dir: 180, look: 'fall', sweep: true }),
   reach: (w, h, phone) => phone
     ? { cx: w / 2, cy: h + w * 0.7, r: w * 0.7 + h * 0.5, dir: -90, look: 'count', sweep: true }
     : { cx: w + h / 2, cy: h / 2, r: h / 2 + w * 0.5, dir: 180, look: 'count', sweep: true },
   close: corner(0.05, 0.98, 0.5),
   end: (w, h, phone) => ({ cx: w * 1.03, cy: h * (phone ? 1.04 : 0.96), r: phone ? h * 0.42 : Math.min(h * 0.72, w * 0.56), dir: -135, look: 'full' }),
-  programs: corner(0.03, 0.56), mentors: corner(0.5, 0.48), about: corner(0.16, 0.56), volunteer: corner(0.7, 0.46), questions: corner(1.9, 0.42), notes: corner(0.03, 0.4, 0.3)
+  programs: corner(0.03, 0.56), mentors: corner(0.5, 0.48), about: corner(0.16, 0.56), volunteer: corner(0.7, 0.46), questions: corner(1, 0.46), notes: corner(0.03, 0.4, 0.3)
 };
 
 /** How far the stain has soaked in when the home page opens. */
 const START = 0.42;
 /** On phones these keep a curve of the stem down the right side, which takes stain as you read. */
 const edged = new Set(['steps', 'weeks', 'list']);
-const edge: Place = (w, h) => ({ cx: w + h * 0.9 - 42, cy: h / 2, r: h * 0.9, dir: 180, look: 'rim', sweep: true });
+const edge: Place = (w, h) => ({ cx: w + h * 0.9 - 42, cy: h / 2, r: h * 0.9, dir: 180, look: 'fall', sweep: true });
 
 export class Scene {
   private stage: Stage | null = null;
@@ -108,7 +108,7 @@ export class Scene {
     this.triggers = [];
     this.shots = [...document.querySelectorAll<HTMLElement>('main [data-shot]')].map(el => ({ el, place: places[el.dataset.shot!], near: 0, through: 0 }));
     this.shots.forEach((shot, i) => {
-      if (i) this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 95%', end: 'top 30%', onUpdate: t => { shot.near = t.progress; this.update(); }, onRefresh: t => { shot.near = t.progress; } }));
+      if (i) this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 100%', end: shot.el.dataset.shot === 'steps' ? 'top 15%' : 'top 45%', onUpdate: t => { shot.near = t.progress; this.update(); }, onRefresh: t => { shot.near = t.progress; } }));
       this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 35%', end: 'bottom bottom', onUpdate: t => { shot.through = t.progress; this.update(); }, onRefresh: t => { shot.through = t.progress; } }));
     });
     this.triggers.push(ScrollTrigger.create({ start: 0, end: 'max', onUpdate: () => this.update(), onRefresh: () => this.update() }));
@@ -136,15 +136,22 @@ export class Scene {
       const { look, sweep, ...at } = shot.place(w, h, false);
       const pinned = name === 'close';
       // The first shot leaves with its section; the closing one comes with its own; the rest wait while their text passes.
-      if (!i) at.cy -= scrollY * (this.inner ? 1 : 0.35);
-      else if (name === 'steps') at.cy += Math.max(0, box.top);
+      if (!i) { at.cy -= scrollY * (this.inner ? 1 : 0.35); shot.el.style.setProperty('--cap', String(1 - clamp((scrollY / h - 0.05) / 0.2))); }
+      else if (name === 'steps') at.cy += Math.max(0, box.top) * 0.6;
       else if (name === 'list') at.cy += Math.min(0, box.bottom - h);
       else if (pinned) at.cy += box.top;
       const raw = pinned ? +(box.top < h * 1.05) : this.still ? Math.round(shot.near) : shot.near;
       const near = i ? smooth(raw) : 1;
       // Words wait until the specimen has left their part of the screen.
-      shot.el.style.setProperty('--near', i ? String(clamp((raw - 0.62) / 0.3)) : '1');
-      view = i ? mixView(view, at, near) : at;
+      const coming = i && name !== 'rings' && name !== 'full' && !pinned ? clamp((raw - 0.8) / 0.2) : 1;
+      const going = i === 1 && !this.inner && !this.still ? 1 - clamp((this.shots[2]?.near ?? 0) / 0.2) : 1;
+      shot.el.style.setProperty('--near', String(Math.min(coming, going)));
+      if (i) {
+        // On the way it swings wide, so the turn stays inside the quarter of the stem that was photographed.
+        const a = lerp(view.dir, at.dir, near) * Math.PI / 180, wide = Math.sin(near * Math.PI) * h * (name === 'steps' ? 0.08 : 0.22);
+        const mid = mixView(view, at, near);
+        view = { ...mid, cx: mid.cx - Math.cos(a) * wide, cy: mid.cy - Math.sin(a) * wide };
+      } else view = at;
       looks = looks.map(l => ({ ...l, weight: l.weight * (1 - near) })).filter(l => l.weight > 0.001);
       if (near) looks.push({ look, weight: near, sweep: sweep && !this.still ? shot.through : 1 });
     });

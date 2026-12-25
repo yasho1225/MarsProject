@@ -14,7 +14,7 @@ Where things are
 - `src/content.ts`: names, programs, answers and form links, from the official site and its forms (read December 2026).
 - `src/App.tsx`: the pages. A section with `data-shot` tells the specimen where to be.
 - `src/scene.ts`: where the specimen sits for each `data-shot`, scrolling, and the change between pages (GSAP, ScrollTrigger, Lenis).
-- `src/stage.ts`: draws the specimen and works out the color of each of its 3,654 cells.
+- `src/stage.ts`: draws the specimen and works out the color of each of its 3,654 cells. `tallies` holds the three About figures, one cell each.
 - `src/palettes.ts`: one stain per page: paper, ink, label and cell colors.
 - `scripts/specimen.py`: made `walls.webp`, `ids.webp` and `cells.ts` from the scikit-image `lily` dataset (CC0).
 

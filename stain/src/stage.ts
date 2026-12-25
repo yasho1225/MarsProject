@@ -8,7 +8,7 @@ import type { Stain } from './palettes';
  * Every cell gets its own color, worked out here and handed to the shader as a small texture.
  * The micrograph shows one quarter of the stem, so it is always placed with the stem's center off screen.
  */
-export type Look = 'full' | 'rim' | 'outline' | 'rings' | 'count';
+export type Look = 'full' | 'rim' | 'fall' | 'outline' | 'rings' | 'count';
 export interface Shot { cx: number; cy: number; r: number; dir: number; look: Look; sweep?: boolean }
 interface View { cx: number; cy: number; r: number; dir: number }
 /** One placing of the specimen on the page, seen between two heights of the screen. */
@@ -186,7 +186,7 @@ export class Stage {
     const now = performance.now();
     const next = this.paint(s);
     this.from = this.to.length ? this.to : next; this.to = next;
-    this.tally = [s.sheath, s.ink, s.drop].map(hex);
+    this.tally = [s.sheath, '#4456bd', '#b5620c'].map(hex);
     this.inkFrom = this.inkTo.some(Boolean) ? this.inkTo : hex(s.ink); this.inkTo = hex(s.ink);
     this.origin = at ?? { x: this.w, y: this.h };
     const o = this.toCell(this.origin.x, this.origin.y);
@@ -256,8 +256,8 @@ export class Stage {
     if (look === 'outline') return 0;
     if (look === 'count') return this.mark[i] < 0 ? 0 : clamp(sweep * (tallyTotal + 1) - this.mark[i]);
     if (look === 'rings') return s > 0.25 || this.size[i] < 18 && this.rim[i] < 0.9 ? 1 : 0;
-    if (look === 'rim') {
-      const angle = Math.atan2(this.y[i], this.x[i]) / (Math.PI / 2);
+    if (look === 'rim' || look === 'fall') {
+      const along = Math.atan2(this.y[i], this.x[i]) / (Math.PI / 2), angle = look === 'fall' ? 1 - along : along;
       const reach = lerp(0.02, 1.02, sweep) - this.rnd[i] * 0.035;
       return smooth((reach - angle) / 0.03);
     }
@@ -290,4 +290,4 @@ export class Stage {
 }
 
 export const mixView = (a: View, b: View, t: number): View => ({ cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t), r: lerp(a.r, b.r, t), dir: lerp(a.dir, b.dir, t) });
-export { clamp, smooth };
+export { clamp, lerp, smooth };

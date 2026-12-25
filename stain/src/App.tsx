@@ -45,7 +45,7 @@ function Home() {
         <p className="lead">Meet online, one-on-one, with a mentor who has done research. Learn the basics, enter a science fair or write a paper.</p>
         <p className="acts"><Out href={links.student} className="button">Apply as a student</Out><Go to="programs">See the programs</Go></p>
         <p className="small">For grades 9 to 12. No experience needed.</p>
-        <p className="credit small">A real lily of the valley stem under a microscope. Move across it to stain the cells.</p>
+        <p className="credit small">A real lily of the valley stem under a microscope. <span className="by-mouse">Move across it</span><span className="by-touch">Touch it</span> to stain the cells.</p>
       </section>
 
       <section className="steps" data-shot="steps" id="how">
@@ -231,7 +231,7 @@ const Notes = () => (
     <div className="body prose">
       <h2>Privacy</h2><p>There’s no tracking and no form on this site. The application forms are Google Forms, so what you write there goes to Google and Project MARS.</p>
       <h2>Accessibility</h2><p>You can use every page with a keyboard. If your device asks for reduced motion, the pictures stay still. If something doesn’t work for you, email <Mail /></p>
-      <h2>The microscope image</h2><p>It’s one quarter of a lily of the valley stem, cut across and imaged with a confocal fluorescence microscope by Genevieve Buckley at Monash Micro Imaging in 2018. It’s shared under CC0 in the <Out href={links.data}>scikit-image data collection</Out>. The cells, their shapes and their walls are real. The colors are ours, some loose cells past the edge were left out, and it isn’t a Project MARS result.</p>
+      <h2>The microscope image</h2><p>It’s one quarter of a lily of the valley stem, cut across and imaged with a confocal fluorescence microscope by Genevieve Buckley at Monash Micro Imaging in 2018. It’s shared under CC0 in the <Out href={links.data}>scikit-image data collection</Out>. The cells, their shapes and their walls are real. The colors are ours, some loose cells past the edge were left out, and it isn’t a Project MARS result. As the stem turns, part of it may briefly appear mirrored.</p>
       <h2>Type and software</h2><p>The typeface is Ysabeau by Christian Thalmann (SIL Open Font License). The site is built with React, GSAP, Lenis and the SplitText component from React Bits. <a href="licenses/licenses.txt">Read the licenses</a></p>
     </div>
   </>

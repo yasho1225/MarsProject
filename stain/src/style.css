@@ -26,7 +26,7 @@ body { overflow-x: clip; }
 :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 main:focus { outline: 0; }
 
-h1, h2 { font-weight: 430; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
+h1, h2 { font-weight: 470; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
 h1 { font-size: clamp(2.75rem, 5.7vw, 5.5rem); }
 .hero h1 { font-size: clamp(2.5rem, 6.3vw, 6.5rem); }
 h2 { font-size: clamp(2.25rem, 4.1vw, 3.75rem); line-height: 1.04; }
@@ -79,7 +79,9 @@ main { position: relative; z-index: 1; margin-left: var(--side); }
 .hero .lead { margin-top: 30px; max-width: 20em; }
 .hero .acts { margin-top: 28px; }
 .hero .acts + .small { margin-top: 16px; }
-.hero .credit { margin-top: auto; padding-top: 32px; max-width: 24ch; }
+.hero .credit { margin-top: auto; padding-top: 32px; max-width: 24ch; opacity: var(--cap, 1); }
+.by-touch { display: none; }
+@media (hover: none) { .by-touch { display: inline; } .by-mouse { display: none; } }
 
 .steps { height: 200vh; }
 .hold { position: sticky; top: 0; height: 100vh; min-height: 600px; padding: 44px 44px 0; }
@@ -127,7 +129,7 @@ dl { display: grid; gap: 14px; margin-top: 24px; }
 .top h1 { max-width: 8.6em; }
 .mail { white-space: nowrap; }
 .top .mail, .last .mail { display: block; width: fit-content; }
-.top .lead { margin-top: 24px; max-width: 24em; }
+.top .lead { margin-top: 24px; max-width: 19em; }
 .body { padding: 0 var(--pad) 0 44px; }
 .split-line { padding-bottom: .16em; margin-bottom: -.16em; }
 .program { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px 72px; padding: 56px 0 64px; border-top: 1.5px solid var(--ink); }
@@ -169,8 +171,8 @@ details[open] > summary::after { transform: rotate(45deg); }
 .reach p { font-size: clamp(1.75rem, 3vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 430; max-width: none; }
 .reach p + p { margin-top: 26px; }
 .reach b { display: block; font-size: 2.6em; line-height: .86; font-weight: 520; letter-spacing: -.035em; color: var(--sheath); }
-.reach p:nth-child(2) b { color: var(--ink); }
-.reach p:nth-child(3) b { color: #8a63c4; }
+.reach p:nth-child(2) b { color: #4456bd; }
+.reach p:nth-child(3) b { color: #b5620c; }
 .reach .key { font-size: 1.125rem; letter-spacing: 0; line-height: 1.4; margin-top: 34px; }
 .plain { grid-template-columns: 1fr 1.6fr; }
 .plain > div > p:first-child { font-size: 1.5rem; line-height: 1.42; }
@@ -225,14 +227,15 @@ details[open] > summary::after { transform: rotate(45deg); }
   .hero { padding-top: 86px; min-height: max(100svh, 800px); }
   .hero .lead { font-size: 1.25rem; margin-top: 18px; }
   .hero .acts { margin-top: 20px; }
-  .hero .credit { display: none; }
+  .hero .credit { margin-top: 14px; padding: 0; }
   h1 { font-size: clamp(2.5rem, 11.4vw, 4.5rem); }
   .steps { background: var(--soft); }
   .steps .hold, .weeks .hold { padding-block: 72px; padding-right: 128px; background: none; }
   .people { padding-right: 106px; }
   .listed .filter { padding-right: 106px; }
   .steps ol { grid-template-columns: 1fr; gap: 26px; margin-top: 34px; }
-  .strip { display: block; position: sticky; top: 60px; height: 34svh; background: var(--paper); z-index: 1; }
+  .strip { display: block; position: sticky; top: 60px; height: 26svh; background: var(--paper); z-index: 1; }
+  .strip::after { content: ''; position: absolute; inset: 100% 0 auto; height: 36px; background: linear-gradient(var(--paper), transparent); }
   .three article { padding: 34px var(--pad) 40px; min-height: 58svh; align-items: start; }
   .three article > div { margin: 0; }
   .names { padding-block: 76px; }
@@ -242,7 +245,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .last, .roles section { padding: 64px var(--pad); }
   .weeks ol { grid-template-columns: 1fr !important; }
   .reach { height: auto; }
-  .reach .hold { position: static; height: auto; padding: 56px var(--pad) 58svh; }
+  .reach .hold { position: static; height: auto; padding: 56px var(--pad) 66svh; }
   .reach p { font-size: 1.5rem; }
   .prose { padding-bottom: 68px; }
   .three h2 { margin-bottom: 30px; }
