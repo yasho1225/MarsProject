@@ -274,9 +274,10 @@ function segment(count: number, seed: number, loose: boolean) {
 export function makeHalf(kit: Kit) {
   const g = new THREE.Group();
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2.03, 2.03), new THREE.MeshBasicMaterial({ map: kit.slice, transparent: true, toneMapped: false }));
-  const back = new THREE.Mesh(new THREE.SphereGeometry(0.985, 80, 40, 0, Math.PI), kit.rind);
+  const back = new THREE.Mesh(new THREE.SphereGeometry(0.998, 80, 40, 0, Math.PI), kit.rind);
+  const uv = back.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) / 2);
   back.rotation.y = Math.PI;
-  back.position.z = -0.004;
+  back.position.z = 0.012;
   g.add(back, face);
   return g;
 }

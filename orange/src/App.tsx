@@ -22,7 +22,7 @@ function Logo() {
   );
 }
 
-const NAV = [['Programs', '#programs'], ['Mentors', '#meet'], ['About', '#about'], ['Questions', '#questions']];
+const NAV = [['Mentors', '#meet'], ['Programs', '#programs'], ['About', '#about'], ['Questions', '#questions']];
 
 function Header({ ground }: { ground: string }) {
   const [open, setOpen] = useState(false);
@@ -67,6 +67,7 @@ function useSpin(stage: React.RefObject<Stage | null>, key: 'drag' | 'endDrag') 
 
 export default function App() {
   const stage = useRef<Stage | null>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null), ring = useRef<HTMLDivElement>(null), line = useRef<HTMLSpanElement>(null);
   const [ground, setGround] = useState('pink');
   const [live, setLive] = useState(false);
@@ -95,6 +96,8 @@ export default function App() {
       const s = createStage(canvas.current, BASE, reduced, () => {
         canvas.current?.classList.add('ready');
         if (!reduced) gsap.to(s.S, { roll: 1, duration: scrollY > innerHeight ? 0 : 1.7, ease: 'power3.out' });
+        // One small nudge, to show that it turns.
+        if (!reduced && scrollY < 40) gsap.to(s.S, { drag: -0.55, duration: 0.7, delay: 2.6, repeat: 1, yoyo: true, ease: 'sine.inOut' });
       });
       stage.current = s;
       s.print('brand', { bg: '#123B2B', fg: '#F8BDC9', small: 'Project', big: 'MARS', foot: 'free mentors' });
@@ -125,6 +128,7 @@ export default function App() {
 
   useEffect(() => { if (stage.current) { stage.current.S.pick = pick; } }, [pick]);
   useEffect(() => {
+    const f = field.current; if (f) { f.style.height = 'auto'; f.style.height = `${f.scrollHeight + 3}px`; }
     const t = setTimeout(() => stage.current?.print('ask', { bg: '#FFF3F2', fg: '#123B2B', big: question.trim() || SAMPLE }), 60);
     return () => clearTimeout(t);
   }, [question]);
@@ -260,7 +264,7 @@ export default function App() {
           <div className="spot" data-spot="end" {...endSpin} aria-hidden="true" />
           <div className="words">
             <h2><label htmlFor="q">What do you want to find out?</label></h2>
-            <input id="q" value={question} maxLength={70} autoComplete="off" placeholder={SAMPLE} onChange={e => setQuestion(e.target.value)} aria-describedby="q-note" />
+            <textarea id="q" ref={field} rows={1} value={question} maxLength={70} autoComplete="off" placeholder={SAMPLE} onChange={e => setQuestion(e.target.value.replace(/\s*\n\s*/g, ' '))} aria-describedby="q-note" />
             <p id="q-note">Your question goes on the sticker and stays on this screen. Nothing is saved or sent.</p>
             <div className="row">
               <a className="btn" href={links.student} {...out}>Apply as a student</a>

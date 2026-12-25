@@ -20,7 +20,7 @@ h2 { font-size: clamp(34px, 4.1vw, 62px); }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .07em; }
 ul, ol { list-style: none; padding: 0; }
-button, input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; }
+button, input, textarea { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; }
 button { cursor: pointer; }
 ::selection { background: var(--orange); color: #0d2e21; }
 :focus-visible { outline: 3px solid var(--ink, currentColor); outline-offset: 4px; }
@@ -80,7 +80,7 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 /* mentors */
 .mentors { height: 210vh; position: relative; }
 .aim { position: absolute; top: 64vh; } .flat .aim { top: 0; }
-.wheel { position: absolute; left: 0; top: 0; width: 56%; height: 100%; }
+.wheel { position: absolute; left: 1.8vw; top: 0; width: 56%; height: 100%; }
 .mentors .spot { height: min(76vh, 45vw); left: 50%; top: 53%; translate: -50% -50%; cursor: pointer; }
 .names { position: absolute !important; left: 50%; top: 53%; width: min(76vh, 45vw); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: var(--shown, 0); }
 .names button { position: absolute; left: 0; top: 0; font-weight: 600; font-size: 1.05em; min-height: 44px; padding: 0 8px; pointer-events: auto; }
@@ -109,16 +109,16 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 .panels dl { margin-top: 18px; display: grid; gap: 6px; }
 .panels dl div { display: grid; grid-template-columns: 8em 1fr; }
 .panels dt { font-weight: 700; } .panels dd { margin: 0; }
-.depth { position: absolute !important; left: var(--pad); bottom: clamp(20px, 4vh, 40px); display: flex; gap: 24px; font-size: 16px; }
-.depth button { min-height: 44px; font-weight: 600; opacity: .72; white-space: nowrap; }
+.depth { position: absolute !important; left: var(--pad); bottom: clamp(20px, 4vh, 40px); display: flex; gap: 26px; }
+.depth button { min-height: 44px; font-weight: 600; opacity: .8; white-space: nowrap; }
 .depth button[aria-pressed=true] { opacity: 1; text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .3em; }
 
 .programs h2, .panels, .line, .depth { opacity: calc(1 - var(--gone, 0)); }
 
 /* about: its words arrive while the held scene above is still settling into the same orange */
-.about { margin-top: -40vh; position: relative; background: linear-gradient(transparent 40vh, var(--g) 40vh) !important; }
+.about { margin-top: -62vh; position: relative; background: linear-gradient(transparent 62vh, var(--g) 62vh) !important; }
 .flat .about { margin-top: 0; background: var(--g) !important; }
-.about { padding: clamp(110px, 17vh, 180px) var(--pad) clamp(80px, 13vh, 140px); display: grid; gap: clamp(90px, 16vh, 180px); }
+.about { padding: clamp(110px, 17vh, 180px) var(--pad) clamp(80px, 13vh, 140px); display: grid; gap: clamp(76px, 11vh, 120px); }
 .story { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 6vw; }
 .story h2 { max-width: 8.6em; }
 .story p { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.4; margin-bottom: 1em; max-width: 33em; }
@@ -126,7 +126,7 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 .help h2 { margin-bottom: 34px; }
 .help a { display: grid; grid-template-columns: 5fr 6fr; column-gap: 6vw; align-items: baseline; padding: 22px 0; text-decoration: none; }
 .help .say { font-size: clamp(20px, 1.7vw, 24px); }
-.help .do { font-size: clamp(32px, 4.1vw, 62px); font-weight: 600; letter-spacing: -.035em; line-height: 1; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .13em; transition: translate .3s var(--out); }
+.help .do { font-size: clamp(29px, 3.1vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .13em; transition: translate .3s var(--out); }
 .help .body { grid-column: 2; margin-top: 14px; max-width: 34em; }
 @media (hover: hover) { .help a:hover .do { translate: 14px 0; text-decoration-thickness: .1em; } }
 
@@ -145,8 +145,9 @@ details p { max-width: 35em; padding: 0 40px 20px 0; }
 .ask { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 100px var(--pad); overflow: clip; }
 .ask .spot { position: relative; width: min(66vh, 42vw); justify-self: center; cursor: grab; touch-action: pan-y; }
 .ask h2 { font-size: clamp(40px, 5.2vw, 80px); letter-spacing: -.04em; }
-.ask input { display: block; width: 100%; margin: 34px 0 12px; font-size: clamp(19px, 1.7vw, 25px); font-weight: 600; padding: 12px 0; border-bottom: 3px solid var(--ink); outline-offset: 8px; }
-.ask input::placeholder { color: var(--ink); opacity: .72; font-weight: 500; }
+.ask textarea { display: block; width: 100%; margin: 34px 0 12px; font-size: clamp(19px, 1.7vw, 25px); font-weight: 600; padding: 12px 0; border-bottom: 3px solid var(--ink); resize: none; overflow: hidden; line-height: 1.25; }
+.ask textarea:focus-visible { outline: none; box-shadow: 0 5px var(--ink); }
+.ask textarea::placeholder { color: var(--ink); opacity: .72; font-weight: 500; }
 .ask .row { margin-top: 30px; }
 footer { padding: 70px var(--pad) 40px; display: grid; grid-template-columns: 1fr auto; gap: 44px 40px; align-items: end; }
 footer .big { font-size: clamp(20px, 3vw, 44px); font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
@@ -180,9 +181,9 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
 
   .mentors .pin { display: flex; flex-direction: column; padding: 84px var(--pad) 20px; }
   .wheel, .mentors .words { display: contents; }
-  .mentors h2 { order: 1; font-size: 30px; position: relative; z-index: 2; }
+  .mentors h2 { order: 2; font-size: 30px; position: relative; z-index: 2; margin: 4px 0 8px; }
   .mentors .lead { display: none; }
-  .mentors .spot { order: 2; position: relative; left: auto; top: auto; translate: none; align-self: center; height: auto; flex: 1 1 0; min-height: 180px; max-height: 88vw; margin: 6px 0; }
+  .mentors .spot { order: 1; position: relative; left: auto; top: auto; translate: none; align-self: center; height: auto; flex: 1 1 0; min-height: 180px; max-height: 88vw; margin: 6px 0; }
   .names { order: 3; position: relative !important; left: auto; top: auto; width: auto; aspect-ratio: auto; translate: none; display: grid; grid-template-columns: repeat(3, 1fr); }
   .names button { position: static; text-align: left; padding: 0; font-size: 17px; min-height: 40px; }
   .who { order: 4; min-height: 196px; margin-top: 12px; } .who h3 { font-size: 30px; } .who .field { margin: 6px 0 4px; line-height: 1.3; } .who p { font-size: 16px; line-height: 1.38; }
@@ -216,6 +217,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
   .how .spot { width: 12vh; top: 18%; } .how .words { bottom: 16px; }
   .panels { top: 54.5svh; } .line { height: calc(53svh - var(--y)); }
   .panels h3 { font-size: 26px; } .panels p, .panels dl { font-size: 15px; line-height: 1.32; } .panels .cue { font-size: 16px; } .panels dl { margin-top: 6px; } .depth { bottom: 4px; }
+  .faq .spot { width: 54px; right: 18px; }
   .mentors .pin { padding-bottom: 14px; } .who p { font-size: 15px; } .names button { min-height: 36px; }
 }
 
@@ -243,18 +245,19 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
   .panels p, .panels dl { font-size: 15px; line-height: 1.35; } .panels .cue { font-size: 16px; } .panels dl { margin-top: 8px; gap: 2px; } .panels dl div { grid-template-columns: 7.4em 1fr; }
   .depth { bottom: 2px; }
   footer { padding-top: 44px; padding-bottom: 28px; } footer .big { font-size: 21px; }
-  .ask { min-height: 372px; padding-top: 70px; padding-bottom: 20px; } .ask .spot { width: min(66vh, 40vw); } .ask h2 { font-size: 36px; } .ask input { margin-top: 14px; } .ask .row { margin-top: 14px; }
+  .ask { min-height: 372px; padding-top: 70px; padding-bottom: 20px; } .ask .spot { width: min(66vh, 40vw); } .ask h2 { font-size: 36px; } .ask textarea { margin-top: 14px; } .ask .row { margin-top: 14px; }
 }
 
 @media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
+  .how { margin-top: -26vh; background: linear-gradient(transparent 26vh, var(--g) 26vh); }
   .how .words { opacity: calc(1 - var(--leave, 0) * 6); }
-  .mentors h2 { opacity: calc(var(--arrive, 1) * 9 - 8); }
 }
 
 /* Without 3D, or without scripts, nothing is held in place: the page is a plain one with the photograph beside the words. */
 .flat .stage, .flat .flood, .flat .faq .spot, .flat .line, .flat .depth, .flat .how .spot { display: none; }
 .flat .spot { background: url('/tex/slice.webp') center / contain no-repeat; }
 .flat .how, .flat .mentors, .flat .programs { height: auto; padding: 120px var(--pad); }
+.flat .how { margin-top: 0; background: var(--g); }
 .flat .pin { position: static; height: auto; padding: 0; display: block; overflow: visible; }
 .flat .how .words, .flat .mentors .words, .flat .panels { position: static !important; translate: none; width: auto; max-width: 720px; display: block; opacity: 1; }
 .flat .how li { opacity: 1; } .flat .wheel, .flat .mentors .spot { display: contents; }

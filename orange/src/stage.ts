@@ -180,7 +180,7 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
         const a = wedges[i].rotation.y, out = S.open * 0.46 + pulled[i] * 0.2;
         wedges[i].rotation.z = -0.62 * S.open; // each piece leans back, like a flower opening
         wedges[i].position.set(Math.cos(a) * out, pulled[i] * 0.25 - 0.3 * S.open, -Math.sin(a) * out);
-        wedges[i].morphTargetInfluences![0] = smooth(S.open * 1.6);
+        wedges[i].morphTargetInfluences![0] = smooth(S.open * 1.6) * 0.65;
         wedges[i].scale.setScalar(1 + pulled[i] * 0.12);
       }
       const lift = 1 - S.how * 2.2;

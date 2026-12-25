@@ -74,6 +74,17 @@ crop = im.crop(box); mk = (lab == best)[y0 - pad:y1 + pad, x0 - pad:x1 + pad].as
 mk = np.asarray(Image.fromarray((mk * 255).astype('uint8')).resize(crop.size, Image.BICUBIC)) / 255.
 mk = np.clip((gaussian_filter(mk, 5) - .56) / .2, 0, 1)
 rgba = np.dstack([np.asarray(crop), (mk * 255).astype('uint8')])
+# The photographed fruit was still green at the rim. Its peel becomes the orange of the other fruit, its pith a warm white.
+rim = Image.fromarray(rgba).resize((1600, 1600), Image.LANCZOS); px = np.asarray(rim).astype(float)
+near = distance_transform_edt(np.pad(px[..., 3] > 128, 1))[1:-1, 1:-1]
+hsv = np.asarray(rim.convert('RGB').convert('HSV')).astype(float); hue = hsv[..., 0] / 255 * 360; sat = hsv[..., 1:2] / 255
+lum = px[..., :3].max(-1, keepdims=True) / 255
+yellow = np.clip((hue - 38) / 9, 0, 1) * np.clip((150 - near) / 40, 0, 1)
+skin = np.clip((gaussian_filter(sat[..., 0], 5) - .5) / .2, 0, 1) * np.clip((62 - near) / 26, 0, 1)
+pith = np.array([255, 233, 196.]) * lum ** .6; pith = pith * (1 - .22 * sat) + np.array([255, 150, 40.]) * .22 * sat
+peel = np.array([255, 138, 30.]) * lum ** .45
+want = pith * (1 - skin[..., None]) + peel * skin[..., None]; k = gaussian_filter(np.maximum(yellow, skin), 1.2)[..., None]
+px[..., :3] = px[..., :3] * (1 - k) + want * k; rgba = np.clip(px, 0, 255).astype(np.uint8)
 Image.fromarray(rgba).resize((1600, 1600), Image.LANCZOS).save(f'{out}/slice.webp', quality=82, method=6)
 
 # One segment, unrolled: side wall, outside, side wall. The walls borrow a single sector of the same photo.
