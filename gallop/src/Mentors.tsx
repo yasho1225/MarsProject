@@ -21,10 +21,10 @@ export function Mentors() {
             <li key={m.name} className={on ? 'on' : ''}>
               <h3>
                 <button type="button" aria-expanded={on} aria-controls={`m-${m.name}`} onClick={() => setOpen(on ? null : m.name)}>
-                  <span className="nm">{m.name}</span><span className="fd">{m.field}</span>
+                  <span className="nm">{m.name}</span><span className="fd">{m.work}</span>
                 </button>
               </h3>
-              <div className="bio" id={`m-${m.name}`} inert={!on}><p>{m.body}</p></div>
+              <div className="bio" id={`m-${m.name}`} inert={!on}><div><p className="field">{m.field}</p><p>{m.body}</p></div></div>
             </li>
           );
         })}

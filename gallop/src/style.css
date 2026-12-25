@@ -3,10 +3,11 @@
 :root {
   --sky: #7cc3f7; --earth: #ff5a36; --ink: #000; --paper: #fff;
   --bar: 68px; --pad: clamp(18px, 2.4vw, 40px);
+  --small: clamp(18px, 1.35vw, 25px);
   --out: cubic-bezier(.23, 1, .32, 1);
 }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
-html { scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding: 24px 0 calc(var(--bar) + 28px); -webkit-text-size-adjust: 100%; }
 body { background: var(--sky); color: var(--ink); font: 400 18px/1.5 Archivo, Arial, sans-serif; overflow-x: clip; }
 ::selection { background: #000; color: var(--sky); }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
@@ -50,6 +51,7 @@ summary { cursor: pointer; }
 .l2 { font-variation-settings: 'wdth' 100; }
 .hero .earth { padding: 24px var(--pad) calc(var(--bar) + 26px); display: flex; gap: 40px; align-items: center; justify-content: space-between; }
 .hero .earth p { max-width: 35em; font-size: 20px; line-height: 1.42; font-weight: 500; }
+.hero .earth p, .roles p, .about { font-size: max(var(--small), 19px); }
 .acts { display: flex; flex: none; gap: 6px 28px; align-items: center; flex-wrap: wrap; }
 .lead { position: absolute; right: 3vw; bottom: 0; width: min(60vw, 100svh); z-index: 2; }
 
@@ -72,13 +74,13 @@ summary { cursor: pointer; }
 .intro h3 { top: 3.5svh; left: 0; font-variation-settings: 'wdth' 62; letter-spacing: -.01em; white-space: nowrap; }
 .fair h3 { top: 4svh; right: 0; font-variation-settings: 'wdth' 125; }
 .fair .runner { width: min(60vw, 88svh); }
-.journal h3 { bottom: -.02em; left: 50%; translate: -50%; font-size: clamp(34px, 8.6vw, 140px); white-space: nowrap; padding: 0; font-variation-settings: 'wdth' 80; }
+.journal h3 { bottom: .15em; left: 50%; translate: -50%; font-size: clamp(34px, 7.6vw, 140px); white-space: nowrap; padding: 0; font-variation-settings: 'wdth' 80; }
 .journal .runner { width: min(48vw, 60svh); transform: translate(46vw, -34%); }
 .prog .earth { padding: 30px var(--pad) calc(var(--bar) + 40px); display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px 48px; align-items: start; }
 .prog .when { font-weight: 850; font-size: clamp(26px, 2.7vw, 42px); line-height: 1; letter-spacing: -.012em; text-wrap: balance; }
-.prog .earth p:not(.when) { font-size: 19px; }
+.prog .earth p:not(.when) { font-size: var(--small); line-height: 1.42; }
 dt { font-size: 16px; }
-dd { margin: 0; font-weight: 700; font-size: 19px; line-height: 1.3; }
+dd { margin: 0; font-weight: 700; font-size: var(--small); line-height: 1.3; }
 .prog dl { display: grid; gap: 14px; }
 
 /* Week by week */
@@ -103,15 +105,17 @@ dd { margin: 0; font-weight: 700; font-size: 19px; line-height: 1.3; }
 .mentors h2 { max-width: 11em; }
 .people { margin-top: 44px; }
 .people h3 { font-size: clamp(42px, 7.4vw, 118px); line-height: .9; letter-spacing: -.02em; }
-.people button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; font: inherit; letter-spacing: inherit; padding: 5px 0; }
-.nm { font-variation-settings: 'wdth' 62; transition: font-variation-settings .45s var(--out); }
+.people button { width: 100%; display: flex; align-items: center; gap: 24px; text-align: left; font: inherit; letter-spacing: inherit; padding: 5px 0; }
+.nm { flex: 0 0 47%; font-variation-settings: 'wdth' var(--w, 62); transition: font-variation-settings .3s var(--out); }
 .on .nm { font-variation-settings: 'wdth' 125; }
 @media (hover: hover) { .people button:hover .nm { font-variation-settings: 'wdth' 125; } }
-.fd { font-size: 18px; line-height: 1.35; font-weight: 450; letter-spacing: 0; max-width: 24em; text-align: right; }
+.fd { font-size: clamp(21px, 2.1vw, 38px); line-height: 1.15; font-weight: 500; letter-spacing: -.005em; }
+.field { font-weight: 700; }
 .bio { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--out); }
-.bio p { overflow: hidden; font-size: 21px; line-height: 1.42; max-width: 32em; }
+.bio > div { overflow: hidden; }
+.bio p { font-size: max(var(--small), 19px); line-height: 1.42; max-width: 32em; margin-left: calc(47% + 24px); }
 .on .bio { grid-template-rows: 1fr; }
-.on .bio p { padding: 8px 0 26px; }
+.on .bio > div { padding: 4px 0 30px; }
 .note { margin-top: 32px; }
 
 /* How to join */
@@ -119,8 +123,8 @@ dd { margin: 0; font-weight: 700; font-size: 19px; line-height: 1.3; }
 .join h2 { font-size: clamp(24px, 2.4vw, 36px); }
 .join ol { margin: 40px 0 56px; display: grid; gap: clamp(34px, 5vw, 72px); }
 .join li { display: grid; grid-template-columns: 1fr minmax(240px, 22em); gap: 12px 48px; align-items: end; }
-.join h3 { font-size: clamp(40px, 5.7vw, 104px); line-height: .88; font-variation-settings: 'wdth' 90; text-wrap: nowrap; }
-.join li p { font-size: 19px; }
+.join h3 { font-size: clamp(40px, 5.7vw, 104px); line-height: .88; font-variation-settings: 'wdth' 90; text-wrap: balance; }
+.join li p { font-size: var(--small); line-height: 1.42; }
 
 /* Get involved */
 .help { background: var(--sky); padding: clamp(72px, 9vw, 140px) var(--pad) 0; overflow: clip; }
@@ -132,6 +136,8 @@ dd { margin: 0; font-weight: 700; font-size: 19px; line-height: 1.3; }
 .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 72px); margin: 0 0 40px; }
 .roles h3 { font-size: clamp(30px, 3vw, 46px); margin-bottom: 16px; }
 .roles p { margin-bottom: 10px; }
+summary::-webkit-details-marker { display: none; }
+.team summary, footer summary { list-style: none; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
 .team summary { font-weight: 700; padding: 12px 0; width: fit-content; }
 .team dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 32px; padding-top: 18px; }
 .team dt { font-weight: 700; font-size: 19px; }
@@ -162,11 +168,11 @@ footer summary { padding: 10px 0; width: fit-content; }
 footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
 
 /* Long scenes, only when motion is welcome */
-.motion .hero { height: 240svh; }
+.motion .hero { height: 220svh; }
 .motion .hero h1 { font-size: min(9.3vw, 16.4svh); }
-.motion .story { height: 640svh; }
-.motion .prog { height: 190svh; }
-.motion .journal { height: 230svh; }
+.motion .story { height: 450svh; margin-top: -62svh; position: relative; z-index: 1; }
+.motion .prog { height: 165svh; }
+.motion .journal { height: 190svh; }
 .motion :is(.hero, .story, .prog) .stage { position: sticky; top: 0; height: 100svh; }
 .motion .story .stage { padding: 0; overflow: clip; }
 .motion .story :is(h2, p) { position: absolute; left: var(--pad); right: var(--pad); margin: 0; }
@@ -220,14 +226,15 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .fair h3 { right: auto; left: 0; }
   .journal h3 { white-space: normal; font-size: 13vw; width: min-content; line-height: .82; }
   .journal .runner { width: 58vw; }
-  .motion .story h2 { top: 9svh; font-size: 14.2vw; }
+  .motion .story h2 { top: 9svh; font-size: 14.2vw; line-height: .96; }
   .motion .story .s4 { font-size: 13vw; top: 16svh; }
   .now, .group, .join li, footer { grid-template-columns: 1fr; }
   .now { min-height: 170px; gap: 12px; }
   .cross .runner { width: 88vw; }
   .wk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .people button { display: block; }
-  .fd { display: block; text-align: left; font-size: 17px; margin-top: 6px; }
+  .fd { display: block; font-size: 21px; margin-top: 4px; }
+  .bio p { margin-left: 0; font-size: 18px; }
   .people li { margin-bottom: 22px; }
   .people h3 { font-size: 15vw; }
   .join h3 { font-size: 12.4vw; text-wrap: balance; }

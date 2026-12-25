@@ -19,7 +19,7 @@ export const programs = [
     id: 'intro', gait: 'walk', name: 'Introduction to Research', short: 'Introduction',
     when: 'You’ve never done research before.',
     what: 'Learn how to turn a question into a project, read scientific papers and choose a method.',
-    facts: [['You leave with', 'The skills to start research of your own'], ['Length', 'Ask when you apply']]
+    facts: [['You leave with', 'The skills to start research of your own']]
   },
   {
     id: 'fair', gait: 'hound', name: 'Science Fair', short: 'Science Fair',
@@ -60,17 +60,17 @@ export type Field = 'brain' | 'medicine' | 'health' | 'physical';
 export const fields: [Field, string][] = [
   ['brain', 'Brain and mind'], ['medicine', 'Medicine'], ['health', 'Public health'], ['physical', 'Physics and chemistry']
 ];
-export interface Mentor { name: string; field: string; tags: Field[]; body: string }
+export interface Mentor { name: string; work: string; field: string; tags: Field[]; body: string }
 export const mentors: Mentor[] = [
-  { name: 'Sarah', tags: ['medicine', 'brain'], field: 'Regenerative medicine, computational biology, neuroscience', body: 'Wrote a review of organoids in Alzheimer’s disease, diabetes and cancer with a PhD student, then studied mitochondrial genetics in C. elegans worms at UC Santa Barbara.' },
-  { name: 'Fiza', tags: ['brain'], field: 'Psychology, cognitive neuroscience, comparative neurobiology', body: 'Ran a wet-lab study of Lactobacillus as a treatment for lupus. Now compares primate and human brains using computational neural networks.' },
-  { name: 'Razan', tags: ['physical', 'health'], field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.' },
-  { name: 'Kateryna', tags: ['medicine'], field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.' },
-  { name: 'Meron', tags: ['brain', 'health'], field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.' },
-  { name: 'Ariana', tags: ['brain'], field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.' },
-  { name: 'Aneesa', tags: ['health', 'medicine'], field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.' },
-  { name: 'Iccha', tags: ['medicine'], field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.' },
-  { name: 'Zarreen', tags: ['physical', 'medicine'], field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.' }
+  { name: 'Sarah', work: 'Studied mitochondrial genetics in worms', tags: ['medicine', 'brain'], field: 'Regenerative medicine, computational biology, neuroscience', body: 'Wrote a review of organoids in Alzheimer’s disease, diabetes and cancer with a PhD student, then studied mitochondrial genetics in C. elegans worms at UC Santa Barbara.' },
+  { name: 'Fiza', work: 'Compares primate brains with human ones', tags: ['brain'], field: 'Psychology, cognitive neuroscience, comparative neurobiology', body: 'Ran a wet-lab study of Lactobacillus as a treatment for lupus. Now compares primate and human brains using computational neural networks.' },
+  { name: 'Razan', work: 'Studied trapped-ion quantum computing', tags: ['physical', 'health'], field: 'Quantum physics, public policy, history', body: 'Studied trapped-ion quantum computing at Washington University in St. Louis, and interned with the US Commission on Civil Rights.' },
+  { name: 'Kateryna', work: 'Interned in radiation oncology', tags: ['medicine'], field: 'Oncology, radiation oncology', body: 'Completed a clinical internship in radiation oncology, including treatment planning. Has one published oncology paper and a review in preparation.' },
+  { name: 'Meron', work: 'Shadowed PhD students researching Alzheimer’s', tags: ['brain', 'health'], field: 'Neuroscience, public health', body: 'A junior at Tulane University. Shadowed PhD students researching ataxia telangiectasia and Alzheimer’s, and learned PCR, Western blots and RNA sequencing.' },
+  { name: 'Ariana', work: 'Studies medical neuroscience and psychology', tags: ['brain'], field: 'Clinical, cognitive and developmental neuroscience', body: 'Studies medical neuroscience and psychology independently, and took part in UCLA’s high school Neuroscience Grand Rounds.' },
+  { name: 'Aneesa', work: 'Works on disparities in maternal health', tags: ['health', 'medicine'], field: 'Health disparities, maternal health, biomedical engineering', body: 'Works on the disparities pregnant Black women face in the US, and on access to care and medical devices in rural areas.' },
+  { name: 'Iccha', work: 'Won a science fair with work on biofilms', tags: ['medicine'], field: 'Molecular biology, microbiology, genetics', body: 'Won a regional science fair with a project on breaking up bacterial biofilms. Now engineers proteins aimed at pulmonary fibrosis.' },
+  { name: 'Zarreen', work: 'Tested a way to pull lead out of polluted water', tags: ['physical', 'medicine'], field: 'Environmental chemistry, immunology', body: 'Tested a low-cost composite for pulling lead and chromium out of polluted water, and compared it with ordinary biochar.' }
 ];
 
 export const team: [string, string][] = [
@@ -80,7 +80,7 @@ export const team: [string, string][] = [
 
 export const steps: [string, string][] = [
   ['Apply', 'Fill in the student form. It asks for your grade, your interests and when you’re free. You can name the mentor you’d like.'],
-  ['Reply within 48 hours', 'Project MARS emails you to connect you with a mentor. After 48 hours, your place goes to someone else.'],
+  ['Answer our email in 48 hours', 'It connects you with a mentor. If you don’t answer in time, your place goes to someone else.'],
   ['Meet your mentor', 'Choose a time together and talk online. One-on-one sessions are free.'],
   ['Start the research', 'Science fair and journal projects usually take six to eight weeks.']
 ];

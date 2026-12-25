@@ -30,13 +30,42 @@ export function start(root: HTMLElement) {
   const gait = { time: 0, scroll: 0, hand: 0 };
   const unit = () => Math.min(lead.clientWidth / 460, lead.clientHeight / 300);
   gsap.set(lead, { transformOrigin: () => `50% ${lead.clientHeight - 125 * unit()}px` });
+  const stops = [62, 80, 100, 125];
+  let widths: number[][] = [], line = 0;
+  const widthAt = (i: number, v: number) => {
+    const k = v < 80 ? 0 : v < 100 ? 1 : 2, t = (v - stops[k]) / (stops[k + 1] - stops[k]);
+    return widths[i][k] + (widths[i][k + 1] - widths[i][k]) * t;
+  };
+  const measure = () => {
+    const h1 = $('.hero h1');
+    line = 0;
+    if (getComputedStyle(words[0]).display === 'block') return;
+    widths = words.map(w => stops.map(v => { w.style.fontVariationSettings = `'wdth' ${v}`; return w.getBoundingClientRect().width; }));
+    const cs = getComputedStyle(h1), room = h1.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    line = Math.min(room - parseFloat(cs.fontSize) * 0.55, words.reduce((t, _, i) => t + widthAt(i, 104), 0));
+  };
   const run = () => {
     const f = 6 + gait.time + gait.scroll + gait.hand;
     setFrame(horse, f);
     const a = (f / 14) * Math.PI * 2;
-    words.forEach((w, i) => { w.style.fontVariationSettings = `'wdth' ${(93.5 + 31.5 * Math.cos(a - 2.7 + i * 2.094)).toFixed(1)}`; });
+    const v = words.map((_, i) => 93.5 + 31.5 * Math.cos(a - 2.7 + i * 2.094));
+    if (line) {
+      // Keep the line exactly as wide as the page: what one word gains, the others give up.
+      const clamp = gsap.utils.clamp(62, 125);
+      let lo = -63, hi = 63;
+      for (let n = 0; n < 9; n++) {
+        const d = (lo + hi) / 2, sum = v.reduce((t, x, i) => t + widthAt(i, clamp(x + d)), 0);
+        if (sum > line) hi = d; else lo = d;
+      }
+      v.forEach((x, i) => { v[i] = clamp(x + lo); });
+    }
+    words.forEach((w, i) => { w.style.fontVariationSettings = `'wdth' ${v[i].toFixed(1)}`; });
   };
-  run();
+  measure(); run();
+  const again = () => { measure(); run(); };
+  document.fonts?.ready.then(again);
+  addEventListener('resize', again);
+  off.push(() => removeEventListener('resize', again));
   gsap.to(gait, { time: 42, duration: 3.4, ease: 'power2.out', onUpdate: run });
   gsap.from(lead, { xPercent: -45, duration: 1.5, ease: 'power3.out' });
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -46,13 +75,14 @@ export function start(root: HTMLElement) {
     off.push(() => $('.hero')?.removeEventListener('pointermove', move));
   }
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true }, defaults: { ease: 'none' } })
-    .to(gait, { scroll: 28, duration: 0.5, onUpdate: run })
+    .to(gait, { scroll: 20, duration: 0.3, onUpdate: run })
     .to(lead, {
       scale: () => 14 * Math.max(innerWidth / (460 * unit()), innerHeight / (300 * unit())),
       transformOrigin: () => `50% ${lead.clientHeight - 125 * unit()}px`,
       x: () => innerWidth / 2 - (lead.offsetLeft + lead.offsetWidth / 2), y: () => innerHeight / 2 - (lead.offsetTop + lead.clientHeight - 125 * unit()),
-      duration: 0.5, ease: 'power3.in'
-    }, 0.5);
+      duration: 0.36, ease: 'power3.in'
+    }, 0.28)
+    .to({}, { duration: 0.36 });
 
   // The experiment.
   const shots = $('.shots');
@@ -85,15 +115,15 @@ export function start(root: HTMLElement) {
     const sky = $('.sky', sec);
     const leap = svg.dataset.animal === 'leap';
     ScrollTrigger.create({
-      trigger: sec, start: 'top 55%', end: 'bottom 75%',
+      trigger: sec, start: 'top 70%', end: 'bottom 58%',
       onUpdate: self => {
         const w = svg.clientWidth, W = sky.clientWidth;
         const x = -w + (W + w) * self.progress * 1.02;
         let y = 0, f = (x + w) * perPx(svg);
         if (leap) {
-          const h = $('h3', sec), c = h.offsetLeft + h.offsetWidth / 2 - w / 2, reach = h.offsetWidth / 2 + w * 0.32;
+          const h = $('h3', sec), c = h.offsetLeft + h.offsetWidth / 2 - w / 2, reach = h.offsetWidth / 2 + w * 0.95;
           const d = (x - c) / reach;
-          if (Math.abs(d) < 1) { y = -(h.offsetHeight * 0.86) * (1 - d ** 4); f = 7 + d * 2.4; }
+          if (Math.abs(d) < 1) { y = -(h.offsetHeight * 1.16) * (1 - d ** 8); f = 7 + d * 2.4; }
           else f = 7 + Math.sign(d) * 2.4 + (x - c - Math.sign(d) * reach) * perPx(svg);
         }
         svg.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -109,6 +139,15 @@ export function start(root: HTMLElement) {
     steer.style.transform = `translate3d(${x}px,0,0)`;
     setFrame(steer, x * perPx(steer));
   } } });
+
+  // A wave runs down the mentors: whoever is nearest the middle of the screen gets the widest name.
+  const wave = () => $$('.nm').forEach(n => {
+    const r = n.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const d = (r.top + r.height / 2 - innerHeight * 0.42) / (innerHeight * 0.3);
+    n.style.setProperty('--w', (62 + 63 * Math.exp(-d * d * 1.6)).toFixed(0));
+  });
+  ScrollTrigger.create({ trigger: '.people', start: 'top bottom', end: 'bottom top', onUpdate: wave });
 
   // Steps stretch open as they reach the middle of the screen.
   $$('.stretch').forEach(h => gsap.fromTo(h, { fontVariationSettings: "'wdth' 62" }, { fontVariationSettings: "'wdth' 104", ease: 'none', scrollTrigger: { trigger: h, start: 'top 95%', end: 'top 45%', scrub: true } }));

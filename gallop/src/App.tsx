@@ -87,13 +87,13 @@ function Join() {
 
 function Help() {
   return (
-    <section className="help" id="help">
-      <h2>High school students in Cumming, Georgia started Project MARS, and students still run it.</h2>
+    <section className="help">
+      <h2>High school students in Cumming, Georgia started Project MARS, and students still run it.</h2>
       <p className="about">
         MARS stands for Medical Association of Research and Science. It’s an independent 501(c)(3) nonprofit. Its site counts more than
         150 researchers and 40 recruitment hubs, in 32 states.
       </p>
-      <div className="cross" aria-hidden="true"><Runner name="steer" frame={5} /></div>
+      <div className="cross" id="help" aria-hidden="true"><Runner name="steer" frame={5} /></div>
       <div className="ground">
       <div className="roles">
         {roles.map(r => (
