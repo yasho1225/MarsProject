@@ -29,6 +29,7 @@ function Site({ first }: { first: PageId }) {
         document.title = pages[to].title;
         s.enter(to, at);
       }
+      dispatchEvent(new Event('place'));
       const target = hash && document.getElementById(hash.slice(1));
       s.jump(target || y);
       (target || document.getElementById('main'))?.focus({ preventScroll: true });

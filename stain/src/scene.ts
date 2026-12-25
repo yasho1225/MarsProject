@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { stains, type PageId } from './palettes';
-import { Stage, mixView, smooth, type Shot } from './stage';
+import { Stage, clamp, mixView, smooth, type Shot } from './stage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,7 +14,7 @@ const corner = (off: number, deep: number, phoneDeep = 0.4): Place => (w, h, pho
 };
 
 const beside = (look: Shot['look']): Place => (w, h, phone) => phone
-  ? { cx: w / 2, cy: -w / 2, r: w / 2 + h * 0.46, dir: 90, look }
+  ? { cx: w / 2, cy: -w / 2, r: w / 2 + 60 + h * 0.29, dir: 90, look }
   : { cx: -h / 2 - 20, cy: h / 2, r: h / 2 + 20 + w * 0.45, dir: 0, look };
 
 /** Where the specimen sits for each section that names it in data-shot. */
@@ -24,13 +24,17 @@ const places: Record<string, Place> = {
     : { cx: w * 1.03 + Math.max(0, 780 - h), cy: h * 1.1, r: Math.min(h * 1.02, w * 0.59), dir: -135, look: 'full' },
   steps: (w, h) => ({ cx: w / 2, cy: h + w / 2, r: w / 2 + h * 0.4, dir: -90, look: 'rim', sweep: true }),
   outline: beside('outline'), rings: beside('rings'), full: beside('full'),
+  weeks: (w, h) => ({ cx: w / 2, cy: h + w / 2, r: w / 2 + h * 0.36, dir: -90, look: 'rim', sweep: true }),
+  list: (w, h) => ({ cx: w + h / 2 + 20, cy: h / 2, r: h / 2 + 20 + w * 0.36, dir: 180, look: 'rim', sweep: true }),
   close: corner(0.05, 0.98, 0.5),
   end: (w, h, phone) => ({ cx: w * 1.03, cy: h * (phone ? 1.04 : 0.96), r: phone ? h * 0.42 : Math.min(h * 0.72, w * 0.56), dir: -135, look: 'full' }),
-  programs: corner(0.03, 0.56), mentors: corner(0.5, 0.48), about: corner(0.16, 0.56), volunteer: corner(1.1, 0.42), questions: corner(0.03, 0.55), notes: corner(0.03, 0.4, 0.3)
+  programs: corner(0.03, 0.56), mentors: corner(0.5, 0.48), about: corner(0.16, 0.56), volunteer: corner(0.7, 0.46), questions: corner(0.03, 0.55), notes: corner(0.03, 0.4, 0.3)
 };
 
+/** How far the stain has soaked in when the home page opens. */
+const START = 0.42;
 /** These move with their section instead of waiting for it. */
-const attached = new Set(['close', 'end']);
+const attached = new Set(['close', 'end', 'weeks']);
 
 export class Scene {
   private stage: Stage | null = null;
@@ -42,8 +46,11 @@ export class Scene {
   private turn = { k: 1 };
   private stop = new AbortController();
   private width = 0;
+  private intro = { k: 0 };
+  private inner: boolean;
 
   constructor(page: PageId) {
+    this.inner = page !== 'home';
     const canvas = document.getElementById('stage') as HTMLCanvasElement;
     try { this.stage = new Stage(canvas, this.still); } catch { document.documentElement.classList.add('no-stage'); }
     const { signal } = this.stop;
@@ -60,8 +67,8 @@ export class Scene {
       const stage = this.stage;
       void stage.load().then(() => {
         canvas.classList.add('on');
-        if (this.still) { stage.soaked = 1; stage.touch(); }
-        else gsap.to(stage, { soaked: 1, duration: 2.6, ease: 'power2.out', onUpdate: () => stage.touch() });
+        if (this.still) { this.intro.k = 1; this.update(); }
+        else gsap.to(this.intro, { k: this.inner ? 1 : START, duration: 2.4, ease: 'power2.out', onUpdate: this.update });
       }).catch(() => document.documentElement.classList.add('no-stage'));
       const drop = (e: PointerEvent) => {
         if ((e.target as Element).closest?.('a, button, summary, .label')) return;
@@ -76,6 +83,14 @@ export class Scene {
       if (innerWidth === this.width && matchMedia('(pointer: coarse)').matches) return;
       this.width = innerWidth; this.stage?.resize(); ScrollTrigger.refresh(); this.update();
     }, { signal });
+    addEventListener('relist', () => requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      const list = document.getElementById('list');
+      if (list && !this.still) {
+        if (this.lenis) this.lenis.scrollTo(list, { duration: 0.7 }); else list.scrollIntoView({ behavior: 'smooth' });
+        gsap.fromTo('.people li', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: { each: 0.05, ease: 'power2.out' }, clearProps: 'all' });
+      } else list?.scrollIntoView();
+    }), { signal });
     addEventListener('toggle', () => ScrollTrigger.refresh(), { capture: true, signal });
     document.fonts?.ready.then(() => { if (!signal.aborted) ScrollTrigger.refresh(); });
     this.width = innerWidth;
@@ -89,8 +104,8 @@ export class Scene {
     this.triggers = [];
     this.shots = [...document.querySelectorAll<HTMLElement>('main [data-shot]')].map(el => ({ el, place: places[el.dataset.shot!], near: 0, through: 0 }));
     this.shots.forEach((shot, i) => {
-      if (i) this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 85%', end: 'top 15%', onUpdate: t => { shot.near = t.progress; this.update(); }, onRefresh: t => { shot.near = t.progress; } }));
-      this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 45%', end: 'bottom bottom', onUpdate: t => { shot.through = t.progress; this.update(); }, onRefresh: t => { shot.through = t.progress; } }));
+      if (i) this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 95%', end: 'top 30%', onUpdate: t => { shot.near = t.progress; this.update(); }, onRefresh: t => { shot.near = t.progress; } }));
+      this.triggers.push(ScrollTrigger.create({ trigger: shot.el, start: 'top 35%', end: 'bottom bottom', onUpdate: t => { shot.through = t.progress; this.update(); }, onRefresh: t => { shot.through = t.progress; } }));
     });
     this.triggers.push(ScrollTrigger.create({ start: 0, end: 'max', onUpdate: () => this.update(), onRefresh: () => this.update() }));
     this.update();
@@ -101,19 +116,35 @@ export class Scene {
     if (!stage || !this.shots.length) return;
     const w = stage.width, h = stage.height, phone = innerWidth < 860;
     let view = { cx: 0, cy: 0, r: 1, dir: 0 };
-    const looks: Stage['looks'] = [];
+    let looks: Stage['looks'] = [];
+    const strip = phone ? document.querySelector('.strip')?.getBoundingClientRect() : undefined;
     this.shots.forEach((shot, i) => {
+      const name = shot.el.dataset.shot!, box = shot.el.getBoundingClientRect();
+      if (phone && (name === 'steps' || name === 'weeks' || name === 'list')) return;
+      if (name === 'weeks' && (innerWidth < 1240 || innerHeight < 760)) return;
       const { look, sweep, ...at } = shot.place(w, h, phone);
-      // The first shot leaves with its section; later ones hold still while their text passes.
-      if (!i) at.cy -= scrollY * (this.shots.length > 2 ? 0.35 : 1);
-      else if (sweep) at.cy += Math.max(0, shot.el.getBoundingClientRect().top);
-      else if (attached.has(shot.el.dataset.shot!)) at.cy += shot.el.getBoundingClientRect().top;
-      // An attached shot takes over while the earlier one is out of sight.
-      const near = i ? attached.has(shot.el.dataset.shot!) ? +(shot.el.getBoundingClientRect().top < h * 1.05) : (this.still ? Math.round(shot.near) : smooth(shot.near)) : 1;
+      const inStrip = strip && i > 0 && name in { outline: 1, rings: 1, full: 1 };
+      const pinned = attached.has(name) || (inStrip && name === 'outline');
+      // The first shot leaves with its section; pinned ones come and go with theirs; the rest wait while their text passes.
+      if (!i) at.cy -= scrollY * (this.shots.length > 2 && !this.inner ? 0.35 : 1);
+      else if (inStrip) at.cy += strip.top - 60;
+      else if (name === 'steps') at.cy += Math.max(0, box.top);
+      else if (name === 'list') at.cy += Math.min(0, box.bottom - h);
+      else if (pinned) at.cy += box.top > 0 ? box.top : name === 'weeks' ? Math.min(0, box.bottom - h) : box.top;
+      const raw = pinned ? +((inStrip ? strip.top : box.top) < h * 1.05) : this.still ? Math.round(shot.near) : shot.near;
+      const near = i ? smooth(raw) : 1;
+      // Words wait until the specimen has left their part of the screen.
+      shot.el.style.setProperty('--near', i && !phone ? String(clamp((raw - 0.62) / 0.3)) : '1');
       view = i ? mixView(view, at, near) : at;
-      for (const l of looks) l.weight *= 1 - near;
-      looks.push({ look, weight: near, sweep: sweep && !this.still ? shot.through : 1 });
+      looks = looks.map(l => ({ ...l, weight: l.weight * (1 - near) })).filter(l => l.weight > 0.001);
+      if (near) looks.push({ look, weight: near, sweep: sweep && !this.still ? shot.through : 1 });
     });
+    // On phones the programs scroll beneath a strip that holds the specimen.
+    const front = !!strip && strip.top < h && strip.bottom > 60;
+    stage.canvas.style.zIndex = front ? '2' : '';
+    stage.canvas.style.clipPath = front ? `inset(${Math.max(0, strip.top)}px 0 ${Math.max(0, h - strip.bottom)}px 0)` : '';
+    // The home page starts part stained. Moving over it, or scrolling on, finishes the job.
+    stage.soaked = this.inner || this.still ? this.intro.k : Math.min(1, this.intro.k + smooth(scrollY / h) * (1 - START));
     stage.looks = looks;
     stage.view = this.from ? mixView(this.from, view, this.turn.k) : view;
     stage.touch();
@@ -128,6 +159,8 @@ export class Scene {
 
   enter(page: PageId, at?: { x: number; y: number }) {
 
+    this.inner = page !== 'home';
+    if (this.inner) gsap.to(this.intro, { k: 1, duration: 0.8, overwrite: true });
     const s = stains[page], html = document.documentElement;
     html.style.cssText = `--paper:${s.paper};--ink:${s.ink};--label:${s.label};--soft:${s.soft};--sheath:${s.sheath}`;
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.label);

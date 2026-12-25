@@ -1,7 +1,7 @@
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import SplitText from './reactbits/SplitText';
 import type { PageId } from './palettes';
-import { email, faqs, fields, links, mentors, nav, pages, programs, roles, steps, team, type Field } from './content';
+import { email, faqs, fields, links, mentors, nav, pages, programs, roles, posts, steps, team, type Field } from './content';
 
 const Go = ({ to, hash = '', children, className }: { to: PageId; hash?: string; children: ReactNode; className?: string }) =>
   <a href={pages[to].file + hash} data-go={to} className={className}>{children}</a>;
@@ -27,7 +27,7 @@ function Label({ page }: { page: PageId }) {
 
 const Foot = () => (
   <footer className="foot">
-    <div><p>Project MARS is the Medical Association of Research and Science, an independent 501(c)(3) nonprofit.</p></div>
+    <div><p>Project MARS is the Medical Association of Research and Science, an independent <span className="nb">501(c)(3)</span> nonprofit.</p></div>
     <ul>
       <li><Mail /></li>
       <li><Out href={links.instagram}>Instagram</Out></li>
@@ -57,6 +57,7 @@ function Home() {
 
       <section className="three" aria-labelledby="three">
         <h2 id="three" className="sr">Three programs</h2>
+        <div className="strip" aria-hidden="true" />
         {programs.map((p, i) => (
           <article key={p.id} data-shot={['outline', 'rings', 'full'][i]}>
             <div>
@@ -64,7 +65,7 @@ function Home() {
               <p className="when">{p.when}.</p>
               <p>{p.what}</p>
               <dl><div><dt>You finish with</dt><dd>{p.finish}.</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div></dl>
-              <p><Go to="programs" hash={`#${p.id}`}>{p.weeks ? 'See it week by week' : 'What you’ll learn'}</Go></p>
+              <p><Go to="programs" hash={p.weeks ? `#weeks-${p.id}` : `#${p.id}`}>{p.weeks ? 'See it week by week' : 'What you’ll learn'}</Go></p>
             </div>
           </article>
         ))}
@@ -105,6 +106,33 @@ const Top = ({ page, title, children }: { page: PageId; title: string; children:
   <section className="top" data-shot={page}><h1>{title}</h1><div className="lead">{children}</div></section>
 );
 
+const planned = programs.filter(p => p.weeks);
+function Weeks() {
+  const [plan, setPlan] = useState('fair');
+  useEffect(() => {
+    const read = () => { const id = location.hash.replace('#weeks-', ''); if (planned.some(p => p.id === id)) setPlan(id); };
+    read();
+    addEventListener('place', read);
+    return () => removeEventListener('place', read);
+  }, []);
+  return (
+    <section className="weeks" data-shot="weeks" aria-labelledby="weeks">
+      {planned.map(p => <span key={p.id} id={`weeks-${p.id}`} />)}
+      <div className="hold">
+        <div className="bar">
+          <h2 id="weeks">Week by week</h2>
+          <div className="filter" role="group" aria-label="Choose a program">
+            {planned.map(p => <button key={p.id} type="button" aria-pressed={plan === p.id} onClick={() => setPlan(p.id)}>{p.name}</button>)}
+          </div>
+        </div>
+        {planned.map(p => (
+          <ol key={p.id} hidden={plan !== p.id} aria-label={p.name}>{p.weeks!.map(([t, b], i) => <li key={t}><span>Week {i + 1}</span><h3>{t}</h3><p>{b}</p></li>)}</ol>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 const Programs = () => (
   <>
     <Top page="programs" title="Three programs, one mentor beside you"><p>All of them are online. You also hear from guest speakers in science and medicine each month.</p></Top>
@@ -115,35 +143,32 @@ const Programs = () => (
             <h2>{p.name}</h2>
             <p className="when">{p.when}.</p>
             <p>{p.what}</p>
-            {p.weeks && (
-              <details><summary>Week by week</summary>
-                <ol>{p.weeks.map(([t, b]) => <li key={t}><h3>{t}</h3><p>{b}</p></li>)}</ol>
-              </details>
-            )}
           </div>
           <dl><div><dt>You finish with</dt><dd>{p.finish}.</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div><div><dt>You learn</dt><dd>{p.learn}</dd></div></dl>
         </section>
       ))}
-      <section className="next" data-shot="end"><h2>Not sure which one?</h2><p>Say so on the form, or start with Introduction to Research. Grades 9 to 12 can apply.</p><p className="acts"><Out href={links.student} className="button">Apply as a student</Out></p></section>
     </div>
+    <Weeks />
+    <section className="last"><h2>Not sure which one?</h2><p>Start with Introduction to Research, or say so on the form.</p><p className="acts"><Out href={links.student} className="button">Apply as a student</Out></p></section>
   </>
 );
 
 function Mentors() {
   const [field, setField] = useState<Field | null>(null);
+  const pick = (f: Field | null) => { setField(f); dispatchEvent(new CustomEvent('relist')); };
   const shown = mentors.filter(m => !field || m.tags.includes(field));
   return (
     <>
       <Top page="mentors" title="Mentors who have done the work"><p>Mentors only take as many students as they have time for. Name your first choice on the form.</p></Top>
-      <div className="body">
+      <div className="body listed" data-shot="list" id="list">
         <div className="filter" role="group" aria-label="Show mentors by subject">
-          <button type="button" aria-pressed={!field} onClick={() => setField(null)}>Everyone</button>
-          {fields.map(([id, name]) => <button key={id} type="button" aria-pressed={field === id} onClick={() => setField(id)}>{name}</button>)}
+          <button type="button" aria-pressed={!field} onClick={() => pick(null)}>Everyone</button>
+          {fields.map(([id, name]) => <button key={id} type="button" aria-pressed={field === id} onClick={() => pick(id)}>{name}</button>)}
         </div>
         <p className="sr" role="status">{shown.length} mentors shown</p>
         <ul className="people">{shown.map(m => <li key={m.name} id={m.name.toLowerCase()}><h2>{m.name}</h2><div><h3>{m.field}</h3><p>{m.body}</p></div></li>)}</ul>
-        <section className="next" data-shot="end"><h2>Done research yourself?</h2><p>Mentoring takes about two hours a month for each student.</p><p className="acts"><Out href={links.mentor} className="button">Apply to mentor</Out><Out href={links.student}>Apply as a student</Out></p></section>
       </div>
+        <section className="last"><h2>Done research yourself?</h2><p>Mentoring takes about two hours a month for each student.</p><p className="acts"><Out href={links.mentor} className="button">Apply to mentor</Out><Out href={links.student}>Apply as a student</Out></p></section>
     </>
   );
 }
@@ -151,13 +176,16 @@ function Mentors() {
 const About = () => (
   <>
     <Top page="about" title="Research shouldn’t have to wait for college"><p>Project MARS exists so that any student, whatever their background, can do science with someone to guide them.</p></Top>
+    <section className="reach" aria-label="Reach so far">
+      <p><b>150+</b> researchers</p><p><b>32</b> states</p><p><b>40+</b> recruitment hubs</p>
+    </section>
     <div className="body">
-      <section className="program">
-        <div className="main"><h2>How it started</h2><p>A group of high school students in Cumming, Georgia, loved asking scientific questions and wanted other students to have the chance too. They set up the Medical Association of Research and Science, or Project MARS.</p><p>It’s an independent 501(c)(3) nonprofit, not part of a school or university. It also campaigns to raise awareness of cuts to federal research funding.</p></div>
-        <dl><div><dt>Researchers</dt><dd className="num">150+</dd></div><div><dt>States reached</dt><dd className="num">32</dd></div><div><dt>Recruitment hubs</dt><dd className="num">40+</dd></div></dl>
+      <section className="program plain">
+        <h2>How it started</h2>
+        <div><p>A group of high school students in Cumming, Georgia, loved asking scientific questions and wanted other students to have the chance too. They set up the Medical Association of Research and Science, or Project MARS.</p><p>It’s an independent <span className="nb">501(c)(3)</span> nonprofit, not part of a school or university. It also campaigns to raise awareness of cuts to federal research funding.</p></div>
       </section>
-      <section className="team"><h2>Who runs it</h2><ul>{team.map(([n, r]) => <li key={n}><b>{n}</b><span>{r}</span></li>)}</ul></section>
-      <section className="next" data-shot="end"><h2>Read what students write</h2><p>Students and mentors publish on the Project MARS research blog.</p><p className="acts"><Out href={links.blog} className="button">Open the blog</Out><Go to="volunteer">Ways to volunteer</Go></p></section>
+      <section className="program plain"><h2>Who runs it</h2><ul className="team">{team.map(([n, r]) => <li key={n}><b>{n}</b><span>{r}</span></li>)}</ul></section>
+      <section className="program plain"><h2>On the research blog</h2><ul className="posts">{posts.map(([t, href]) => <li key={t}><Out href={href}>{t}</Out></li>)}<li><Out href={links.blog} className="button">Open the blog</Out></li></ul></section>
     </div>
   </>
 );
@@ -165,15 +193,15 @@ const About = () => (
 const Volunteer = () => (
   <>
     <Top page="volunteer" title="Help another student start"><p>There are three ways to volunteer. Each has a short application.</p></Top>
-    <div className="body">
+    <div className="roles">
       {roles.map(r => (
-        <section key={r.id} id={r.id} className="program role">
-          <div className="main"><h2>{r.name}</h2><p className="when">{r.who}</p><p>{r.body}</p></div>
-          <p><Out href={r.href} className="button">{r.cta}</Out></p>
+        <section key={r.id} id={r.id}>
+          <h2>{r.name}</h2>
+          <div><p className="when">{r.who}</p><p>{r.body}</p><p className="acts"><Out href={r.href} className="button">{r.cta}</Out></p></div>
         </section>
       ))}
-      <section className="next" data-shot="end"><h2>Want to ask first?</h2><p>Email <Mail /></p></section>
     </div>
+    <section className="last"><h2>Want to ask first?</h2><p>Email <Mail /></p></section>
   </>
 );
 

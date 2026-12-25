@@ -92,6 +92,12 @@ export const team: [string, string][] = [
   ['Manha S.', 'Operations'], ['Anay S.', 'Growth and outreach'], ['Sehar S.', 'Social media'], ['Alejandra M.', 'Title 1 schools']
 ];
 
+export const posts: [string, string][] = [
+  ['The Effect of Chronic Illness on Children', `${links.blog}posts/pediatrics-chronic-illness.html`],
+  ['6 Steps to a Successful Review Paper', `${links.blog}posts/skills-review-paper.html`],
+  ['Fundraising for Federal Research Cuts', `${links.blog}posts/policy-fundraising.html`]
+];
+
 export const roles = [
   { id: 'mentor', name: 'Mentor a student', who: 'For high schoolers, undergraduates, graduate students and professors with research experience.', body: 'You guide one student or a small group through a project. Plan on about two hours a month for each.', cta: 'Apply to mentor', href: links.mentor },
   { id: 'chapter', name: 'Start a chapter', who: 'For anyone who wants Project MARS at their school or in their city.', body: 'You recruit students and mentors, form research groups and run local events. A guide comes by email after you apply.', cta: 'Apply to start a chapter', href: links.chapter },

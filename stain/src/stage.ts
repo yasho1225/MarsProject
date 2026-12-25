@@ -44,7 +44,7 @@ export class Stage {
   private n = 0;
   private x!: Float32Array; private y!: Float32Array; private sheath!: Float32Array; private order!: Float32Array;
   private rim!: Float32Array; private size!: Float32Array; private alpha!: Float32Array; private rnd!: Float32Array;
-  private hit!: Float64Array; private delay!: Float32Array; private delayMax = 0;
+  private hit!: Float64Array; private kept!: Uint8Array; private delay!: Float32Array; private delayMax = 0;
   private colors = new Uint8Array(SIDE * SIDE * 4);
   private from: Float32Array[] = []; private to: Float32Array[] = [];
   private inkFrom = [0, 0, 0]; private inkTo = [0, 0, 0];
@@ -56,7 +56,7 @@ export class Stage {
   view: View = { cx: 0, cy: 0, r: 1, dir: 0 };
   looks: { look: Look; weight: number; sweep: number }[] = [{ look: 'full', weight: 1, sweep: 1 }];
 
-  constructor(private canvas: HTMLCanvasElement, private still: boolean) {
+  constructor(readonly canvas: HTMLCanvasElement, private still: boolean) {
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
     if (!gl) throw new Error('no webgl2');
     this.gl = gl;
@@ -71,7 +71,7 @@ export class Stage {
     const n = (this.n = raw.length / 8);
     const f = () => new Float32Array(n);
     this.x = f(); this.y = f(); this.sheath = f(); this.order = f(); this.rim = f(); this.size = f(); this.alpha = f(); this.rnd = f(); this.delay = f();
-    this.hit = new Float64Array(n).fill(-1e9);
+    this.hit = new Float64Array(n).fill(-1e9); this.kept = new Uint8Array(n);
     let seed = 7;
     const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (let i = 0; i < n; i++) {
@@ -82,6 +82,8 @@ export class Stage {
       // Past the rim the outer tissue thins out into loose cells.
       const past = (this.rim[i] - 1.012) / 0.085;
       this.alpha[i] = past <= 0 || (random() > 0.25 + past * 0.9 && this.size[i] > 24) ? 1 : 0;
+      // Cells cut by the edge of the photograph would show a flat side.
+      if (Math.max(this.x[i], this.y[i]) * TEX + this.size[i] * 0.72 > TEX - 14) this.alpha[i] = 0;
     }
     this.alpha[0] = 0;
   }
@@ -190,7 +192,7 @@ export class Stage {
       if (d > reach * (0.55 + this.rnd[i] * 0.75) || !this.alpha[i]) continue;
       const since = now - this.hit[i];
       this.hit[i] = since < 5200 && since > 0 ? Math.max(this.hit[i], now - 420) : since <= 0 ? this.hit[i] : now + d * 5;
-      any = true;
+      this.kept[i] = 1; any = true;
     }
     if (any) { this.lastHit = now; this.touch(); }
   }
@@ -233,9 +235,10 @@ export class Stage {
       if (!this.alpha[i]) { out[o + 3] = 0; continue; }
       let held = 0;
       for (const l of this.looks) if (l.weight > 0.001) held += l.weight * this.held(i, l.look, l.sweep);
-      held *= smooth((this.soaked * 1.25 - this.order[i]) / 0.2);
-      const t = dyeing ? smooth((now - this.dyeAt - this.delay[i]) / 420) : 1;
       const since = now - this.hit[i];
+      // A cell that has been touched keeps its stain.
+      held *= Math.max(smooth((this.soaked * 1.25 - this.order[i]) / 0.2), this.kept[i] ? smooth(since / 260) : 0);
+      const t = dyeing ? smooth((now - this.dyeAt - this.delay[i]) / 420) : 1;
       const wet = since > 0 && since < 5600 ? smooth(since / 260) * (1 - smooth((since - 2600) / 2900)) : 0;
       for (let j = 0; j < 3; j++) {
         const k = i * 3 + j;
@@ -250,4 +253,4 @@ export class Stage {
 }
 
 export const mixView = (a: View, b: View, t: number): View => ({ cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t), r: lerp(a.r, b.r, t), dir: lerp(a.dir, b.dir, t) });
-export { smooth };
+export { clamp, smooth };
