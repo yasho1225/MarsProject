@@ -33,9 +33,10 @@ summary { cursor: pointer; }
 .track a { text-decoration: none; }
 .rail { position: relative; flex: 1; align-self: stretch; overflow: hidden; }
 .rail .runner { position: absolute; bottom: 14px; left: 0; width: 62px; fill: #fff; }
-.name { font-weight: 850; font-variation-settings: 'wdth' 112; font-size: 19px; }
+.name { white-space: nowrap; font-weight: 850; font-variation-settings: 'wdth' 112; font-size: 19px; }
 .track ul { display: flex; gap: 26px; }
-.track li a { display: block; padding: 14px 0; font-size: 17px; }
+.track li a { display: block; padding: 14px 0; font-size: max(17px, 1.05vw); }
+.track .btn, .btn { font-size: max(18px, 1.1vw); }
 .track li a:hover { text-decoration: underline; }
 .track .btn { background: var(--sky); color: #000; min-height: 44px; padding: 0 22px; }
 .track .btn:focus-visible { outline-color: #fff; }
@@ -75,7 +76,7 @@ summary { cursor: pointer; }
 .prog .runner { position: absolute; bottom: 0; left: 0; width: min(50vw, 64svh); transform: translateX(50vw); }
 .intro h3 { top: 3.5svh; left: 0; font-variation-settings: 'wdth' 62; letter-spacing: -.01em; white-space: nowrap; }
 .fair h3 { top: 4svh; right: 0; font-variation-settings: 'wdth' 125; }
-.fair .runner { width: min(86vw, max(60svh, (100svh - 410px) * 2.45)); }
+.fair .runner { transform: translateX(6vw); width: min(86vw, max(60svh, (100svh - 410px) * 2.45)); }
 .journal h3 { bottom: .15em; left: 50%; translate: -50%; font-size: clamp(34px, 7.6vw, 140px); white-space: nowrap; padding: 0; font-variation-settings: 'wdth' 80; }
 .journal .runner { width: min(48vw, 60svh); transform: translate(46vw, -34%); }
 .prog .earth { padding: 30px var(--pad) calc(var(--bar) + 40px); display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px 48px; align-items: start; }
@@ -101,6 +102,8 @@ dd { margin: 0; font-weight: 700; font-size: var(--small); line-height: 1.3; }
 .now { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px 48px; margin-top: 36px; min-height: 120px; }
 .now h3 { font-size: clamp(34px, 4.6vw, 76px); }
 .now p { font-size: 21px; line-height: 1.4; max-width: 28em; }
+
+.weeks { overflow: clip; }
 
 /* Mentors */
 .mentors { padding-top: 0; }
@@ -141,7 +144,9 @@ dd { margin: 0; font-weight: 700; font-size: var(--small); line-height: 1.3; }
 /* Get involved */
 .help { background: var(--sky); padding: clamp(72px, 9vw, 140px) var(--pad) 0; overflow: clip; }
 .cross { margin: 24px calc(-1 * var(--pad)) 0; }
-.cross .runner { width: min(58vw, 620px); transform: translateX(30vw); }
+.cross { display: flex; align-items: end; justify-content: end; padding-right: 6vw; }
+.guide { width: min(54vw, 640px); }
+.pupil { width: min(38vw, 450px); margin-right: -3vw; }
 .ground { background: var(--earth); margin: 0 calc(-1 * var(--pad)); padding: clamp(40px, 4.5vw, 72px) var(--pad); }
 .help h2 { max-width: 15em; }
 .about { font-size: 21px; line-height: 1.45; max-width: 36em; margin-top: 28px; }
@@ -182,10 +187,10 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
 /* Long scenes, only when motion is welcome */
 .motion .hero { height: 220svh; }
 .motion .hero h1 { font-size: min(9.3vw, 16.4svh); }
-.motion .story { height: 450svh; margin-top: -146svh; position: relative; z-index: 1; background: none; pointer-events: none; }
+.motion .story { height: 400svh; margin-top: -146svh; position: relative; z-index: 1; background: none; pointer-events: none; }
 .motion .story .stage { background: #000; visibility: hidden; }
-.motion .prog { height: 165svh; }
-.motion .journal { height: 190svh; }
+.motion .prog { height: 150svh; }
+.motion .journal { height: 170svh; }
 @media (min-width: 1041px) and (min-height: 660px) {
   .motion .join { height: 260svh; }
   .motion .join .stage { position: sticky; top: 0; height: 100svh; }
@@ -255,7 +260,9 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .motion .story .s4 { font-size: 13vw; top: 16svh; }
   .now, .group, footer { grid-template-columns: 1fr; }
   .now { min-height: 170px; gap: 12px; }
-  .cross .runner { width: 88vw; }
+  .guide { width: 68vw; }
+  .pupil { width: 48vw; }
+  .cross { padding-right: 0; }
   .wk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .people button { display: block; }
   .fd { display: block; font-size: 21px; margin-top: 4px; }
@@ -264,5 +271,28 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .people h3 { font-size: 15vw; }
   .out { justify-content: start; }
   .parade { width: 190%; margin-left: -80%; }
+}
+@media (max-width: 720px), (hover: none) {
+  /* The letters have no room to spread on a phone. */
+  .end h2 span { font-variation-settings: 'wdth' 88, 'wght' 860 !important; }
+}
+@media (max-width: 374px) { .track { gap: 10px; } .name { font-size: 16px; } .track .btn { padding: 0 16px; } }
+/* A phone on its side */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .hero h1, .motion .hero h1 { font-size: 13.5svh; }
+  .lead { width: 74svh; }
+  .hero .earth { padding: 12px var(--pad) calc(var(--bar) + 12px); }
+  .hero .earth p { font-size: 16px; line-height: 1.35; }
+  .hero .acts .more { display: none; }
+  .motion .shots { width: calc((100svh - 150px) * 2); top: 2svh; }
+  .motion .story .s2, .motion .story .s3 { bottom: calc(var(--bar) + 8px); font-size: 17px; }
+  .motion .story .s3 { font-size: 28px; }
+  .motion .story h2 { font-size: 15svh; top: 8svh; }
+  .motion .story .s1 { bottom: calc(var(--bar) + 10px); font-size: 17px; }
+  .motion .prog, .motion .journal { height: auto; }
+  .motion .prog .stage { position: relative; height: auto; }
+  .prog .sky { min-height: 88svh; }
+  .prog .earth { padding-bottom: 32px; }
+  .prog .runner, .fair .runner, .journal .runner { width: 78svh; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

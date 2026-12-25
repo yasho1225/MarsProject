@@ -103,7 +103,7 @@ function Help() {
         MARS stands for Medical Association of Research and Science. It’s an independent 501(c)(3) nonprofit. It counts more than 150
         researchers and 40 recruitment hubs, in 32 states.
       </p>
-      <div className="cross" id="help" aria-hidden="true"><Runner name="steer" frame={5} /></div>
+      <div className="cross" id="help" aria-hidden="true"><Runner name="walk" frame={3} className="pupil" /><Runner name="walk" frame={3} className="guide" /></div>
       <div className="ground">
       <div className="roles">
         {roles.map(r => (

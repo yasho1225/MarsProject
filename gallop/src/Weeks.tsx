@@ -1,14 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Runner, setFrame, frames } from './Runner';
 import { weeks } from './content';
 
-/** Pick a week and the deer runs there. */
+/** The deer runs through the weeks as you scroll. Pick one and it goes there and stays. */
 export function Weeks() {
   const [kind, setKind] = useState<'fair' | 'journal'>('fair');
   const [week, setWeek] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const at = useRef({ x: 0 });
+  const [picked, setPicked] = useState(false);
+
+  useEffect(() => {
+    if (picked || !document.documentElement.classList.contains('motion')) return;
+    const st = ScrollTrigger.create({
+      trigger: track.current, start: 'center 72%', end: 'center 14%',
+      onUpdate: s => setWeek(Math.min(6, Math.floor(s.progress * 7)))
+    });
+    return () => st.kill();
+  }, [picked]);
 
   useEffect(() => {
     const el = track.current!;
@@ -45,11 +56,11 @@ export function Weeks() {
         <Runner name="deer" frame={0} />
         <div className="ticks" role="group" aria-label="Week">
           {weeks[kind].map(([t], i) => (
-            <button type="button" key={i} aria-pressed={week === i} aria-label={`Week ${i + 1}: ${t}`} onClick={() => setWeek(i)}><span className="wk">Week </span>{i + 1}</button>
+            <button type="button" key={i} aria-pressed={week === i} aria-label={`Week ${i + 1}: ${t}`} onClick={() => { setPicked(true); setWeek(i); }}><span className="wk">Week </span>{i + 1}</button>
           ))}
         </div>
       </div>
-      <div className="now" aria-live="polite">
+      <div className="now" aria-live={picked ? 'polite' : 'off'}>
         <h3>{title}</h3>
         <p>{body}</p>
       </div>

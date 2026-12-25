@@ -117,15 +117,15 @@ export function start(root: HTMLElement) {
     const sky = $('.sky', sec);
     const leap = svg.dataset.animal === 'leap';
     ScrollTrigger.create({
-      trigger: sec, start: 'top 70%', end: 'bottom 58%',
+      trigger: sec, start: 'top 80%', end: 'bottom 45%',
       onUpdate: self => {
         const w = svg.clientWidth, W = sky.clientWidth;
         const x = -w + (W + w) * self.progress * 1.02;
         let y = 0, f = (x + w) * perPx(svg);
         if (leap) {
-          const h = $('h3', sec), c = h.offsetLeft + h.offsetWidth / 2 - w / 2, reach = h.offsetWidth / 2 + w * 0.95;
+          const h = $('h3', sec), c = h.offsetLeft + h.offsetWidth / 2 - w / 2, reach = h.offsetWidth / 2 + w * 1.2;
           const d = (x - c) / reach;
-          if (Math.abs(d) < 1) { y = -(h.offsetHeight * 1.16) * (1 - d ** 8); f = 7 + d * 2.4; }
+          if (Math.abs(d) < 1) { y = -(h.offsetHeight * 1.16) * (1 - d ** 12); f = 7 + d * 2.4; }
           else f = 7 + Math.sign(d) * 2.4 + (x - c - Math.sign(d) * reach) * perPx(svg);
         }
         svg.style.transform = `translate3d(${x}px,${y}px,0)`;
@@ -134,13 +134,16 @@ export function start(root: HTMLElement) {
     }).update();
   });
 
-  // The steer goes by while you read who runs the place.
-  const steer = $('.cross .runner');
-  gsap.to({}, { ease: 'none', scrollTrigger: { trigger: '.cross', start: 'top bottom', end: 'bottom 5%', scrub: true, onUpdate: s => {
-    const x = -steer.clientWidth + s.progress * (innerWidth + steer.clientWidth);
-    steer.style.transform = `translate3d(${x}px,0,0)`;
-    setFrame(steer, x * perPx(steer));
-  } } });
+  // Two riders: the smaller one starts far behind, catches up, and they walk on in step.
+  const guide = $('.guide'), pupil = $('.pupil');
+  ScrollTrigger.create({ trigger: '.cross', start: 'top 95%', end: 'bottom 42%', onUpdate: s => {
+    const left = 1 - s.progress, x = -left * innerWidth * 0.75;
+    const lag = -Math.max(0, left - 0.35) * innerWidth * 1.5;
+    guide.style.transform = `translate3d(${x}px,0,0)`;
+    pupil.style.transform = `translate3d(${x + lag}px,0,0)`;
+    setFrame(guide, 3 + x * perPx(guide));
+    setFrame(pupil, 3 + x * perPx(guide) + lag * perPx(pupil));
+  } }).update();
 
   // A wave runs down the mentors: whoever is nearest the middle of the screen gets the widest name.
   const wave = () => $$('.nm').forEach(n => {
