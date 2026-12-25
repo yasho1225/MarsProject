@@ -160,6 +160,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
 
 /* laptops with little height: room for the top name under the header */
 @media (max-height: 760px) and (orientation: landscape) {
+  .programs h2 { font-size: clamp(28px, 5.6vh, 44px); }
   .mentors .spot { height: min(66vh, 45vw); top: 56%; } .names { width: min(66vh, 45vw); top: 56%; }
 }
 
