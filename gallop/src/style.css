@@ -38,7 +38,9 @@ summary { cursor: pointer; }
 .track li a { display: block; padding: 14px 0; font-size: 17px; }
 .track li a:hover { text-decoration: underline; }
 .track .btn { background: var(--sky); color: #000; min-height: 44px; padding: 0 22px; }
+.track .btn:focus-visible { outline-color: #fff; }
 .menu { display: none; }
+.locked { overflow: hidden; }
 
 /* Opening */
 .stage { position: relative; }
@@ -73,7 +75,7 @@ summary { cursor: pointer; }
 .prog .runner { position: absolute; bottom: 0; left: 0; width: min(50vw, 64svh); transform: translateX(50vw); }
 .intro h3 { top: 3.5svh; left: 0; font-variation-settings: 'wdth' 62; letter-spacing: -.01em; white-space: nowrap; }
 .fair h3 { top: 4svh; right: 0; font-variation-settings: 'wdth' 125; }
-.fair .runner { width: min(60vw, 88svh); }
+.fair .runner { width: min(86vw, max(60svh, (100svh - 410px) * 2.45)); }
 .journal h3 { bottom: .15em; left: 50%; translate: -50%; font-size: clamp(34px, 7.6vw, 140px); white-space: nowrap; padding: 0; font-variation-settings: 'wdth' 80; }
 .journal .runner { width: min(48vw, 60svh); transform: translate(46vw, -34%); }
 .prog .earth { padding: 30px var(--pad) calc(var(--bar) + 40px); display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px 48px; align-items: start; }
@@ -117,14 +119,24 @@ dd { margin: 0; font-weight: 700; font-size: var(--small); line-height: 1.3; }
 .on .bio { grid-template-rows: 1fr; }
 .on .bio > div { padding: 4px 0 30px; }
 .note { margin-top: 32px; }
+.parents { margin-top: 28px; padding-top: 24px; border-top: 3px solid #000; font-size: clamp(21px, 2.1vw, 38px); line-height: 1.25; font-weight: 650; max-width: 34em; text-wrap: pretty; }
 
-/* How to join */
-.join { background: var(--earth); padding: clamp(72px, 9vw, 140px) var(--pad); }
-.join h2 { font-size: clamp(24px, 2.4vw, 36px); }
-.join ol { margin: 40px 0 56px; display: grid; gap: clamp(34px, 5vw, 72px); }
-.join li { display: grid; grid-template-columns: 1fr minmax(240px, 22em); gap: 12px 48px; align-items: end; }
-.join h3 { font-size: clamp(40px, 5.7vw, 104px); line-height: .88; font-variation-settings: 'wdth' 90; text-wrap: balance; }
-.join li p { font-size: var(--small); line-height: 1.42; }
+/* How to join: Muybridge's method, pointed at you. Each camera fires as the horse passes. */
+.join { background: var(--earth); }
+.join .stage { padding: clamp(40px, 7svh, 84px) 0 calc(var(--bar) + 36px); }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--pad); margin-bottom: clamp(24px, 4svh, 48px); }
+.film { position: relative; background: #000; background: linear-gradient(#000, #000) 0 0 / 100% var(--shot) no-repeat; overflow: clip; --shot: clamp(170px, 100svh - 470px, 46svh); }
+.film ol { display: grid; grid-template-columns: repeat(4, 1fr); }
+.film .live { display: none; position: absolute; left: 0; top: 0; width: 31vw; height: var(--shot); padding-bottom: 5svh; aspect-ratio: auto; fill: #fff; }
+.shot { position: relative; height: var(--shot); display: grid; grid-template-rows: minmax(0, 1fr); place-items: end center; padding-bottom: 5svh; background: repeating-linear-gradient(90deg, #0003 0 1px, #0000 1px 12.5%) #fff; border-inline: 3px solid #000; overflow: clip; }
+.shot .runner { width: 31vw; height: 100%; aspect-ratio: auto; }
+.motion .film .live { display: block; }
+.motion .shot { background: none; }
+.motion .shot .runner { visibility: hidden; }
+.motion .shot.on { background: repeating-linear-gradient(90deg, #0003 0 1px, #0000 1px 12.5%) #fff; }
+.motion .shot.on .runner { visibility: visible; }
+.join h3 { font-size: clamp(28px, 2.7vw, 54px); line-height: .96; margin: 24px var(--pad) 12px; }
+.join li p { font-size: var(--small); line-height: 1.42; margin: 0 var(--pad); max-width: 20em; }
 
 /* Get involved */
 .help { background: var(--sky); padding: clamp(72px, 9vw, 140px) var(--pad) 0; overflow: clip; }
@@ -170,9 +182,14 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
 /* Long scenes, only when motion is welcome */
 .motion .hero { height: 220svh; }
 .motion .hero h1 { font-size: min(9.3vw, 16.4svh); }
-.motion .story { height: 450svh; margin-top: -62svh; position: relative; z-index: 1; }
+.motion .story { height: 450svh; margin-top: -146svh; position: relative; z-index: 1; background: none; pointer-events: none; }
+.motion .story .stage { background: #000; visibility: hidden; }
 .motion .prog { height: 165svh; }
 .motion .journal { height: 190svh; }
+@media (min-width: 1041px) and (min-height: 660px) {
+  .motion .join { height: 260svh; }
+  .motion .join .stage { position: sticky; top: 0; height: 100svh; }
+}
 .motion :is(.hero, .story, .prog) .stage { position: sticky; top: 0; height: 100svh; }
 .motion .story .stage { padding: 0; overflow: clip; }
 .motion .story :is(h2, p) { position: absolute; left: var(--pad); right: var(--pad); margin: 0; }
@@ -192,10 +209,18 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .menu { display: block; min-height: 44px; padding: 0 6px; font-weight: 600; margin-left: auto; }
   .track { gap: 18px; }
   .prog .earth { grid-template-columns: 1fr 1fr; }
-  .join li { grid-template-columns: 1fr; }
-  .join li p { max-width: 34em; }
   .prog dl { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
   .roles { grid-template-columns: 1fr; }
+  .film { background: none; --shot: clamp(150px, 24svh, 280px); }
+  .film ol { grid-template-columns: 1fr; gap: 34px; }
+  .motion .film .live { display: none; }
+  .shot { border-inline: 0; padding-bottom: 14px; }
+  .shot .runner { width: 100%; }
+  .motion .shot { background: #000; }
+  .motion .shot .runner { visibility: visible; fill: #fff; }
+  .motion .shot.on .runner { fill: #000; }
+  .join h3 { font-size: clamp(32px, 9vw, 60px); margin-top: 16px; }
+  .join li p { max-width: 34em; }
 }
 @media (max-width: 1040px) and (max-aspect-ratio: 1/1) {
   .hero .sky { display: flex; flex-direction: column; }
@@ -220,7 +245,7 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .prog .earth p:not(.when) { font-size: 17px; }
   .prog dl { grid-template-columns: 1fr; gap: 10px; }
   .prog .runner { width: 62vw; }
-  .fair .runner { width: 88vw; }
+  .fair .runner { width: 128vw; }
   .prog h3 { font-size: 15vw; }
   .intro h3 { white-space: normal; font-variation-settings: 'wdth' 90; }
   .fair h3 { right: auto; left: 0; }
@@ -228,7 +253,7 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .journal .runner { width: 58vw; }
   .motion .story h2 { top: 9svh; font-size: 14.2vw; line-height: .96; }
   .motion .story .s4 { font-size: 13vw; top: 16svh; }
-  .now, .group, .join li, footer { grid-template-columns: 1fr; }
+  .now, .group, footer { grid-template-columns: 1fr; }
   .now { min-height: 170px; gap: 12px; }
   .cross .runner { width: 88vw; }
   .wk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -237,7 +262,6 @@ footer details p { max-width: 44em; margin-top: 12px; font-size: 17px; }
   .bio p { margin-left: 0; font-size: 18px; }
   .people li { margin-bottom: 22px; }
   .people h3 { font-size: 15vw; }
-  .join h3 { font-size: 12.4vw; text-wrap: balance; }
   .out { justify-content: start; }
   .parade { width: 190%; margin-left: -80%; }
 }

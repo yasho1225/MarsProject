@@ -40,7 +40,7 @@ export const weeks = {
     ['Choose a project', 'Brainstorm with your mentor and settle on one idea.'],
     ['Read and plan', 'Draft the background and introduction, and fill out the fair’s forms.'],
     ['Design the experiment', 'Work out the method and start collecting data.'],
-    ['Collect data', 'Fix what isn’t working and decide which graphs show it best.'],
+    ['Collect data', 'Keep collecting, fix what isn’t working and decide which graphs show it best.'],
     ['Write it up', 'Write the results and discussion.'],
     ['Edit', 'Get feedback, then finish the abstract and paper.'],
     ['Practice presenting', 'Optional, and it can run into week 8. Get help with your display, do practice runs and prepare for judging.']

@@ -17,7 +17,7 @@ export function start(root: HTMLElement) {
   const $$ = <T extends Element = HTMLElement>(s: string, el: Element = root) => [...el.querySelectorAll<T>(s)];
   const off: (() => void)[] = [];
 
-  const lenis = new Lenis({ lerp: 0.12, anchors: true });
+  const lenis = new Lenis({ lerp: 0.12, anchors: true, prevent: () => document.documentElement.classList.contains('locked') });
   lenis.on('scroll', ScrollTrigger.update);
   const tick = (t: number) => lenis.raf(t * 1000);
   gsap.ticker.add(tick);
@@ -93,6 +93,8 @@ export function start(root: HTMLElement) {
     return { x: (a.offsetLeft + b.offsetLeft + b.offsetWidth) / 2, y: a.offsetTop + a.offsetHeight / 2, w: b.offsetLeft + b.offsetWidth - a.offsetLeft };
   };
   const zoom = () => Math.min((innerWidth - 32) / mid().w, (innerHeight * 0.62) / lis[0].offsetHeight);
+  // The question comes up in place, just as the horse has filled the screen.
+  gsap.fromTo('.story .stage', { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top top', end: () => `+=${innerHeight * 0.07}`, scrub: true } });
   gsap.timeline({ scrollTrigger: { trigger: '.story', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true }, defaults: { ease: 'none' } })
     .to('#ask, .s1', { autoAlpha: 0, yPercent: -30, duration: 0.6, ease: 'power2.in' }, 0.7)
     .fromTo('.s2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 1.3)
@@ -149,8 +151,37 @@ export function start(root: HTMLElement) {
   });
   ScrollTrigger.create({ trigger: '.people', start: 'top bottom', end: 'bottom top', onUpdate: wave });
 
-  // Steps stretch open as they reach the middle of the screen.
-  $$('.stretch').forEach(h => gsap.fromTo(h, { fontVariationSettings: "'wdth' 62" }, { fontVariationSettings: "'wdth' 104", ease: 'none', scrollTrigger: { trigger: h, start: 'top 95%', end: 'top 45%', scrub: true } }));
+  // How to join is photographed the way the horse was: it runs past four cameras and each one fires as it goes by.
+  const film = $('.film'), live = $('.film .live'), shot = $$('.shot');
+  const strip = matchMedia('(min-width: 1041px)');
+  const pinned = matchMedia('(min-width: 1041px) and (min-height: 660px)');
+  ScrollTrigger.create({
+    trigger: pinned.matches ? '.join' : film, start: () => pinned.matches ? 'top 35%' : 'top 75%', end: () => pinned.matches ? 'bottom 125%' : 'bottom 80%',
+    onUpdate: self => {
+      if (!strip.matches) return;
+      const w = live.clientWidth, W = film.clientWidth;
+      const at = (x: number) => 6 + x * perPx(live);
+      const x = -w + (W + w * 1.1) * self.progress;
+      live.style.transform = `translate3d(${x}px,0,0)`;
+      setFrame(live, at(x));
+      shot.forEach((s, i) => {
+        const stop = W * (i + 0.5) / 4 - w / 2;
+        s.classList.toggle('on', x >= stop);
+        setFrame(s.firstElementChild!, at(stop));
+      });
+    }
+  });
+  shot.forEach((s, i) => ScrollTrigger.create({
+    trigger: s, start: 'top 95%', end: 'top 42%',
+    onUpdate: self => {
+      const svg = s.firstElementChild as SVGElement;
+      if (strip.matches) { svg.style.transform = ''; return; }
+      const x = -(1 - self.progress) * innerWidth * 0.85;
+      svg.style.transform = `translate3d(${x}px,0,0)`;
+      setFrame(svg, [3, 6, 9, 12][i] + x * (14 / 800) * (300 / s.clientHeight));
+      s.classList.toggle('on', self.progress > 0.995);
+    }
+  }));
 
   // Everyone runs in once at the end and stops where the 1882 strip would have them.
   const cast = $$('.parade .runner');

@@ -30,6 +30,7 @@ export function Mentors() {
         })}
       </ul>
       <p className="note">If your first choice is full, you may be offered someone else.</p>
+      <p className="parents">Parents: most mentors are students themselves, in high school, college or graduate school. <a href="#parents">Read this before the first session</a></p>
     </section>
   );
 }

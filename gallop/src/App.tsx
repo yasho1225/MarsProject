@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { Runner } from './Runner';
 import { start } from './motion';
@@ -76,11 +76,21 @@ function Programs() {
 function Join() {
   return (
     <section className="join" id="join">
-      <h2>How to join</h2>
-      <ol>
-        {steps.map(([t, b]) => <li key={t}><h3 className="stretch">{t}</h3><p>{b}</p></li>)}
-      </ol>
-      <Apply />
+      <div className="stage">
+        <div className="head"><h2>How to join</h2><Apply /></div>
+        <div className="film">
+          <Runner name="gallop" className="live" />
+          <ol>
+            {steps.map(([t, b], i) => (
+              <li key={t}>
+                <div className="shot" aria-hidden="true"><Runner name="gallop" frame={[3, 6, 9, 12][i]} /></div>
+                <h3>{t}</h3>
+                <p>{b}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }
@@ -90,8 +100,8 @@ function Help() {
     <section className="help">
       <h2>High school students in Cumming, Georgia started Project MARS, and students still run it.</h2>
       <p className="about">
-        MARS stands for Medical Association of Research and Science. It’s an independent 501(c)(3) nonprofit. Its site counts more than
-        150 researchers and 40 recruitment hubs, in 32 states.
+        MARS stands for Medical Association of Research and Science. It’s an independent 501(c)(3) nonprofit. It counts more than 150
+        researchers and 40 recruitment hubs, in 32 states.
       </p>
       <div className="cross" id="help" aria-hidden="true"><Runner name="steer" frame={5} /></div>
       <div className="ground">
@@ -119,7 +129,7 @@ function Questions() {
     <section className="questions" id="questions">
       <h2>Questions</h2>
       {faqs.map(g => (
-        <div className="group" key={g.id}>
+        <div className="group" key={g.id} id={g.id}>
           <h3>{g.title}</h3>
           <div>
             {g.items.map(f => (
@@ -172,11 +182,25 @@ function End() {
 
 function Track() {
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  // While the menu is open the page behind it stays still and out of reach.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement, main = document.querySelector('main')!;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus(); } };
+    const wide = matchMedia('(min-width: 1041px)');
+    const close = () => setOpen(false);
+    root.classList.add('locked');
+    main.inert = true;
+    addEventListener('keydown', key);
+    wide.addEventListener('change', close);
+    return () => { root.classList.remove('locked'); main.inert = false; removeEventListener('keydown', key); wide.removeEventListener('change', close); };
+  }, [open]);
   return (
-    <nav className={`track ${open ? 'open' : ''}`} aria-label="Main" onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
+    <nav className={`track ${open ? 'open' : ''}`} aria-label="Main">
       <a className="name" href="#top">Project MARS</a>
       <div className="rail" aria-hidden="true"><Runner name="gallop" frame={6} /></div>
-      <button type="button" className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+      <button ref={button} type="button" className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
       <ul id="links">{nav.map(([id, t]) => <li key={id}><a href={`#${id}`} onClick={() => setOpen(false)}>{t}</a></li>)}</ul>
       <a className="btn" href={links.student}>Apply</a>
     </nav>
