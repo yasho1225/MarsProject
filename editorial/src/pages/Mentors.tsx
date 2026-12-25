@@ -18,14 +18,17 @@ export function Mentors() {
           ))}
         </p>
         <div className="names-foot">
+          <div>
           <div className="filter" role="group" aria-label="Show mentors by subject">
             <button type="button" aria-pressed={!field} onClick={() => setField(null)}>All</button>
             {fields.map(([id, label]) => <button type="button" key={id} aria-pressed={field === id} onClick={() => setField(id)}>{label}</button>)}
           </div>
+          <a className="link" href="#list">{field ? `Read about ${shown.length === 1 ? 'this mentor' : `these ${shown.length} mentors`}` : 'Read about all nine'}</a>
+          </div>
           <p>Name the one you’d like when you apply. Mentors only take as many students as they have time for, so you may be offered someone else.</p>
         </div>
       </section>
-      <section className="people" data-ground="white">
+      <section className="people" id="list" data-ground="white">
         <h2 className="sr">Mentors</h2>
         <p className="sr" role="status">{shown.length} mentors shown</p>
         <ul key={field ?? 'all'}>

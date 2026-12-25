@@ -113,7 +113,7 @@ export const faqs: { id: string; title: string; items: Faq[] }[] = [
   ] },
   { id: 'parents', title: 'From parents', items: [
     { q: 'Who are the mentors?', a: 'Most are high school, undergraduate or graduate students who have done research. Professors can apply too.' },
-    { q: 'How is my child kept safe online?', a: 'Project MARS doesn’t publish how it screens mentors or supervises sessions. Email before the first session and ask:', list: ['Who checks the mentors?', 'Who can see sessions and messages?', 'Can a parent sit in?', 'Who do we contact with a concern?'] },
+    { q: 'How is my child kept safe online?', a: 'You can email Project MARS and get answers before the first session. How mentors are screened and sessions are supervised isn’t published yet, so ask:', list: ['Who checks the mentors?', 'Who can see sessions and messages?', 'Can a parent sit in?', 'Who do we contact with a concern?'] },
     { q: 'Is it run by a school?', a: 'No. Project MARS is an independent 501(c)(3) nonprofit, started by high school students in Cumming, Georgia.' }
   ] },
   { id: 'safety', title: 'About doing research safely', items: [

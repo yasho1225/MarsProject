@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { programs, weeks } from '../content';
+import { links, programs, weeks } from '../content';
 import { Top } from '../parts';
 
 function Weeks() {
@@ -42,7 +42,7 @@ function Weeks() {
 export function Programs() {
   return (
     <>
-      <Top marks={3} lines={['Three programs,', 'all online,', 'all with a mentor']}>You don’t have to take them in order. If you’re not sure which one fits, say so on the form and your mentor can help you decide.</Top>
+      <Top marks={3} lines={['Three programs,', 'all online,', 'all with a mentor']}>You don’t have to take them in order. If you’re not sure which one fits, say so on the form.</Top>
       <section className="detail" data-ground="white">
         {programs.map(p => (
           <article key={p.id} id={p.id}>
@@ -55,6 +55,7 @@ export function Programs() {
               <div><dt>Choose it if</dt><dd>{p.when}</dd></div>
               <div><dt>You finish with</dt><dd>{p.finish}</dd></div>
               <div><dt>Length</dt><dd>{p.length}</dd></div>
+              <div><dt className="sr">Next step</dt><dd><a className="link" href={links.student}>Apply for {p.name}</a></dd></div>
             </dl>
           </article>
         ))}

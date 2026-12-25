@@ -14,7 +14,7 @@ function Hero() {
       const box = el.getBoundingClientRect(), row = root.querySelector('.between')!.getBoundingClientRect();
       return row.left + row.width / 2 + side * box.width * 0.7 - (box.left + box.width / 2);
     };
-    const tl = gsap.timeline({ delay: 0.25, defaults: { ease: 'power4.inOut', duration: 1.15 } });
+    const tl = gsap.timeline({ delay: 0.05, defaults: { ease: 'power4.inOut', duration: 1.15 } });
     tl.from(left, { x: shift(left, -1), rotate: 150 }, 0)
       .from(right, { x: shift(right, 1), rotate: -30 }, 0)
       .fromTo(words, { clipPath: 'inset(-5% 50% -5% 50%)' }, { clipPath: 'inset(-5% 0% -5% 0%)', clearProps: 'clipPath' }, 0.1);
@@ -73,7 +73,7 @@ function MentorText() {
     <section className="said" data-ground="ox">
       <h2>Your mentor has done this before</h2>
       <div className={`said-text${who ? ' focused' : ''}`}>
-        <ScrollReveal enableBlur={false} baseOpacity={0.45} baseRotation={0} stagger={0.06} wordAnimationEnd="bottom 70%">
+        <ScrollReveal enableBlur={false} baseOpacity={0.6} baseRotation={0} stagger={0.06} wordAnimationEnd="bottom 95%">
           {said.map(m => (
             <span key={m.name}>
               <a href={`${files.mentors}#${m.name.toLowerCase()}`} className={who === m.name ? 'on' : ''}

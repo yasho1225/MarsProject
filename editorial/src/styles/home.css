@@ -7,9 +7,9 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
 
 .programs { overflow: clip; }
-.programs h2 { max-width: 11em; }
+.programs h2 { max-width: 14em; font-size: clamp(32px, 3.5vw, 54px); }
 .programs > .comma { position: absolute; left: calc(var(--gutter) + 1vw); bottom: calc(var(--space) * .8); height: clamp(220px, 28vw, 460px); color: var(--butter); }
-.programs ol { position: relative;  margin-top: clamp(56px, 7vw, 112px); display: grid; gap: clamp(56px, 6.5vw, 104px); }
+.programs ol { position: relative;  margin-top: clamp(48px, 5vw, 80px); display: grid; gap: clamp(56px, 6.5vw, 104px); }
 .program:nth-child(2) { margin-left: 16.66%; }
 .program:nth-child(3) { margin-left: 33.33%; }
 .program h3 { font-size: clamp(44px, 6.5vw, 104px); line-height: .98; letter-spacing: -.026em; }
@@ -30,7 +30,8 @@
 .said-text a:focus-visible { outline-offset: 2px; }
 .said-foot { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: end; margin-top: clamp(32px, 3vw, 48px); min-height: 5.6em; }
 .said-foot p { grid-column: 5 / 10; align-self: start; }
-.said-foot strong { display: block; }
+.said-foot strong { display: block; font: 400 clamp(28px, 2.6vw, 40px)/1.1 var(--serif); margin-bottom: 4px; }
+.about-help p a { display: inline-block; padding: 1px 0; }
 .said-foot .link { grid-column: 10 / 13; justify-self: end; align-self: start; margin-top: -9px; }
 
 .joining h2 { max-width: 9em; }
@@ -58,7 +59,7 @@
   .between-words { grid-column: 1 / -1; order: -1; margin-bottom: 52px; }
   .between > .comma { height: 250px; margin-bottom: -56px; }
   .between .opening { justify-self: end; margin-bottom: 0; }
-  .programs h2, .about h2 { font-size: clamp(38px, 10vw, 60px); }
+  .about h2 { font-size: clamp(38px, 10vw, 60px); }
   .program:nth-child(2) { margin-left: 5%; } .program:nth-child(3) { margin-left: 10%; }
   .program h3 { font-size: clamp(38px, 11vw, 76px); }
   .programs > .comma { display: none; }

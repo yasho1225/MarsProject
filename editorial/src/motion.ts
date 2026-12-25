@@ -13,7 +13,7 @@ export function useLenis() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(`${MOTION_OK} and (pointer: fine)`, () => {
-      const lenis = new Lenis({ lerp: 0.14, anchors: { offset: -88 } });
+      const lenis = new Lenis({ lerp: 0.14, anchors: true });
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(tick);
@@ -35,9 +35,9 @@ export function useMotion(scope: RefObject<HTMLElement | null>, run: (root: HTML
   }, { scope });
 }
 
-/** List commas start turned upside down and swing upright as their line is reached. */
+/** List commas swing upright once, as their line is reached. */
 export function turnCommas(marks: Element[]) {
   marks.forEach(mark => {
-    gsap.from(mark, { rotate: -180, scale: 0.6, ease: 'none', scrollTrigger: { trigger: mark, start: 'top 92%', end: 'top 55%', scrub: 0.6 } });
+    gsap.from(mark, { rotate: -180, duration: 0.7, ease: 'power3.inOut', scrollTrigger: { trigger: mark, start: 'top 82%', once: true } });
   });
 }
