@@ -8,9 +8,11 @@ import type { Stain } from './palettes';
  * Every cell gets its own color, worked out here and handed to the shader as a small texture.
  * The micrograph shows one quarter of the stem, so it is always placed with the stem's center off screen.
  */
-export type Look = 'full' | 'rim' | 'outline' | 'rings';
+export type Look = 'full' | 'rim' | 'outline' | 'rings' | 'count';
 export interface Shot { cx: number; cy: number; r: number; dir: number; look: Look; sweep?: boolean }
 interface View { cx: number; cy: number; r: number; dir: number }
+/** One placing of the specimen on the page, seen between two heights of the screen. */
+export interface Layer { view: View; looks: { look: Look; weight: number; sweep: number }[]; top: number; bottom: number }
 
 const SIDE = 64;
 const TEX = 2048;
@@ -20,6 +22,11 @@ const hex = (s: string) => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
 const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** How many cells each About figure stains, and where: along the arc (0 to 1) and out from the center (1 is the rim). */
+const tallies = [{ many: 150, angle: 0.5, reach: 0.8 }, { many: 32, angle: 0.33, reach: 0.83 }, { many: 40, angle: 0.67, reach: 0.83 }];
+const tallyTotal = tallies.reduce((sum, t) => sum + t.many, 0);
+const group = (mark: number) => (mark < tallies[0].many ? 0 : mark < tallies[0].many + tallies[1].many ? 1 : 2);
 
 const vertex = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
@@ -44,23 +51,24 @@ export class Stage {
   private n = 0;
   private x!: Float32Array; private y!: Float32Array; private sheath!: Float32Array; private order!: Float32Array;
   private rim!: Float32Array; private size!: Float32Array; private alpha!: Float32Array; private rnd!: Float32Array;
-  private hit!: Float64Array; private kept!: Uint8Array; private delay!: Float32Array; private delayMax = 0;
+  private mark!: Int16Array; private hit!: Float64Array; private kept!: Uint8Array; private delay!: Float32Array; private delayMax = 0;
   private colors = new Uint8Array(SIDE * SIDE * 4);
   private from: Float32Array[] = []; private to: Float32Array[] = [];
+  private tally = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
   private inkFrom = [0, 0, 0]; private inkTo = [0, 0, 0];
   private dyeAt = -1e9; private dyeTime = 1; private lastHit = -1e9;
   private w = 1; private h = 1; private dpr = 1;
   private raf = 0; private ready = false; private origin = { x: 0, y: 0 };
   /** 0 to 1: how far the first stain has soaked in. */
   soaked = 0;
-  view: View = { cx: 0, cy: 0, r: 1, dir: 0 };
-  looks: { look: Look; weight: number; sweep: number }[] = [{ look: 'full', weight: 1, sweep: 1 }];
+  layers: Layer[] = [];
 
   constructor(readonly canvas: HTMLCanvasElement, private still: boolean) {
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
     if (!gl) throw new Error('no webgl2');
     this.gl = gl;
     this.unpack();
+    this.count();
     this.setup();
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.ready = false; });
     canvas.addEventListener('webglcontextrestored', () => { this.setup(); void this.load(); });
@@ -86,6 +94,20 @@ export class Stage {
       if (Math.max(this.x[i], this.y[i]) * TEX + this.size[i] * 0.72 > TEX - 14) this.alpha[i] = 0;
     }
     this.alpha[0] = 0;
+  }
+
+  /** For the About page: exactly as many cells as the figures it gives, in three patches. */
+  private count() {
+    this.mark = new Int16Array(this.n).fill(-1);
+    let total = 0;
+    tallies.forEach(({ many, angle, reach }) => {
+      const a = angle * Math.PI / 2, cx = Math.cos(a) * reach * RIM, cy = Math.sin(a) * reach * RIM;
+      const near = [...this.x.keys()]
+        .filter(i => this.alpha[i] && this.mark[i] < 0 && this.size[i] > 24 && this.rim[i] < 1)
+        .map(i => [Math.hypot(this.x[i] - cx, this.y[i] - cy), i]).sort((p, q) => p[0] - q[0]).slice(0, many);
+      near.forEach(([, i], k) => { this.mark[i] = total + k; });
+      total += many;
+    });
   }
 
   private setup() {
@@ -164,6 +186,7 @@ export class Stage {
     const now = performance.now();
     const next = this.paint(s);
     this.from = this.to.length ? this.to : next; this.to = next;
+    this.tally = [s.sheath, s.ink, s.drop].map(hex);
     this.inkFrom = this.inkTo.some(Boolean) ? this.inkTo : hex(s.ink); this.inkTo = hex(s.ink);
     this.origin = at ?? { x: this.w, y: this.h };
     const o = this.toCell(this.origin.x, this.origin.y);
@@ -177,15 +200,17 @@ export class Stage {
     this.touch();
   }
 
+  private under(py: number) { return this.layers.find(l => py >= l.top && py < l.bottom)?.view ?? this.layers[0]?.view ?? { cx: 0, cy: 0, r: 1, dir: 0 }; }
+
   private toCell(px: number, py: number) {
-    const v = this.view, a = ((v.dir - 45) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), dx = px - v.cx, dy = py - v.cy;
+    const v = this.under(py), a = ((v.dir - 45) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), dx = px - v.cx, dy = py - v.cy;
     return { x: (Math.abs(dx * c + dy * s) / v.r) * RIM, y: (Math.abs(dy * c - dx * s) / v.r) * RIM };
   }
 
   /** A drop of stain under the pointer. */
   drop(px: number, py: number, reach = 46) {
     if (!this.ready) return;
-    const p = this.toCell(px, py), k = this.view.r / RIM, now = performance.now();
+    const p = this.toCell(px, py), k = this.under(py).r / RIM, now = performance.now();
     let any = false;
     for (let i = 0; i < this.n; i++) {
       const d = Math.hypot(this.x[i] - p.x, this.y[i] - p.y) * k;
@@ -203,15 +228,25 @@ export class Stage {
     this.raf = 0;
     if (!this.ready || !this.to.length) return;
     const now = performance.now(), dyeing = now - this.dyeAt < this.dyeTime, dropping = now - this.lastHit < 6200;
-    this.mixCells(now, dyeing);
-    const gl = this.gl, d = this.dpr, v = this.view, a = ((v.dir - 45) * Math.PI) / 180, t = dyeing ? smooth((now - this.dyeAt) / this.dyeTime) : 1;
+    const gl = this.gl, d = this.dpr, H = this.canvas.height, t = dyeing ? smooth((now - this.dyeAt) / this.dyeTime) : 1;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.disable(gl.SCISSOR_TEST);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.activeTexture(gl.TEXTURE2);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SIDE, SIDE, gl.RGBA, gl.UNSIGNED_BYTE, this.colors);
-    gl.uniform2f(this.u.center, v.cx * d, v.cy * d); gl.uniform2f(this.u.rot, Math.cos(a), Math.sin(a));
-    gl.uniform1f(this.u.radius, v.r * d); gl.uniform1f(this.u.height, this.canvas.height);
+    gl.uniform1f(this.u.height, H);
     gl.uniform3f(this.u.ink, ...(this.inkTo.map((c, i) => lerp(this.inkFrom[i], c, t) / 255) as [number, number, number]));
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (const { view: v, looks, top, bottom } of this.layers) {
+      const y0 = Math.round(clamp(top / this.h) * H), y1 = Math.round(clamp(bottom / this.h) * H), a = ((v.dir - 45) * Math.PI) / 180;
+      if (y1 <= y0) continue;
+      this.mixCells(now, dyeing, looks);
+      gl.scissor(0, H - y1, this.canvas.width, y1 - y0);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SIDE, SIDE, gl.RGBA, gl.UNSIGNED_BYTE, this.colors);
+      gl.uniform2f(this.u.center, v.cx * d, v.cy * d); gl.uniform2f(this.u.rot, Math.cos(a), Math.sin(a));
+      gl.uniform1f(this.u.radius, v.r * d);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
     if (dyeing || dropping) this.touch();
   };
 
@@ -219,6 +254,7 @@ export class Stage {
   private held(i: number, look: Look, sweep: number) {
     const s = this.sheath[i];
     if (look === 'outline') return 0;
+    if (look === 'count') return this.mark[i] < 0 ? 0 : clamp(sweep * (tallyTotal + 1) - this.mark[i]);
     if (look === 'rings') return s > 0.25 || this.size[i] < 18 && this.rim[i] < 0.9 ? 1 : 0;
     if (look === 'rim') {
       const angle = Math.atan2(this.y[i], this.x[i]) / (Math.PI / 2);
@@ -228,13 +264,14 @@ export class Stage {
     return 1;
   }
 
-  private mixCells(now: number, dyeing: boolean) {
+  private mixCells(now: number, dyeing: boolean, looks: Layer['looks']) {
+    const counting = looks.some(l => l.look === 'count');
     const [stainedA, plainA, dropA] = this.from, [stainedB, plainB, dropB] = this.to, out = this.colors;
     for (let i = 0; i < this.n; i++) {
       const o = i * 4;
       if (!this.alpha[i]) { out[o + 3] = 0; continue; }
       let held = 0;
-      for (const l of this.looks) if (l.weight > 0.001) held += l.weight * this.held(i, l.look, l.sweep);
+      for (const l of looks) if (l.weight > 0.001) held += l.weight * this.held(i, l.look, l.sweep);
       const since = now - this.hit[i];
       // A cell that has been touched keeps its stain.
       held *= Math.max(smooth((this.soaked * 1.25 - this.order[i]) / 0.2), this.kept[i] ? smooth(since / 260) : 0);
@@ -242,7 +279,7 @@ export class Stage {
       const wet = since > 0 && since < 5600 ? smooth(since / 260) * (1 - smooth((since - 2600) / 2900)) : 0;
       for (let j = 0; j < 3; j++) {
         const k = i * 3 + j;
-        const stained = lerp(stainedA[k], stainedB[k], t), plain = lerp(plainA[k], plainB[k], t), drop = lerp(dropA[k], dropB[k], t);
+        const stained = counting && this.mark[i] >= 0 ? this.tally[group(this.mark[i])][j] : lerp(stainedA[k], stainedB[k], t), plain = lerp(plainA[k], plainB[k], t), drop = lerp(dropA[k], dropB[k], t);
         out[o + j] = lerp(lerp(plain, stained, held), drop, wet);
       }
       out[o + 3] = 255;

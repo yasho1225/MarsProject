@@ -32,12 +32,12 @@ export const steps: [string, string][] = [
   ['Do the research', 'Science fair and journal projects usually take six to eight weeks.']
 ];
 
-export interface Program { id: string; name: string; when: string; what: string; finish: string; time: string; learn: string; weeks?: [string, string][] }
+export interface Program { id: string; name: string; when: string; what: string; finish: string; time?: string; learn: string; weeks?: [string, string][] }
 export const programs: Program[] = [
   {
     id: 'intro', name: 'Introduction to Research', when: 'You’ve never done research before',
     what: 'Learn how a question becomes a project, how to read a scientific paper and how to choose a method.',
-    finish: 'The skills to start a project of your own', time: 'Ask when you apply',
+    finish: 'The skills to start a project of your own', 
     learn: 'Research questions, study design, methods, literature reviews and research ethics.'
   },
   {
@@ -46,13 +46,13 @@ export const programs: Program[] = [
     finish: 'An abstract, a paper and a talk at the online symposium', time: '6 to 8 weeks, or at your own pace',
     learn: 'Experiment design, collecting data, making graphs, scientific writing and presenting.',
     weeks: [
-      ['Choose a project', 'Brainstorm with your mentor and settle on one idea.'],
-      ['Read and plan', 'Draft the background and fill out the fair’s forms before you experiment.'],
+      ['Choose a project', 'Settle on one idea with your mentor.'],
+      ['Read and plan', 'Draft the background. Fill out the fair’s forms before you experiment.'],
       ['Design the experiment', 'Work out the method and start collecting data.'],
-      ['Collect data', 'Fix what isn’t working and choose the graphs that show it best.'],
+      ['Collect data', 'Fix what isn’t working and choose graphs.'],
       ['Write it up', 'Write the results and discussion.'],
       ['Edit', 'Get feedback, then finish the abstract and paper.'],
-      ['Practice', 'Optional, and can run into week 8. Get help with your display and practice for judging.']
+      ['Practice', 'Optional. Rehearse for judging. Can run into week 8.']
     ]
   },
   {
@@ -61,13 +61,13 @@ export const programs: Program[] = [
     finish: 'A manuscript ready to submit. The journal decides what it publishes', time: '6 to 8 weeks, adjustable',
     learn: 'Manuscript writing, peer review, replying to reviewers, data integrity and avoiding plagiarism.',
     weeks: [
-      ['See how papers work', 'Take apart published papers and learn how they’re built.'],
-      ['Write a proposal', 'Set your question and design, then draft an outline.'],
-      ['Gather data', 'Collect it, run the analysis and make figures.'],
+      ['See how papers work', 'Learn how published papers are built.'],
+      ['Write a proposal', 'Set your question, design and outline.'],
+      ['Gather data', 'Collect, analyze and make figures.'],
       ['Write the manuscript', 'Turn the outline into a full draft.'],
       ['Revise', 'Edit, and take part in a peer review workshop.'],
-      ['Submit', 'Send it to a journal and learn what reviewers do with it.'],
-      ['Present', 'Optional. Practice presenting and meet other researchers.']
+      ['Submit', 'Send it to a journal and learn how review works.'],
+      ['Present', 'Optional. Practice, and meet other researchers.']
     ]
   }
 ];
@@ -109,6 +109,7 @@ export const faqs: { title: string; items: Faq[] }[] = [
   { title: 'Students', items: [
     { q: 'Do I need experience?', a: 'No. Any high school student can take part, from anywhere. A rough question or an interest is enough.' },
     { q: 'Is it free?', a: 'One-on-one mentoring is free. If you’d like a small group instead, ask about it when you apply.' },
+    { q: 'How long does it take?', a: 'Science Fair and High School Journals run for six to eight weeks, and you can adjust the pace. For Introduction to Research, ask when you apply.' },
     { q: 'What can I research?', a: 'Current focus areas are health equity, biotechnology and health sciences. Other scientific interests are welcome.' },
     { q: 'Can I choose my mentor?', a: 'You can name one on the form. If they’re full, you may be offered someone else.' },
     { q: 'What’s a research pod?', a: 'A small group of students who work on one project together. Pods usually review published papers or analyze data that already exists.' },

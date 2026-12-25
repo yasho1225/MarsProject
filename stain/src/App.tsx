@@ -56,15 +56,15 @@ function Home() {
       </section>
 
       <section className="three" aria-labelledby="three">
-        <h2 id="three" className="sr">Three programs</h2>
-        <div className="strip" aria-hidden="true" />
+                <div className="strip" aria-hidden="true" />
         {programs.map((p, i) => (
           <article key={p.id} data-shot={['outline', 'rings', 'full'][i]}>
             <div>
+              {!i && <h2 id="three">Three programs</h2>}
               <h3>{p.name}</h3>
               <p className="when">{p.when}.</p>
               <p>{p.what}</p>
-              <dl><div><dt>You finish with</dt><dd>{p.finish}.</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div></dl>
+              <dl><div><dt>You finish with</dt><dd>{p.finish}.</dd></div>{p.time && <div><dt>Time</dt><dd>{p.time}</dd></div>}</dl>
               <p><Go to="programs" hash={p.weeks ? `#weeks-${p.id}` : `#${p.id}`}>{p.weeks ? 'See it week by week' : 'What you’ll learn'}</Go></p>
             </div>
           </article>
@@ -144,7 +144,7 @@ const Programs = () => (
             <p className="when">{p.when}.</p>
             <p>{p.what}</p>
           </div>
-          <dl><div><dt>You finish with</dt><dd>{p.finish}.</dd></div><div><dt>Time</dt><dd>{p.time}</dd></div><div><dt>You learn</dt><dd>{p.learn}</dd></div></dl>
+          <dl><div><dt>You finish with</dt><dd>{p.finish}.</dd></div>{p.time && <div><dt>Time</dt><dd>{p.time}</dd></div>}<div><dt>You learn</dt><dd>{p.learn}</dd></div></dl>
         </section>
       ))}
     </div>
@@ -176,15 +176,18 @@ function Mentors() {
 const About = () => (
   <>
     <Top page="about" title="Research shouldn’t have to wait for college"><p>Project MARS exists so that any student, whatever their background, can do science with someone to guide them.</p></Top>
-    <section className="reach" aria-label="Reach so far">
-      <p><b>150+</b> researchers</p><p><b>32</b> states</p><p><b>40+</b> recruitment hubs</p>
+    <section className="reach" data-shot="reach" aria-label="Reach so far">
+      <div className="hold">
+        <p><b>150+</b> researchers</p><p><b>32</b> states</p><p><b>40+</b> recruitment hubs</p>
+        <p className="key">One stained cell for each.</p>
+      </div>
     </section>
     <div className="body">
       <section className="program plain">
         <h2>How it started</h2>
         <div><p>A group of high school students in Cumming, Georgia, loved asking scientific questions and wanted other students to have the chance too. They set up the Medical Association of Research and Science, or Project MARS.</p><p>It’s an independent <span className="nb">501(c)(3)</span> nonprofit, not part of a school or university. It also campaigns to raise awareness of cuts to federal research funding.</p></div>
       </section>
-      <section className="program plain"><h2>Who runs it</h2><ul className="team">{team.map(([n, r]) => <li key={n}><b>{n}</b><span>{r}</span></li>)}</ul></section>
+      <section className="program plain"><h2>Who runs it</h2><ul className="team">{team.map(([n, r]) => <li key={n}><b>{n.replace(' ', '\u00a0')}</b><span>{r}</span></li>)}</ul></section>
       <section className="program plain"><h2>On the research blog</h2><ul className="posts">{posts.map(([t, href]) => <li key={t}><Out href={href}>{t}</Out></li>)}<li><Out href={links.blog} className="button">Open the blog</Out></li></ul></section>
     </div>
   </>

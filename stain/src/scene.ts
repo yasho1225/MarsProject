@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { stains, type PageId } from './palettes';
-import { Stage, clamp, mixView, smooth, type Shot } from './stage';
+import { Stage, clamp, mixView, smooth, type Layer, type Shot } from './stage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,20 +21,24 @@ const beside = (look: Shot['look']): Place => (w, h, phone) => phone
 const places: Record<string, Place> = {
   hero: (w, h, phone) => phone
     ? { cx: w * 1.1, cy: h * 1.04, r: h * (w > 600 ? 0.56 : 0.35), dir: -135, look: 'full' }
-    : { cx: w * 1.03 + Math.max(0, 780 - h), cy: h * 1.1, r: Math.min(h * 1.02, w * 0.59), dir: -135, look: 'full' },
+    : { cx: w * 1.03 + Math.max(0, 780 - h) + Math.max(0, w - 1300) * 0.32, cy: h * 1.1, r: Math.min(h * 1.02, w * 0.59), dir: -135, look: 'full' },
   steps: (w, h) => ({ cx: w / 2, cy: h + w / 2, r: w / 2 + h * 0.4, dir: -90, look: 'rim', sweep: true }),
   outline: beside('outline'), rings: beside('rings'), full: beside('full'),
   weeks: (w, h) => ({ cx: w / 2, cy: h + w / 2, r: w / 2 + h * 0.36, dir: -90, look: 'rim', sweep: true }),
   list: (w, h) => ({ cx: w + h / 2 + 20, cy: h / 2, r: h / 2 + 20 + w * 0.36, dir: 180, look: 'rim', sweep: true }),
+  reach: (w, h, phone) => phone
+    ? { cx: w / 2, cy: h + w * 0.7, r: w * 0.7 + h * 0.5, dir: -90, look: 'count', sweep: true }
+    : { cx: w + h / 2, cy: h / 2, r: h / 2 + w * 0.5, dir: 180, look: 'count', sweep: true },
   close: corner(0.05, 0.98, 0.5),
   end: (w, h, phone) => ({ cx: w * 1.03, cy: h * (phone ? 1.04 : 0.96), r: phone ? h * 0.42 : Math.min(h * 0.72, w * 0.56), dir: -135, look: 'full' }),
-  programs: corner(0.03, 0.56), mentors: corner(0.5, 0.48), about: corner(0.16, 0.56), volunteer: corner(0.7, 0.46), questions: corner(0.03, 0.55), notes: corner(0.03, 0.4, 0.3)
+  programs: corner(0.03, 0.56), mentors: corner(0.5, 0.48), about: corner(0.16, 0.56), volunteer: corner(0.7, 0.46), questions: corner(1.9, 0.42), notes: corner(0.03, 0.4, 0.3)
 };
 
 /** How far the stain has soaked in when the home page opens. */
 const START = 0.42;
-/** These move with their section instead of waiting for it. */
-const attached = new Set(['close', 'end', 'weeks']);
+/** On phones these keep a curve of the stem down the right side, which takes stain as you read. */
+const edged = new Set(['steps', 'weeks', 'list']);
+const edge: Place = (w, h) => ({ cx: w + h * 0.9 - 42, cy: h / 2, r: h * 0.9, dir: 180, look: 'rim', sweep: true });
 
 export class Scene {
   private stage: Stage | null = null;
@@ -115,40 +119,75 @@ export class Scene {
     const stage = this.stage;
     if (!stage || !this.shots.length) return;
     const w = stage.width, h = stage.height, phone = innerWidth < 860;
-    let view = { cx: 0, cy: 0, r: 1, dir: 0 };
-    let looks: Stage['looks'] = [];
-    const strip = phone ? document.querySelector('.strip')?.getBoundingClientRect() : undefined;
+    // Wide home and mentor pages have one specimen that travels between sections. Elsewhere each section has its own.
+    const layers = !phone && (!this.inner || this.shots.some(s => s.el.dataset.shot === 'list')) ? [this.travel(w, h)] : this.windows(w, h, phone);
+    // The home page starts part stained. Moving over it, or scrolling on, finishes the job.
+    stage.soaked = this.inner || this.still ? this.intro.k : Math.min(1, this.intro.k + smooth(scrollY / h) * (1 - START));
+    if (this.from && layers[0]) layers[0] = { ...layers[0], view: mixView(this.from, layers[0].view, this.turn.k), bottom: h };
+    stage.canvas.style.zIndex = phone ? '2' : '';
+    stage.layers = layers;
+    stage.touch();
+  };
+
+  private travel(w: number, h: number): Layer {
+    let view: Layer['view'] = { cx: 0, cy: 0, r: 1, dir: 0 }, looks: Layer['looks'] = [];
     this.shots.forEach((shot, i) => {
       const name = shot.el.dataset.shot!, box = shot.el.getBoundingClientRect();
-      if (phone && (name === 'steps' || name === 'weeks' || name === 'list')) return;
-      if (name === 'weeks' && (innerWidth < 1240 || innerHeight < 760)) return;
-      const { look, sweep, ...at } = shot.place(w, h, phone);
-      const inStrip = strip && i > 0 && name in { outline: 1, rings: 1, full: 1 };
-      const pinned = attached.has(name) || (inStrip && name === 'outline');
-      // The first shot leaves with its section; pinned ones come and go with theirs; the rest wait while their text passes.
-      if (!i) at.cy -= scrollY * (this.shots.length > 2 && !this.inner ? 0.35 : 1);
-      else if (inStrip) at.cy += strip.top - 60;
+      const { look, sweep, ...at } = shot.place(w, h, false);
+      const pinned = name === 'close';
+      // The first shot leaves with its section; the closing one comes with its own; the rest wait while their text passes.
+      if (!i) at.cy -= scrollY * (this.inner ? 1 : 0.35);
       else if (name === 'steps') at.cy += Math.max(0, box.top);
       else if (name === 'list') at.cy += Math.min(0, box.bottom - h);
-      else if (pinned) at.cy += box.top > 0 ? box.top : name === 'weeks' ? Math.min(0, box.bottom - h) : box.top;
-      const raw = pinned ? +((inStrip ? strip.top : box.top) < h * 1.05) : this.still ? Math.round(shot.near) : shot.near;
+      else if (pinned) at.cy += box.top;
+      const raw = pinned ? +(box.top < h * 1.05) : this.still ? Math.round(shot.near) : shot.near;
       const near = i ? smooth(raw) : 1;
       // Words wait until the specimen has left their part of the screen.
-      shot.el.style.setProperty('--near', i && !phone ? String(clamp((raw - 0.62) / 0.3)) : '1');
+      shot.el.style.setProperty('--near', i ? String(clamp((raw - 0.62) / 0.3)) : '1');
       view = i ? mixView(view, at, near) : at;
       looks = looks.map(l => ({ ...l, weight: l.weight * (1 - near) })).filter(l => l.weight > 0.001);
       if (near) looks.push({ look, weight: near, sweep: sweep && !this.still ? shot.through : 1 });
     });
-    // On phones the programs scroll beneath a strip that holds the specimen.
-    const front = !!strip && strip.top < h && strip.bottom > 60;
-    stage.canvas.style.zIndex = front ? '2' : '';
-    stage.canvas.style.clipPath = front ? `inset(${Math.max(0, strip.top)}px 0 ${Math.max(0, h - strip.bottom)}px 0)` : '';
-    // The home page starts part stained. Moving over it, or scrolling on, finishes the job.
-    stage.soaked = this.inner || this.still ? this.intro.k : Math.min(1, this.intro.k + smooth(scrollY / h) * (1 - START));
-    stage.looks = looks;
-    stage.view = this.from ? mixView(this.from, view, this.turn.k) : view;
-    stage.touch();
-  };
+    return { view, looks, top: 0, bottom: h };
+  }
+
+  private windows(w: number, h: number, phone: boolean): Layer[] {
+    const layers: Layer[] = [];
+    let strip: Layer | null = null;
+    this.shots.forEach((shot, i) => {
+      const name = shot.el.dataset.shot!, box = shot.el.getBoundingClientRect();
+      shot.el.style.setProperty('--near', '1');
+      if (name === 'weeks' && !phone && (innerWidth < 1240 || innerHeight < 760)) return;
+      const place = phone && edged.has(name) ? edge : shot.place;
+      const { look, sweep, ...at } = place(w, h, phone);
+      const through = sweep && !this.still ? shot.through : 1;
+      if (phone && name in { outline: 1, rings: 1, full: 1 }) {
+        // The programs scroll beneath a strip that holds the specimen.
+        const slot = document.querySelector('.strip')!.getBoundingClientRect(), near = i && strip ? smooth(this.still ? Math.round(shot.near) : shot.near) : 1;
+        at.cy += slot.top - 60;
+        if (!strip) layers.push(strip = { view: at, looks: [], top: slot.top, bottom: slot.bottom });
+        strip.looks = [...strip.looks.map(l => ({ ...l, weight: l.weight * (1 - near) })), { look, weight: near, sweep: 1 }];
+        return;
+      }
+      if (box.bottom < 0 || box.top > h) return;
+      if (place === edge) {
+        // The curve comes in with the first line, waits, and leaves with the last. The stain keeps to the part you can see.
+        at.r = Math.min(h * 0.9, box.height * 0.95);
+        at.cx = w + at.r - 42;
+        const half = Math.min(Math.sqrt(190 * at.r), box.height / 2);
+        at.cy = Math.min(Math.max(h / 2, box.top + half), box.bottom - half);
+        layers.push({ view: at, looks: [{ look, weight: 1, sweep: 0.29 + 0.42 * through }], top: box.top, bottom: box.bottom });
+        return;
+      }
+      if (name === 'hero') at.cy += box.height - h - scrollY * 0.7;
+      else if (name === 'reach' && !phone) { at.cx += Math.max(0, box.top) * 1.3; at.cy += Math.min(0, box.bottom - h); }
+      else if (name === 'weeks') at.cy += box.top > 0 ? box.top : Math.min(0, box.bottom - h);
+      else if (name === 'reach') at.cy += box.bottom - h;
+      else at.cy += i ? box.top : -scrollY;
+      layers.push({ view: at, looks: [{ look, weight: 1, sweep: through }], top: name === 'reach' ? 0 : box.top, bottom: box.bottom });
+    });
+    return layers;
+  }
 
   /** Page change: the words go first, then the same specimen turns to its new place and takes a new stain. */
   async leave() {
@@ -165,7 +204,8 @@ export class Scene {
     html.style.cssText = `--paper:${s.paper};--ink:${s.ink};--label:${s.label};--soft:${s.soft};--sheath:${s.sheath}`;
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.label);
     if (!this.stage) return;
-    this.from = this.still ? null : { ...this.stage.view };
+    const last = this.stage.layers.find(l => l.bottom > 80) ?? this.stage.layers[0];
+    this.from = this.still || !last ? null : { ...last.view };
     this.stage.dye(s, false, at);
     if (!this.still) {
       this.turn.k = 0;

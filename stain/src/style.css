@@ -26,7 +26,7 @@ body { overflow-x: clip; }
 :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 main:focus { outline: 0; }
 
-h1, h2 { font-weight: 360; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
+h1, h2 { font-weight: 430; letter-spacing: -.022em; line-height: 1; text-wrap: balance; }
 h1 { font-size: clamp(2.75rem, 5.7vw, 5.5rem); }
 .hero h1 { font-size: clamp(2.5rem, 6.3vw, 6.5rem); }
 h2 { font-size: clamp(2.25rem, 4.1vw, 3.75rem); line-height: 1.04; }
@@ -48,7 +48,7 @@ a:hover { text-decoration-color: currentColor; }
   transition: transform .16s var(--out), background-color .2s ease;
 }
 .button:active { transform: scale(.97); }
-@media (hover: hover) { .button:hover { background: color-mix(in srgb, var(--ink) 82%, var(--sheath)); } }
+@media (hover: hover) { .button:hover { background: color-mix(in srgb, var(--ink) 80%, var(--label)); } }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .acts a:not(.button) { padding-block: 10px; }
 
@@ -87,14 +87,16 @@ main { position: relative; z-index: 1; margin-left: var(--side); }
 .steps li:is(:first-child, :last-child) { margin-top: 7.5vh; }
 .steps h3 { margin-bottom: 6px; }
 
-.three article { min-height: 100vh; padding: 60px var(--pad) 60px 0; display: grid; align-items: center; }
+.three article { min-height: 86vh; padding: 48px var(--pad) 48px 0; display: grid; align-items: center; }
 .three article > div { margin-left: 60%; }
-.three h3 { font-size: clamp(2.25rem, 4.1vw, 3.75rem); font-weight: 360; letter-spacing: -.022em; line-height: 1.02; }
+.three article:first-of-type { min-height: 100vh; }
+.three h2 { margin-bottom: 64px; }
+.three h3 { font-size: clamp(1.875rem, 2.7vw, 2.75rem); font-weight: 520; letter-spacing: -.015em; line-height: 1.05; }
 .three p { margin-top: 14px; }
 dl { display: grid; gap: 14px; margin-top: 24px; }
 
 .strip { display: none; }
-.names, .who, .foot, .reach, .roles { opacity: .999; } /* not quite opaque, or software renderers cut the canvas behind them */
+.names, .who, .foot, .roles { opacity: .999; } /* not quite opaque, or software renderers cut the canvas behind them */
 .names { position: relative; background: var(--ink); color: var(--paper); padding: 110px var(--pad) 100px 44px; }
 .names .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
 .names ul { margin: 64px 0 40px; columns: 2; column-gap: 56px; }
@@ -154,7 +156,7 @@ details[open] > summary::after { transform: rotate(45deg); }
   .weeks { height: 230vh; }
   .weeks .hold { padding-top: 30px; }
   .weeks ol { display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px; margin-top: 3.5vh; }
-  .weeks li { font-size: .95rem; line-height: 1.36; }
+  .weeks li { font-size: 1rem; line-height: 1.36; }
   .weeks li:is(:nth-child(1), :nth-child(7)) { margin-top: 15vh; }
   .weeks li:is(:nth-child(2), :nth-child(6)) { margin-top: 7vh; }
   .weeks li:is(:nth-child(3), :nth-child(5)) { margin-top: 2vh; }
@@ -162,11 +164,14 @@ details[open] > summary::after { transform: rotate(45deg); }
 
 .listed { min-height: 100vh; }
 .listed .filter { position: sticky; top: 0; z-index: 1; background: var(--paper); width: 60%; }
-.reach { background: var(--label); padding: 90px var(--pad) 96px 44px; position: relative; }
-.reach p { font-size: clamp(2.5rem, 7.6vw, 7.5rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 340; max-width: none; }
-.reach p:nth-child(2) { margin-left: 1.55em; }
-.reach p:nth-child(3) { margin-left: .5em; }
-.reach b { font-weight: 560; }
+.reach { height: 220vh; }
+.reach .hold { display: flex; flex-direction: column; justify-content: center; padding: 0 0 0 44px; }
+.reach p { font-size: clamp(1.75rem, 3vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 430; max-width: none; }
+.reach p + p { margin-top: 26px; }
+.reach b { display: block; font-size: 2.6em; line-height: .86; font-weight: 520; letter-spacing: -.035em; color: var(--sheath); }
+.reach p:nth-child(2) b { color: var(--ink); }
+.reach p:nth-child(3) b { color: #8a63c4; }
+.reach .key { font-size: 1.125rem; letter-spacing: 0; line-height: 1.4; margin-top: 34px; }
 .plain { grid-template-columns: 1fr 1.6fr; }
 .plain > div > p:first-child { font-size: 1.5rem; line-height: 1.42; }
 .nb { white-space: nowrap; }
@@ -185,7 +190,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 .filter button[aria-pressed=true] { font-weight: 660; border-color: currentColor; }
 @media (hover: hover) { .filter button:hover { border-color: currentColor; } }
 .people { width: 54%; }
-.people li { padding: 26px 0 42px; scroll-margin-top: 80px; }
+.people li { padding: 26px 0 42px; scroll-margin-top: 104px; }
 .people h2 { font-size: clamp(3rem, 6vw, 6rem); line-height: 1; margin-bottom: 14px; }
 .people h3 { margin-bottom: 8px; }
 .team { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; }
@@ -197,11 +202,12 @@ details[open] > summary::after { transform: rotate(45deg); }
 .asks details p, .asks details ul { padding-bottom: 16px; }
 .asks li { padding: 3px 0 3px 22px; position: relative; }
 .asks li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; border-radius: 50%; background: var(--sheath); }
+.prose { padding-bottom: 110px; }
 .prose h2 { font-size: 1.75rem; font-weight: 500; margin: 44px 0 10px; letter-spacing: 0; }
 
 @media (max-width: 1080px) {
   .steps { height: auto; }
-  .hold { position: static; height: auto; min-height: 0; padding-bottom: 60vh; }
+  .steps .hold { position: static; height: auto; min-height: 0; padding-bottom: 60vh; }
   .steps ol { grid-template-columns: 1fr 1fr; }
   .steps li:is(:first-child, :last-child) { margin-top: 0; }
   .names ul { columns: 1; }
@@ -209,7 +215,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 @media (max-width: 859px) {
   :root { --side: 0px; --pad: 22px; scroll-padding-top: 76px; font-size: 1.125rem; }
   .label { opacity: .999; inset: 0 0 auto 0; width: auto; min-height: 60px; padding: 8px var(--pad); flex-flow: row wrap; align-items: center; gap: 0 10px; }
-  .mark { width: auto; font-size: 1.5rem; flex: 1; }
+  .mark { width: auto; font-size: min(1.5rem, 6.2vw); flex: 1; white-space: nowrap; }
   .label .apply { min-height: 44px; padding: 4px 18px 6px; }
   .toggle { display: block; appearance: none; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; min-height: 44px; padding: 4px 10px; }
   .label nav { display: none; order: 5; width: 100%; padding: 10px 0 18px; margin: 0; }
@@ -221,8 +227,10 @@ details[open] > summary::after { transform: rotate(45deg); }
   .hero .acts { margin-top: 20px; }
   .hero .credit { display: none; }
   h1 { font-size: clamp(2.5rem, 11.4vw, 4.5rem); }
-  .steps { background: var(--soft); position: relative; }
-  .hold { padding-block: 72px; }
+  .steps { background: var(--soft); }
+  .steps .hold, .weeks .hold { padding-block: 72px; padding-right: 128px; background: none; }
+  .people { padding-right: 106px; }
+  .listed .filter { padding-right: 106px; }
   .steps ol { grid-template-columns: 1fr; gap: 26px; margin-top: 34px; }
   .strip { display: block; position: sticky; top: 60px; height: 34svh; background: var(--paper); z-index: 1; }
   .three article { padding: 34px var(--pad) 40px; min-height: 58svh; align-items: start; }
@@ -231,8 +239,14 @@ details[open] > summary::after { transform: rotate(45deg); }
   .names .intro, .who, .foot, .program, .plain, .roles section, .asks { grid-template-columns: 1fr; }
   .people, .listed .filter { width: auto; }
   .listed .filter { position: static; }
-  .last, .reach, .roles section { padding: 64px var(--pad); }
-  .weeks { background: var(--soft); }
+  .last, .roles section { padding: 64px var(--pad); }
+  .weeks ol { grid-template-columns: 1fr !important; }
+  .reach { height: auto; }
+  .reach .hold { position: static; height: auto; padding: 56px var(--pad) 58svh; }
+  .reach p { font-size: 1.5rem; }
+  .prose { padding-bottom: 68px; }
+  .three h2 { margin-bottom: 30px; }
+  .three article:first-of-type { min-height: 58svh; }
   .weeks .filter { padding: 8px 0 0; }
   .names .intro { gap: 20px; }
   .names ul { margin: 38px 0 28px; }
@@ -254,7 +268,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 
 /* The week plans read as a list wherever the arc doesn't fit. */
 @media (max-width: 1239px), (max-height: 759px) {
-  .weeks .hold { position: static; height: auto; min-height: 0; padding-block: 72px; background: var(--soft); }
+  .weeks .hold { position: static; height: auto; min-height: 0; padding-block: 72px; }
   .weeks ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 34px; margin-top: 28px; }
   .weeks li { margin: 0 !important; }
 }
