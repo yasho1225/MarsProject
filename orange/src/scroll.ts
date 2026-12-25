@@ -47,9 +47,9 @@ export function wire(stage: Stage | null, reduced: boolean, on: { step: (i: numb
     track('#programs', 'top top', 'bottom bottom', p => { const d = stops(Math.min(1, p / HOLD), 3); if (S) S.depth = reduced ? Math.round(d) : d; on.program(Math.round(d));
       // First the words leave, then the fruit grows, then it settles into the plain orange of the next section.
       const out = clamp((p - HOLD - 0.02) / (0.98 - HOLD)), css = document.getElementById('programs')!.style;
-      if (S) S.dive = snap(clamp((out - 0.16) / 0.42), 1);
-      css.setProperty('--gone', String(clamp(out * 5))); css.setProperty('--flood', String(snap(clamp((out - 0.36) / 0.2), 1)));
-      if (p > 0 && p < 1) on.ground(out > 0.44 ? 'orange' : 'pale'); }),
+      if (S) S.dive = snap(clamp((out - 0.16) / 0.6), 1);
+      css.setProperty('--gone', String(clamp(out * 5))); css.setProperty('--flood', String(snap(clamp((out - 0.34) / 0.5), 1)));
+      if (p > 0 && p < 1) on.ground(out > 0.5 ? 'orange' : 'pale'); }),
     track('#ask', 'top bottom', 'top 15%', p => { if (S) S.end = snap(p, 1); }),
     ...gsap.utils.toArray<HTMLElement>('[data-ground]').map(el => ScrollTrigger.create({
       trigger: el, start: 'top 36px', end: 'bottom 36px', onToggle: s => { if (s.isActive) on.ground(el.dataset.ground!); }

@@ -122,12 +122,13 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 .story { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 6vw; }
 .story h2 { max-width: 8.6em; }
 .story p { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.4; margin-bottom: 1em; max-width: 33em; }
+.story .sofar { font-size: clamp(26px, 2.7vw, 42px); font-weight: 600; letter-spacing: -.025em; line-height: 1.12; margin: 1em 0; max-width: 19em; }
 .team { columns: 2; column-gap: 36px; margin-top: 40px; max-width: 640px; } .team li { padding: 4px 0; break-inside: avoid; }
 .help h2 { margin-bottom: 34px; }
-.help a { display: grid; grid-template-columns: 5fr 6fr; column-gap: 6vw; align-items: baseline; padding: 22px 0; text-decoration: none; }
-.help .say { font-size: clamp(20px, 1.7vw, 24px); }
+.help a { display: grid; grid-template-columns: 5fr 6fr; column-gap: 6vw; padding: 26px 0; text-decoration: none; }
+.help .say { font-size: clamp(20px, 1.7vw, 24px); margin-bottom: 8px; } .help .say, .help .do { grid-column: 1; }
 .help .do { font-size: clamp(29px, 3.1vw, 48px); font-weight: 600; letter-spacing: -.035em; line-height: 1; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .13em; transition: translate .3s var(--out); }
-.help .body { grid-column: 2; margin-top: 14px; max-width: 34em; }
+.help .body { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 14px; max-width: 34em; }
 @media (hover: hover) { .help a:hover .do { translate: 14px 0; text-decoration-thickness: .1em; } }
 
 /* questions */
@@ -195,7 +196,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
   .panels h3 { position: static; font-size: 30px; white-space: normal; } .panels article > div { padding-top: 8px; } .panels p { font-size: 16px; line-height: 1.4; } .panels .cue { font-size: 17px; } .panels dl { margin-top: 8px; gap: 2px; font-size: 16px; line-height: 1.35; } .panels dl div { grid-template-columns: 7.6em 1fr; }
   .depth { bottom: 12px; right: var(--pad); justify-content: space-between; font-size: 16px; gap: 10px; }
 
-  .story, .faq, .help a { grid-template-columns: 1fr; } .help .body { grid-column: 1; } .help .say { margin-bottom: 6px; }
+  .story, .faq, .help a { grid-template-columns: 1fr; } .help .body { grid-column: 1; grid-row: auto; }
   .team { columns: 1; }
   .faq .spot { position: absolute; margin: 0; right: 30px; top: -46px; width: 66px; }
   .ask { grid-template-columns: 1fr; padding: 96px var(--pad) 60px; gap: 44px; align-content: center; }

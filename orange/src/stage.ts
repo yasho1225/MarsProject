@@ -162,6 +162,9 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
     if (inA) {
       const g = smooth(S.gather);
       let x = mix(h.x, w.x, S.how), y = mix(h.y, w.y, S.how), r = mix(h.r, w.r, S.how);
+      // Before it is peeled the fruit stands larger, level with the steps.
+      const before = (1 - smooth(S.peel * 2.2)) * S.how * (narrow() ? 0.5 : 1);
+      y += w.r * 0.75 * before; r *= 1 + 0.38 * before;
       x = mix(x, m.x, g); y = mix(y, m.y, S.gather); r = mix(r, m.r / 1.75, g);
       const away = (1 - S.roll) * (h.x + h.r * 1.3);
       A.position.set(wx(x - away), wy(y), 0);

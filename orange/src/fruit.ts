@@ -274,11 +274,14 @@ function segment(count: number, seed: number, loose: boolean) {
 export function makeHalf(kit: Kit) {
   const g = new THREE.Group();
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2.03, 2.03), new THREE.MeshBasicMaterial({ map: kit.slice, transparent: true, toneMapped: false }));
-  const back = new THREE.Mesh(new THREE.SphereGeometry(0.998, 80, 40, 0, Math.PI), kit.rind);
+  const skin = kit.rind.clone(); skin.color.set(0xffe6a8); skin.normalScale.multiplyScalar(0.5);
+  const back = new THREE.Mesh(new THREE.SphereGeometry(0.998, 80, 40, 0, Math.PI), skin);
+  // The photographed fruit isn't a perfect circle. This closes the gap between it and the round peel.
+  const fill = new THREE.Mesh(new THREE.CircleGeometry(1.002, 96), new THREE.MeshBasicMaterial({ color: 0xf5861f, toneMapped: false })); fill.position.z = -0.003;
   const uv = back.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) / 2);
   back.rotation.y = Math.PI;
   back.position.z = 0.012;
-  g.add(back, face);
+  g.add(back, fill, face);
   return g;
 }
 

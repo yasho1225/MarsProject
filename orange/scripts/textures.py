@@ -79,8 +79,9 @@ rim = Image.fromarray(rgba).resize((1600, 1600), Image.LANCZOS); px = np.asarray
 near = distance_transform_edt(np.pad(px[..., 3] > 128, 1))[1:-1, 1:-1]
 hsv = np.asarray(rim.convert('RGB').convert('HSV')).astype(float); hue = hsv[..., 0] / 255 * 360; sat = hsv[..., 1:2] / 255
 lum = px[..., :3].max(-1, keepdims=True) / 255
-yellow = np.clip((hue - 38) / 9, 0, 1) * np.clip((150 - near) / 40, 0, 1)
-skin = np.clip((gaussian_filter(sat[..., 0], 5) - .5) / .2, 0, 1) * np.clip((62 - near) / 26, 0, 1)
+yellow = np.maximum(np.clip((hue - 38) / 9, 0, 1) * np.clip((150 - near) / 40, 0, 1), np.clip((44 - near) / 10, 0, 1))
+edge = gaussian_filter(np.random.default_rng(3).standard_normal(near.shape), 14); edge = 25 + 4 * edge / edge.std()
+skin = np.clip((edge - near) / 5, 0, 1)
 pith = np.array([255, 233, 196.]) * lum ** .6; pith = pith * (1 - .22 * sat) + np.array([255, 150, 40.]) * .22 * sat
 peel = np.array([255, 138, 30.]) * lum ** .45
 want = pith * (1 - skin[..., None]) + peel * skin[..., None]; k = gaussian_filter(np.maximum(yellow, skin), 1.2)[..., None]

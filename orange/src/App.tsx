@@ -233,7 +233,8 @@ export default function App() {
             <h2>Started by high school students, still run by students</h2>
             <div>
               <p>Project MARS is the Medical Association of Research and Science, a 501(c)(3) nonprofit. It began in Cumming, Georgia, when a group of high schoolers decided research should be open to everyone, whatever their background.</p>
-              <p>So far that adds up to more than 150 researchers and 40 recruitment hubs across 32 states. We also run The HEAL Project, a health education group, and host monthly talks by people working in science and medicine.</p>
+              <p className="sofar">So far that adds up to more than 150 researchers and 40 recruitment hubs across 32 states.</p>
+              <p>We also run The HEAL Project, a health education group, and host monthly talks by people working in science and medicine.</p>
               <ul className="team">{team.map(([n, r]) => <li key={n}><b>{n}</b> {r}</li>)}</ul>
             </div>
           </div>
