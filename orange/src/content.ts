@@ -48,7 +48,7 @@ export const team = [
 ];
 
 export const faqs = [
-  ['Is it really free?', 'One-on-one mentoring is free. If you’d rather join a small research group, ask about it when you apply.'],
+  ['Is it really free?', 'Yes, one-on-one mentoring is free. If you’d rather join a small research group, ask how it works when you apply.'],
   ['What can I research?', 'Current focus areas are health equity, biotechnology and health sciences. Other scientific interests are welcome too.'],
   ['Can I choose my mentor?', 'You can name one on the form. If that mentor is full, you may be offered someone else, or you can choose to wait.'],
   ['What is a research pod?', 'A small group of students with similar interests who work on one project together, usually a literature review or an analysis of existing data.'],

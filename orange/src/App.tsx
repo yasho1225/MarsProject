@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitText from './react-bits/SplitText.jsx';
 import { email, faqs, links, mentors, programs, roles, steps, team } from './content';
-import { goTo, startScroll, wire } from './scroll';
+import { HOLD, goTo, startScroll, wire } from './scroll';
 import type { Stage } from './stage';
 
 const BASE = import.meta.env.BASE_URL;
@@ -22,9 +22,9 @@ function Logo() {
   );
 }
 
-const NAV = [['Programs', '#programs'], ['Mentors', '#mentors'], ['About', '#about'], ['Questions', '#questions']];
+const NAV = [['Programs', '#programs'], ['Mentors', '#meet'], ['About', '#about'], ['Questions', '#questions']];
 
-function Header({ ground, see }: { ground: string; see: boolean }) {
+function Header({ ground }: { ground: string }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -35,7 +35,7 @@ function Header({ ground, see }: { ground: string; see: boolean }) {
     return () => { removeEventListener('keydown', key); wide.removeEventListener('change', close); };
   }, [open]);
   return (
-    <header className={`top on-${open ? "green" : ground}${see && !open ? " see" : ""}`} data-open={open || undefined}>
+    <header className={`top on-${open ? "green" : ground}`} data-open={open || undefined}>
       <a href="#top" className="home" onClick={() => setOpen(false)}><Logo /></a>
       <nav aria-label="Main" id="menu">
         {NAV.map(([t, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
@@ -70,7 +70,6 @@ export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null), ring = useRef<HTMLDivElement>(null), line = useRef<HTMLSpanElement>(null);
   const [ground, setGround] = useState('pink');
   const [live, setLive] = useState(false);
-  const [see, setSee] = useState(false);
   const [step, setStep] = useState(0);
   const [program, setProgram] = useState(0);
   const [pick, setPick] = useState(0);
@@ -83,7 +82,7 @@ export default function App() {
     let alive = true, unwire = () => {};
     const stopScroll = startScroll(reduced);
     const go = (s: Stage | null) => {
-      unwire(); unwire = wire(s, reduced, { step: setStep, program: setProgram, ground: setGround, see: setSee });
+      unwire(); unwire = wire(s, reduced, { step: setStep, program: setProgram, ground: setGround });
       ScrollTrigger.refresh();
     };
     go(null);
@@ -115,7 +114,13 @@ export default function App() {
       canvas.current.addEventListener('webglcontextlost', flat);
       go(s);
     }).catch(flat);
-    return () => { alive = false; unwire(); stopScroll(); stage.current?.dispose(); stage.current = null; };
+    // The first orange turns a little towards the pointer, so it is clear that it can be handled.
+    const look = (e: PointerEvent) => {
+      if (reduced || e.pointerType !== 'mouse' || !stage.current || scrollY > innerHeight) return;
+      gsap.to(stage.current.S, { look: (e.clientX / innerWidth - 0.5) * 0.7, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
+    };
+    addEventListener('pointermove', look, { passive: true });
+    return () => { alive = false; removeEventListener('pointermove', look); unwire(); stopScroll(); stage.current?.dispose(); stage.current = null; };
   }, []);
 
   useEffect(() => { if (stage.current) { stage.current.S.pick = pick; } }, [pick]);
@@ -128,7 +133,7 @@ export default function App() {
   const toProgram = (i: number) => {
     const s = document.getElementById('programs')!;
     const room = s.offsetHeight - innerHeight;
-    goTo(s.getBoundingClientRect().top + scrollY + room * (i / 3 + 0.1) * 0.86);
+    goTo(s.getBoundingClientRect().top + scrollY + room * (i / 3 + 0.1) * HOLD);
   };
   // Tabbing to a name before the orange has opened goes to where it is open.
   const showWheel = () => {
@@ -148,7 +153,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#start">Skip to content</a>
-      <Header ground={ground} see={see} />
+      <Header ground={ground} />
       <canvas ref={canvas} className="stage" aria-hidden="true" />
 
       <main id="top">
@@ -177,6 +182,7 @@ export default function App() {
         </section>
 
         <section id="mentors" className="mentors on-green" data-ground="green">
+          <span id="meet" className="aim" />
           <div className="pin">
             <div className="wheel">
               <div className="spot" data-spot="mentors" onClick={pickAt} aria-hidden="true" />
@@ -198,6 +204,7 @@ export default function App() {
         <section id="programs" className="programs on-pale" data-ground="pale">
           <h2>Three programs, from the peel to the core</h2>
           <div className="pin" data-spot="programs">
+            <span className="flood" aria-hidden="true" />
             <span className="line" ref={line} aria-hidden="true" />
             <div className="panels">
               {programs.map((p, i) => (
@@ -244,6 +251,7 @@ export default function App() {
               <p>Sessions are online, and most mentors are students themselves. Before the first one, it’s fine to ask us who will be on the call, how messages work and whether you can sit in.</p>
               <p><a href={links.email}>{email}</a></p>
             </aside>
+            <div className="spot" data-spot="curl" aria-hidden="true" />
           </div>
           <div className="list">{faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
         </section>

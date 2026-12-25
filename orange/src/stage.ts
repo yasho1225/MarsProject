@@ -75,7 +75,7 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 60);
   camera.position.z = TALL / 2 / Math.tan((FOV / 2) * Math.PI / 180);
 
-  const S = { roll: reduced ? 1 : 0, how: 0, peel: 0, fall: 0, gather: 0, open: 0, depth: 0, dive: 0, enter: 0, end: 0, drag: 0, endDrag: 0, pick: 0 };
+  const S = { roll: reduced ? 1 : 0, how: 0, peel: 0, fall: 0, gather: 0, open: 0, depth: 0, dive: 0, enter: 0, end: 0, drag: 0, endDrag: 0, look: 0, pick: 0 };
   const hooks: Hooks = {};
   let ready = false;
   const kit = makeKit(base, () => { ready = true; last = ''; onReady(); });
@@ -142,17 +142,17 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
     camera.aspect = W / H; camera.updateProjectionMatrix(); last = '';
   };
 
-  const v3 = new THREE.Vector3();
+  const v3 = new THREE.Vector3(), back = new THREE.Quaternion();
   const frame = (_t: number, ms = 16) => {
     if (!ready || document.hidden) return;
-    const h = spot('hero'), w = spot('how'), m = spot('mentors'), p = spot('programs'), e = spot('end');
+    const h = spot('hero'), w = spot('how'), m = spot('mentors'), p = spot('programs'), e = spot('end'), q = spot('curl');
     let settling = false;
     const ease = reduced ? 1 : 1 - Math.exp(-ms / 110);
     for (let i = 0; i < COUNT; i++) {
       const goal = i === S.pick ? smooth((S.open - 0.6) / 0.4) : 0, d = goal - pulled[i];
       if (Math.abs(d) > 0.001) { pulled[i] += d * ease; settling = true; } else pulled[i] = goal;
     }
-    const key = [h.y, w.y, m.y, p.top, e.y, W, H, ...Object.values(S).filter(n => typeof n === 'number')].map(n => n.toFixed(4)).join();
+    const key = [h.y, w.y, m.y, p.top, e.y, q.y, W, H, ...Object.values(S).filter(n => typeof n === 'number')].map(n => n.toFixed(4)).join();
     if (key === last && !settling) return;
     last = key;
 
@@ -168,16 +168,19 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
       A.scale.setScalar(wr(r));
       A.rotation.z = away / Math.max(1, r) + mix(-0.13, -0.06, S.how) * (1 - g);
       A2.rotation.x = mix(mix(0.26, 0.4, S.how), Math.PI / 2 * 0.93, g);
-      A2.rotation.y = mix(S.peel * peel.spin - VIEW, peel.spin, g) + S.drag * (1 - S.how);
+      A2.rotation.y = mix(S.peel * peel.spin - VIEW, peel.spin, g) + (S.drag + S.look) * (1 - S.how) + (reduced ? 0 : TAU * smooth(S.how * 1.1));
       const cut = S.peel > 0.002;
       whole.ball.visible = !cut; peel.mesh.visible = cut && S.fall < 1; inside.visible = cut;
       setPeel(cut ? S.peel : 0);
       skin.visible = S.fall < 1;
-      skin.position.y = -9 * S.fall * S.fall; skin.rotation.y = -S.fall * 1.6;
+      // The empty peel drops down and to the left, away from the words that are arriving.
+      skin.position.set(-4.4 * S.fall, -8 * S.fall * S.fall, -1.5 * S.fall).applyQuaternion(back.copy(A2.quaternion).invert());
+      skin.rotation.y = -S.fall * 1.6;
       for (let i = 0; i < COUNT; i++) {
-        const a = wedges[i].rotation.y, out = S.open * 0.42 + pulled[i] * 0.2;
+        const a = wedges[i].rotation.y, out = S.open * 0.46 + pulled[i] * 0.2;
         wedges[i].rotation.z = -0.62 * S.open; // each piece leans back, like a flower opening
         wedges[i].position.set(Math.cos(a) * out, pulled[i] * 0.25 - 0.3 * S.open, -Math.sin(a) * out);
+        wedges[i].morphTargetInfluences![0] = smooth(S.open * 1.6);
         wedges[i].scale.setScalar(1 + pulled[i] * 0.12);
       }
       const lift = 1 - S.how * 2.2;
@@ -192,7 +195,17 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
           return { x: (v3.x + 1) / 2 * W - m.left, y: (1 - v3.y) / 2 * H - m.top, side: Math.cos(a) };
         }), smooth((S.open - 0.5) / 0.4));
       }
-    } else shA.visible = false;
+    } else {
+      shA.visible = false;
+      // Further down, the peel lies beside the questions and turns as it goes by.
+      A.visible = q.y - q.r * 2 < H && q.y + q.r * 5 > 0;
+      if (A.visible) {
+        whole.ball.visible = inside.visible = false; peel.mesh.visible = skin.visible = true;
+        setPeel(1); skin.position.set(0, 0, 0); skin.rotation.y = 0;
+        A.position.set(wx(q.x), wy(q.y), 0); A.scale.setScalar(wr(q.r)); A.rotation.z = -0.1;
+        A2.rotation.set(0.42, peel.spin - VIEW + (reduced ? 0 : (q.y / H - 0.45) * 2.6), 0);
+      }
+    }
 
     /* cut orange */
     B.visible = p.top < H && p.top + p.h > 0;
@@ -206,8 +219,8 @@ export function createStage(canvas: HTMLCanvasElement, base: string, reduced: bo
       if (tall) { ax = p.left + p.w * 0.5; ay = p.top + p.h * seg([0.45, 0.4, 0.25]); cx = ax; cy = ay - R * depth; }
       else { ax = p.left + p.w * seg([0.5, 0.56, 0.735]); ay = p.top + p.h * (short() ? 0.32 : 0.5); cx = ax + R * depth * Math.cos(turn); cy = ay; }
       // On the way out you go through the flesh, and the next section is the same orange.
-      const k = S.dive * S.dive * (3 - 2 * S.dive), big = Math.max(W, H) * 2.1, Rk = R * Math.pow(big / R, k);
-      cx = mix(cx, p.left + p.w * 0.5 + Rk * 0.36, k); cy = mix(cy, p.top + p.h * 0.5 + Rk * 0.38, k);
+      const k = S.dive * S.dive * (3 - 2 * S.dive), big = Math.max(W, H) * 1.7, Rk = R * Math.pow(big / R, k);
+      cx = mix(cx, p.left + p.w * 0.5 + Rk * 0.32, k); cy = mix(cy, p.top + p.h * 0.5 + Rk * 0.32, k);
       B.position.set(wx(cx), wy(cy), 0); B.scale.setScalar(wr(Rk));
       B.rotation.set(tall ? -turn : 0, tall ? 0 : turn, 0);
       B2.rotation.z = 0.3 - d * 0.42 - S.enter * 0.5;

@@ -212,6 +212,14 @@ export function makePeel(kit: Kit) {
 
 /** One plump wedge. Its thin edge sits on the fruit's axis (y) and it bulges towards +x. */
 export function makeSegmentGeometry(count: number, seed: number) {
+  // In the whole fruit the pieces fill their share of the circle. Once apart, each one plumps into a rounder shape.
+  const g = segment(count, seed, false), loose = segment(count, seed, true);
+  g.morphAttributes.position = [loose.attributes.position as THREE.BufferAttribute];
+  g.morphAttributes.normal = [loose.attributes.normal as THREE.BufferAttribute];
+  return g;
+}
+
+function segment(count: number, seed: number, loose: boolean) {
   const A = 40, B = 48, R = 0.93, half = Math.PI / count - 0.012;
   const wob = (a: number, k: number) => Math.sin(a * k + seed * 1.7) * 0.5 + Math.sin(a * k * 2.3 + seed * 4.1) * 0.3;
   // Outline of the wedge at the equator, with softened corners.
@@ -220,6 +228,14 @@ export function makeSegmentGeometry(count: number, seed: number) {
   for (let i = 1; i <= 8; i++) { const q = i / 9; add(0.05 + (R * Math.cos(half) - 0.05) * q, Math.sin(half) * R * q * (1 + 0.10 * Math.sin(q * Math.PI))); }
   for (let i = 0; i <= 10; i++) { const a = half * (1 - i / 5); add(R * Math.cos(a), R * Math.sin(a)); }
   for (let i = 8; i >= 1; i--) { const q = i / 9; add(0.05 + (R * Math.cos(half) - 0.05) * q, -Math.sin(half) * R * q * (1 + 0.10 * Math.sin(q * Math.PI))); }
+  if (loose) {
+    const wide = Math.sin(half) * R * 0.98, at = (u: number) => 0.05 + (R - 0.05) * u;
+    ring = [[0.05, 0]];
+    const side = (i: number) => { const q = i / 9; return [at(0.7 * q), wide * Math.pow(Math.sin(q * Math.PI / 2), 0.85)] as const; };
+    for (let i = 1; i <= 8; i++) add(...side(i));
+    for (let i = 0; i <= 10; i++) { const f = Math.PI * i / 10; add(at(0.7 + 0.3 * Math.sin(f)), wide * Math.cos(f)); }
+    for (let i = 8; i >= 1; i--) { const [x, z] = side(i); add(x, -z); }
+  }
   for (let k = 0; k < 3; k++) { const o: [number, number][] = [ring[0]]; for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; if (i) o.push([p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25]); if (i < ring.length - 1) o.push([p[0] * 0.25 + q[0] * 0.75, p[1] * 0.25 + q[1] * 0.75]); } ring = o; }
   ring.push(ring[0]);
   const L = [0]; for (let i = 1; i < ring.length; i++) L.push(L[i - 1] + Math.hypot(ring[i][0] - ring[i - 1][0], ring[i][1] - ring[i - 1][1]));
@@ -230,7 +246,7 @@ export function makeSegmentGeometry(count: number, seed: number) {
     return [ring[i - 1][0] + (ring[i][0] - ring[i - 1][0]) * f, ring[i - 1][1] + (ring[i][1] - ring[i - 1][1]) * f];
   };
   const S = (a: number, b: number, out: THREE.Vector3) => {
-    const th = a * Math.PI, s = Math.pow(Math.max(0, Math.sin(th)), 0.78), [x, z] = section(b);
+    const th = a * Math.PI, s = Math.pow(Math.max(0, Math.sin(th)), loose ? 0.86 : 0.78), [x, z] = section(b);
     const puff = 1 + 0.012 * wob(th, 5) + 0.008 * wob(b * 9 + th, 7);
     return out.set(0.05 + (x - 0.05) * s * puff, Math.cos(th) * 0.87 * (1 - 0.05 * (x / R) * Math.abs(Math.cos(th))), z * s * puff);
   };

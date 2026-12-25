@@ -55,7 +55,6 @@ button { cursor: pointer; }
 .burger { display: none; }
 @media (hover: hover) { .home:hover .logo { rotate: -8deg; } .top nav a:hover { text-decoration: underline; } }
 .top { background: color-mix(in srgb, var(--g) 99.6%, transparent); }
-.top.see { background: none; }
 
 /* hero */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: clip; }
@@ -79,7 +78,8 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 .how .spot { width: 33vh; left: 72%; top: 34%; translate: -50% -50%; }
 
 /* mentors */
-.mentors { height: 210vh; }
+.mentors { height: 210vh; position: relative; }
+.aim { position: absolute; top: 64vh; } .flat .aim { top: 0; }
 .wheel { position: absolute; left: 0; top: 0; width: 56%; height: 100%; }
 .mentors .spot { height: min(76vh, 45vw); left: 50%; top: 53%; translate: -50% -50%; cursor: pointer; }
 .names { position: absolute !important; left: 50%; top: 53%; width: min(76vh, 45vw); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: var(--shown, 0); }
@@ -95,7 +95,8 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 @keyframes swap { from { opacity: 0; transform: translateX(10px); } }
 
 /* programs */
-.programs { height: 370vh; }
+.programs { height: 410vh; }
+.flood { position: absolute; inset: 0; background: var(--orange); opacity: var(--flood, 0); }
 .programs h2 { position: sticky; z-index: 3; top: clamp(104px, 15vh, 150px); height: calc(100svh - clamp(104px, 15vh, 150px)); margin: 0 0 calc(clamp(104px, 15vh, 150px) - 100svh) var(--pad); width: min(8.6em, 40vw); pointer-events: none; }
 .line { position: absolute !important; left: var(--pad); top: 50%; height: 2.5px; width: calc(var(--x, 50vw) - var(--pad)); background: var(--ink); }
 .line::after { content: ''; position: absolute; right: -8px; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); translate: 0 -50%; }
@@ -114,7 +115,9 @@ h1 > * { position: absolute !important; z-index: 2; white-space: nowrap !importa
 
 .programs h2, .panels, .line, .depth { opacity: calc(1 - var(--gone, 0)); }
 
-/* about */
+/* about: its words arrive while the held scene above is still settling into the same orange */
+.about { margin-top: -40vh; position: relative; background: linear-gradient(transparent 40vh, var(--g) 40vh) !important; }
+.flat .about { margin-top: 0; background: var(--g) !important; }
 .about { padding: clamp(110px, 17vh, 180px) var(--pad) clamp(80px, 13vh, 140px); display: grid; gap: clamp(90px, 16vh, 180px); }
 .story { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 6vw; }
 .story h2 { max-width: 8.6em; }
@@ -134,6 +137,8 @@ summary { cursor: pointer; font-size: clamp(21px, 1.9vw, 27px); font-weight: 600
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--ink); transition: background .2s; }
 details[open] summary::after { background: var(--orange); }
+.faq { position: relative; }
+.faq .spot { position: relative; width: 150px; margin: 26px 0 90px 56px; pointer-events: none; }
 details p { max-width: 35em; padding: 0 40px 20px 0; }
 
 /* last */
@@ -191,6 +196,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
 
   .story, .faq, .help a { grid-template-columns: 1fr; } .help .body { grid-column: 1; } .help .say { margin-bottom: 6px; }
   .team { columns: 1; }
+  .faq .spot { position: absolute; margin: 0; right: 30px; top: -46px; width: 66px; }
   .ask { grid-template-columns: 1fr; padding: 96px var(--pad) 60px; gap: 44px; align-content: center; }
   .ask .spot { width: min(74vw, 44vh); }
   footer { grid-template-columns: 1fr; } footer .big { font-size: clamp(16px, 4.8vw, 34px); }
@@ -241,12 +247,12 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 28px; } footer ul a { displ
 }
 
 @media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
-  .how .words { opacity: calc(1 - var(--leave, 0) * 2.4); }
-  .mentors h2 { opacity: calc(var(--arrive, 1) * 4 - 3); }
+  .how .words { opacity: calc(1 - var(--leave, 0) * 6); }
+  .mentors h2 { opacity: calc(var(--arrive, 1) * 9 - 8); }
 }
 
 /* Without 3D, or without scripts, nothing is held in place: the page is a plain one with the photograph beside the words. */
-.flat .stage, .flat .line, .flat .depth, .flat .how .spot { display: none; }
+.flat .stage, .flat .flood, .flat .faq .spot, .flat .line, .flat .depth, .flat .how .spot { display: none; }
 .flat .spot { background: url('/tex/slice.webp') center / contain no-repeat; }
 .flat .how, .flat .mentors, .flat .programs { height: auto; padding: 120px var(--pad); }
 .flat .pin { position: static; height: auto; padding: 0; display: block; overflow: visible; }
