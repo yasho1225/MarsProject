@@ -12,7 +12,7 @@ const routes = ['', 'programs/', 'programs/#journal', 'mentors/', 'about/', 'joi
 const sizes = [[1440, 900], [820, 1180], [390, 844], [320, 640]];
 let bad = 0;
 const fail = (...a) => { bad++; console.log('FAIL', ...a); };
-await Promise.all((process.argv[2] ? [process.argv[2]] : ['cinematic', 'editorial']).map(async (site) => {
+await Promise.all((process.argv[2] ? [process.argv[2]] : ['cinematic', 'editorial', 'connective']).map(async (site) => {
   const root = resolve('out', site), missing = new Set();
   const server = http.createServer((q, r) => { let f = join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
     if (!existsSync(f)) { missing.add(q.url); r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[extname(f)] ?? 'application/octet-stream' }); r.end(readFileSync(f)); });

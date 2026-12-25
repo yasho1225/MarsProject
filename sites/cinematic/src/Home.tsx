@@ -4,8 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { fields, figures, forms, mentorsIn, outputs, programs, roles, type FieldId } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { lenis, reduced } from '../../shared/smooth';
-import ScrollReveal from './reactbits/ScrollReveal';
-import { Pic } from './Pic';
+import ScrollReveal from '../../shared/reactbits/ScrollReveal';
+import { Pic } from '../../shared/Pic';
 import { Stain } from './Stain';
 import { slides, src, srcSet, type Slide } from './slides';
 

@@ -15,19 +15,20 @@ process.env.VITE_ROUTER = preview ? 'hash' : 'path';
 process.env.SITE_BASE ??= preview ? './' : '/';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-for (const site of ['cinematic', 'editorial']) {
+for (const site of ['cinematic', 'editorial', 'connective']) {
   const dir = resolve(root, site), out = resolve(root, 'out', site);
   await build({ root: dir, configFile: resolve(dir, 'vite.config.ts'), logLevel: 'warn' });
   mkdirSync(resolve(out, 'licenses'), { recursive: true });
   for (const [from, to] of [['shared/REACT-BITS-LICENSE.md', 'react-bits.txt'], ['node_modules/react/LICENSE', 'react.txt'], ['node_modules/lenis/LICENSE', 'lenis.txt'],
     ...(site === 'cinematic' ? [['node_modules/@fontsource/hedvig-letters-serif/LICENSE', 'hedvig-letters-serif.txt'], ['node_modules/@fontsource-variable/figtree/LICENSE', 'figtree.txt']]
+      : site === 'connective' ? [['node_modules/@fontsource/marcellus/LICENSE', 'marcellus.txt'], ['node_modules/@fontsource-variable/instrument-sans/LICENSE', 'instrument-sans.txt']]
       : [['node_modules/@fontsource-variable/mona-sans/LICENSE', 'mona-sans.txt'], ['node_modules/@fontsource-variable/source-serif-4/LICENSE', 'source-serif-4.txt']])]) cpSync(resolve(root, from), resolve(out, 'licenses', to));
   // The Latin fonts are asked for early, so headlines do not change shape after the first paint.
   const fonts = readdirSync(resolve(out, 'assets')).filter((f) => /-latin-(400|wght|full|standard|wdth)-normal.*\.woff2$/.test(f))
     .map((f) => `<link rel="preload" href="${process.env.SITE_BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`).join('');
   const shell = readFileSync(resolve(out, 'index.html'), 'utf8').replace('<!--head-->', fonts + '<!--head-->');
   if (preview) {
-    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Project MARS website redesign preview, ${site === 'cinematic' ? 'Version 1 cinematic' : 'Version 2 editorial'}">`));
+    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Project MARS website redesign preview, ${{ cinematic: 'Version 1 cinematic', editorial: 'Version 2 editorial', connective: 'Version 3 connective' }[site]}">`));
     continue;
   }
   const ssr = resolve(root, '.ssr', site);
