@@ -30,7 +30,7 @@ function Weeks() {
       <ol ref={list} key={track}>
         {weeks[track].map((w, i) => (
           <li key={w.n} className={i === now ? 'now' : ''}>
-            <h3><span>Week {w.n}</span> {w.title}</h3>
+            <h3><span className="wk"><i>Week </i>{w.n}</span> {w.title}</h3>
             <p>{w.body}</p>
           </li>
         ))}

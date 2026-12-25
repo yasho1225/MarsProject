@@ -2,27 +2,28 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { COMMA, QUESTION } from './comma-path';
 import { email, files, links, nav, type PageId } from './content';
 import { gsap, useMotion } from './motion';
-import SplitText from './react-bits/SplitText';
 
 export function Comma({ className = '' }: { className?: string }) {
   return <svg className={`comma ${className}`} viewBox="0 0 243 590" aria-hidden="true" focusable="false"><path d={COMMA} /></svg>;
 }
 
-/** The main button. Its comma turns over on hover. */
+/** The main button. */
 export function Apply({ href = links.student, children = 'Apply as a student', invert = false }: { href?: string; children?: ReactNode; invert?: boolean }) {
-  return <a className={`button${invert ? ' invert' : ''}`} href={href}><span>{children}</span><Comma /></a>;
+  return <a className={`button${invert ? ' invert' : ''}`} href={href}>{children}</a>;
 }
 
-/** A headline set in stepped lines, each unmasked in turn. */
-export function Steps({ lines }: { lines: string[] }) {
+const Lines = ({ lines, className = '' }: { lines: string[]; className?: string }) => (
+  <span className={className} aria-hidden="true">
+    {lines.map((line, i) => <span className="step-line" key={line}><span style={{ animationDelay: `${i * 0.09}s` }}>{line}</span></span>)}
+  </span>
+);
+
+/** A headline set in stepped lines. CSS unmasks them, so it never waits for the script. `narrow` gives phones their own breaks. */
+export function Steps({ lines, narrow }: { lines: string[]; narrow?: string[] }) {
   return (
     <h1 className="steps" aria-label={lines.join(' ')}>
-      {lines.map((line, i) => (
-        <span className="step-line" aria-hidden="true" key={line}>
-          <SplitText text={line} tag="span" splitType="words" mask textAlign="left" trigger="load"
-            from={{ yPercent: 105 }} to={{ yPercent: 0 }} ease="expo.out" duration={0.9} delay={45 + i * 5} threshold={0} rootMargin="0px" />
-        </span>
-      ))}
+      <Lines lines={lines} className={narrow ? 'wide' : ''} />
+      {narrow && <Lines lines={narrow} className="narrow" />}
     </h1>
   );
 }
@@ -31,7 +32,6 @@ export function Steps({ lines }: { lines: string[] }) {
 export function Top({ lines, marks = 1, question = false, children, after }: { lines: string[]; marks?: number; question?: boolean; children?: ReactNode; after?: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   useMotion(ref, root => {
-    gsap.from('.marks > *', { rotate: question ? -40 : 100, duration: 1.4, delay: 0.2, stagger: 0.14, ease: 'expo.out' });
     gsap.to(root.querySelector('.marks'), { yPercent: 14, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 } });
   });
   return (
@@ -107,26 +107,31 @@ export function Header({ current }: { current: PageId }) {
   );
 }
 
+const endings: Partial<Record<PageId, string>> = {
+  home: 'Tell us what you’re curious about', programs: 'Choose one and apply', mentors: 'Ask for a mentor by name',
+  involved: 'In high school yourself?', questions: 'Ready to fill in the form?'
+};
+
 /** Last section of every page. The two marks from the opening come back together around the call to apply. */
 export function Closing({ page }: { page: PageId }) {
   const ref = useRef<HTMLElement>(null);
   useMotion(ref, root => {
     const [left, right] = root.querySelectorAll('.meet .comma');
+    if (!left) return;
     const scrollTrigger = { trigger: root, start: 'top 85%', end: 'top 10%', scrub: 0.6 };
     gsap.fromTo(left, { xPercent: page === 'home' ? -70 : -40, rotate: 120 }, { xPercent: 0, rotate: 180, ease: 'none', scrollTrigger });
     gsap.fromTo(right, { xPercent: page === 'home' ? 70 : 40, rotate: -60 }, { xPercent: 0, rotate: 0, ease: 'none', scrollTrigger });
   });
-  const mentorPage = page === 'involved';
   return (
     <footer className={`closing${page === 'home' ? '' : ' short'}`} data-ground="ox" ref={ref}>
-      <div className="closing-top">
+      {endings[page] && <div className="closing-top">
         <div className="closing-words">
-          <h2>{mentorPage ? 'In high school yourself?' : 'Tell us what you’re curious about'}</h2>
+          <h2>{endings[page]}</h2>
           <p>The student form asks for your grade, your interests and when you’re free. If you’re under 18, talk it over with a parent or guardian first.</p>
           <Apply invert />
         </div>
         <div className="meet" aria-hidden="true"><Comma /><Comma /></div>
-      </div>
+      </div>}
       <div className="closing-foot">
         <p className="address"><a href={links.email}>{email}</a></p>
         <ul>

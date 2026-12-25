@@ -3,7 +3,10 @@
 .marks { position: absolute; right: calc(var(--gutter) + 1vw); top: 112px; height: calc(100% - 172px); max-height: 560px; display: flex; align-items: flex-end; gap: clamp(14px, 1.8vw, 30px); color: var(--white); }
 .marks .comma { height: 100%; transform-origin: 50% 24%; }
 .marks-3 .comma { flex: none; height: 9vw; } .marks-3 .comma:nth-child(2) { height: 14.5vw; } .marks-3 .comma:nth-child(3) { height: 24vw; color: var(--ox); }
-.marks-question .comma { transform-origin: 50% 100%; }
+.marks .comma { animation: swing 1.3s var(--out) .1s backwards; } .marks .comma:nth-child(2) { animation-delay: .22s; } .marks .comma:nth-child(3) { animation-delay: .34s; }
+@keyframes swing { from { rotate: 80deg; } }
+.marks-question .comma { transform-origin: 50% 100%; animation-name: lean; }
+@keyframes lean { from { rotate: -30deg; } }
 .jump { position: relative; display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 18px 0 0 16.66vw; }
 .jump a { padding: 10px 0; font-weight: 500; }
 .top > .steps, .top > p { position: relative; }
@@ -30,6 +33,7 @@
 .weeks li { padding: 5vh 0; }
 .weeks h3 { font-size: clamp(32px, 3.2vw, 50px); line-height: 1.05; letter-spacing: -.012em; }
 .weeks h3 span { display: block; font: 500 17px/1.4 var(--sans); letter-spacing: 0; margin-bottom: 8px; }
+.wk i { font-style: normal; }
 .weeks li p { margin-top: 12px; max-width: 26em; }
 
 .every { row-gap: 56px; } .every h2 { grid-column: 1 / -1; }
@@ -38,16 +42,18 @@
 
 .names { min-height: min(100svh, 980px); padding-top: clamp(120px, 15vh, 170px) !important; padding-bottom: clamp(40px, 5vw, 80px) !important; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 4vw, 64px); }
 .names h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.05; }
-.name-line { font: 400 clamp(54px, min(10.2vw, 15.4vh), 164px)/.98 var(--serif); letter-spacing: -.03em; text-wrap: wrap; }
+.name-line { font: 400 clamp(54px, min(10.2vw, 15.4vh), 164px)/.98 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
 .name-line > span { display: inline; }
 .name-mask { display: inline-block; overflow: hidden; padding: 0 .08em .2em; margin: 0 -.08em -.2em; }
-.name-line a { display: inline-block; text-decoration-color: transparent; text-underline-offset: .1em; transition: opacity .25s, text-decoration-color .2s; }
+.name-line a { display: inline-block; animation: rise .9s var(--out) backwards; text-decoration-color: transparent; text-underline-offset: .1em; transition: opacity .25s, text-decoration-color .2s; }
 .name-line a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .name-line a:focus-visible { outline-offset: -4px; }
 .name-line .dim { opacity: .42; }
-.names-foot { display: grid; grid-template-columns: 8fr 5fr; gap: 28px var(--gap); align-items: end; }
+.names-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px var(--gap); align-items: start; }
+.names-foot .filter { grid-column: 1 / -1; }
 .names-foot p { max-width: 30em; }
-.names-foot .link { margin: 10px 0 -10px; }
+.names-foot .link { margin-top: -9px; justify-self: start; }
+.names-foot p { justify-self: end; }
 
 .filter { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter [aria-pressed=true] { background: var(--butter); color: var(--ox); }
@@ -87,6 +93,9 @@
   .role > .comma { height: 100px; left: auto; right: calc(var(--gutter) + 4px); } .role p:not(.lead) { max-width: calc(100% - 78px); } .role h2 { font-size: clamp(52px, 16vw, 124px); max-width: 6em; }
   .names { min-height: 0; } .names-foot { grid-template-columns: 1fr; } .name-line { font-size: clamp(52px, 16vw, 124px); }
   .weeks { display: block; } .weeks-side { position: static; } .numeral { display: none; }
-  .weeks ol { padding: 40px 0 0; } .weeks li { padding: 20px 0; }
+  .weeks ol { padding: 40px 0 0; } .weeks li { position: relative; padding: 0 0 44px 84px; }
+  .weeks h3 .wk { position: absolute; left: 0; top: -.12em; font: 400 84px/1 var(--serif); font-variant-numeric: lining-nums; margin: 0; }
+  .wk i { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .names-foot p { justify-self: start; } .names-foot .link { margin: 0; }
 }
 @media (max-width: 520px) { .team ul { grid-template-columns: 1fr; gap: 18px; } }

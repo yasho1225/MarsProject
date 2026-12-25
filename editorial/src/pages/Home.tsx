@@ -2,35 +2,27 @@ import { useRef, useState } from 'react';
 import { files, links, mentors, programs, steps } from '../content';
 import { gsap, turnCommas, useMotion } from '../motion';
 import { Apply, Comma, Steps } from '../parts';
+import SplitText from '../react-bits/SplitText';
 import ScrollReveal from '../react-bits/ScrollReveal';
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
   useMotion(ref, root => {
-    const [left, right] = root.querySelectorAll('.between > .comma');
-    const words = root.querySelector('.between-words')!;
-    // The marks start side by side in the middle, then part to let the words through.
-    const shift = (el: Element, side: number) => {
-      const box = el.getBoundingClientRect(), row = root.querySelector('.between')!.getBoundingClientRect();
-      return row.left + row.width / 2 + side * box.width * 0.7 - (box.left + box.width / 2);
-    };
-    const tl = gsap.timeline({ delay: 0.05, defaults: { ease: 'power4.inOut', duration: 1.15 } });
-    tl.from(left, { x: shift(left, -1), rotate: 150 }, 0)
-      .from(right, { x: shift(right, 1), rotate: -30 }, 0)
-      .fromTo(words, { clipPath: 'inset(-5% 50% -5% 50%)' }, { clipPath: 'inset(-5% 0% -5% 0%)', clearProps: 'clipPath' }, 0.1);
-    gsap.to(left, { yPercent: -16, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 } });
+    // The wrappers carry the CSS entrance, so scroll moves only the marks inside. The left one is upside down: +16 lifts it.
+    const [left, right] = root.querySelectorAll('.mark .comma');
+    gsap.to(left, { yPercent: 16, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 } });
     gsap.to(right, { yPercent: 16, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 } });
   }, '(min-width: 860px)');
   return (
     <section className="hero" data-ground="butter" ref={ref}>
-      <Steps lines={['Free research mentoring', 'for high school students,', 'one-on-one and online']} />
+      <Steps lines={['Free research mentoring', 'for high school students,', 'one-on-one and online']} narrow={['Free research', 'mentoring for high', 'school students,', 'one-on-one', 'and online']} />
       <div className="between">
-        <Comma className="opening" />
+        <div className="mark opening"><Comma /></div>
         <div className="between-words">
           <p>Work with a mentor who has done research. Learn the basics, enter a science fair or write for a journal. It’s for grades 9 to 12, and you don’t need experience.</p>
           <div className="actions"><Apply /><a className="link" href="#programs">See the programs</a></div>
         </div>
-        <Comma className="ending" />
+        <div className="mark ending"><Comma /></div>
       </div>
     </section>
   );
@@ -52,7 +44,7 @@ function ProgramList() {
             <h3><a href={`${files.programs}#${p.id}`}>{p.name}</a>{i < 2 && <>&#8288;<Comma /></>}</h3>
             <div className="program-text">
               <p><strong>{p.when}</strong> {p.what}</p>
-              <p>You finish with {p.finish.charAt(0).toLowerCase() + p.finish.slice(1)}.</p>
+              <p className="lead">You finish with {p.finish.charAt(0).toLowerCase() + p.finish.slice(1)}.</p>
             </div>
           </li>
         ))}
@@ -112,7 +104,8 @@ function Joining() {
 function About() {
   return (
     <section className="about" data-ground="butter">
-      <h2>High school students in Cumming, Georgia started Project MARS, and students still run it</h2>
+      <h2><SplitText text="High school students in Cumming, Georgia started Project MARS, and students still run it" tag="span" splitType="lines" mask textAlign="left"
+        from={{ yPercent: 105 }} to={{ yPercent: 0 }} ease="expo.out" duration={0.9} delay={90} threshold={0.05} rootMargin="0px" /></h2>
       <div className="about-main">
         <p>It’s an independent 501(c)(3) nonprofit. The name is short for Medical Association of Research and Science. The aim is to open research to any student, whatever their background.</p>
         <p className="lead">So far it counts more than 150 researchers and 40 recruitment hubs, and has reached 32 states.</p>

@@ -38,6 +38,6 @@ export function useMotion(scope: RefObject<HTMLElement | null>, run: (root: HTML
 /** List commas swing upright once, as their line is reached. */
 export function turnCommas(marks: Element[]) {
   marks.forEach(mark => {
-    gsap.from(mark, { rotate: -180, duration: 0.7, ease: 'power3.inOut', scrollTrigger: { trigger: mark, start: 'top 82%', once: true } });
+    gsap.from(mark, { rotate: -70, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: mark, start: 'top 96%', once: true } });
   });
 }
