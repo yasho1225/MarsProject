@@ -26,8 +26,8 @@ void main(){
   vec2 d = (q - hand)*vec2(asp,1.);
   float near = exp(-dot(d,d)*13.) * push;
   float x = q.x + sway - sign(d.x)*near*.045;
-  // Parting: each half slides outward and bunches at the edge of the window.
-  float shift = open*(.62 + slack*.16);
+  // Parting (only the mask closes during the entrance, so the slide never runs past its own edge): each half slides outward and bunches at the edge of the window.
+  float shift = max(open, 0.)*(.62 + slack*.16);
   float u = side < 0. ? x + shift : x - shift;
   // The dense left of the slide hangs on the left, its looser right on the right.
   float k = asp / (size.x/size.y);
