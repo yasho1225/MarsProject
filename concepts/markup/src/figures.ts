@@ -7,7 +7,7 @@ export interface Ink { line: string; pen: string; paper: string }
 export interface Pointer { x: number; y: number; down: boolean; tapped: boolean }
 export interface Sim { step(dt: number, v: number, w: number, h: number, p: Pointer | null): void; draw(c: CanvasRenderingContext2D, w: number, h: number, v: number, ink: Ink, mini: boolean): void; read?(v: number): string }
 export interface Control { label: string; min: number; max: number; step: number; start: number }
-export interface Figure { id: string; mentor: string; field: string; title: string; text: string; tap?: string; control?: Control; warm: number; make(): Sim; source?: { text: string; href: string } }
+export interface Figure { /** What the mentor writes beside the figure, and what changes once you try it. */ note: { ask: string; when?: (v: number) => boolean; then?: string }; id: string; mentor: string; field: string; title: string; text: string; tap?: string; control?: Control; warm: number; make(): Sim; source?: { text: string; href: string } }
 
 const TAU = Math.PI * 2;
 /** A repeatable random source, so a figure opens the same way each time. */
@@ -27,7 +27,7 @@ function worm(): Sim {
       if (d < L * 0.16) { rest += dt; if (rest > 3.2) { rest = 0; food = [w * (0.2 + 0.6 * r()), h * (0.22 + 0.56 * r())]; } }
       const speed = L * (d < L * 0.16 ? 0.03 : 0.3);
       // Near the rim of the plate the worm turns back sooner, so it stays in view.
-      const rim = x < w * 0.16 || x > w * 0.84 || y < h * 0.2 || y > h * 0.8;
+      const rim = x < w * 0.22 || x > w * 0.78 || y < h * 0.27 || y > h * 0.73;
       const want = rim ? Math.atan2(h / 2 - y, w / 2 - x) : Math.atan2(f[1] - y, f[0] - x), turn = Math.atan2(Math.sin(want - dir), Math.cos(want - dir));
       dir += clamp(turn, -0.9, 0.9) * dt * (rim ? 1.9 : 0.8); phase += (speed / L) * dt * 9.4;
       const a = dir + 0.95 * Math.sin(phase);
@@ -92,16 +92,17 @@ function net(): Sim {
 
 /* 3. Ions held in a trap repel each other. Few of them form a line. Too many, and the line buckles. */
 function ions(): Sim {
-  const r = seeded(3); let q: { x: number; y: number; u: number; v: number }[] = [];
+  const r = seeded(3); let bent = false, off = 0; let q: { x: number; y: number; u: number; v: number }[] = [];
   return {
     step(dt, v, w, h, p) {
       while (q.length < v) q.push({ x: (r() - 0.5) * 4, y: (r() - 0.5) * 0.3, u: 0, v: 0 });
       if (q.length > v) q.length = v;
       const S = Math.min(w / 12.5, h / 5);
       if (p?.tapped && q.length) { const a = (p.x - w / 2) / S, b = (p.y - h / 2) / S; const n = q.reduce((m, i) => (Math.hypot(i.x - a, i.y - b) < Math.hypot(m.x - a, m.y - b) ? i : m)); n.v += 5; n.u += (n.x - a) * 3; }
-      const n = 8, t = Math.min(dt, 0.033) / n;
+      const n = 8, t = Math.min(dt, 0.033) / n, wide = q.length ? Math.max(...q.map((i) => Math.abs(i.y))) : 0;
+      off += (wide - off) * Math.min(1, dt * 1.2); if (off > 0.2) bent = true; if (off < 0.1) bent = false;
       for (let k = 0; k < n; k++) {
-        const F = q.map((i) => [-0.42 * i.x, -11 * i.y]);
+        const F = q.map((i) => [-0.42 * i.x, -7.5 * i.y]);
         for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const a = q[i].x - q[j].x, b = q[i].y - q[j].y, d = Math.max(0.12, Math.hypot(a, b)), f = 1.9 / (d * d * d); F[i][0] += a * f; F[i][1] += b * f; F[j][0] -= a * f; F[j][1] -= b * f; }
         q.forEach((i, m) => { i.u += (F[m][0] * 9 - i.u * 1.5) * t + (r() - 0.5) * 0.02; i.v += (F[m][1] * 9 - i.v * 1.5) * t + (r() - 0.5) * 0.02; i.x = clamp(i.x + i.u * t, -5.2, 5.2); i.y += i.v * t; });
       }
@@ -115,7 +116,7 @@ function ions(): Sim {
       if (!mini) for (let l = 1; l < 6; l++) { c.globalAlpha = 0.3; c.lineWidth = 0.7; c.beginPath(); c.ellipse(w / 2, h / 2, ((w / 2 - m) * l) / 5.2, (g * 0.86 * l) / 5.2, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
       for (const i of q) { const x = w / 2 + i.x * S, y = h / 2 + i.y * S, R = S * 0.17; c.fillStyle = ink.pen; c.beginPath(); c.arc(x, y, Math.max(1.8, R), 0, TAU); c.fill(); if (!mini) { c.strokeStyle = ink.pen; c.lineWidth = 0.9; for (let k = 2; k < 4; k++) { c.beginPath(); c.arc(x, y, R * (0.45 + k * 0.62), 0, TAU); c.stroke(); } } }
     },
-    read: (v) => { const s = q.length ? Math.max(...q.map((i) => Math.abs(i.y))) : 0; return `${v} ions, ${s > 0.22 ? 'buckled into a zigzag' : 'in a line'}`; },
+    read: (v) => `${v} ions, ${bent ? 'buckled into a zigzag' : 'in a line'}`,
   };
 }
 
@@ -220,7 +221,7 @@ function film(): Sim {
         k.age = Math.min(1, k.age + dt * 3);
         const X = i % cols, Y = Math.floor(i / cols); let free = 0;
         for (let d = 0; d < 6; d++) { const nx = X + [1, -1, 0, 0, 1, -1][d], ny = Y + [0, 0, 1, -1, 1, -1][d]; if (nx < 1 || ny < 1 || nx >= cols - 1 || ny >= rows - 1) continue; const j = ny * cols + nx; if (cells.has(j)) continue; free++; if (r() < dt * 0.62) cells.set(j, { x: (nx + 0.5 + (r() - 0.5) * 0.7) * g, y: (ny + 0.5 + (r() - 0.5) * 0.7) * g, a: Math.atan2(ny - Y, nx - X) + (r() - 0.5) * 1.1, age: 0 }); }
-        if (free && cells.size > 3 && r() < dt * v * 0.36) cells.delete(i);
+        if (cells.size > 3 && r() < dt * v * (free ? 0.36 : 0.02)) cells.delete(i);
         for (const q of ph) if (Math.hypot(k.x - q.x, k.y - q.y) < q.t * Math.min(w, h) * 0.13 && r() < dt * 14 && cells.size > 3) cells.delete(i);
       }
     },
@@ -250,7 +251,7 @@ function sponge(): Sim {
         for (const s of sites) if (!s.t && Math.abs(s.x - i.x) < reach && Math.abs(s.y - i.y) < reach) { s.t = 7 + r() * 4; seen++; held++; return false; }
         if (i.x > w + 6) { seen++; return false; } return true;
       });
-      if (seen > 160) { seen *= 0.5; held *= 0.5; }
+      const fade = Math.exp(-dt / 5); seen *= fade; held *= fade;
     },
     draw(c, w, h, v, ink, mini) {
       c.strokeStyle = ink.line; const d = Math.max(9, h / 19), b = d * 0.3;
@@ -258,19 +259,19 @@ function sponge(): Sim {
       c.lineWidth = mini ? 0.7 : 1.2; for (const s of sites) { c.fillStyle = s.t ? ink.pen : ink.paper; c.beginPath(); c.rect(s.x - b, s.y - b, 2 * b, 2 * b); c.fill(); c.stroke(); }
       c.fillStyle = ink.pen; c.strokeStyle = ink.pen; for (const i of ions) { c.beginPath(); c.arc(i.x, i.y, mini ? 1.5 : 3.4, 0, TAU); i.kind ? c.fill() : c.stroke(); }
     },
-    read: () => (seen < 60 ? 'Counting ions' : `${Math.round((100 * held) / seen)}% caught, ${Math.round((100 * sites.filter((s) => s.t).length) / sites.length)}% of squares full`),
+    read: () => (seen < 5 ? 'Counting ions' : `${Math.round((100 * held) / seen)}% caught in the last few seconds, ${Math.round((100 * sites.filter((s) => s.t).length) / sites.length)}% of squares full`),
   };
 }
 
 export const figures: Figure[] = [
-  { id: 'worm', mentor: 'Sarah Verma', field: 'Mitochondrial genetics', title: 'A worm on a plate', text: 'Sarah studied mitochondrial genetics in C. elegans, a worm one millimeter long. It crawls by bending, and it steers toward the smell of food.', tap: 'Tap anywhere to put down food.', warm: 16, make: worm },
-  { id: 'film', mentor: 'Iccha Bendigeri', field: 'Bacterial biofilms', title: 'A biofilm that spreads', text: 'Iccha is changing an enzyme carried by the T7 virus so that it breaks down bacterial films. Here, a little enzyme slows the film down, and enough of it makes the film shrink.', tap: 'Tap to drop enzyme in one place.', control: { label: 'Enzyme', min: 0, max: 8, step: 1, start: 2 }, warm: 9, make: film },
-  { id: 'beams', mentor: 'Kateryna Lytvynuik', field: 'Radiation oncology', title: 'Beams that cross', text: 'Kateryna worked on treatment planning in radiation oncology. Beams from many sides add up at the tumor, while each path through the body receives less. This is simplified: real beams also weaken as they travel.', control: { label: 'Beams', min: 1, max: 9, step: 1, start: 5 }, warm: 3, make: beams },
-  { id: 'net', mentor: 'Fiza Syed', field: 'Comparative neurobiology', title: 'A network that learns a border', text: 'Fiza compares primates and humans with computational neural networks. This one is learning to tell two groups of points apart, right now, on your device.', tap: 'Tap to add a point.', control: { label: 'Neurons', min: 1, max: 10, step: 1, start: 7 }, warm: 5, make: net },
-  { id: 'ions', mentor: 'Razan Hazim', field: 'Quantum physics', title: 'Ions in a trap', text: 'Razan researched quantum computers built from trapped ions. Held by electric fields, the ions line up by pushing each other away. Add too many and the line buckles.', tap: 'Tap an ion to disturb the chain.', control: { label: 'Ions', min: 2, max: 12, step: 1, start: 7 }, warm: 8, make: ions },
-  { id: 'pcr', mentor: 'Meron Lema', field: 'Genetic analysis', title: 'Copying DNA', text: 'Meron learned PCR, the method labs use to copy a piece of DNA until there is enough to study. Each cycle gives every old strand a new partner.', control: { label: 'Cycles', min: 0, max: 10, step: 1, start: 4 }, warm: 2, make: pcr },
-  { id: 'neuron', mentor: 'Ariana Ambartsumyan', field: 'Neuroscience', title: 'A nerve cell fires', text: 'Ariana studies clinical and developmental neuroscience. This cell follows the Hodgkin and Huxley equations: a little current does nothing, a bit more gives one spike, and more still keeps it firing.', tap: 'Tap to give it a jolt.', control: { label: 'Current', min: 0, max: 20, step: 1, start: 9 }, warm: 5, make: neuron },
-  { id: 'water', mentor: 'Zarreen Johnson', field: 'Environmental chemistry', title: 'Cleaning water', text: 'Zarreen worked on a material that pulls lead and chromium out of water, and asked whether more surface area helps. More layers here mean more squares, and each square holds one ion for a while. When the squares are full, ions slip through.', control: { label: 'Layers', min: 1, max: 7, step: 1, start: 4 }, warm: 14, make: sponge },
-  { id: 'mothers', mentor: 'Aneesa Sheikh', field: 'Maternal health', title: 'Maternal deaths by race, 2024', text: 'Aneesa works on the disparities pregnant Black women face in U.S. health care. Each stroke is one maternal death for every 100,000 live births in the United States.', warm: 2, make: strokes, source: { text: 'National Center for Health Statistics, 2024', href: 'https://www.cdc.gov/nchs/data/hestat/hestat113.htm' } },
+  { id: 'worm', note: { ask: 'Can you lead it in a circle?' }, mentor: 'Sarah Verma', field: 'Mitochondrial genetics', title: 'A worm on a plate', text: 'Sarah studied mitochondrial genetics in C. elegans, a worm one millimeter long. It crawls by bending, and it steers toward the smell of food.', tap: 'Tap anywhere to put down food.', warm: 16, make: worm },
+  { id: 'film', note: { ask: 'Try 8. Does it shrink?', when: (v) => v > 6, then: 'Good. How would you measure that?' }, mentor: 'Iccha Bendigeri', field: 'Bacterial biofilms', title: 'A biofilm that spreads', text: 'Iccha is changing an enzyme carried by the T7 virus so that it breaks down bacterial films. Here, a little enzyme slows the film down, and enough of it makes the film shrink.', tap: 'Tap to drop enzyme in one place.', control: { label: 'Enzyme', min: 0, max: 8, step: 1, start: 2 }, warm: 9, make: film },
+  { id: 'beams', note: { ask: 'Now try one beam.', when: (v) => v === 1, then: 'See? The path gets as much as the target.' }, mentor: 'Kateryna Lytvynuik', field: 'Radiation oncology', title: 'Beams that cross', text: 'Kateryna worked on treatment planning in radiation oncology. Beams from many sides add up at the tumor, while each path through the body receives less. This is simplified: real beams also weaken as they travel.', control: { label: 'Beams', min: 1, max: 9, step: 1, start: 5 }, warm: 3, make: beams },
+  { id: 'net', note: { ask: 'Is one neuron enough?', when: (v) => v === 1, then: 'No. Can you say why not?' }, mentor: 'Fiza Syed', field: 'Comparative neurobiology', title: 'A network that learns a border', text: 'Fiza compares primates and humans with computational neural networks. This one is learning to tell two groups of points apart, right now, on your device.', tap: 'Tap to add a point.', control: { label: 'Neurons', min: 1, max: 10, step: 1, start: 7 }, warm: 5, make: net },
+  { id: 'ions', note: { ask: 'Try 12.', when: (v) => v > 11, then: 'It buckled. At what number does it start?' }, mentor: 'Razan Hazim', field: 'Quantum physics', title: 'Ions in a trap', text: 'Razan researched quantum computers built from trapped ions. Held by electric fields, the ions line up by pushing each other away. Add too many and the line buckles.', tap: 'Tap an ion to disturb the chain.', control: { label: 'Ions', min: 2, max: 12, step: 1, start: 7 }, warm: 8, make: ions },
+  { id: 'pcr', note: { ask: 'Guess 10 cycles first.', when: (v) => v === 10, then: 'Did you guess that many?' }, mentor: 'Meron Lema', field: 'Genetic analysis', title: 'Copying DNA', text: 'Meron learned PCR, the method labs use to copy a piece of DNA until there is enough to study. Each cycle gives every old strand a new partner.', control: { label: 'Cycles', min: 0, max: 10, step: 1, start: 4 }, warm: 2, make: pcr },
+  { id: 'neuron', note: { ask: 'Where does it start firing again and again?', when: (v) => v === 7, then: 'That is the threshold. Write it down.' }, mentor: 'Ariana Ambartsumyan', field: 'Neuroscience', title: 'A nerve cell fires', text: 'Ariana studies clinical and developmental neuroscience. This cell follows the Hodgkin and Huxley equations: a little current does nothing, a bit more gives one spike, and more still keeps it firing.', tap: 'Tap to give it a jolt.', control: { label: 'Current', min: 0, max: 20, step: 1, start: 9 }, warm: 5, make: neuron },
+  { id: 'water', note: { ask: 'Do 7 layers fix it?', when: (v) => v === 7, then: 'Better, but still leaking. Why?' }, mentor: 'Zarreen Johnson', field: 'Environmental chemistry', title: 'Cleaning water', text: 'Zarreen worked on a material that pulls lead and chromium out of water, and asked whether more surface area helps. More layers here mean more squares, and each square holds one ion for a while. When the squares are full, ions slip through.', control: { label: 'Layers', min: 1, max: 7, step: 1, start: 4 }, warm: 45, make: sponge },
+  { id: 'mothers', note: { ask: 'Why this gap? That is a research question.' }, mentor: 'Aneesa Sheikh', field: 'Maternal health', title: 'Maternal deaths by race, 2024', text: 'Aneesa works on the disparities pregnant Black women face in U.S. health care. Each stroke is one maternal death for every 100,000 live births in the United States.', warm: 2, make: strokes, source: { text: 'National Center for Health Statistics, 2024', href: 'https://www.cdc.gov/nchs/data/hestat/hestat113.htm' } },
 ];
 export const figure = (id: string) => figures.find((f) => f.id === id)!;

@@ -20,12 +20,19 @@ const looksFor = (phone: boolean) => beats.map((b) => {
 });
 const wide = looksFor(false), narrow = looksFor(true);
 /** The view rests on each beat, then moves. Resting is flat, so people can read. */
-export function viewAt(p: number, phone = false) {
+export interface View { width: number; dx: number; dy: number }
+/** No camera saw the scales between the orbiter and the rover, so step LAND is a cut: the ground opens up out of the rover. */
+const LAND = 3, LAST_ORBIT = 58;
+export function viewAt(p: number, phone = false): { a: View; ground: View | null; open: number } {
   const looks = phone ? narrow : wide;
   const n = beats.length - 1, f = clamp(p) * n, i = Math.min(n - 1, Math.floor(f)), t = ease(clamp((f - i - 0.22) / 0.56));
-  const mix = (a: number, b: number) => a + (b - a) * t;
-  const width = Math.exp(mix(Math.log(beats[i].width), Math.log(beats[i + 1].width)));
-  return { width, dx: mix(looks[i][0], looks[i + 1][0]) * width, dy: mix(looks[i][1], looks[i + 1][1]) * width };
+  const view = (w0: number, w1: number, l0: number[], l1: number[], u: number): View => {
+    const width = Math.exp(Math.log(w0) + (Math.log(w1) - Math.log(w0)) * u), s = 1 - (1 - u) ** 5; // the pan leads the zoom, so the next picture arrives in view
+    return { width, dx: (l0[0] + (l1[0] - l0[0]) * s) * width, dy: (l0[1] + (l1[1] - l0[1]) * s) * width };
+  };
+  if (i !== LAND) return { a: view(beats[i].width, beats[i + 1].width, looks[i], looks[i + 1], t), ground: null, open: 0 };
+  const g = beats[i + 1];
+  return { a: view(beats[i].width, LAST_ORBIT, looks[i], [0, 0], clamp(t / 0.6)), ground: view(g.width, g.width, looks[i + 1], looks[i + 1], 0), open: clamp((t - 0.42) / 0.55) };
 }
 const unit = (m: number) => (m >= 1000 ? `${(m / 1000).toLocaleString('en-US')} km` : m >= 1 ? `${m} m` : `${Math.round(m * 100)} cm`);
 export function bar(width: number, px: number, target = 150): [string, number] {
@@ -33,21 +40,10 @@ export function bar(width: number, px: number, target = 150): [string, number] {
   return [unit(m), (m / width) * px];
 }
 
-/** A tile of drifting dust. It wraps at the edges, so it can be repeated at any size. */
-function dustTile() {
-  const c = document.createElement('canvas'), n = 256; c.width = c.height = n;
-  const g = c.getContext('2d')!; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 150; i++) {
-    const x = r() * n, y = r() * n, w = 5 + r() * 34, a = 0.05 + r() * 0.12, tone = r() > 0.5 ? '236,190,150' : '70,34,18';
-    for (const dx of [-n, 0, n]) for (const dy of [-n, 0, n]) { const f = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, w); f.addColorStop(0, `rgba(${tone},${a})`); f.addColorStop(1, `rgba(${tone},0)`); g.fillStyle = f; g.fillRect(x + dx - w, y + dy - w, w * 2, w * 2); }
-  }
-  return c;
-}
-
 function Still() {
   return (
     <ol className="dive-still">{beats.map((b) => (
-      <li key={b.step}><div className="still-pic"><img src={src(b.photo)} srcSet={srcSet(b.photo)} sizes="(max-width: 800px) 100vw, 50vw" alt={photo[b.photo].alt} loading="lazy" /></div><div><h3>{b.step}</h3><p>{b.line}</p><p className="credit">Photo: {photo[b.photo].credit}</p></div></li>
+      <li key={b.step}><div className="still-pic"><img src={src(b.photo)} srcSet={srcSet(b.photo)} sizes="(max-width: 800px) 100vw, 50vw" alt={photo[b.photo].alt} loading="lazy" /></div><div><h3>{b.step}</h3><p>{b.line}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}</p></div></li>
     ))}</ol>
   );
 }
@@ -60,38 +56,34 @@ export function Dive() {
     if (still || reduced()) return;
     const c = cv.current!, g = c.getContext('2d')!, small = innerWidth < 800;
     const imgs = layers.map(() => new Image());
-    const dust = g.createPattern(dustTile(), 'repeat')!;
     let p = 0, raf = 0, dead = false, on = false, W = 0, H = 0;
     const load = () => layers.forEach((l, i) => { if (imgs[i].src) return; imgs[i].onload = () => imgs[i].decode().catch(() => {}).then(draw); imgs[i].src = src(l.photo, small ? photo[l.photo].sizes.at(-2) ?? photo[l.photo].sizes.at(-1) : undefined); });
     const draw = () => { raf ||= requestAnimationFrame(paint); };
     function paint() {
       raf = 0; if (dead || !W) return;
-      const { width, dx, dy } = viewAt(p, W <= 900), side = W > 900 ? Math.min(W, H * 1.6) : Math.max(W, H * 0.8), k = side / width;
+      const { a: orbit, ground, open } = viewAt(p, W <= 900), side = W > 900 ? Math.min(W, H * 2.2) : Math.max(W, H * 0.8);
       // On wide windows the subject sits right of center, so the text never covers it.
       const cx = W > 900 ? W * 0.62 : W * 0.5, cy = W > 900 ? H * 0.5 : H * 0.36;
       g.fillStyle = '#221A16'; g.fillRect(0, 0, W, H);
-      let blur = 0;
-      // No camera photographed the scales in between. Dust covers that gap instead of big blocky pixels, and it grows as you fall, so the move never stops.
-      const haze = () => {
-        const a = clamp((blur - 7) / 14); if (!a) return;
-        g.globalAlpha = a; g.fillStyle = '#9A6642'; g.fillRect(0, 0, W, H);
-        const z = Math.log2(1 / width) / 1.6, f = z - Math.floor(z);
-        for (let o = 0; o < 3; o++) { const q = 2 ** (f + o - 0.4); g.globalAlpha = a * Math.sin((Math.PI * (o + f)) / 3); dust.setTransform(new DOMMatrix([q, 0, 0, q, cx, cy])); g.fillStyle = dust; g.fillRect(0, 0, W, H); }
-      };
-      layers.forEach((l, i) => {
-        const im = imgs[i]; if (!im.naturalWidth) return;
+      const scene = ({ width, dx, dy }: View, set: 'orbit' | 'ground') => layers.forEach((l, i) => {
+        const im = imgs[i], k = side / width; if (!im.naturalWidth || (l.w < 1) !== (set === 'ground')) return;
         const w = l.w * k, h = w / photo[l.photo].ratio; if (w < 3) return;
         const a = clamp((w / side - l.from) / (l.full - l.from)); if (!a) return;
-        haze();
-        blur = (w / im.naturalWidth) * (photo[l.photo].sizes.length > 1 && small ? 0.6 : 1);
         const x = cx - dx * k - l.x * w, y = cy - dy * k - l.y * h;
         if (x > W || y > H || x + w < 0 || y + h < 0) return;
         const sx = Math.max(0, -x / w), sy = Math.max(0, -y / h), ex = Math.min(1, (W - x) / w), ey = Math.min(1, (H - y) / h);
         g.globalAlpha = a; g.imageSmoothingQuality = 'high';
         g.drawImage(im, sx * im.naturalWidth, sy * im.naturalHeight, (ex - sx) * im.naturalWidth, (ey - sy) * im.naturalHeight, x + sx * w, y + sy * h, (ex - sx) * w, (ey - sy) * h);
+        g.globalAlpha = 1;
       });
-      haze();
-      g.globalAlpha = 1;
+      const down = !ground && orbit.width < 1;
+      if (open < 1 && !down) scene(orbit, 'orbit');
+      if (down) scene(orbit, 'ground');
+      if (ground && open) {
+        g.save(); g.beginPath(); g.arc(cx, cy, open * open * Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 2, 0, Math.PI * 2); g.clip();
+        g.fillStyle = '#221A16'; g.fillRect(0, 0, W, H); scene(ground, 'ground'); g.restore();
+      }
+      const { width } = ground && open > 0.5 ? ground : orbit;
       const [label, len] = bar(width, side, W > 900 ? 150 : 90), el = scale.current!;
       el.style.setProperty('--len', `${len.toFixed(1)}px`); (el.firstElementChild as HTMLElement).textContent = label;
     }
@@ -114,7 +106,7 @@ export function Dive() {
         <div className="dive-run" ref={box} style={{ height: `${beats.length * 95}svh` }}>
           <div className="dive-pin">
             <canvas ref={cv} role="img" aria-label={`Zoom from a map of Mars down to pebbles. Now showing: ${photo[beats[now].photo].alt}`} />
-            <ol className="dive-beats">{beats.map((b, i) => <li key={b.step} className={i === now ? 'is-now' : ''}>{i ? <h3>{b.step}</h3> : <h2 id="dive-h">Was there ever running water here?</h2>}<p>{i ? b.line : <>{b.line} Scroll to follow a team of scientists as they close in on the answer. A student project moves through the same steps.</>}</p><p className="credit">Photo: {photo[b.photo].credit}</p></li>)}</ol>
+            <ol className="dive-beats">{beats.map((b, i) => <li key={b.step} className={i === now ? 'is-now' : ''}>{i ? <h3>{b.step}</h3> : <h2 id="dive-h">Was there ever running water here?</h2>}<p>{i ? b.line : <>{b.line} Scroll to follow a team of scientists as they close in on the answer.</>}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}</p></li>)}</ol>
             <p className="dive-scale" ref={scale} aria-hidden="true"><span>1,000 km</span><i /></p>
             <div className="dive-steps" role="group" aria-label="Steps">{beats.map((b, i) => <button key={b.step} type="button" aria-current={i === now ? 'step' : undefined} onClick={() => to(i)}>{b.step}</button>)}</div>
           </div>

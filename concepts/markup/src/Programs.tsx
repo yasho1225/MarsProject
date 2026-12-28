@@ -47,7 +47,7 @@ function Schedule({ p }: { p: Program }) {
   const [week, setWeek] = useState(1), list = useRef<HTMLOListElement>(null);
   useEffect(() => {
     let raf = 0;
-    const read = () => { raf = 0; const line = innerHeight * (innerWidth < 900 ? 0.72 : 0.5); let w = 1; [...list.current!.children].forEach((li, i) => { if (li.getBoundingClientRect().top < line) w = i + 1; }); setWeek(w); };
+    const read = () => { raf = 0; const line = innerHeight * (innerWidth < 900 ? 0.72 : 0.58); let w = 1; [...list.current!.children].forEach((li, i) => { if (li.getBoundingClientRect().top < line) w = i + 1; }); setWeek(w); };
     const on = () => { raf ||= requestAnimationFrame(read); };
     read(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
     return () => { cancelAnimationFrame(raf); removeEventListener('scroll', on); removeEventListener('resize', on); };
@@ -107,7 +107,7 @@ export function Programs() {
         <div className="ways-in">{formats.map((f) => <div key={f.id}><h3>{f.name}</h3><p className="ways-line">{f.line}</p><ul>{f.points.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
       </div></section>
       <section className="finish wrap">
-        <h2>In every program you finish three things</h2>
+        <h2>What you can finish with</h2>
         <ul>{outputs.map((o) => <li key={o.name}><b>{o.name}</b><span>{o.text}</span></li>)}</ul>
         <p className="finish-sp">{speakers}</p>
         <div className="acts"><a className="btn" href={forms.student}>Apply as a student</a><Link className="lk" to="join">What the form asks</Link></div>

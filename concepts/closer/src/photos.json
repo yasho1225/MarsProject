@@ -76,6 +76,20 @@
   ],
   "ratio": 1.0421
  },
+ "orbit": {
+  "what": "The landing site from orbit",
+  "alt": "Dusty ground from orbit with a small blue smudge where the rover landed.",
+  "credit": "NASA/JPL-Caltech/Univ. of Arizona",
+  "id": "PIA16057",
+  "page": "https://images.nasa.gov/details/PIA16057",
+  "note": "Color is exaggerated by NASA. Edges softened.",
+  "sizes": [
+   1000,
+   2000,
+   3022
+  ],
+  "ratio": 1.2016
+ },
  "rover": {
   "what": "The rover and its first tracks, from orbit",
   "alt": "The Curiosity rover from orbit, a small bright dot at the end of two thin wheel tracks.",
@@ -87,17 +101,6 @@
    568
   ],
   "ratio": 0.8917
- },
- "linkfar": {
-  "what": "",
-  "alt": "",
-  "credit": "NASA/JPL-Caltech/MSSS",
-  "id": "PIA16188",
-  "page": "https://images.nasa.gov/details/PIA16188",
-  "sizes": [
-   960
-  ],
-  "ratio": 1.3352
  },
  "link": {
   "what": "Link, a broken slab of gravel turned to stone",

@@ -13,7 +13,7 @@ function Hero({ onPick }: { onPick: (id: string) => void }) {
     <section className={`hero ${ink}`} ref={el}>
       <h1 tabIndex={-1}>
         <span className="vh">High school students can do real research, with a mentor.</span>
-        <span className="hero-line" aria-hidden="true">High school students{' '}<br className="wide" /><span className="nb">can<span className="hero-t">’t<Mark kind="strike" className="t1" /><Mark kind="strike" className="t2" /></span></span> do real research<span className="hero-dot">.</span><Hand className="hero-note"><Mark kind="caret" />with a mentor</Hand></span>
+        <span className="hero-line" aria-hidden="true">High school students{' '}<br className="wide" /><span className="nb">can<span className="hero-t">’t<Mark kind="strike" className="t1" /><Mark kind="strike" className="t2" /></span></span> do real research<span className="hero-dot"><Mark kind="caret" /><Hand className="hero-note">with a mentor</Hand>.</span></span>
       </h1>
       <div className="hero-deck">
         <p>Project MARS pairs high school students with research mentors, online. One-on-one mentoring is free, and you don’t need any experience.</p>
@@ -73,7 +73,7 @@ function Lab({ id, setId }: { id: string; setId: (s: string) => void }) {
   return (
     <section className="lab" id="figures" aria-labelledby="lab-h">
       <div className="wrap lab-in">
-        <header><h2 id="lab-h">Learn from people who have done it</h2><p>Nine mentors, nine fields. These figures are live models of what they study. Try them.</p></header>
+        <header><h2 id="lab-h">Learn from people who have done it</h2><p>Nine mentors, nine fields. These figures are live models of what they study.</p></header>
         <div className="lab-list" role="group" aria-label="Choose a mentor">{figures.map((x) => <button key={x.id} aria-pressed={x.id === id} onClick={() => setId(x.id)}><b>{x.mentor}</b><span>{x.field}</span></button>)}</div>
         <Exhibit key={id} fig={f}><figcaption><h3>{f.title}</h3><p>{f.text}</p><Link className="lk" to="mentors" sub={f.id}>About {f.mentor.split(' ')[0]}</Link></figcaption></Exhibit>
       </div>
@@ -110,7 +110,7 @@ function Someday() {
 }
 
 export function Home() {
-  const [id, setId] = useState('worm');
+  const [id, setId] = useState('neuron');
   return (
     <>
       <Hero onPick={(x) => { setId(x); const s = document.getElementById('figures'); if (s) scrollToEl(s, -70); }} />

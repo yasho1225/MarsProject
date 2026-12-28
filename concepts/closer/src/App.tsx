@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { forms, org, type Route } from '../../shared/content';
@@ -25,7 +25,20 @@ function Footer() {
   );
 }
 
+/** The menu steps aside while you read down, and comes back when you scroll up, reach either end, or tab into it. */
+function useAway() {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let y = scrollY;
+    const on = () => { const n = scrollY; if (Math.abs(n - y) < 6) return; setAway(n > y && n > innerHeight * 0.5 && n + innerHeight < document.documentElement.scrollHeight - 60); y = n; };
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
+  return away;
+}
+
 function Shell() {
+  const away = useAway();
   const { loc } = useRouter();
   const Page = pages[loc.route], seen = useRef(loc.route);
   useEffect(() => {
@@ -38,7 +51,7 @@ function Shell() {
     <>
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <header className="top"><Link to="home" className="top-name" aria-label="Project MARS, home">Project MARS</Link></header>
-      <nav className="dock" aria-label="Main">{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="dock-go" href={forms.student}>Apply</a></nav>
+      <nav className={away ? 'dock is-away' : 'dock'} aria-label="Main">{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="dock-go" href={forms.student}>Apply</a></nav>
       <main id="main" tabIndex={-1} key={loc.route} className={`page-${loc.route}`}><Page /></main>
       <Footer />
     </>

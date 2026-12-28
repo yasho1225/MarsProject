@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { reduced } from '../../shared/smooth';
+import { Hand } from './Pen';
 import type { Figure, Ink, Pointer } from './figures';
 
 const inkOf = (el: HTMLElement): Ink => { const s = getComputedStyle(el), g = (n: string) => s.getPropertyValue(n).trim(); return { line: g('--ink'), pen: g('--pen'), paper: g('--paper') }; };
@@ -39,12 +40,13 @@ export function Plate({ fig, value, mini = false, onRead, label }: { fig: Figure
 /** A figure with its control, reading and caption. */
 export function Exhibit({ fig, children }: { fig: Figure; children?: React.ReactNode }) {
   const [v, setV] = useState(fig.control?.start ?? 0), [read, setRead] = useState('');
-  const k = fig.control, id = `v-${fig.id}`;
+  const k = fig.control, id = `v-${fig.id}`, done = !!fig.note.when?.(v);
   return (
     <figure className="exhibit">
       <Plate fig={fig} value={v} onRead={setRead} label={`${fig.title}. ${fig.text}`} />
       <div className="exhibit-bar">
         {k && <><label htmlFor={id}>{k.label}</label><input id={id} type="range" min={k.min} max={k.max} step={k.step} value={v} aria-valuetext={read ? `${v}. ${read}` : `${v}`} onChange={(e) => setV(+e.target.value)} style={{ '--f': (v - k.min) / (k.max - k.min) } as React.CSSProperties} /><output htmlFor={id}>{v}</output></>}
+        <p className="exhibit-note" key={String(done)}><span className="vh">Mentor: </span><Hand>{done ? fig.note.then : fig.note.ask}</Hand></p>
         {read && <span className="exhibit-read">{read}</span>}
         {fig.tap && <span className="exhibit-tap">{fig.tap}</span>}
         {fig.source && <a className="exhibit-tap" href={fig.source.href}>Source: {fig.source.text}</a>}

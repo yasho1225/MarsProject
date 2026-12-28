@@ -17,6 +17,14 @@ def soften(im, f):
     a = np.clip(np.minimum(x[None, :], y[:, None]), 0, 1); a = a * a * (3 - 2 * a)
     im = im.convert('RGB'); im.putalpha(Image.fromarray((a * 255).astype('uint8'))); return im
 
+def island(im, seed):
+    """Transparent, uneven edges, so a map never shows as a rectangle."""
+    w, h = im.size; rng = np.random.default_rng(seed)
+    rough = np.asarray(Image.fromarray((rng.random((9, 9)) * 255).astype('uint8')).resize((w, h), Image.BICUBIC)).astype(float) / 255
+    x, y = np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h)); d = (np.abs(x) ** 3 + np.abs(y) ** 3) ** (1 / 3)
+    a = np.clip((1 - d - 0.16 * rough) / 0.34, 0, 1); a = a * a * (3 - 2 * a)
+    im = im.convert('RGB'); im.putalpha(Image.fromarray((a * 255).astype('uint8'))); return im
+
 def save(name, im, sizes, **info):
     sizes = [s for s in sizes if s <= im.width * 1.05] or [im.width]
     for s in sizes:
@@ -28,12 +36,11 @@ JPL = 'NASA/JPL-Caltech/MSSS'
 def pj(n): return f'https://images.nasa.gov/details/{n}'
 
 # Hero. The ground is also saved without its sky, so the headline can stand behind the mountains.
-im = rgb('PIA19912').crop((6, 4, 2274, 1112)); a = np.asarray(im).astype(int); h, w = a.shape[:2]
-sky = np.zeros((h, w), bool); ref = a[20:60].mean(0)
-near = np.abs(a - ref[None]).sum(2) < 62
-for x in range(w):
-    bad = np.flatnonzero(~near[60:, x]); sky[:60 + (bad[0] if len(bad) else 0), x] = True
-mask = Image.fromarray(((~sky) * 255).astype('uint8')).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(0.9))
+im = rgb('PIA19912').crop((6, 4, 2274, 1112)); 
+# The sky is blue and the ground is not, so warmth finds the ridge line cleanly.
+a = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6))).astype(int); h, w = a.shape[:2]
+warm = a[..., 0] - a[..., 2] > -7; sky = np.arange(h)[:, None] < np.argmax(warm[60:], 0)[None] + 60
+mask = Image.fromarray(((~sky) * 255).astype('uint8')).filter(ImageFilter.MedianFilter(7)).filter(ImageFilter.GaussianBlur(0.9))
 S = [900, 1500, 2268]
 save('hero', im, S, what='Mount Sharp, seen from the rover', alt='Layered hills on Mars under a pale sky, with a dark ridge in front and tan cliffs behind.', credit=JPL, id='PIA19912', page=pj('PIA19912'), note='Colors are NASA’s white-balanced version, as the rocks would look in daylight on Earth. The sky is continued in flat color above the picture.')
 land = im.copy(); land.putalpha(mask); save('heroland', land, S, what='', alt='', credit=JPL, id='PIA19912', page=pj('PIA19912'))
@@ -46,10 +53,10 @@ def km(wide, tall): return g.crop((int(lx - wide / 2), int(ly - tall / 2), int(l
 save('planet', km(7800, 6000), [1300, 2000], what='Map of Mars', alt='A wide map of the Martian surface: smooth northern plains above, cratered highlands below.', credit='NASA/JPL/USGS', id='Viking MDIM 2.1', page='https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m', note='Cropped from the 1 km per pixel global mosaic.')
 save('region', soften(km(1300, 1000), .1), [1300], what='', alt='', credit='NASA/JPL/USGS', id='Viking MDIM 2.1', page='')
 save('gale', soften(rgb('PIA15687').crop((2, 6, 1562, 1526)), .1), [800, 1560], what='Gale crater from orbit', alt='Gale crater from above, a wide bowl with a tall layered mountain in the middle.', credit='NASA/JPL-Caltech/ESA/DLR/FU Berlin/MSSS', id='PIA15687', page=pj('PIA15687'), note='The thin oval is NASA’s planned landing area. Edges softened.')
-save('fan', soften(rgb('PIA16158').crop((174, 104, 2650, 2480)), .07), [1000, 1800], what='Elevation map of the landing area', alt='A colored elevation map with a fan of sediment marked below a channel called Peace Vallis, and a cross where the rover landed.', credit='NASA/JPL-Caltech/UofA', id='PIA16158', page=pj('PIA16158'), note='Labels and colors are NASA’s: red is high, blue is low. Edges softened.')
+save('fan', island(rgb('PIA16158').crop((174, 104, 2650, 2480)), 3), [1000, 1800], what='Elevation map of the landing area', alt='A colored elevation map with a fan of sediment marked below a channel called Peace Vallis, and a cross where the rover landed.', credit='NASA/JPL-Caltech/UofA', id='PIA16158', page=pj('PIA16158'), note='Labels and colors are NASA’s: red is high, blue is low. Edges softened.')
+save('orbit', island(rgb('PIA16057'), 5), [1000, 2000, 3022], what='The landing site from orbit', alt='Dusty ground from orbit with a small blue smudge where the rover landed.', credit='NASA/JPL-Caltech/Univ. of Arizona', id='PIA16057', page=pj('PIA16057'), note='Color is exaggerated by NASA. Edges softened.')
 save('rover', soften(rgb('PIA16141').crop((3, 3, 571, 640)), .16), [568], what='The rover and its first tracks, from orbit', alt='The Curiosity rover from orbit, a small bright dot at the end of two thin wheel tracks.', credit='NASA/JPL-Caltech/Univ. of Arizona', id='PIA16141', page=pj('PIA16141'), note='Color is exaggerated by NASA to bring out detail. Edges softened.')
 link = rgb('PIA16188'); LINK = dict(credit=JPL, id='PIA16188', page=pj('PIA16188'))
-save('linkfar', soften(link, .3), [960], what='', alt='', **LINK)
 save('link', link, [960], what='Link, a broken slab of gravel turned to stone', alt='Tilted slabs of pale rock full of rounded gravel, on reddish ground with loose pebbles around them.', note='The scale on this site follows the 1 cm bar in this picture.', **LINK)
 mars = rgb('PIA16189').crop((4, 4, 898, 1346)); PEB = dict(credit=JPL, id='PIA16189', page=pj('PIA16189'))
 save('stone', mars, [894], what='', alt='Close view of smooth, rounded pebbles lying beside a slab of gravel rock.', **PEB)
