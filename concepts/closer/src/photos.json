@@ -1,0 +1,192 @@
+{
+ "hero": {
+  "what": "Mount Sharp, seen from the rover",
+  "alt": "Layered hills on Mars under a pale sky, with a dark ridge in front and tan cliffs behind.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA19912",
+  "page": "https://images.nasa.gov/details/PIA19912",
+  "note": "Colors are NASA’s white-balanced version, as the rocks would look in daylight on Earth. The sky is continued in flat color above the picture.",
+  "sizes": [
+   900,
+   1500,
+   2268
+  ],
+  "ratio": 2.0469
+ },
+ "heroland": {
+  "what": "",
+  "alt": "",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA19912",
+  "page": "https://images.nasa.gov/details/PIA19912",
+  "sizes": [
+   900,
+   1500,
+   2268
+  ],
+  "ratio": 2.0469
+ },
+ "planet": {
+  "what": "Map of Mars",
+  "alt": "A wide map of the Martian surface: smooth northern plains above, cratered highlands below.",
+  "credit": "NASA/JPL/USGS",
+  "id": "Viking MDIM 2.1",
+  "page": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+  "note": "Cropped from the 1 km per pixel global mosaic.",
+  "sizes": [
+   1300,
+   2000
+  ],
+  "ratio": 1.3
+ },
+ "region": {
+  "what": "",
+  "alt": "",
+  "credit": "NASA/JPL/USGS",
+  "id": "Viking MDIM 2.1",
+  "page": "",
+  "sizes": [
+   1300
+  ],
+  "ratio": 1.3
+ },
+ "gale": {
+  "what": "Gale crater from orbit",
+  "alt": "Gale crater from above, a wide bowl with a tall layered mountain in the middle.",
+  "credit": "NASA/JPL-Caltech/ESA/DLR/FU Berlin/MSSS",
+  "id": "PIA15687",
+  "page": "https://images.nasa.gov/details/PIA15687",
+  "note": "The thin oval is NASA’s planned landing area. Edges softened.",
+  "sizes": [
+   800,
+   1560
+  ],
+  "ratio": 1.0263
+ },
+ "fan": {
+  "what": "Elevation map of the landing area",
+  "alt": "A colored elevation map with a fan of sediment marked below a channel called Peace Vallis, and a cross where the rover landed.",
+  "credit": "NASA/JPL-Caltech/UofA",
+  "id": "PIA16158",
+  "page": "https://images.nasa.gov/details/PIA16158",
+  "note": "Labels and colors are NASA’s: red is high, blue is low. Edges softened.",
+  "sizes": [
+   1000,
+   1800
+  ],
+  "ratio": 1.0421
+ },
+ "rover": {
+  "what": "The rover and its first tracks, from orbit",
+  "alt": "The Curiosity rover from orbit, a small bright dot at the end of two thin wheel tracks.",
+  "credit": "NASA/JPL-Caltech/Univ. of Arizona",
+  "id": "PIA16141",
+  "page": "https://images.nasa.gov/details/PIA16141",
+  "note": "Color is exaggerated by NASA to bring out detail. Edges softened.",
+  "sizes": [
+   568
+  ],
+  "ratio": 0.8917
+ },
+ "slabwide": {
+  "what": "",
+  "alt": "",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA16156",
+  "page": "",
+  "sizes": [
+   936
+  ],
+  "ratio": 1.2857
+ },
+ "slab": {
+  "what": "Hottah, a broken slab of gravel turned to stone",
+  "alt": "A tilted slab of rock broken along its edge, with rounded gray pebbles set into it.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA17062",
+  "page": "https://images.nasa.gov/details/PIA17062",
+  "note": "The scale on this site follows the 5 cm bar in this picture.",
+  "sizes": [
+   1000,
+   1800
+  ],
+  "ratio": 0.7432
+ },
+ "stone": {
+  "what": "Rounded pebbles in Hottah",
+  "alt": "Close view of smooth gray pebbles held in pale, sandy rock.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA17062",
+  "page": "https://images.nasa.gov/details/PIA17062",
+  "note": "A closer crop of the same picture.",
+  "sizes": [
+   1000,
+   2000
+  ],
+  "ratio": 1.4286
+ },
+ "pebbles": {
+  "what": "The upper part of Hottah",
+  "alt": "The upper edge of the Hottah slab. Gray and white pebbles sit in the rock and on the reddish ground below it.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA17062",
+  "page": "https://images.nasa.gov/details/PIA17062",
+  "note": "A crop of the same picture, used for measuring.",
+  "sizes": [
+   900,
+   1800,
+   2900
+  ],
+  "ratio": 2.0335
+ },
+ "twins": {
+  "what": "Gravel on Mars and gravel on Earth",
+  "alt": "Two pictures side by side. Left, rounded gravel in a rock on Mars. Right, rounded gravel in a stream deposit on Earth. They look alike.",
+  "credit": "NASA/JPL-Caltech/MSSS and PSI",
+  "id": "PIA16189",
+  "page": "https://images.nasa.gov/details/PIA16189",
+  "sizes": [
+   900,
+   1800
+  ],
+  "ratio": 1.3333
+ },
+ "layers": {
+  "what": "Murray Buttes, lower Mount Sharp",
+  "alt": "Two buttes of thin, stacked rock layers with a dusty slope between them.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA21042",
+  "page": "https://images.nasa.gov/details/PIA21042",
+  "sizes": [
+   800,
+   1332
+  ],
+  "ratio": 1.1212
+ },
+ "valley": {
+  "what": "Marker Band Valley, seen from above",
+  "alt": "A dark valley far below a slope covered in broken rock.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA26011",
+  "page": "https://images.nasa.gov/details/PIA26011",
+  "note": "Colors adjusted by NASA to daylight on Earth.",
+  "sizes": [
+   900,
+   1600,
+   2200
+  ],
+  "ratio": 2.606
+ },
+ "sunset": {
+  "what": "Sunset in Gale crater",
+  "alt": "The Sun, small and white in a blue glow, setting behind dark hills on Mars.",
+  "credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+  "id": "PIA19400",
+  "page": "https://images.nasa.gov/details/PIA19400",
+  "sizes": [
+   800,
+   1336
+  ],
+  "ratio": 1.2652
+ }
+}
