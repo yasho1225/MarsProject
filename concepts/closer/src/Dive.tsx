@@ -34,6 +34,8 @@ export function viewAt(p: number, phone = false): { a: View; ground: View | null
   const g = beats[i + 1];
   return { a: view(beats[i].width, LAST_ORBIT, looks[i], [0, 0], clamp(t / 0.6)), ground: view(g.width, g.width, looks[i + 1], looks[i + 1], 0), open: clamp((t - 0.42) / 0.55) };
 }
+/** The text changes when its picture has taken over. The elevation map arrives late in its step. */
+const beatAt = (p: number) => { const f = p * (beats.length - 1), i = Math.floor(f); return Math.min(beats.length - 1, i + (f - i >= (i === 1 ? 0.62 : 0.5) ? 1 : 0)); };
 const unit = (m: number) => (m >= 1000 ? `${(m / 1000).toLocaleString('en-US')} km` : m >= 1 ? `${m} m` : `${Math.round(m * 100)} cm`);
 export function bar(width: number, px: number, target = 150): [string, number] {
   const raw = (width / px) * target, p = 10 ** Math.floor(Math.log10(raw)), m = [1, 2, 5, 10].map((k) => k * p).reduce((a, b) => (Math.abs(b - raw) < Math.abs(a - raw) ? b : a));
@@ -92,11 +94,12 @@ export function Dive() {
       }
       const { width } = ground && open > 0.5 ? ground : orbit;
       const [label, len] = bar(width, side, W > 900 ? 150 : 90), el = scale.current!;
+      el.style.opacity = open > 0 && open < 1 ? '0' : '1'; // no scale is right while two are on screen
       el.style.setProperty('--len', `${len.toFixed(1)}px`); (el.firstElementChild as HTMLElement).textContent = label;
     }
     const size = () => { const d = Math.min(devicePixelRatio || 1, 1.75); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); };
-    const st = ScrollTrigger.create({ trigger: box.current!, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { p = s.progress; setNow(Math.floor(p * (beats.length - 1) + 0.5)); draw(); } });
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; load(); } }, { rootMargin: '120% 0px' });
+    const st = ScrollTrigger.create({ trigger: box.current!, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { p = s.progress; setNow(beatAt(p)); draw(); } });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; load(); } }, { rootMargin: '80% 0px' });
     io.observe(box.current!);
     const ro = new ResizeObserver(size); ro.observe(c); size();
     return () => { dead = true; cancelAnimationFrame(raf); st.kill(); io.disconnect(); ro.disconnect(); };

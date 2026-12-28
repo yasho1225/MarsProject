@@ -23,15 +23,15 @@ function worm(): Sim {
       const L = Math.min(w * 0.62, h * 0.92);
       if (!ready) { ready = true; x = w * 0.3; y = h * 0.62; food = [w * 0.74, h * 0.4]; }
       if (p?.tapped) { food = [p.x, p.y]; rest = 0; }
-      const f = food!, d = Math.hypot(f[0] - x, f[1] - y);
+      const W0 = L * 0.07, f = food!, d = Math.hypot(f[0] - x, f[1] - y);
       if (d < L * 0.16) { rest += dt; if (rest > 3.2) { rest = 0; food = [w * (0.2 + 0.6 * r()), h * (0.22 + 0.56 * r())]; } }
       const speed = L * (d < L * 0.16 ? 0.03 : 0.3);
       // Near the rim of the plate the worm turns back sooner, so it stays in view.
       const rim = x < w * 0.22 || x > w * 0.78 || y < h * 0.27 || y > h * 0.73;
       const want = rim ? Math.atan2(h / 2 - y, w / 2 - x) : Math.atan2(f[1] - y, f[0] - x), turn = Math.atan2(Math.sin(want - dir), Math.cos(want - dir));
-      dir += clamp(turn, -0.9, 0.9) * dt * (rim ? 1.9 : 0.8); phase += (speed / L) * dt * 9.4;
+      dir += clamp(turn, -0.9, 0.9) * dt * (rim ? 3.4 : 0.8); phase += (speed / L) * dt * 9.4;
       const a = dir + 0.95 * Math.sin(phase);
-      x += Math.cos(a) * speed * dt; y += Math.sin(a) * speed * dt;
+      x = clamp(x + Math.cos(a) * speed * dt, W0, w - W0); y = clamp(y + Math.sin(a) * speed * dt, W0, h - W0);
       const last = track[track.length - 1];
       if (!last || Math.hypot(last[0] - x, last[1] - y) > 1.2) { track.push([x, y]); if (track.length > 1600) track.shift(); }
     },
@@ -160,7 +160,8 @@ function pcr(): Sim {
       // With hundreds of copies each one is tiny, so a lens shows one of them.
       if (n > 6 && !mini) {
         const R = Math.min(h * 0.26, 120), X = w - R - 26, Y = h - R - 26; c.fillStyle = ink.paper; c.lineWidth = 2; c.strokeStyle = ink.pen; c.beginPath(); c.arc(X, Y, R, 0, TAU); c.fill(); c.stroke();
-        for (const [ph, col] of [[0, ink.line], [Math.PI, ink.pen]] as const) { c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, a = X + Math.sin(u * TAU * 1.25 + ph) * R * 0.24, b = Y - R * 0.68 + R * 1.36 * u; k ? c.lineTo(a, b) : c.moveTo(a, b); } c.stroke(); }
+        c.fillStyle = ink.line; c.font = '600 14px "Libre Franklin Variable", sans-serif'; c.textAlign = 'center'; c.fillText('one copy', X, Y + R * 0.88); c.textAlign = 'left';
+        for (const [ph, col] of [[0, ink.line], [Math.PI, ink.pen]] as const) { c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, a = X + Math.sin(u * TAU * 1.25 + ph) * R * 0.24, b = Y - R * 0.76 + R * 1.36 * u; k ? c.lineTo(a, b) : c.moveTo(a, b); } c.stroke(); }
       }
     },
     read: (v) => `${(1 << v).toLocaleString('en-US')} ${v ? 'copies' : 'copy'}`,
@@ -175,7 +176,7 @@ function neuron(): Sim {
     step(dt, v, _w, _h, p) {
       if (p?.tapped) kick = 1.2;
       // Every new current starts from a cell at rest, so each setting always gives the same answer.
-      if (v !== was) { was = v; V = -65; m = 0.05; n = 0.32; hh = 0.6; }
+      if (v !== was) { was = v; V = -65; m = 0.05; n = 0.32; hh = 0.6; trace.push(NaN); }
       const steps = Math.round(Math.min(dt, 0.05) * 34 / 0.025);
       for (let i = 0; i < steps; i++) {
         const I = v + (kick > 0 ? 28 : 0); kick -= 0.025; const d = 0.025;
@@ -189,11 +190,11 @@ function neuron(): Sim {
     draw(c, w, h, _v, ink, mini) {
       const y = (V: number) => h * 0.86 - ((V + 80) / 125) * h * 0.74, R = mini ? w * 0.96 : w * 0.88;
       if (!mini) { c.strokeStyle = ink.line; c.globalAlpha = 0.35; c.lineWidth = 0.8; for (const k of [-55]) { c.setLineDash([3, 6]); c.beginPath(); c.moveTo(0, y(k)); c.lineTo(w, y(k)); c.stroke(); c.setLineDash([]); } c.globalAlpha = 1; }
-      const path = () => { c.beginPath(); trace.forEach((V, i) => { const x = R - ((trace.length - 1 - i) / 620) * R; i ? c.lineTo(x, y(V)) : c.moveTo(x, y(V)); }); };
+      const path = () => { c.beginPath(); trace.forEach((V, i) => { if (Number.isNaN(V)) return; const x = R - ((trace.length - 1 - i) / 620) * R; i && !Number.isNaN(trace[i - 1]) ? c.lineTo(x, y(V)) : c.moveTo(x, y(V)); }); };
       c.lineJoin = 'round'; c.strokeStyle = ink.line; c.lineWidth = mini ? 1.3 : 2.6; path(); c.stroke();
       if (trace.length) { c.fillStyle = ink.pen; c.beginPath(); c.arc(R, y(trace[trace.length - 1]), mini ? 2.4 : 6, 0, TAU); c.fill(); }
     },
-    read: (v) => (v < 2.3 ? 'Too little current: the cell stays quiet' : v < 6.3 ? 'Near the threshold: a spike, then silence' : 'Above the threshold: it keeps firing'),
+    read: (v) => (v < 2.3 ? 'Too little current: the cell stays quiet' : v < 6.3 ? 'Near the threshold: it fires, then stops' : 'Above the threshold: it keeps firing'),
   };
 }
 

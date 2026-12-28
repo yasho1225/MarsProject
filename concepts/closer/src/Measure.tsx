@@ -21,7 +21,7 @@ const size = (l: Line) => Math.hypot(l[1].x - l[0].x, (l[1].y - l[0].y) / ratio)
 
 export function Measure({ onResult }: { onResult?: (n: number, mean: number) => void }) {
   const box = useRef<HTMLDivElement>(null), before = useRef<Line>(first), drag = useRef<Pt | null>(null), moved = useRef(false);
-  const [line, setLine] = useState<Line>(first), [mine, setMine] = useState<Line[]>(kept), [pick, setPick] = useState(-1), [note, setNote] = useState('');
+  const [line, setLine] = useState<Line>(() => kept.at(-1) ?? first), [mine, setMine] = useState<Line[]>(kept), [pick, setPick] = useState(-1), [note, setNote] = useState('');
   const at = (e: PointerEvent): Pt => { const r = box.current!.getBoundingClientRect(); return { x: clamp((e.clientX - r.left) / r.width), y: clamp((e.clientY - r.top) / r.height) }; };
   const keep = (l: Line) => { setNote(''); const all = [...mine, l].slice(-30); kept = all; setMine(all); onResult?.(all.length, all.reduce((a, x) => a + size(x), 0) / all.length); };
   const end = () => {

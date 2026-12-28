@@ -14,7 +14,7 @@ export const layers: Layer[] = [
   { photo: 'region', w: 1.3e6, x: 0.5, y: 0.5, from: 0.5, full: 1 },
   { photo: 'gale', w: 201500, x: 0.394, y: 0.256, from: 0.25, full: 0.6 },
   { photo: 'fan', w: 24760, x: 0.7069, y: 0.724, from: 0.4, full: 0.75 },
-  { photo: 'orbit', w: 1030, x: 0.303, y: 0.703, from: 0.05, full: 0.3 },
+  { photo: 'orbit', w: 1030, x: 0.303, y: 0.703, from: 0.05, full: 0.13 },
   { photo: 'rover', w: 153, x: 0.766, y: 0.576, from: 0.5, full: 0.95 },
   { photo: 'link', w: 0.246, x: 0.19, y: 0.36, from: 0, full: 0.01 },
   { photo: 'stone', w: 0.0909, x: 0.497, y: 0.482, from: 0.35, full: 0.95 },
