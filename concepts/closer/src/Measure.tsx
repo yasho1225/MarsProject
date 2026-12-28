@@ -13,13 +13,17 @@ const TOO_SMALL = 1.5, TOO_BIG = 22;
 const pos = (mm: number) => (Math.log(Math.max(1, mm)) / Math.log(50)) * 100;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
+/** Measurements stay for the visit, in memory only. Nothing is stored or sent. */
+let kept: Line[] = [];
+export const result = (): [number, number] | null => (kept.length ? [kept.length, kept.reduce((a, l) => a + size(l), 0) / kept.length] : null);
+const ratio = photo.pebbles.ratio;
+const size = (l: Line) => Math.hypot(l[1].x - l[0].x, (l[1].y - l[0].y) / ratio) * WIDTH_MM;
+
 export function Measure({ onResult }: { onResult?: (n: number, mean: number) => void }) {
   const box = useRef<HTMLDivElement>(null), before = useRef<Line>(first), drag = useRef<Pt | null>(null), moved = useRef(false);
-  const [line, setLine] = useState<Line>(first), [mine, setMine] = useState<Line[]>([]), [pick, setPick] = useState(-1), [note, setNote] = useState('');
-  const ratio = photo.pebbles.ratio;
-  const size = (l: Line) => Math.hypot(l[1].x - l[0].x, (l[1].y - l[0].y) / ratio) * WIDTH_MM;
+  const [line, setLine] = useState<Line>(first), [mine, setMine] = useState<Line[]>(kept), [pick, setPick] = useState(-1), [note, setNote] = useState('');
   const at = (e: PointerEvent): Pt => { const r = box.current!.getBoundingClientRect(); return { x: clamp((e.clientX - r.left) / r.width), y: clamp((e.clientY - r.top) / r.height) }; };
-  const keep = (l: Line) => { setNote(''); const all = [...mine, l].slice(-30); setMine(all); onResult?.(all.length, all.reduce((a, x) => a + size(x), 0) / all.length); };
+  const keep = (l: Line) => { setNote(''); const all = [...mine, l].slice(-30); kept = all; setMine(all); onResult?.(all.length, all.reduce((a, x) => a + size(x), 0) / all.length); };
   const end = () => {
     if (!drag.current) return;
     drag.current = null;
@@ -36,7 +40,7 @@ export function Measure({ onResult }: { onResult?: (n: number, mean: number) => 
     e.preventDefault(); setNote('');
     setLine((l) => { const n: Line = [{ ...l[0] }, { ...l[1] }]; n[end] = { x: clamp(n[end].x + d[0]), y: clamp(n[end].y + d[1]) }; return n; });
   };
-  const mm = size(line), label = `${mm < 9.95 ? mm.toFixed(1) : Math.round(mm)} mm`, mean = mine.reduce((a, l) => a + size(l), 0) / (mine.length || 1);
+  const mm = size(line), label = `${mm.toFixed(1)} mm`, mean = mine.reduce((a, l) => a + size(l), 0) / (mine.length || 1);
   const mid = (line[0].x + line[1].x) / 2, top = Math.min(line[0].y, line[1].y);
   return (
     <section className="measure" aria-labelledby="mea-h">
@@ -53,7 +57,7 @@ export function Measure({ onResult }: { onResult?: (n: number, mean: number) => 
           onPointerDown={(e) => { if (e.button || (e.target as HTMLElement).closest('button')) return; before.current = line; const p = at(e); drag.current = p; moved.current = false; e.currentTarget.setPointerCapture(e.pointerId); }}
           onPointerMove={(e) => { if (!drag.current) return; const p = at(e); if (moved.current || size([drag.current, p]) > 0.6) { moved.current = true; setLine([drag.current, p]); } }} onPointerUp={end} onPointerCancel={() => { drag.current = null; setLine(before.current); }}>
           <img src={src('pebbles')} alt={photo.pebbles.alt} loading="lazy" draggable={false} />
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{mine.map((l, i) => <line key={i} className="was" x1={l[0].x * 100} y1={l[0].y * 100} x2={l[1].x * 100} y2={l[1].y * 100} />)}{['under', ''].map((c) => <line key={c} className={c} x1={line[0].x * 100} y1={line[0].y * 100} x2={line[1].x * 100} y2={line[1].y * 100} />)}</svg>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{mine.flatMap((l, i) => ['was-under', 'was'].map((c) => <line key={c + i} className={c} x1={l[0].x * 100} y1={l[0].y * 100} x2={l[1].x * 100} y2={l[1].y * 100} />))}{['under', ''].map((c) => <line key={c} className={c} x1={line[0].x * 100} y1={line[0].y * 100} x2={line[1].x * 100} y2={line[1].y * 100} />)}</svg>
           {([0, 1] as const).map((i) => <button key={i} type="button" className="measure-end" aria-label={`${i ? 'Second' : 'First'} end of the line, ${label}. Move it with the arrow keys and press Enter to record it.`} onKeyDown={nudge(i)} style={{ left: `${line[i].x * 100}%`, top: `${line[i].y * 100}%` }} />)}
           <span className="measure-tag" aria-hidden="true" style={{ left: `${mid * 100}%`, top: `${top * 100}%` }}>{label}</span>
         </div>

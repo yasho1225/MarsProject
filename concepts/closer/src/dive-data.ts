@@ -21,12 +21,12 @@ export const layers: Layer[] = [
 ];
 
 /** width: meters across the window. photo + look: the point of that picture in the middle of the view, with another one for phones where needed. */
-export interface Beat { step: string; line: string; you: string; width: number; photo: PhotoId; look: [number, number]; phone?: [number, number] }
+export interface Beat { step: string; line: string; you: string; note?: string; width: number; photo: PhotoId; look: [number, number]; phone?: [number, number] }
 export const beats: Beat[] = [
   { step: 'Ask', width: 5.0e6, photo: 'planet', look: [0.5, 0.5], line: 'Mars is cold and dry today. Was it always? A map of the surface can raise that question. It cannot settle it.', you: 'you start with one question.' },
   { step: 'Read', width: 215000, photo: 'gale', look: [0.5, 0.48], line: 'Start with what others already know. Gale crater is 154 km wide, and the layers in its mountain keep a record of the past.', you: 'you read what researchers have published.' },
-  { step: 'Plan', width: 17500, photo: 'fan', look: [0.5, 0.45], line: 'An elevation map shows a fan of sediment below a channel. Running water can leave that shape, so this is a good place to look.', you: 'you plan what to change and what to keep the same.' },
-  { step: 'Look', width: 118, photo: 'rover', look: [0.6, 0.52], line: 'Curiosity lands in August 2012 and starts to drive. From orbit its tracks are two thin lines. The answer has to come from the ground.', you: 'you go and collect the data.' },
+  { step: 'Plan', width: 17500, photo: 'fan', look: [0.5, 0.45], line: 'An elevation map shows a fan of sediment below a channel. Running water can leave that shape, so this is a good place to look.', you: 'you plan what to change and what to keep the same.', note: 'Red is high, blue is low' },
+  { step: 'Look', width: 118, photo: 'rover', look: [0.6, 0.52], line: 'Curiosity lands in August 2012 and starts to drive. From orbit its tracks are two thin lines. The answer has to come from the ground.', you: 'you go and collect the data.', note: 'color exaggerated by NASA' },
   { step: 'Measure', width: 0.2, photo: 'link', look: [0.56, 0.42], phone: [0.42, 0.52], line: 'A broken slab, named Link, turns out to be gravel turned to stone. The pieces are rounded, and too big for wind to carry.', you: 'you turn data into numbers and a graph.' },
   { step: 'Publish', width: 0.082, photo: 'stone', look: [0.55, 0.5], line: 'Rounded pebbles point to a stream. The team works out how deep and fast it ran, and publishes in Science in 2013 so others can check.', you: 'you write it up and present it.' },
 ];

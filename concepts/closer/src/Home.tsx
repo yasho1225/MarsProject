@@ -5,7 +5,7 @@ import { fields, forms, mentorsIn, programs } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { reduced } from '../../shared/smooth';
 import { Dive } from './Dive';
-import { Measure } from './Measure';
+import { Measure, result } from './Measure';
 import { Shot } from './parts';
 import { photo, src, srcSet } from './photos';
 
@@ -41,6 +41,7 @@ function Hero() {
 
 export function Home() {
   const [found, setFound] = useState<[number, number] | null>(null);
+  useEffect(() => setFound(result()), []);
   useEffect(() => { const id = setTimeout(() => ScrollTrigger.refresh(), 300); return () => clearTimeout(id); }, []);
   return (
     <>

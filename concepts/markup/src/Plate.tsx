@@ -6,10 +6,11 @@ import type { Figure, Ink, Pointer } from './figures';
 const inkOf = (el: HTMLElement): Ink => { const s = getComputedStyle(el), g = (n: string) => s.getPropertyValue(n).trim(); return { line: g('--ink'), pen: g('--pen'), paper: g('--paper') }; };
 
 /** Runs one figure on a canvas. It stops off screen, in a hidden tab, and after a settled first picture when motion is reduced. */
-export function Plate({ fig, value, mini = false, onRead, label }: { fig: Figure; value: number; mini?: boolean; onRead?: (s: string) => void; label: string }) {
-  const el = useRef<HTMLCanvasElement>(null), val = useRef(value), poke = useRef<() => void>(() => {}), told = useRef(onRead);
+export function Plate({ fig, value, mini = false, press = 0, onRead, label }: { fig: Figure; value: number; mini?: boolean; press?: number; onRead?: (s: string) => void; label: string }) {
+  const el = useRef<HTMLCanvasElement>(null), val = useRef(value), poke = useRef<() => void>(() => {}), touch = useRef<(x: number, y: number) => void>(() => {}), told = useRef(onRead);
   val.current = value; told.current = onRead;
   useEffect(() => { poke.current(); }, [value]);
+  useEffect(() => { if (press) touch.current(0.25 + 0.5 * Math.random(), 0.3 + 0.4 * Math.random()); }, [press]);
   useEffect(() => {
     const cv = el.current!, c = cv.getContext('2d')!, sim = fig.make(), still = reduced();
     let w = 0, h = 0, on = false, raf = 0, last = 0, warmed = false, said = '', read = 0, p: Pointer | null = null;
@@ -30,7 +31,8 @@ export function Plate({ fig, value, mini = false, onRead, label }: { fig: Figure
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) go(); }, { rootMargin: '80px' }); io.observe(cv);
     const ro = new ResizeObserver(() => { const a = w, b = h; size(); if (w && (a !== w || b !== h)) { if (warmed) paint(); else if (on) go(); } }); ro.observe(cv);
     const vis = () => go(); document.addEventListener('visibilitychange', vis);
-    const tap = (e: MouseEvent) => { if (mini) return; const r = cv.getBoundingClientRect(); p = { x: e.clientX - r.left, y: e.clientY - r.top, down: true, tapped: true }; if (still) { sim.step(1 / 30, val.current, w, h, p); p.tapped = false; run(2); paint(); say(); } };
+    touch.current = (a, b) => { p = { x: a * w, y: b * h, down: true, tapped: true }; if (still) { sim.step(1 / 30, val.current, w, h, p); p.tapped = false; run(2); paint(); say(); } };
+    const tap = (e: MouseEvent) => { if (mini) return; const r = cv.getBoundingClientRect(); touch.current((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
     cv.addEventListener('click', tap);
     return () => { cancelAnimationFrame(raf); raf = 0; on = false; io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', vis); cv.removeEventListener('click', tap); };
   }, [fig, mini]);
@@ -39,16 +41,16 @@ export function Plate({ fig, value, mini = false, onRead, label }: { fig: Figure
 
 /** A figure with its control, reading and caption. */
 export function Exhibit({ fig, children }: { fig: Figure; children?: React.ReactNode }) {
-  const [v, setV] = useState(fig.control?.start ?? 0), [read, setRead] = useState('');
+  const [v, setV] = useState(fig.control?.start ?? 0), [read, setRead] = useState(''), [press, setPress] = useState(0);
   const k = fig.control, id = `v-${fig.id}`, done = !!fig.note.when?.(v);
   return (
     <figure className="exhibit">
-      <Plate fig={fig} value={v} onRead={setRead} label={`${fig.title}. ${fig.text}`} />
+      <Plate fig={fig} value={v} press={press} onRead={setRead} label={`${fig.title}. ${fig.text}`} />
       <div className="exhibit-bar">
         {k && <><label htmlFor={id}>{k.label}</label><input id={id} type="range" min={k.min} max={k.max} step={k.step} value={v} aria-valuetext={read ? `${v}. ${read}` : `${v}`} onChange={(e) => setV(+e.target.value)} style={{ '--f': (v - k.min) / (k.max - k.min) } as React.CSSProperties} /><output htmlFor={id}>{v}</output></>}
         <p className="exhibit-note" key={String(done)}><span className="vh">Mentor: </span><Hand>{done ? fig.note.then : fig.note.ask}</Hand></p>
         {read && <span className="exhibit-read">{read}</span>}
-        {fig.tap && <span className="exhibit-tap">{fig.tap}</span>}
+        {fig.act && <span className="exhibit-tap"><button type="button" className="lk" onClick={() => setPress((n) => n + 1)}>{fig.act}</button> {fig.tap}</span>}
         {fig.source && <a className="exhibit-tap" href={fig.source.href}>Source: {fig.source.text}</a>}
       </div>
       {children}

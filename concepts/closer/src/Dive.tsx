@@ -43,7 +43,7 @@ export function bar(width: number, px: number, target = 150): [string, number] {
 function Still() {
   return (
     <ol className="dive-still">{beats.map((b) => (
-      <li key={b.step}><div className="still-pic"><img src={src(b.photo)} srcSet={srcSet(b.photo)} sizes="(max-width: 800px) 100vw, 50vw" alt={photo[b.photo].alt} loading="lazy" /></div><div><h3>{b.step}</h3><p>{b.line}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}</p></div></li>
+      <li key={b.step}><div className="still-pic"><img src={src(b.photo)} srcSet={srcSet(b.photo)} sizes="(max-width: 800px) 100vw, 50vw" alt={photo[b.photo].alt} loading="lazy" /></div><div><h3>{b.step}</h3><p>{b.line}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}{b.note && `. ${b.note[0].toUpperCase()}${b.note.slice(1)}.`}</p></div></li>
     ))}</ol>
   );
 }
@@ -65,17 +65,24 @@ export function Dive() {
       // On wide windows the subject sits right of center, so the text never covers it.
       const cx = W > 900 ? W * 0.62 : W * 0.5, cy = W > 900 ? H * 0.5 : H * 0.36;
       g.fillStyle = '#221A16'; g.fillRect(0, 0, W, H);
-      const scene = ({ width, dx, dy }: View, set: 'orbit' | 'ground') => layers.forEach((l, i) => {
+      const scene = ({ width, dx, dy }: View, set: 'orbit' | 'ground') => {
+        // Close to the ground, the widest picture always reaches both sides of the window.
+        const base = layers.find((l) => l.photo === 'link')!, bw = (base.w * side) / width, bx = cx - (dx * side) / width - base.x * bw;
+        const slide = set === 'ground' ? Math.min(0, -bx) + Math.max(0, W - bx - bw) : 0;
+        layers.forEach((l, i) => {
         const im = imgs[i], k = side / width; if (!im.naturalWidth || (l.w < 1) !== (set === 'ground')) return;
         const w = l.w * k, h = w / photo[l.photo].ratio; if (w < 3) return;
         const a = clamp((w / side - l.from) / (l.full - l.from)); if (!a) return;
-        const x = cx - dx * k - l.x * w, y = cy - dy * k - l.y * h;
+        // The map has no detail left at this size, so it takes on the color of the ground around the orbiter's picture.
+        if (l.photo === 'orbit') { g.globalAlpha = 0.92 * clamp((w / side - 0.12) / 0.4); g.fillStyle = '#857640'; g.fillRect(0, 0, W, H); }
+        const x = cx - dx * k - l.x * w + slide, y = cy - dy * k - l.y * h;
         if (x > W || y > H || x + w < 0 || y + h < 0) return;
         const sx = Math.max(0, -x / w), sy = Math.max(0, -y / h), ex = Math.min(1, (W - x) / w), ey = Math.min(1, (H - y) / h);
         g.globalAlpha = a; g.imageSmoothingQuality = 'high';
         g.drawImage(im, sx * im.naturalWidth, sy * im.naturalHeight, (ex - sx) * im.naturalWidth, (ey - sy) * im.naturalHeight, x + sx * w, y + sy * h, (ex - sx) * w, (ey - sy) * h);
         g.globalAlpha = 1;
-      });
+        });
+      };
       const down = !ground && orbit.width < 1;
       if (open < 1 && !down) scene(orbit, 'orbit');
       if (down) scene(orbit, 'ground');
@@ -88,7 +95,7 @@ export function Dive() {
       el.style.setProperty('--len', `${len.toFixed(1)}px`); (el.firstElementChild as HTMLElement).textContent = label;
     }
     const size = () => { const d = Math.min(devicePixelRatio || 1, 1.75); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); };
-    const st = ScrollTrigger.create({ trigger: box.current!, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { p = s.progress; setNow(Math.floor(p * (beats.length - 1) + 0.36)); draw(); } });
+    const st = ScrollTrigger.create({ trigger: box.current!, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { p = s.progress; setNow(Math.floor(p * (beats.length - 1) + 0.5)); draw(); } });
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; load(); } }, { rootMargin: '120% 0px' });
     io.observe(box.current!);
     const ro = new ResizeObserver(size); ro.observe(c); size();
@@ -106,7 +113,7 @@ export function Dive() {
         <div className="dive-run" ref={box} style={{ height: `${beats.length * 95}svh` }}>
           <div className="dive-pin">
             <canvas ref={cv} role="img" aria-label={`Zoom from a map of Mars down to pebbles. Now showing: ${photo[beats[now].photo].alt}`} />
-            <ol className="dive-beats">{beats.map((b, i) => <li key={b.step} className={i === now ? 'is-now' : ''}>{i ? <h3>{b.step}</h3> : <h2 id="dive-h">Was there ever running water here?</h2>}<p>{i ? b.line : <>{b.line} Scroll to follow a team of scientists as they close in on the answer.</>}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}</p></li>)}</ol>
+            <ol className="dive-beats">{beats.map((b, i) => <li key={b.step} className={i === now ? 'is-now' : ''}>{i ? <h3>{b.step}</h3> : <h2 id="dive-h">Was there ever running water here?</h2>}<p>{i ? b.line : <>{b.line} Scroll to follow a team of scientists as they close in on the answer.</>}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}{b.note && `. ${b.note[0].toUpperCase()}${b.note.slice(1)}.`}</p></li>)}</ol>
             <p className="dive-scale" ref={scale} aria-hidden="true"><span>1,000 km</span><i /></p>
             <div className="dive-steps" role="group" aria-label="Steps">{beats.map((b, i) => <button key={b.step} type="button" aria-current={i === now ? 'step' : undefined} onClick={() => to(i)}>{b.step}</button>)}</div>
           </div>

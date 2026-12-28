@@ -7,7 +7,7 @@ export interface Ink { line: string; pen: string; paper: string }
 export interface Pointer { x: number; y: number; down: boolean; tapped: boolean }
 export interface Sim { step(dt: number, v: number, w: number, h: number, p: Pointer | null): void; draw(c: CanvasRenderingContext2D, w: number, h: number, v: number, ink: Ink, mini: boolean): void; read?(v: number): string }
 export interface Control { label: string; min: number; max: number; step: number; start: number }
-export interface Figure { /** What the mentor writes beside the figure, and what changes once you try it. */ note: { ask: string; when?: (v: number) => boolean; then?: string }; id: string; mentor: string; field: string; title: string; text: string; tap?: string; control?: Control; warm: number; make(): Sim; source?: { text: string; href: string } }
+export interface Figure { /** What the mentor writes beside the figure, and what changes once you try it. */ note: { ask: string; when?: (v: number) => boolean; then?: string }; id: string; mentor: string; field: string; title: string; text: string; tap?: string; /** The same action as a tap, as a button. */ act?: string; control?: Control; warm: number; make(): Sim; source?: { text: string; href: string } }
 
 const TAU = Math.PI * 2;
 /** A repeatable random source, so a figure opens the same way each time. */
@@ -157,6 +157,11 @@ function pcr(): Sim {
       const helix = (list: [number, number][], ph: number, col: string) => { c.strokeStyle = col; c.lineWidth = clamp(s * 0.03, 0.9, 6); c.lineCap = 'round'; c.beginPath(); const q = s > 60 ? 28 : s > 26 ? 12 : 5; for (const [x, y] of list) for (let k = 0; k <= q; k++) { const u = k / q, a = x + Math.sin(u * TAU * 1.25 + ph) * g, b = y - half + 2 * half * u; k ? c.lineTo(a, b) : c.moveTo(a, b); } c.stroke(); };
       if (s > 60) { c.strokeStyle = ink.line; c.lineWidth = 1; c.beginPath(); for (const [x, y] of old) for (let k = 1; k < 16; k++) { const u = k / 16, a = Math.sin(u * TAU * 1.25) * g; c.moveTo(x + a, y - half + 2 * half * u); c.lineTo(x - a, y - half + 2 * half * u); } c.globalAlpha = 0.5; c.stroke(); c.globalAlpha = 1; }
       helix(old, 0, ink.line); helix(n ? neu : old, Math.PI, n ? ink.pen : ink.line);
+      // With hundreds of copies each one is tiny, so a lens shows one of them.
+      if (n > 6 && !mini) {
+        const R = Math.min(h * 0.26, 120), X = w - R - 26, Y = h - R - 26; c.fillStyle = ink.paper; c.lineWidth = 2; c.strokeStyle = ink.pen; c.beginPath(); c.arc(X, Y, R, 0, TAU); c.fill(); c.stroke();
+        for (const [ph, col] of [[0, ink.line], [Math.PI, ink.pen]] as const) { c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, a = X + Math.sin(u * TAU * 1.25 + ph) * R * 0.24, b = Y - R * 0.68 + R * 1.36 * u; k ? c.lineTo(a, b) : c.moveTo(a, b); } c.stroke(); }
+      }
     },
     read: (v) => `${(1 << v).toLocaleString('en-US')} ${v ? 'copies' : 'copy'}`,
   };
@@ -164,11 +169,13 @@ function pcr(): Sim {
 
 /* 6. A nerve cell, computed with the Hodgkin and Huxley equations of 1952. */
 function neuron(): Sim {
-  let V = -65, m = 0.05, n = 0.32, hh = 0.6, kick = 0; const trace: number[] = [];
+  let V = -65, m = 0.05, n = 0.32, hh = 0.6, kick = 0, was = NaN; const trace: number[] = [];
   const f = (x: number, k: number) => (Math.abs(x) < 1e-6 ? k : x / (1 - Math.exp(-x / k)));
   return {
     step(dt, v, _w, _h, p) {
       if (p?.tapped) kick = 1.2;
+      // Every new current starts from a cell at rest, so each setting always gives the same answer.
+      if (v !== was) { was = v; V = -65; m = 0.05; n = 0.32; hh = 0.6; }
       const steps = Math.round(Math.min(dt, 0.05) * 34 / 0.025);
       for (let i = 0; i < steps; i++) {
         const I = v + (kick > 0 ? 28 : 0); kick -= 0.025; const d = 0.025;
@@ -209,28 +216,28 @@ function strokes(): Sim {
 
 /* 8. A biofilm spreads from its edge. An enzyme that eats the film opens it up again. */
 function film(): Sim {
-  const G = 11, cells = new Map<number, { x: number; y: number; a: number; age: number }>(); const r = seeded(77); let cols = 0, rows = 0, ph: { x: number; y: number; t: number }[] = [];
+  const G = 11, cells = new Map<number, { x: number; y: number; a: number; age: number }>(); const r = seeded(77); let cols = 0, rows = 0, room = 1, dish = (_x: number, _y: number) => true, ph: { x: number; y: number; t: number }[] = [];
   return {
     step(dt, v, w, h, p) {
       const g = w < 260 ? 5.2 : G;
-      if (!cols) { cols = Math.floor(w / g); rows = Math.floor(h / g); for (const [a, b] of [[0.32, 0.4], [0.68, 0.62], [0.55, 0.25]]) { const i = Math.floor(b * rows) * cols + Math.floor(a * cols); cells.set(i, { x: (i % cols + 0.5) * g, y: (Math.floor(i / cols) + 0.5) * g, a: 0, age: 1 }); } }
+      if (!cols) { cols = Math.floor(w / g); rows = Math.floor(h / g); const R = Math.min(w, h) * 0.48; dish = (X, Y) => Math.hypot((X + 0.5) * g - w / 2, (Y + 0.5) * g - h / 2) < R - g * 0.8; room = 0; for (let Y = 0; Y < rows; Y++) for (let X = 0; X < cols; X++) if (dish(X, Y)) room++; for (const [a, b] of [[0.42, 0.42], [0.56, 0.62], [0.53, 0.28]]) { const i = Math.floor(b * rows) * cols + Math.floor(a * cols); cells.set(i, { x: (i % cols + 0.5) * g, y: (Math.floor(i / cols) + 0.5) * g, a: 0, age: 1 }); } }
       if (p?.tapped) ph.push({ x: p.x, y: p.y, t: 0 });
       ph = ph.filter((q) => (q.t += dt) < 2.2);
       const list = [...cells.entries()];
       for (const [i, k] of list) {
         k.age = Math.min(1, k.age + dt * 3);
         const X = i % cols, Y = Math.floor(i / cols); let free = 0;
-        for (let d = 0; d < 6; d++) { const nx = X + [1, -1, 0, 0, 1, -1][d], ny = Y + [0, 0, 1, -1, 1, -1][d]; if (nx < 1 || ny < 1 || nx >= cols - 1 || ny >= rows - 1) continue; const j = ny * cols + nx; if (cells.has(j)) continue; free++; if (r() < dt * 0.62) cells.set(j, { x: (nx + 0.5 + (r() - 0.5) * 0.7) * g, y: (ny + 0.5 + (r() - 0.5) * 0.7) * g, a: Math.atan2(ny - Y, nx - X) + (r() - 0.5) * 1.1, age: 0 }); }
+        for (let d = 0; d < 6; d++) { const nx = X + [1, -1, 0, 0, 1, -1][d], ny = Y + [0, 0, 1, -1, 1, -1][d]; if (!dish(nx, ny)) continue; const j = ny * cols + nx; if (cells.has(j)) continue; free++; if (r() < dt * 0.62) cells.set(j, { x: (nx + 0.5 + (r() - 0.5) * 0.7) * g, y: (ny + 0.5 + (r() - 0.5) * 0.7) * g, a: Math.atan2(ny - Y, nx - X) + (r() - 0.5) * 1.1, age: 0 }); }
         if (cells.size > 3 && r() < dt * v * (free ? 0.36 : 0.02)) cells.delete(i);
         for (const q of ph) if (Math.hypot(k.x - q.x, k.y - q.y) < q.t * Math.min(w, h) * 0.13 && r() < dt * 14 && cells.size > 3) cells.delete(i);
       }
     },
     draw(c, w, h, _v, ink, mini) {
-      const g = w < 260 ? 5.2 : G; c.lineCap = 'round'; c.strokeStyle = ink.line; c.lineWidth = g * 0.42; c.beginPath();
+      const g = w < 260 ? 5.2 : G; c.strokeStyle = ink.line; c.lineWidth = mini ? 0.8 : 1.4; c.beginPath(); c.arc(w / 2, h / 2, Math.min(w, h) * 0.48, 0, TAU); c.stroke(); c.lineCap = 'round'; c.lineWidth = g * 0.42; c.beginPath();
       for (const k of cells.values()) { const L = g * 0.3 * k.age, a = Math.cos(k.a) * L, b = Math.sin(k.a) * L; c.moveTo(k.x - a, k.y - b); c.lineTo(k.x + a + 0.01, k.y + b); } c.stroke();
       c.strokeStyle = ink.pen; for (const q of ph) { c.globalAlpha = 1 - q.t / 2.2; c.lineWidth = 2.5; c.beginPath(); c.arc(q.x, q.y, q.t * Math.min(w, h) * 0.13, 0, TAU); c.stroke(); } c.globalAlpha = 1; void mini;
     },
-    read: () => `${cols ? Math.round((100 * cells.size) / ((cols - 2) * (rows - 2))) : 0}% of the surface covered`,
+    read: () => `${cols ? Math.round((100 * cells.size) / room) : 0}% of the dish covered`,
   };
 }
 
@@ -264,13 +271,13 @@ function sponge(): Sim {
 }
 
 export const figures: Figure[] = [
-  { id: 'worm', note: { ask: 'Can you lead it in a circle?' }, mentor: 'Sarah Verma', field: 'Mitochondrial genetics', title: 'A worm on a plate', text: 'Sarah studied mitochondrial genetics in C. elegans, a worm one millimeter long. It crawls by bending, and it steers toward the smell of food.', tap: 'Tap anywhere to put down food.', warm: 16, make: worm },
-  { id: 'film', note: { ask: 'Try 8. Does it shrink?', when: (v) => v > 6, then: 'Good. How would you measure that?' }, mentor: 'Iccha Bendigeri', field: 'Bacterial biofilms', title: 'A biofilm that spreads', text: 'Iccha is changing an enzyme carried by the T7 virus so that it breaks down bacterial films. Here, a little enzyme slows the film down, and enough of it makes the film shrink.', tap: 'Tap to drop enzyme in one place.', control: { label: 'Enzyme', min: 0, max: 8, step: 1, start: 2 }, warm: 9, make: film },
-  { id: 'beams', note: { ask: 'Now try one beam.', when: (v) => v === 1, then: 'See? The path gets as much as the target.' }, mentor: 'Kateryna Lytvynuik', field: 'Radiation oncology', title: 'Beams that cross', text: 'Kateryna worked on treatment planning in radiation oncology. Beams from many sides add up at the tumor, while each path through the body receives less. This is simplified: real beams also weaken as they travel.', control: { label: 'Beams', min: 1, max: 9, step: 1, start: 5 }, warm: 3, make: beams },
-  { id: 'net', note: { ask: 'Is one neuron enough?', when: (v) => v === 1, then: 'No. Can you say why not?' }, mentor: 'Fiza Syed', field: 'Comparative neurobiology', title: 'A network that learns a border', text: 'Fiza compares primates and humans with computational neural networks. This one is learning to tell two groups of points apart, right now, on your device.', tap: 'Tap to add a point.', control: { label: 'Neurons', min: 1, max: 10, step: 1, start: 7 }, warm: 5, make: net },
-  { id: 'ions', note: { ask: 'Try 12.', when: (v) => v > 11, then: 'It buckled. At what number does it start?' }, mentor: 'Razan Hazim', field: 'Quantum physics', title: 'Ions in a trap', text: 'Razan researched quantum computers built from trapped ions. Held by electric fields, the ions line up by pushing each other away. Add too many and the line buckles.', tap: 'Tap an ion to disturb the chain.', control: { label: 'Ions', min: 2, max: 12, step: 1, start: 7 }, warm: 8, make: ions },
+  { id: 'worm', note: { ask: 'Can you lead it in a circle?' }, mentor: 'Sarah Verma', field: 'Mitochondrial genetics', title: 'A worm on a plate', text: 'Sarah studied mitochondrial genetics in C. elegans, a worm one millimeter long. It crawls by bending, and it steers toward the smell of food.', tap: 'Or tap anywhere on the plate.', act: 'Move the food', warm: 16, make: worm },
+  { id: 'film', note: { ask: 'Try 8. Does it shrink?', when: (v) => v > 6, then: 'Good. How would you measure that?' }, mentor: 'Iccha Bendigeri', field: 'Bacterial biofilms', title: 'A biofilm that spreads', text: 'Iccha is changing an enzyme carried by the T7 virus so that it breaks down bacterial films. Here, a little enzyme slows the film down, and enough of it makes the film shrink.', tap: 'Or tap the dish.', act: 'Drop enzyme in one place', control: { label: 'Enzyme', min: 0, max: 8, step: 1, start: 2 }, warm: 9, make: film },
+  { id: 'beams', note: { ask: 'Compare nine beams with one.', when: (v) => v === 1, then: 'See? The path gets as much as the target.' }, mentor: 'Kateryna Lytvynuik', field: 'Radiation oncology', title: 'Beams that cross', text: 'Kateryna worked on treatment planning in radiation oncology. Beams from many sides add up at the tumor, while each path through the body receives less. This is simplified: real beams also weaken as they travel.', control: { label: 'Beams', min: 1, max: 9, step: 1, start: 5 }, warm: 3, make: beams },
+  { id: 'net', note: { ask: 'Is one neuron enough?', when: (v) => v === 1, then: 'No. Can you say why not?' }, mentor: 'Fiza Syed', field: 'Comparative neurobiology', title: 'A network that learns a border', text: 'Fiza compares primates and humans with computational neural networks. This one is learning to tell two groups of points apart, right now, on your device.', tap: 'Or tap the figure.', act: 'Add a point', control: { label: 'Neurons', min: 1, max: 10, step: 1, start: 7 }, warm: 5, make: net },
+  { id: 'ions', note: { ask: 'Try 12.', when: (v) => v > 11, then: 'It buckled. At what number does it start?' }, mentor: 'Razan Hazim', field: 'Quantum physics', title: 'Ions in a trap', text: 'Razan researched quantum computers built from trapped ions. Held by electric fields, the ions line up by pushing each other away. Add too many and the line buckles.', tap: 'Or tap an ion.', act: 'Disturb the chain', control: { label: 'Ions', min: 2, max: 12, step: 1, start: 7 }, warm: 8, make: ions },
   { id: 'pcr', note: { ask: 'Guess 10 cycles first.', when: (v) => v === 10, then: 'Did you guess that many?' }, mentor: 'Meron Lema', field: 'Genetic analysis', title: 'Copying DNA', text: 'Meron learned PCR, the method labs use to copy a piece of DNA until there is enough to study. Each cycle gives every old strand a new partner.', control: { label: 'Cycles', min: 0, max: 10, step: 1, start: 4 }, warm: 2, make: pcr },
-  { id: 'neuron', note: { ask: 'Where does it start firing again and again?', when: (v) => v === 7, then: 'That is the threshold. Write it down.' }, mentor: 'Ariana Ambartsumyan', field: 'Neuroscience', title: 'A nerve cell fires', text: 'Ariana studies clinical and developmental neuroscience. This cell follows the Hodgkin and Huxley equations: a little current does nothing, a bit more gives one spike, and more still keeps it firing.', tap: 'Tap to give it a jolt.', control: { label: 'Current', min: 0, max: 20, step: 1, start: 9 }, warm: 5, make: neuron },
+  { id: 'neuron', note: { ask: 'How low can you go before it stops firing?', when: (v) => v < 7, then: 'It stopped. So where is the threshold?' }, mentor: 'Ariana Ambartsumyan', field: 'Neuroscience', title: 'A nerve cell fires', text: 'Ariana studies clinical and developmental neuroscience. This cell follows the Hodgkin and Huxley equations: a little current does nothing, a bit more gives one spike, and more still keeps it firing.', tap: 'Or tap the figure.', act: 'Give it a jolt', control: { label: 'Current', min: 0, max: 20, step: 1, start: 9 }, warm: 5, make: neuron },
   { id: 'water', note: { ask: 'Do 7 layers fix it?', when: (v) => v === 7, then: 'Better, but still leaking. Why?' }, mentor: 'Zarreen Johnson', field: 'Environmental chemistry', title: 'Cleaning water', text: 'Zarreen worked on a material that pulls lead and chromium out of water, and asked whether more surface area helps. More layers here mean more squares, and each square holds one ion for a while. When the squares are full, ions slip through.', control: { label: 'Layers', min: 1, max: 7, step: 1, start: 4 }, warm: 45, make: sponge },
   { id: 'mothers', note: { ask: 'Why this gap? That is a research question.' }, mentor: 'Aneesa Sheikh', field: 'Maternal health', title: 'Maternal deaths by race, 2024', text: 'Aneesa works on the disparities pregnant Black women face in U.S. health care. Each stroke is one maternal death for every 100,000 live births in the United States.', warm: 2, make: strokes, source: { text: 'National Center for Health Statistics, 2024', href: 'https://www.cdc.gov/nchs/data/hestat/hestat113.htm' } },
 ];

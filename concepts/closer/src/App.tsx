@@ -51,7 +51,7 @@ function Shell() {
     <>
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <header className="top"><Link to="home" className="top-name" aria-label="Project MARS, home">Project MARS</Link></header>
-      <nav className={away ? 'dock is-away' : 'dock'} aria-label="Main">{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="dock-go" href={forms.student}>Apply</a></nav>
+      <nav className={`dock ${away ? 'is-away' : ''} ${loc.route === 'home' ? '' : 'is-inner'}`} aria-label="Main">{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="dock-go" href={forms.student}>Apply</a></nav>
       <main id="main" tabIndex={-1} key={loc.route} className={`page-${loc.route}`}><Page /></main>
       <Footer />
     </>
