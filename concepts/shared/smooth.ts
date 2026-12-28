@@ -24,3 +24,13 @@ export function scrollToEl(el: Element, offset = -90, immediate = false) {
   if (lenis && !immediate) lenis.scrollTo(el as HTMLElement, { offset, duration: 0.9 });
   else scrollTo(0, el.getBoundingClientRect().top + scrollY + offset);
 }
+/** Puts the page back where it was left. Tall sections may still be measuring themselves, so it tries for a moment. */
+export function restoreTo(y: number) {
+  let n = 0;
+  const go = () => {
+    ScrollTrigger.refresh();
+    if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
+    if (Math.abs(scrollY - y) > 4 && n++ < 12) setTimeout(go, 60);
+  };
+  go();
+}

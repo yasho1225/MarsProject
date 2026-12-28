@@ -1,7 +1,7 @@
 import { ambassadors, articles, faqGroups, org, partner, privacy, role, roles, team, type RoleId } from '../../shared/content';
 import { Email } from '../../shared/Email';
 import { Link, useRouter } from '../../shared/router';
-import { Hand, Mark } from './Pen';
+import { Cut, Hand, Mark, useInk } from './Pen';
 
 export function Join() {
   const { loc } = useRouter();
@@ -19,11 +19,12 @@ export function Join() {
 }
 
 export function About() {
+  const [el, ink] = useInk<HTMLHeadingElement>(undefined, 0);
   return (
     <>
       <section className="about wrap">
-        <h1 tabIndex={-1}>Students opening up research for other students</h1>
-        <div className="about-text"><p>The Medical Association of Research and Science began with a group of high school students in Cumming, Georgia, who loved scientific inquiry and wanted others to have the same start. It is an independent nonprofit, and it is not part of any school or university.</p><p>Everything happens online, so a student can take part from anywhere.</p></div>
+        <h1 tabIndex={-1} ref={el} className={ink}><span className="vh">Project MARS is run by high school students.</span><span aria-hidden="true">Project MARS is run by <Cut>professors.</Cut> <Hand>high school students</Hand></span></h1>
+        <div className="about-text"><p>The Medical Association of Research and Science began with a group of high school students in Cumming, Georgia, who wanted other students to be able to do research too. It is an independent nonprofit, and it is not part of any school or university.</p><p>Everything happens online, so a student can take part from anywhere.</p></div>
         <div className="about-aims"><h2>What we work toward</h2><ul><li>Expand access to STEM research opportunities</li><li>Connect students with mentorship and guidance</li><li>Build a collaborative scientific community</li></ul></div>
       </section>
       <section className="people"><div className="wrap people-in">

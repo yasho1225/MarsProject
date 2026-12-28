@@ -44,7 +44,7 @@ export function Exhibit({ fig, children }: { fig: Figure; children?: React.React
     <figure className="exhibit">
       <Plate fig={fig} value={v} onRead={setRead} label={`${fig.title}. ${fig.text}`} />
       <div className="exhibit-bar">
-        {k && <><label htmlFor={id}>{k.label}</label><input id={id} type="range" min={k.min} max={k.max} step={k.step} value={v} onChange={(e) => setV(+e.target.value)} style={{ '--f': (v - k.min) / (k.max - k.min) } as React.CSSProperties} /><output htmlFor={id}>{v}</output></>}
+        {k && <><label htmlFor={id}>{k.label}</label><input id={id} type="range" min={k.min} max={k.max} step={k.step} value={v} aria-valuetext={read ? `${v}. ${read}` : `${v}`} onChange={(e) => setV(+e.target.value)} style={{ '--f': (v - k.min) / (k.max - k.min) } as React.CSSProperties} /><output htmlFor={id}>{v}</output></>}
         {read && <span className="exhibit-read">{read}</span>}
         {fig.tap && <span className="exhibit-tap">{fig.tap}</span>}
         {fig.source && <a className="exhibit-tap" href={fig.source.href}>Source: {fig.source.text}</a>}

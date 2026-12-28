@@ -48,13 +48,12 @@ save('region', soften(km(1300, 1000), .1), [1300], what='', alt='', credit='NASA
 save('gale', soften(rgb('PIA15687').crop((2, 6, 1562, 1526)), .1), [800, 1560], what='Gale crater from orbit', alt='Gale crater from above, a wide bowl with a tall layered mountain in the middle.', credit='NASA/JPL-Caltech/ESA/DLR/FU Berlin/MSSS', id='PIA15687', page=pj('PIA15687'), note='The thin oval is NASA’s planned landing area. Edges softened.')
 save('fan', soften(rgb('PIA16158').crop((174, 104, 2650, 2480)), .07), [1000, 1800], what='Elevation map of the landing area', alt='A colored elevation map with a fan of sediment marked below a channel called Peace Vallis, and a cross where the rover landed.', credit='NASA/JPL-Caltech/UofA', id='PIA16158', page=pj('PIA16158'), note='Labels and colors are NASA’s: red is high, blue is low. Edges softened.')
 save('rover', soften(rgb('PIA16141').crop((3, 3, 571, 640)), .16), [568], what='The rover and its first tracks, from orbit', alt='The Curiosity rover from orbit, a small bright dot at the end of two thin wheel tracks.', credit='NASA/JPL-Caltech/Univ. of Arizona', id='PIA16141', page=pj('PIA16141'), note='Color is exaggerated by NASA to bring out detail. Edges softened.')
-wide = rgb('PIA16156'); m = np.asarray(wide).max(2) > 26
-m = Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(61)).filter(ImageFilter.GaussianBlur(22)); wide.putalpha(m)
-save('slabwide', wide, [936], what='', alt='', credit=JPL, id='PIA16156', page='')
-hot = rgb('PIA17062')
-save('slab', hot, [1000, 1800], what='Hottah, a broken slab of gravel turned to stone', alt='A tilted slab of rock broken along its edge, with rounded gray pebbles set into it.', credit=JPL, id='PIA17062', page=pj('PIA17062'), note='The scale on this site follows the 5 cm bar in this picture.')
-save('stone', hot.crop((700, 60, 2700, 1460)), [1000, 2000], what='Rounded pebbles in Hottah', alt='Close view of smooth gray pebbles held in pale, sandy rock.', credit=JPL, id='PIA17062', page=pj('PIA17062'), note='A closer crop of the same picture.')
-save('pebbles', hot.crop((0, 200, 4372, 2350)), [900, 1800, 2900], what='The upper part of Hottah', alt='The upper edge of the Hottah slab. Gray and white pebbles sit in the rock and on the reddish ground below it.', credit=JPL, id='PIA17062', page=pj('PIA17062'), note='A crop of the same picture, used for measuring.')
+link = rgb('PIA16188'); LINK = dict(credit=JPL, id='PIA16188', page=pj('PIA16188'))
+save('linkfar', soften(link, .3), [960], what='', alt='', **LINK)
+save('link', link, [960], what='Link, a broken slab of gravel turned to stone', alt='Tilted slabs of pale rock full of rounded gravel, on reddish ground with loose pebbles around them.', note='The scale on this site follows the 1 cm bar in this picture.', **LINK)
+mars = rgb('PIA16189').crop((4, 4, 898, 1346)); PEB = dict(credit=JPL, id='PIA16189', page=pj('PIA16189'))
+save('stone', mars, [894], what='', alt='Close view of smooth, rounded pebbles lying beside a slab of gravel rock.', **PEB)
+save('pebbles', rgb('PIA16189').crop((4, 380, 798, 1300)), [794], what='Loose gravel beside Link', alt='Rounded gray and tan pebbles, most of them smaller than a fingertip, lying on red soil beside a slab of rock.', note='A crop of the left half, used for measuring.', **PEB)
 save('twins', rgb('PIA16189'), [900, 1800], what='Gravel on Mars and gravel on Earth', alt='Two pictures side by side. Left, rounded gravel in a rock on Mars. Right, rounded gravel in a stream deposit on Earth. They look alike.', credit='NASA/JPL-Caltech/MSSS and PSI', id='PIA16189', page=pj('PIA16189'))
 
 # Other pages

@@ -27,6 +27,11 @@ type Transition = (swap: () => void) => void;
 const Ctx = createContext<{ loc: Loc; go: (r: Route, sub?: string) => void }>({ loc: { route: 'home', sub: '' }, go: () => {} });
 export const useRouter = () => useContext(Ctx);
 
+/** Where to land after going back or forward. Pages read it once, after they have been laid out. null means "start at the top". */
+export const arrival: { y: number | null } = { y: null };
+const spots: Record<string, number> = {};
+let here = 'start';
+
 export function Router({ initial, transition, children }: { initial: Loc; transition?: Transition; children: ReactNode }) {
   const [loc, setLoc] = useState(initial);
   const cur = useRef(initial);
@@ -41,12 +46,15 @@ export function Router({ initial, transition, children }: { initial: Loc; transi
     if (same || !run.current) swap(); else run.current(swap);
   }, []);
   const go = useCallback((route: Route, sub = '') => {
-    try { history.pushState(null, '', hrefTo(route, sub)); } catch { location.hash = hrefTo(route, sub); }
+    spots[here] = scrollY; arrival.y = null; here = `${Date.now()}`;
+    try { history.pushState({ k: here }, '', hrefTo(route, sub)); } catch { location.hash = hrefTo(route, sub); }
     show({ route, sub });
   }, [show]);
 
   useEffect(() => {
-    const read = () => {
+    try { history.scrollRestoration = 'manual'; } catch { /* some embedded previews refuse this */ }
+    const read = (e?: Event) => {
+      if (e?.type === 'popstate') { spots[here] = scrollY; here = (e as PopStateEvent).state?.k ?? 'start'; arrival.y = spots[here] ?? null; }
       if (HASH && location.hash === '#main') return;
       show(parse(location.pathname, location.hash));
     };

@@ -55,8 +55,8 @@ export function Mentors() {
   return (
     <>
       <section className="intro wrap">
-        <h1 tabIndex={-1}>Nine people who have done this before</h1>
-        <p className="lead">They are high school and university students with their own research behind them. Pick a field to see who works in it, then name the mentor you would like on the form.</p>
+        <h1 tabIndex={-1}>Nine mentors with research of their own</h1>
+        <p className="lead">High school and university students who have done projects themselves. Pick a field to see who works in it, then name the mentor you would like on the form.</p>
       </section>
       <section className="roster wrap" aria-label="Mentors">
         <div className="roster-fields" role="group" aria-label="Filter by field">
@@ -65,7 +65,7 @@ export function Mentors() {
         </div>
         <div>
           <p className="roster-n" role="status">{shown.length} {shown.length === 1 ? 'mentor' : 'mentors'}{field && ` in ${fields.find((f) => f.id === field)!.name.toLowerCase()}`}</p>
-          <ul className="layers is-people">{shown.map((m) => <Layer key={m.name} open={open === m.name} onToggle={() => setOpen(open === m.name ? '' : m.name)} head={<><span className="layer-t">{m.name}</span>{m.note && <span className="layer-k">{m.note}</span>}</>}><p>{m.bio}</p><p className="areas">{m.areas}</p></Layer>)}</ul>
+          <ul className="layers is-people">{shown.map((m) => <Layer key={m.name} open={open === m.name} onToggle={() => setOpen(open === m.name ? '' : m.name)} head={<><span className="layer-t">{m.name}</span><span className="layer-k">{m.topic}</span></>}>{m.note && <p className="areas">{m.note}</p>}<p>{m.bio}</p><p className="areas">{m.areas}</p></Layer>)}</ul>
           <p className="aside">Mentors are placed by availability. On the form you can say whether you would rather wait for your first choice or start with someone else.</p>
         </div>
       </section>
@@ -123,7 +123,7 @@ export function Join() {
         <div className="wrap gate-in" key={id}>
           <div className="gate-head"><h2>{r.line}</h2><p className="lead">{r.who}</p><p><a className="btn is-light" href={r.href} {...out(r.href)}>{r.action}</a></p><p className="small">{r.href.startsWith('http') ? 'Opens a Google Form run by Project MARS.' : 'Opens your email app.'}</p></div>
           <div><h3>What it takes</h3><ul>{r.needs.map((n) => <li key={n}>{n}</li>)}</ul></div>
-          <div><h3>What the form asks</h3><ul>{r.asks.map((n) => <li key={n}>{n}</li>)}</ul></div>
+          {r.asks.length > 1 && <div><h3>What the form asks for</h3><ul>{r.asks.map((n) => <li key={n}>{n}</li>)}</ul></div>}
           <div><h3>What happens next</h3><p>{r.next}</p></div>
         </div>
       </section>

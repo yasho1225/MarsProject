@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { formats, forms, outputs, programs, speakers, type Program, type ProgramId } from '../../shared/content';
 import { Link, useRouter } from '../../shared/router';
-import { Hand, Mark } from './Pen';
+import { Hand, Mark, useInk } from './Pen';
 
 /** Which parts of the paper exist after each published week. Taken from the week descriptions in shared/content.ts. */
 type Part = 'title' | 'abstract' | 'intro' | 'methods' | 'results' | 'figure' | 'discussion';
@@ -26,7 +26,7 @@ const notes: Record<ProgramId, Record<number, string>> = {
 };
 
 function Paper({ id, week }: { id: ProgramId; week: number }) {
-  const at = plan[id], has = (p: Part) => (at[p] ?? 99) <= week, cls = (p: Part) => `pp pp-${p} ${has(p) ? 'is-in' : ''} ${at[p] === week ? 'is-new' : ''}`;
+  const at = plan[id], latest = Math.max(...Object.values(at).filter((n) => n <= week)), has = (p: Part) => (at[p] ?? 99) <= week, cls = (p: Part) => `pp pp-${p} ${has(p) ? 'is-in' : ''} ${at[p] === week ? 'is-new' : ''} ${at[p] === latest ? 'is-latest' : ''}`;
   const block = (p: Part) => <div className={cls(p)}><h4>{parts[p][0]}</h4><p>{parts[p][1]}</p></div>;
   return (
     <div className={`paper ${id === 'journal' && week === 5 ? 'is-marked' : ''}`} aria-hidden="true">
@@ -63,12 +63,26 @@ function Schedule({ p }: { p: Program }) {
   );
 }
 
+/** A short example study. Each line shows one of the skills the program teaches, in the published order. */
+const passage = [
+  'Does a short night change how many words students remember?',
+  'Earlier studies of sleep and memory disagree.',
+  'Read together, they leave one question open: is it different for teenagers?',
+  'We gave 24 students the same test twice, after a normal night and after a short one.',
+  'They remembered fewer words after the short night. One small group is a hint, not an answer.',
+  'Every student, and a parent, agreed to take part.',
+];
+function Line({ text, skill }: { text: string; skill: string }) {
+  const [el, ink] = useInk<HTMLLIElement>(undefined, 0.16);
+  return <li ref={el} className={ink}><p>{text}</p><p className="read-n"><Mark kind="under" /><Hand>{skill}</Hand></p></li>;
+}
 function Reading({ p }: { p: Program }) {
   return (
     <section className="reading wrap" aria-labelledby="read-h">
-      <h2 id="read-h">You learn to read research first, then to write it</h2>
-      <ol>{p.learn.map((l) => <li key={l}>{l}</li>)}</ol>
-      <p className="reading-end"><Mark kind="caret" /><Hand>Then you write a full literature review.</Hand></p>
+      <h2 id="read-h">Take a study apart, one skill at a time</h2>
+      <ol>{p.learn.map((l, i) => <Line key={l} text={passage[i]} skill={l} />)}</ol>
+      <p className="reading-end">By the end you write a full literature review of your own.</p>
+      <p className="fine">Example text, written for this page. It is not a real study.</p>
     </section>
   );
 }
@@ -83,7 +97,7 @@ export function Programs() {
         <nav className="prog-tabs" aria-label="Programs">{programs.map((x) => <Link key={x.id} to="programs" sub={x.id} aria-current={x.id === p.id ? 'true' : undefined}>{x.name}</Link>)}</nav>
         <div className="prog-body" key={p.id}>
           <p className="prog-lead">{p.intro}</p>
-          <dl><div><dt>Made for you if</dt><dd>{p.forWhom}</dd></div><div><dt>Length</dt><dd>{p.length}</dd></div>{p.weeks.length > 0 && <div><dt>You learn</dt><dd>{p.learn.join(', ')}</dd></div>}</dl>
+          <dl>{p.id !== 'intro' && <div><dt>For you if</dt><dd>{p.forWhom}</dd></div>}<div><dt>Length</dt><dd>{p.length}</dd></div>{p.weeks.length > 0 && <div><dt>You learn</dt><dd>{p.learn.join(', ')}</dd></div>}</dl>
         </div>
       </section>
       {p.weeks.length ? <Schedule key={p.id} p={p} /> : <Reading p={p} />}

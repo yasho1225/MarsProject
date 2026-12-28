@@ -61,7 +61,7 @@ function net(): Sim {
   let H = 0, W: number[][] = [], V: number[] = [], b = 0, seen = 0, next = 0;
   const reset = (n: number) => { H = n; seen = 0; b = 0; W = Array.from({ length: n }, () => [(r() - 0.5) * 3, (r() - 0.5) * 3, (r() - 0.5) * 2]); V = W.map(() => (r() - 0.5) * 1.4); };
   const run = (x: number, y: number, out?: number[]) => { let s = b; for (let j = 0; j < H; j++) { const k = Math.tanh(W[j][0] * x + W[j][1] * y + W[j][2]); if (out) out[j] = k; s += V[j] * k; } return 1 / (1 + Math.exp(-s)); };
-  const G = 46, grid = new Float32Array((G + 1) * (G + 1));
+  const grid = new Float32Array(97 * 97);
   return {
     step(dt, v, w, h, p) {
       if (v !== H) reset(v);
@@ -71,7 +71,7 @@ function net(): Sim {
       for (let k = 0; k < Math.min(900, 26000 * dt); k++) { const q = pts[(r() * pts.length) | 0], e = run(q[0], q[1], o) - q[2]; b -= lr * e; for (let j = 0; j < H; j++) { const g = e * V[j] * (1 - o[j] * o[j]); V[j] -= lr * e * o[j]; W[j][0] -= lr * g * q[0]; W[j][1] -= lr * g * q[1]; W[j][2] -= lr * g; } seen++; }
     },
     draw(c, w, h, _v, ink, mini) {
-      const S = Math.min(w, h) * 0.46, X = w / S / 2, Y = h / S / 2;
+      const S = Math.min(w, h) * 0.46, X = w / S / 2, Y = h / S / 2, G = mini ? 36 : 96;
       for (let j = 0; j <= G; j++) for (let i = 0; i <= G; i++) grid[j * (G + 1) + i] = run(-X + (2 * X * i) / G, -Y + (2 * Y * j) / G);
       const cw = w / G, ch = h / G;
       for (const L of mini ? [0.2, 0.5, 0.8] : [0.03, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.97]) {
@@ -86,7 +86,7 @@ function net(): Sim {
       c.globalAlpha = 1; c.lineWidth = mini ? 0.8 : 1.5; const R = mini ? 1.5 : 4.2; c.strokeStyle = c.fillStyle = ink.line;
       for (const [x, y, k] of pts) { c.beginPath(); c.arc(w / 2 + x * S, h / 2 + y * S, R, 0, TAU); if (k) c.fill(); else { c.fillStyle = ink.paper; c.fill(); c.fillStyle = ink.line; c.stroke(); } }
     },
-    read: () => { let ok = 0; for (const q of pts) if ((run(q[0], q[1]) > 0.5) === !!q[2]) ok++; return `${Math.round((100 * ok) / pts.length)}% of points on the right side`; },
+    read: () => { let ok = 0; for (const q of pts) if ((run(q[0], q[1]) > 0.5) === !!q[2]) ok++; return `${Math.round((100 * ok) / pts.length)}% sorted correctly`; },
   };
 }
 
@@ -97,17 +97,17 @@ function ions(): Sim {
     step(dt, v, w, h, p) {
       while (q.length < v) q.push({ x: (r() - 0.5) * 4, y: (r() - 0.5) * 0.3, u: 0, v: 0 });
       if (q.length > v) q.length = v;
-      const S = Math.min(w / 11, h / 5);
+      const S = Math.min(w / 12.5, h / 5);
       if (p?.tapped && q.length) { const a = (p.x - w / 2) / S, b = (p.y - h / 2) / S; const n = q.reduce((m, i) => (Math.hypot(i.x - a, i.y - b) < Math.hypot(m.x - a, m.y - b) ? i : m)); n.v += 5; n.u += (n.x - a) * 3; }
       const n = 8, t = Math.min(dt, 0.033) / n;
       for (let k = 0; k < n; k++) {
         const F = q.map((i) => [-0.42 * i.x, -11 * i.y]);
         for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) { const a = q[i].x - q[j].x, b = q[i].y - q[j].y, d = Math.max(0.12, Math.hypot(a, b)), f = 1.9 / (d * d * d); F[i][0] += a * f; F[i][1] += b * f; F[j][0] -= a * f; F[j][1] -= b * f; }
-        q.forEach((i, m) => { i.u += (F[m][0] * 9 - i.u * 1.5) * t + (r() - 0.5) * 0.02; i.v += (F[m][1] * 9 - i.v * 1.5) * t + (r() - 0.5) * 0.02; i.x += i.u * t; i.y += i.v * t; });
+        q.forEach((i, m) => { i.u += (F[m][0] * 9 - i.u * 1.5) * t + (r() - 0.5) * 0.02; i.v += (F[m][1] * 9 - i.v * 1.5) * t + (r() - 0.5) * 0.02; i.x = clamp(i.x + i.u * t, -5.2, 5.2); i.y += i.v * t; });
       }
     },
     draw(c, w, h, _v, ink, mini) {
-      const S = Math.min(w / 11, h / 5), g = h * 0.3, m = w * 0.06; c.strokeStyle = ink.line; c.fillStyle = ink.line;
+      const S = Math.min(w / 12.5, h / 5), g = h * 0.3, m = w * 0.06; c.strokeStyle = ink.line; c.fillStyle = ink.line;
       for (const s of [-1, 1]) {
         const y = h / 2 + s * (g + h * 0.055), k = h * 0.055; c.lineWidth = mini ? 0.8 : 1.4;
         c.strokeRect(m, y - k, w - 2 * m, 2 * k); c.lineWidth = 0.6; c.beginPath(); for (let x = m + 2 * k; x < w - m; x += mini ? 5 : 9) { c.moveTo(x, y - k); c.lineTo(x - 2 * k, y + k); } c.stroke();
@@ -199,7 +199,7 @@ function strokes(): Sim {
       const pad = mini ? 4 : Math.max(14, w * 0.04), left = mini ? 0 : 0, rows = maternal.length, rh = (h - 2 * pad) / rows, gap = (w - 2 * pad - left) / 45.5, q = seeded(12);
       maternal.forEach(([name, rate], r) => {
         const y = pad + r * rh + (mini ? 0 : 24), H = rh - (mini ? 5 : 38); c.strokeStyle = r ? ink.line : ink.pen; c.lineCap = 'round'; c.lineWidth = clamp(gap * 0.24, 1, 4.5);
-        if (!mini) { c.fillStyle = r ? ink.line : ink.pen; c.font = `600 15px "Libre Franklin Variable", sans-serif`; c.fillText(`${name}, ${rate}`, pad, y - 8); }
+        if (!mini) { c.fillStyle = r ? ink.line : ink.pen; c.font = `600 15px "Libre Franklin Variable", sans-serif`; c.fillText(`${name}${r < 3 ? ', not Hispanic' : ''}: ${rate}`, pad, y - 8); }
         c.beginPath(); for (let i = 0; i < rate * t; i++) { const x = pad + (i + 0.4) * gap, part = Math.min(1, rate - i), j = (q() - 0.5) * gap * 0.3; c.moveTo(x + j, y + (1 - part) * H); c.lineTo(x - j, y + H - (q() * H) / 14); } c.stroke();
       });
     },
@@ -258,19 +258,19 @@ function sponge(): Sim {
       c.lineWidth = mini ? 0.7 : 1.2; for (const s of sites) { c.fillStyle = s.t ? ink.pen : ink.paper; c.beginPath(); c.rect(s.x - b, s.y - b, 2 * b, 2 * b); c.fill(); c.stroke(); }
       c.fillStyle = ink.pen; c.strokeStyle = ink.pen; for (const i of ions) { c.beginPath(); c.arc(i.x, i.y, mini ? 1.5 : 3.4, 0, TAU); i.kind ? c.fill() : c.stroke(); }
     },
-    read: () => (seen < 12 ? 'Counting' : `About ${Math.round((100 * held) / seen)}% caught`),
+    read: () => (seen < 60 ? 'Counting ions' : `${Math.round((100 * held) / seen)}% caught, ${Math.round((100 * sites.filter((s) => s.t).length) / sites.length)}% of squares full`),
   };
 }
 
 export const figures: Figure[] = [
   { id: 'worm', mentor: 'Sarah Verma', field: 'Mitochondrial genetics', title: 'A worm on a plate', text: 'Sarah studied mitochondrial genetics in C. elegans, a worm one millimeter long. It crawls by bending, and it steers toward the smell of food.', tap: 'Tap anywhere to put down food.', warm: 16, make: worm },
-  { id: 'film', mentor: 'Iccha Bendigeri', field: 'Bacterial biofilms', title: 'A biofilm that spreads', text: 'Iccha is changing an enzyme carried by the T7 virus so that it breaks down bacterial films. Here, more enzyme means a film that loses ground at its edge.', tap: 'Tap to drop enzyme in one place.', control: { label: 'Enzyme', min: 0, max: 8, step: 1, start: 2 }, warm: 9, make: film },
-  { id: 'beams', mentor: 'Kateryna Lytvynuik', field: 'Radiation oncology', title: 'Beams that cross', text: 'Kateryna worked on treatment planning in radiation oncology. Beams from many sides add up at the tumor, while each path through the body receives less.', control: { label: 'Beams', min: 1, max: 9, step: 1, start: 5 }, warm: 3, make: beams },
+  { id: 'film', mentor: 'Iccha Bendigeri', field: 'Bacterial biofilms', title: 'A biofilm that spreads', text: 'Iccha is changing an enzyme carried by the T7 virus so that it breaks down bacterial films. Here, a little enzyme slows the film down, and enough of it makes the film shrink.', tap: 'Tap to drop enzyme in one place.', control: { label: 'Enzyme', min: 0, max: 8, step: 1, start: 2 }, warm: 9, make: film },
+  { id: 'beams', mentor: 'Kateryna Lytvynuik', field: 'Radiation oncology', title: 'Beams that cross', text: 'Kateryna worked on treatment planning in radiation oncology. Beams from many sides add up at the tumor, while each path through the body receives less. This is simplified: real beams also weaken as they travel.', control: { label: 'Beams', min: 1, max: 9, step: 1, start: 5 }, warm: 3, make: beams },
   { id: 'net', mentor: 'Fiza Syed', field: 'Comparative neurobiology', title: 'A network that learns a border', text: 'Fiza compares primates and humans with computational neural networks. This one is learning to tell two groups of points apart, right now, on your device.', tap: 'Tap to add a point.', control: { label: 'Neurons', min: 1, max: 10, step: 1, start: 7 }, warm: 5, make: net },
-  { id: 'ions', mentor: 'Razan Hazim', field: 'Quantum physics', title: 'Ions in a trap', text: 'Razan researched quantum computers built from trapped ions. Held by electric fields, the ions line up by pushing each other away. Add too many and the line buckles.', tap: 'Tap an ion to disturb the chain.', control: { label: 'Ions', min: 2, max: 16, step: 1, start: 7 }, warm: 8, make: ions },
+  { id: 'ions', mentor: 'Razan Hazim', field: 'Quantum physics', title: 'Ions in a trap', text: 'Razan researched quantum computers built from trapped ions. Held by electric fields, the ions line up by pushing each other away. Add too many and the line buckles.', tap: 'Tap an ion to disturb the chain.', control: { label: 'Ions', min: 2, max: 12, step: 1, start: 7 }, warm: 8, make: ions },
   { id: 'pcr', mentor: 'Meron Lema', field: 'Genetic analysis', title: 'Copying DNA', text: 'Meron learned PCR, the method labs use to copy a piece of DNA until there is enough to study. Each cycle gives every old strand a new partner.', control: { label: 'Cycles', min: 0, max: 10, step: 1, start: 4 }, warm: 2, make: pcr },
-  { id: 'neuron', mentor: 'Ariana Ambartsumyan', field: 'Neuroscience', title: 'A nerve cell fires', text: 'Ariana studies clinical and developmental neuroscience. This cell follows the Hodgkin and Huxley equations: below a threshold nothing happens, and above it the cell keeps firing.', tap: 'Tap to give it a jolt.', control: { label: 'Current', min: 0, max: 20, step: 1, start: 9 }, warm: 5, make: neuron },
-  { id: 'water', mentor: 'Zarreen Johnson', field: 'Environmental chemistry', title: 'Cleaning water', text: 'Zarreen worked on a material that pulls lead and chromium out of water, and asked whether more surface area helps. Add layers here and see how many ions get through.', control: { label: 'Layers', min: 1, max: 7, step: 1, start: 4 }, warm: 14, make: sponge },
-  { id: 'mothers', mentor: 'Aneesa Sheikh', field: 'Maternal health', title: 'Who is lost', text: 'Aneesa works on the disparities pregnant Black women face in U.S. health care. Each stroke is one maternal death for every 100,000 live births in 2024.', warm: 2, make: strokes, source: { text: 'National Center for Health Statistics, 2024', href: 'https://www.cdc.gov/nchs/data/hestat/hestat113.htm' } },
+  { id: 'neuron', mentor: 'Ariana Ambartsumyan', field: 'Neuroscience', title: 'A nerve cell fires', text: 'Ariana studies clinical and developmental neuroscience. This cell follows the Hodgkin and Huxley equations: a little current does nothing, a bit more gives one spike, and more still keeps it firing.', tap: 'Tap to give it a jolt.', control: { label: 'Current', min: 0, max: 20, step: 1, start: 9 }, warm: 5, make: neuron },
+  { id: 'water', mentor: 'Zarreen Johnson', field: 'Environmental chemistry', title: 'Cleaning water', text: 'Zarreen worked on a material that pulls lead and chromium out of water, and asked whether more surface area helps. More layers here mean more squares, and each square holds one ion for a while. When the squares are full, ions slip through.', control: { label: 'Layers', min: 1, max: 7, step: 1, start: 4 }, warm: 14, make: sponge },
+  { id: 'mothers', mentor: 'Aneesa Sheikh', field: 'Maternal health', title: 'Maternal deaths by race, 2024', text: 'Aneesa works on the disparities pregnant Black women face in U.S. health care. Each stroke is one maternal death for every 100,000 live births in the United States.', warm: 2, make: strokes, source: { text: 'National Center for Health Statistics, 2024', href: 'https://www.cdc.gov/nchs/data/hestat/hestat113.htm' } },
 ];
 export const figure = (id: string) => figures.find((f) => f.id === id)!;

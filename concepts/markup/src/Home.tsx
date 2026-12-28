@@ -28,7 +28,7 @@ function Hero({ onPick }: { onPick: (id: string) => void }) {
 }
 
 function Draft({ text, note, n }: { text: string; note: string; n: number }) {
-  const [el, ink] = useInk<HTMLLIElement>(text, 0.28);
+  const [el, ink] = useInk<HTMLLIElement>(text, 0.1);
   const [a, cut, b] = text.split(/[{}]/);
   return (
     <li ref={el} className={`draft draft-${n} ${ink}`}>
@@ -86,8 +86,8 @@ function Who() {
     <section className="who wrap" aria-labelledby="who-h">
       <h2 id="who-h" className="who-big">Project MARS was started by high school students in Cumming, Georgia, and students still run it.</h2>
       <div className="who-side">
-        <p>MARS stands for the Medical Association of Research and Science. It exists to open up research to students who don’t have a lab, a contact or a head start.</p>
-        <p>So far it counts {nums[0].value}+ student researchers, {nums[1].value}+ recruitment hubs and {nums[2].value} states reached.</p>
+        <p>MARS stands for the Medical Association of Research and Science. It is for students who don’t have a lab or know a researcher.</p>
+        <p>So far: {nums[0].value}+ student researchers, {nums[1].value}+ recruitment hubs and {nums[2].value} states reached.</p>
         <Link className="lk" to="about">Who runs it</Link>
       </div>
     </section>

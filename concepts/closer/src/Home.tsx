@@ -45,8 +45,8 @@ export function Home() {
     <>
       <Hero />
       <section className="why wrap">
-        <h2>MARS stands for Medical Association of Research and Science.</h2>
-        <p className="lead">We are not a space agency. We borrow the planet because it shows what research is: you start far away, with a question, and keep looking closer until something small gives you the answer.</p>
+        <h2>MARS stands for the Medical Association of Research and Science.</h2>
+        <p className="lead">We are not a space agency. We borrow the planet because it shows how research works. You start far away, with a question, and keep looking closer until you have something you can measure.</p>
       </section>
       <Dive />
       <Measure />
@@ -57,9 +57,9 @@ export function Home() {
         </div>
       </section>
       <section className="who wrap">
-        <h2>Someone who knows the ground goes with you</h2>
+        <h2>Work with a mentor who has done research</h2>
         <div>
-          <p className="lead">Your mentor has already done research in your field. They meet you online, on a schedule that fits school.</p>
+          <p className="lead">Pick a field to see who works in it. You meet online, at times that fit around school, and one-on-one mentoring is free.</p>
           <ul className="who-list">{fields.map((f) => <li key={f.id}><Link to="mentors" sub={f.id}>{f.name}</Link><span>{mentorsIn(f.id).map((m) => m.name.split(' ')[0]).join(', ')}</span></li>)}</ul>
         </div>
       </section>

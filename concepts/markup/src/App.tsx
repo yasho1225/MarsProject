@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { forms, org, type Route } from '../../shared/content';
 import { Email } from '../../shared/Email';
-import { Link, Router, useRouter, type Loc } from '../../shared/router';
-import { reduced, scrollToEl, scrollToTop, startSmooth } from '../../shared/smooth';
+import { arrival, Link, Router, useRouter, type Loc } from '../../shared/router';
+import { reduced, scrollToEl, restoreTo, scrollToTop, startSmooth } from '../../shared/smooth';
 import { Mark } from './Pen';
 import { Home } from './Home';
 import { Programs } from './Programs';
@@ -58,7 +58,8 @@ function Shell() {
   const { loc } = useRouter();
   const Page = pages[loc.route], seen = useRef(loc.route);
   useEffect(() => {
-    if (seen.current !== loc.route) { seen.current = loc.route; scrollToTop(); document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }
+    if (seen.current !== loc.route) { seen.current = loc.route; if (arrival.y === null) scrollToTop(); document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }
+    if (arrival.y !== null) { const y = arrival.y; arrival.y = null; restoreTo(y); return; }
     const el = loc.route === 'home' && loc.sub ? document.getElementById(loc.sub) : null;
     if (el) { const id = setTimeout(() => scrollToEl(el, -80), 80); return () => clearTimeout(id); }
   }, [loc]);

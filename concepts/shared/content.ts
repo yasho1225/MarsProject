@@ -112,26 +112,27 @@ export const fields: { id: FieldId; name: string; text: string }[] = [
   { id: 'physics', name: 'Physics, policy and history', text: 'Quantum computing, federal policy, civil rights' },
 ];
 
-export interface Mentor { name: string; note?: string; fields: FieldId[]; areas: string; bio: string }
+/** topic: a short name for the work described in the published bio. */
+export interface Mentor { name: string; topic: string; note?: string; fields: FieldId[]; areas: string; bio: string }
 /** Bios are condensed from the published mentor page without adding facts. */
 export const mentors: Mentor[] = [
-  { name: 'Sarah Verma', note: 'Founder', fields: ['neuro', 'cancer', 'molecular'], areas: 'Regenerative medicine, biomedical sciences, computational biology, neuroscience, mitochondrial genetics',
+  { name: 'Sarah Verma', topic: 'Mitochondrial genetics', note: 'Founder', fields: ['neuro', 'cancer', 'molecular'], areas: 'Regenerative medicine, biomedical sciences, computational biology, neuroscience, mitochondrial genetics',
     bio: 'Sarah’s first project was a review paper on organoids and regenerative medicine, written with a PhD student. Later work covered the gut-brain axis, telomerase-based biosensors for pancreatic cancer, and mitochondrial genetics in C. elegans at UCSB, plus computational approaches to Alzheimer’s disease and type 2 diabetes.' },
-  { name: 'Fiza Syed', fields: ['neuro', 'molecular'], areas: 'Psychology, cognitive neuroscience, comparative neurobiology, biology, anthropology and primatology',
-    bio: 'Fiza’s first project was an independent wet lab study of Lactobacillus as a treatment for lupus. She then worked with a psychology professor on memory training and executive function in adolescents, and now studies evolutionary differences between primates and humans using computational neural networks.' },
-  { name: 'Razan Hazim', note: 'WashU ’28', fields: ['physics', 'equity'], areas: 'Quantum physics, public policy, history',
+  { name: 'Fiza Syed', topic: 'Comparative neurobiology', fields: ['neuro', 'molecular'], areas: 'Psychology, cognitive neuroscience, comparative neurobiology, biology, anthropology and primatology',
+    bio: 'Fiza’s first project was an independent wet lab study of Lactobacillus as a treatment for lupus. Fiza then worked with a psychology professor on memory training and executive function in adolescents, and now studies evolutionary differences between primates and humans using computational neural networks.' },
+  { name: 'Razan Hazim', topic: 'Quantum computing', note: 'WashU ’28', fields: ['physics', 'equity'], areas: 'Quantum physics, public policy, history',
     bio: 'Razan has researched trapped-ion quantum computing, including qubit gates and sources of decoherence, through coursework at Washington University in St. Louis. Razan has also written comparative history on civil rights and public health, and interned with the U.S. Civil Rights Commission.' },
-  { name: 'Kateryna Lytvynuik', fields: ['cancer', 'equity'], areas: 'Oncology, radiation oncology, clinical research in oncology and aging, health law and ethics',
+  { name: 'Kateryna Lytvynuik', topic: 'Radiation oncology', fields: ['cancer', 'equity'], areas: 'Oncology, radiation oncology, clinical research in oncology and aging, health law and ethics',
     bio: 'Kateryna completed a clinical internship in radiation oncology (2024 to 2026), working with linear accelerators, CT, MRI and X-ray, and taking part in treatment planning. Kateryna has one published oncology paper and a scoping review in preparation.' },
-  { name: 'Meron Lema', note: 'Tulane University', fields: ['neuro', 'equity'], areas: 'Neuroscience, public health',
+  { name: 'Meron Lema', topic: 'Neuroscience and public health', note: 'Tulane University', fields: ['neuro', 'equity'], areas: 'Neuroscience, public health',
     bio: 'Through the Next Gen High School Internship, Meron shadowed PhD students researching ataxia telangiectasia and enzyme dysfunctions linked to Alzheimer’s dementia, and learned PCR, Western blots and RNA sequencing analysis.' },
-  { name: 'Ariana Ambartsumyan', fields: ['neuro'], areas: 'Clinical, cognitive, behavioral and developmental neuroscience, chemistry, psychology',
+  { name: 'Ariana Ambartsumyan', topic: 'Cognitive neuroscience', fields: ['neuro'], areas: 'Clinical, cognitive, behavioral and developmental neuroscience, chemistry, psychology',
     bio: 'Ariana built research skills through independent study of medical neuroscience and psychology, and took part in UCLA High School Neuroscience Grand Rounds in 2025 to 2026.' },
-  { name: 'Aneesa Sheikh', fields: ['equity'], areas: 'Health disparities, Black maternal health, prenatal and maternal health, biomedical engineering for maternal health',
+  { name: 'Aneesa Sheikh', topic: 'Black maternal health', fields: ['equity'], areas: 'Health disparities, Black maternal health, prenatal and maternal health, biomedical engineering for maternal health',
     bio: 'Aneesa’s work centers on the disparities pregnant Black women face in U.S. health care, and on access to medical care and devices in rural areas.' },
-  { name: 'Iccha Bendigeri', fields: ['molecular', 'cancer'], areas: 'Molecular biology, microbiology, disease pathology, medicine, biotechnology, genetics',
+  { name: 'Iccha Bendigeri', topic: 'Biofilms and proteins', fields: ['molecular', 'cancer'], areas: 'Molecular biology, microbiology, disease pathology, medicine, biotechnology, genetics',
     bio: 'Iccha studied diacetyl toxicity in C. elegans, then won a regional science fair with a project on Ayurvedic medicine and bacterial biofilms. Current projects engineer proteins against idiopathic pulmonary fibrosis and develop a new way to break down biofilms.' },
-  { name: 'Zarreen Johnson', fields: ['environment'], areas: 'Environmental chemistry, immunology',
+  { name: 'Zarreen Johnson', topic: 'Clean water', fields: ['environment'], areas: 'Environmental chemistry, immunology',
     bio: 'Zarreen investigated how a metal-organic framework and biochar composite could better remove lead and chromium from water, working toward a low-cost material for cleaning polluted water.' },
 ];
 export const mentorsIn = (f: FieldId) => mentors.filter((m) => m.fields.includes(f));
@@ -185,7 +186,7 @@ export const roles: Role[] = [
     href: forms.chapter, action: 'Open the chapter form',
   },
   {
-    id: 'ambassador', name: 'Ambassador', verb: 'Represent', line: 'Spread the word and help other students learn research.',
+    id: 'ambassador', name: 'Ambassador', verb: 'Be an ambassador', line: 'Spread the word and help other students learn research.',
     who: 'Motivated high school students.',
     needs: ['Promote Project MARS at your school or online.', 'Host outreach events for your peers.'],
     asks: ['Name, email, grade and school', 'Clubs and organizations you belong to', 'Why you want to be an ambassador', 'Whether you are comfortable sharing on social media'],
@@ -193,7 +194,7 @@ export const roles: Role[] = [
     href: forms.ambassador, action: 'Open the ambassador form',
   },
   {
-    id: 'council', name: 'Executive Council', verb: 'Lead', line: 'Help set the direction of the whole organization.',
+    id: 'council', name: 'Executive Council', verb: 'Join the council', line: 'Help set the direction of the whole organization.',
     who: 'Students who want to lead at the national level.',
     needs: ['Work on mentorship, research programming, outreach, partnerships, communications or community engagement.'],
     asks: ['Roles and responsibilities are listed on the official application form.'],

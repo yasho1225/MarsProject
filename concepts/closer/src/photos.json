@@ -88,56 +88,51 @@
   ],
   "ratio": 0.8917
  },
- "slabwide": {
+ "linkfar": {
   "what": "",
   "alt": "",
   "credit": "NASA/JPL-Caltech/MSSS",
-  "id": "PIA16156",
-  "page": "",
+  "id": "PIA16188",
+  "page": "https://images.nasa.gov/details/PIA16188",
   "sizes": [
-   936
+   960
   ],
-  "ratio": 1.2857
+  "ratio": 1.3352
  },
- "slab": {
-  "what": "Hottah, a broken slab of gravel turned to stone",
-  "alt": "A tilted slab of rock broken along its edge, with rounded gray pebbles set into it.",
+ "link": {
+  "what": "Link, a broken slab of gravel turned to stone",
+  "alt": "Tilted slabs of pale rock full of rounded gravel, on reddish ground with loose pebbles around them.",
+  "note": "The scale on this site follows the 1 cm bar in this picture.",
   "credit": "NASA/JPL-Caltech/MSSS",
-  "id": "PIA17062",
-  "page": "https://images.nasa.gov/details/PIA17062",
-  "note": "The scale on this site follows the 5 cm bar in this picture.",
+  "id": "PIA16188",
+  "page": "https://images.nasa.gov/details/PIA16188",
   "sizes": [
-   1000,
-   1800
+   960
   ],
-  "ratio": 0.7432
+  "ratio": 1.3352
  },
  "stone": {
-  "what": "Rounded pebbles in Hottah",
-  "alt": "Close view of smooth gray pebbles held in pale, sandy rock.",
+  "what": "",
+  "alt": "Close view of smooth, rounded pebbles lying beside a slab of gravel rock.",
   "credit": "NASA/JPL-Caltech/MSSS",
-  "id": "PIA17062",
-  "page": "https://images.nasa.gov/details/PIA17062",
-  "note": "A closer crop of the same picture.",
+  "id": "PIA16189",
+  "page": "https://images.nasa.gov/details/PIA16189",
   "sizes": [
-   1000,
-   2000
+   894
   ],
-  "ratio": 1.4286
+  "ratio": 0.6662
  },
  "pebbles": {
-  "what": "The upper part of Hottah",
-  "alt": "The upper edge of the Hottah slab. Gray and white pebbles sit in the rock and on the reddish ground below it.",
+  "what": "Loose gravel beside Link",
+  "alt": "Rounded gray and tan pebbles, most of them smaller than a fingertip, lying on red soil beside a slab of rock.",
+  "note": "A crop of the left half, used for measuring.",
   "credit": "NASA/JPL-Caltech/MSSS",
-  "id": "PIA17062",
-  "page": "https://images.nasa.gov/details/PIA17062",
-  "note": "A crop of the same picture, used for measuring.",
+  "id": "PIA16189",
+  "page": "https://images.nasa.gov/details/PIA16189",
   "sizes": [
-   900,
-   1800,
-   2900
+   794
   ],
-  "ratio": 2.0335
+  "ratio": 0.863
  },
  "twins": {
   "what": "Gravel on Mars and gravel on Earth",
