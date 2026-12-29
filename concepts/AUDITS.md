@@ -2,9 +2,29 @@
 
 Each review was done by a reviewer that had not built the site, looking at the rendered pages in Chromium with the Playwright CLI. Scores are theirs. The target in the brief was 9.5, and neither site reached it.
 
-## Current sites, 28 December 2026
+## Current sites, 29 December 2026
 
-One reviewer, two rounds. The same reviewer did the second round after the fixes.
+Daybreak got a different layout for each inner page, and Look closer was cut to three colors. A new reviewer then did three rounds, with fixes in between.
+
+| | Daybreak 1 | 2 | 3 | Look closer 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| **Overall** | 8.0 | 8.4 | **8.5** | 7.6 | 7.6 | **8.2** |
+| First-screen clarity | 8.5 | 8.5 | 8.5 | 9 | 8 | 9 |
+| Motion | 8.5 | 8.5 | 8.5 | 7.5 | 8 | 8 |
+| Visual quality | 8.5 | 8.5 | 8.5 | 7.5 | 7.5 | 8 |
+| Typography | 8 | 8 | 8 | 8 | 7.5 | 8 |
+| Layout | 8 | 8.5 | 8.5 | 7.5 | 7 | 8 |
+| Color | 8 | 8.5 | 8.5 | 8 | 8.5 | 8.5 |
+| Copy | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 |
+| Mobile | 7 | 8 | 8 | 8 | 8 | 8 |
+| Usability | 7 | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 |
+| Accessibility | 8 | 8.5 | 8.5 | 8.5 | 8 | 8.5 |
+
+Its verdict: the Daybreak pages can be told apart at a glance and are still one site, and Look closer is restrained without being dull. Seven small points from round 3 were worked on afterwards and not scored again. One is left: at 1024 px wide, one mentor filter in Daybreak stands on a second line.
+
+## The versions before, 28 December 2026
+
+Another reviewer, two rounds, so these scores are not on the same scale as the ones above. The same reviewer did the second round after the fixes.
 
 | | Look closer, round 1 | round 2 | Daybreak, round 1 | round 2 |
 |---|---|---|---|---|

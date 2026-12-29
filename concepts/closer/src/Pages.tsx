@@ -65,7 +65,7 @@ export function Mentors() {
         </div>
         <div>
           <p className="roster-n" role="status">{shown.length} {shown.length === 1 ? 'mentor' : 'mentors'}{field && ` in ${fields.find((f) => f.id === field)!.name.toLowerCase()}`}</p>
-          <ul className="layers is-people">{shown.map((m) => <Layer key={m.name} open={open === m.name} onToggle={() => setOpen(open === m.name ? '' : m.name)} head={<><span className="layer-t">{m.name}</span><span className="layer-k">{m.topic}</span></>}>{m.note && <p className="areas">{m.note}</p>}<p>{m.bio}</p><p className="areas">{m.areas}</p></Layer>)}</ul>
+          <ul className="layers is-people">{shown.map((m) => <Layer key={m.name} open={open === m.name} onToggle={() => setOpen(open === m.name ? '' : m.name)} head={<><span className="layer-t">{m.name}</span><span className="layer-k">{m.topic}</span></>}>{m.note && <p className="areas">{m.note}</p>}<p>{m.bio}</p><p className="areas">{m.areas}</p><a className="btn" href={forms.student} {...out(forms.student)}>Apply as a student</a></Layer>)}</ul>
           <p className="aside">Mentors are placed by availability. On the form you can say whether you would rather wait for your first choice or start with someone else.</p>
         </div>
       </section>
@@ -87,13 +87,13 @@ export function About() {
         <Shot id="valley" eager caption="Looking back down from the steepest climb the Curiosity rover had made, June 2023." />
         <h1 tabIndex={-1}>Started by high school students, for high school students</h1>
       </section>
-      <section className="wrap over-lead"><p>Project MARS is the Medical Association of Research and Science, an independent nonprofit started in Cumming, Georgia. It is not part of a school, a university or a space agency.</p></section>
+      <section className="wrap over-lead"><p>Project MARS is the Medical Association of Research and Science, an independent nonprofit started in Cumming, Georgia. It is not part of a school, a university or a space agency.</p>
+        <dl className="sums" aria-label="Figures reported by Project MARS">{figures.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}{f.value === 32 ? '' : '+'}</dd></div>)}</dl></section>
       <section className="wrap people" aria-labelledby="team-h">
         <h2 id="team-h">Who runs it</h2>
         <dl className="team">{team.map(([n, r]) => <div key={n}><dt>{n}</dt><dd>{r}</dd></div>)}</dl>
         <h3 className="sub">Ambassadors</h3>
         <dl className="places">{ambassadors.map((a) => <div key={a.code}><dt>{a.place}</dt><dd>{a.people.join(', ')}</dd></div>)}</dl>
-        <p className="aside">Project MARS reports {figures.map((f) => `${f.value}${f.value === 32 ? '' : '+'} ${f.label}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
       </section>
       <section className="ways">
         <div className="wrap ways-in">

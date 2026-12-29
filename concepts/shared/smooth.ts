@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { flushSync } from 'react-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -33,4 +34,11 @@ export function restoreTo(y: number) {
     if (Math.abs(scrollY - y) > 4 && n++ < 12) setTimeout(go, 60);
   };
   go();
+}
+/** Opens one item and closes another without moving the one that was pressed. */
+export function holdStill(el: Element, change: () => void) {
+  const was = el.getBoundingClientRect().top;
+  flushSync(change);
+  const y = scrollY + el.getBoundingClientRect().top - was;
+  if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
 }

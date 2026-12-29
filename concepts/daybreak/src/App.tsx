@@ -42,7 +42,9 @@ function Shell() {
   useEffect(() => {
     if (seen.current !== loc.route) { seen.current = loc.route; if (arrival.y === null) scrollToTop(); document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }); }
     if (arrival.y !== null) { const y = arrival.y; arrival.y = null; restoreTo(y); return; }
-    const id = setTimeout(() => { const el = loc.sub ? document.getElementById(loc.sub) : null; if (el) scrollToEl(el, -70); }, 120);
+    const id = setTimeout(() => { const el = loc.sub ? document.getElementById(loc.sub) : null; if (!el) return;
+      // The mentor's text stands beside the list, so the list only moves as far as it takes to show the name.
+      if (loc.route === 'mentors' && innerWidth > 900) { const b = el.getBoundingClientRect(); if (b.bottom > innerHeight - 40) scrollToEl(el, b.height + 40 - innerHeight); } else scrollToEl(el, -92); }, 120);
     return () => clearTimeout(id);
   }, [loc]);
   return (

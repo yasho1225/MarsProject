@@ -17,9 +17,9 @@ def save(name, im, sizes, **info):
     data[name] = {**info, 'sizes': sizes, 'ratio': round(im.width / im.height, 4)}
 
 def rgb(n): return Image.open(SRC / f'{n}.jpg').convert('RGB')
-def tone(im, white=250.0, keep=.12):
+def tone(im, white=250.0, keep=.12, deep=1.0):
     """Brings a photograph to the two page colors: dark parts to basalt, light parts to ivory. A little of its own color stays."""
-    a = np.asarray(im.convert('RGB')).astype(float); g = np.clip((a @ [.3, .59, .11]) / white, 0, 1)[..., None]
+    a = np.asarray(im.convert('RGB')).astype(float); g = np.clip((a @ [.3, .59, .11]) / white, 0, 1)[..., None] ** deep
     dark, light = np.array([24, 18, 16.]), np.array([232, 225, 211.])
     return Image.fromarray(np.clip((dark + (light - dark) * g) * (1 - keep) + a * keep, 0, 255).astype('uint8'))
 JPL = 'NASA/JPL-Caltech/MSSS'
@@ -36,7 +36,7 @@ save('hero', im, S, what='Mount Sharp, seen from the rover', alt='Layered hills 
 land = im.copy(); land.putalpha(mask); save('heroland', land, S, what='', alt='', credit=JPL, id='PIA19912', page=pj('PIA19912'))
 
 # Other pages
-save('layers', tone(rgb('PIA21042').crop((6, 6, 1338, 1194)), 205), [800, 1332], what='Murray Buttes, lower Mount Sharp', alt='Two buttes of thin, stacked rock layers with a dusty slope between them.', credit=JPL, id='PIA21042', page=pj('PIA21042'), note='Toned to the colors of this site.')
+save('layers', tone(rgb('PIA21042').crop((6, 6, 1338, 1194)), 190, deep=1.7), [800, 1332], what='Murray Buttes, lower Mount Sharp', alt='Two buttes of thin, stacked rock layers with a dusty slope between them.', credit=JPL, id='PIA21042', page=pj('PIA21042'), note='Toned to the colors of this site.')
 save('valley', tone(rgb('PIA26011').crop((95, 142, 2800, 1180)), 235), [900, 1600, 2200], what='Marker Band Valley, seen from above', alt='A dark valley far below a slope covered in broken rock.', credit=JPL, id='PIA26011', page=pj('PIA26011'), note='Toned to the colors of this site.')
 save('sunset', tone(rgb('PIA19400').crop((4, 4, 1340, 1060)), 215), [800, 1336], what='Sunset in Gale crater', alt='The Sun, small and white, setting behind dark hills on Mars.', credit='NASA/JPL-Caltech/MSSS/Texas A&M Univ.', id='PIA19400', page=pj('PIA19400'), note='Toned to the colors of this site.')
 (HERE / 'src/photos.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')

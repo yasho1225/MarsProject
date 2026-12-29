@@ -27,18 +27,20 @@ function Footer() {
 
 /** The menu steps aside while you read down, and comes back when you scroll up, reach either end, or tab into it. */
 function useAway() {
-  const [away, setAway] = useState(false);
+  const [away, setAway] = useState(false), [top, setTop] = useState(true);
   useEffect(() => {
-    let y = scrollY;
-    const on = () => { const n = scrollY; if (Math.abs(n - y) < 6) return; setAway(n > y && n > 60 && (document.querySelector('.dock.is-inner') !== null || n + innerHeight < document.documentElement.scrollHeight - 60)); y = n; };
-    addEventListener('scroll', on, { passive: true });
-    return () => removeEventListener('scroll', on);
+    let y = scrollY, pressed = 0;
+    // Opening and closing something moves the page too. That is not reading back, so the menu stays away.
+    const press = () => { pressed = performance.now(); };
+    const on = () => { const n = scrollY; setTop(n < 60); if (Math.abs(n - y) < 6) return; if (n < y && n > 60 && performance.now() - pressed < 900) { y = n; return; } setAway(n > y && n > 60 && (innerWidth > 900 || n + innerHeight < document.documentElement.scrollHeight - 60)); y = n; };
+    addEventListener('scroll', on, { passive: true }); addEventListener('click', press, true);
+    return () => { removeEventListener('scroll', on); removeEventListener('click', press, true); };
   }, []);
-  return away;
+  return { away, top };
 }
 
 function Shell() {
-  const away = useAway();
+  const { away, top } = useAway();
   const { loc } = useRouter();
   const Page = pages[loc.route], seen = useRef(loc.route);
   useEffect(() => {
@@ -51,7 +53,7 @@ function Shell() {
     <>
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <header className="top"><Link to="home" className="top-name" aria-label="Project MARS, home">Project MARS</Link></header>
-      <nav className={`dock ${away ? 'is-away' : ''} ${loc.route === 'home' ? '' : 'is-inner'}`} aria-label="Main">{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="dock-go" href={forms.student}>Apply</a></nav>
+      <nav className={`dock ${away ? 'is-away' : ''} ${top ? 'is-top' : ''}`} aria-label="Main"><Link to="home" className="dock-name" aria-label="Project MARS, home">Project MARS</Link>{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="dock-go" href={forms.student}>Apply</a></nav>
       <main id="main" tabIndex={-1} key={loc.route} className={`page-${loc.route}`}><Page /></main>
       <Footer />
     </>

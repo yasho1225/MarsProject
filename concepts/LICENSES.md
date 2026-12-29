@@ -2,7 +2,7 @@
 
 ## Photographs
 
-NASA pictures are generally free to use without asking, as long as they do not suggest that NASA endorses anyone (nasa.gov/nasa-brand-center/images-and-media). USGS maps are public domain. No NASA logo is used. Pictures were cropped, resized and given soft edges. The hero has its sky cut out so the headline can stand behind the hills. No picture was made or changed with AI.
+NASA pictures are generally free to use without asking, as long as they do not suggest that NASA endorses anyone (nasa.gov/nasa-brand-center/images-and-media). USGS maps are public domain. No NASA logo is used. Pictures were cropped and resized. The ones in Look closer are also toned to ivory and near-black, which its credits page says. The hero has its sky cut out so the headline can stand behind the hills. No picture was made or changed with AI.
 
 | Used for | Picture | Credit |
 |---|---|---|
