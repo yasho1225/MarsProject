@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { fields, forms, mentorsIn, programs } from '../../shared/content';
+import { brief, fields, forms, mentorsIn, programs } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { reduced } from '../../shared/smooth';
 import { Dive } from './Dive';
@@ -26,12 +26,12 @@ function Hero() {
     <section className="hero" ref={el}>
       <div className="hero-scene">
         <img className="hero-back" src={src('hero')} srcSet={srcSet('hero')} sizes="(max-aspect-ratio: 3/2) 190vh, 100vw" alt={p.alt} fetchPriority="high" />
-        <h1 tabIndex={-1}><span>Look closer</span></h1>
+        <h1 tabIndex={-1}><span>Research mentors{' '}<br />for high schoolers</span></h1>
         <img className="hero-front" src={src('heroland')} srcSet={srcSet('heroland')} sizes="(max-aspect-ratio: 3/2) 190vh, 100vw" alt="" fetchPriority="high" />
       </div>
       <div className="hero-say">
-        <p>Project MARS gives high school students a mentor and helps them finish a real research project.</p>
-        <div className="hero-act"><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><span>Free one-on-one mentoring, all online</span></div>
+        <p>Project MARS matches you with a mentor who helps you do your own research project, from first question to finished paper.</p>
+        <div className="hero-act"><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><span>Free one-on-one mentoring. Online. No experience needed.</span></div>
       </div>
       <p className="credit hero-credit">Mount Sharp, Mars. Photo: {p.credit}</p>
     </section>
@@ -44,9 +44,9 @@ export function Home() {
     <>
       <Hero />
       <section className="why wrap">
-        <h2>Research should be open to every student.</h2>
-        <p className="lead">Many high school students want to try research but don’t have a lab or know a researcher. Project MARS gives them a mentor, teaches them how research works, and helps them finish a project of their own.</p>
-        <p className="lead">MARS stands for the Medical Association of Research and Science. We are not a space agency.</p>
+        <h2>What Project MARS does</h2>
+        <dl className="brief">{brief.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <p className="aside">MARS stands for the Medical Association of Research and Science. We are not a space agency.</p>
       </section>
       <Dive />
       <section className="yours">
@@ -65,7 +65,7 @@ export function Home() {
       </section>
       <section className="last">
         <Shot id="sunset" caption="Sunset in Gale crater. Fine dust turns the light near the Sun blue." />
-        <div className="last-say"><h2>What do you want to find out?</h2><p><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><Link className="lk" to="join">Other ways to join</Link></p></div>
+        <div className="last-say"><h2>Apply for a free mentor</h2><p><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><Link className="lk" to="join">Other ways to join</Link></p></div>
       </section>
     </>
   );

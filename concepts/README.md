@@ -4,7 +4,7 @@ Two separate sites for the Medical Association of Research and Science. They sha
 
 | | Look closer (`closer/`) | Marked up (`markup/`) |
 |---|---|---|
-| Idea | A project starts wide and ends with one clear answer. You scroll from a map of Mars to pebbles beside a rock while the text says, in general terms, what a student does. | A mentor's pen corrects the page, and what is left says plainly what Project MARS does. |
+| Idea | A project starts wide and ends with one clear answer. You scroll from a map of Mars to pebbles beside a rock while the text says, in general terms, what a student does. | Plain statements in large serif type, with a mentor's blue pen for the questions and underlines. |
 | First screen | The headline stands behind Mount Sharp | "High school students can't do real research", with the 't crossed out |
 | What you do | Zoom through the six steps of a student project | Change nine live science models, watch a paper get written week by week |
 | Pictures | Real NASA and USGS photographs | No photographs. Every figure is computed in the browser |

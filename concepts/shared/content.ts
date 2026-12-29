@@ -28,6 +28,15 @@ export const figures = [
   { value: 32, label: 'states reached' },
 ];
 
+/** The mission in direct words, as question and answer. Both home pages show this right after the first screen. */
+export const brief: [string, string][] = [
+  ['What is it?', 'An online research mentoring program run by high school students.'],
+  ['Who is it for?', 'High school students in grades 9 to 12, anywhere. You don’t need research experience.'],
+  ['What do you get?', 'A mentor who helps you choose a question, do the research, and write it up or present it.'],
+  ['What does it cost?', 'One-on-one mentoring is free.'],
+  ['How do you start?', 'Fill in the student form. We match you with a mentor, who emails you to set up the first session.'],
+];
+
 export type ProgramId = 'intro' | 'fair' | 'journal';
 export type Work = 'ask' | 'read' | 'design' | 'collect' | 'write' | 'present';
 export interface Week { label: string; title: string; text: string; work: Partial<Record<Work, number>>; optional?: boolean }

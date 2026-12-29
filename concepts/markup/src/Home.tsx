@@ -1,21 +1,18 @@
 import { useState } from 'react';
-import { figures as nums, forms, programs, type ProgramId } from '../../shared/content';
+import { brief, figures as nums, forms, programs, type ProgramId } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { scrollToEl } from '../../shared/smooth';
 import { figure, figures } from './figures';
-import { Cut, Hand, Mark, useInk } from './Pen';
+import { Hand, Mark, useInk } from './Pen';
 import { Exhibit, Plate } from './Plate';
 
 function Hero({ onPick }: { onPick: (id: string) => void }) {
   const [el, ink] = useInk<HTMLElement>(undefined, 0);
   return (
     <section className={`hero ${ink}`} ref={el}>
-      <h1 tabIndex={-1}>
-        <span className="vh">High school students can do real research, with a mentor.</span>
-        <span className="hero-line" aria-hidden="true">High school students{' '}<br className="wide" /><span className="nb">can<span className="hero-t">’t<Mark kind="strike" className="t1" /><Mark kind="strike" className="t2" /></span></span> do real research<span className="hero-dot"><Mark kind="caret" /><Hand className="hero-note">with a mentor</Hand>.</span></span>
-      </h1>
+      <h1 tabIndex={-1}>We help high school <br className="wide" />students do research <br className="wide" />with a <span className="penned">free mentor<Mark kind="under" /></span>.</h1>
       <div className="hero-deck">
-        <p>Project MARS pairs high school students with research mentors, online. One-on-one mentoring is free, and you don’t need any experience.</p>
+        <p>Project MARS matches you with a mentor who helps you do your own project, from first question to finished paper. It’s all online, and you don’t need any experience.</p>
         <div className="acts"><a className="btn" href={forms.student}>Apply as a student</a><Link className="lk" to="programs">See the three programs</Link></div>
       </div>
       <div className="strip">
@@ -26,31 +23,13 @@ function Hero({ onPick }: { onPick: (id: string) => void }) {
   );
 }
 
-/** What the project does, in general terms. Text in braces is what the mentor crosses out; what is left is true. */
-const truths = [
-  { text: 'Research is {not} for beginners.', note: 'No experience needed.' },
-  { text: 'You take part {in a lab} from anywhere.', note: 'It’s all online.' },
-  { text: 'You work {alone} with a mentor.', note: 'One-on-one is free.' },
-];
-function Truth({ text, note, n }: { text: string; note: string; n: number }) {
-  const [el, ink] = useInk<HTMLLIElement>(undefined, 0.1);
-  const [a, cut, b] = text.split(/[{}]/);
-  return (
-    <li ref={el} className={`truth truth-${n} ${ink}`}>
-      <p className="truth-q"><span className="vh">{a.trim()}{b}</span><span aria-hidden="true">{a}<Cut>{cut}</Cut>{b}</span></p>
-      <p className="truth-n"><Hand>{note}</Hand></p>
-    </li>
-  );
-}
 function Mission() {
+  const [el, ink] = useInk<HTMLElement>(undefined, 0.25);
   return (
-    <section className="mission" aria-labelledby="mission-h">
+    <section className={`mission ${ink}`} aria-labelledby="mission-h" ref={el}>
       <div className="wrap">
-        <header className="mission-head">
-          <h2 id="mission-h">Research should be open to every high school student.</h2>
-          <p>Many students want to try research but don’t have a lab or know a researcher. We give them a mentor, teach them how research works, and help them finish a project of their own.</p>
-        </header>
-        <ol className="truths">{truths.map((d, i) => <Truth key={d.text} {...d} n={i + 1} />)}</ol>
+        <h2 id="mission-h">What Project MARS does</h2>
+        <dl>{brief.map(([q, a]) => <div key={q}><dt><Hand>{q}</Hand></dt><dd>{a}</dd></div>)}</dl>
       </div>
     </section>
   );
@@ -97,12 +76,12 @@ function Who() {
   );
 }
 
-function Someday() {
+function Apply() {
   const [el, ink] = useInk<HTMLElement>(undefined, 0.35);
   return (
     <section ref={el} className={`someday ${ink}`} aria-labelledby="some-h">
       <div className="wrap">
-        <h2 id="some-h"><span className="vh">This year I’ll do research.</span><span aria-hidden="true"><span className="some-cut"><Hand>This year</Hand><Cut>Someday</Cut></span> I’ll do research.</span></h2>
+        <h2 id="some-h">Apply for a <span className="penned">free mentor<Mark kind="under" /></span>.</h2>
         <div className="someday-row">
           <div className="acts"><a className="btn" href={forms.student}>Apply as a student</a><a className="btn is-line" href={forms.mentor}>Become a mentor</a></div>
           <p>The student form asks for your grade, your interests and the hours you are free. <Link className="in" to="join">See everything it asks</Link>, or find out how to <Link className="in" to="join" sub="chapter">start a chapter</Link>.</p>
@@ -121,7 +100,7 @@ export function Home() {
       <Contents />
       <Lab id={id} setId={setId} />
       <Who />
-      <Someday />
+      <Apply />
     </>
   );
 }
