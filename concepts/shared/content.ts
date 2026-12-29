@@ -37,6 +37,16 @@ export const brief: [string, string][] = [
   ['How do you start?', 'Fill in the student form. We match you with a mentor, who emails you to set up the first session.'],
 ];
 
+/** How a project works, in general terms. The order follows the published program schedules. */
+export const steps: { name: string; line: string }[] = [
+  { name: 'Ask', line: 'Start with a subject you care about. Your mentor helps you narrow it down to one question you can answer.' },
+  { name: 'Read', line: 'Find out what other people already know. You learn how to read research papers and spot what is still missing.' },
+  { name: 'Plan', line: 'Decide how you will answer your question, and get feedback from your mentor before you begin.' },
+  { name: 'Collect', line: 'Gather your data. When something does not work, you and your mentor sort it out together.' },
+  { name: 'Analyze', line: 'Turn the data into numbers and graphs. Then work out what they tell you, and what they do not.' },
+  { name: 'Share', line: 'Write it up and present it. Mentors help you get ready for a science fair or a high school journal.' },
+];
+
 export type ProgramId = 'intro' | 'fair' | 'journal';
 export type Work = 'ask' | 'read' | 'design' | 'collect' | 'write' | 'present';
 export interface Week { label: string; title: string; text: string; work: Partial<Record<Work, number>>; optional?: boolean }

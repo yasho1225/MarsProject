@@ -1,0 +1,57 @@
+{
+ "dusk": {
+  "what": "Gale crater, morning and afternoon",
+  "alt": "A wide Martian valley under a sky that runs from amber to deep blue, with a long sunlit slope on the right.",
+  "credit": "NASA/JPL-Caltech",
+  "note": "NASA combined black-and-white pictures from a morning and an afternoon and added the color. The rover is cropped out.",
+  "id": "PIA24937",
+  "page": "https://images.nasa.gov/details/PIA24937",
+  "sizes": [
+   900,
+   1932
+  ],
+  "ratio": 3.0187
+ },
+ "dunes": {
+  "what": "Dunes in Nili Patera, from orbit",
+  "alt": "Smooth red sand dunes seen from straight above, flowing around islands of pale rock.",
+  "credit": "NASA/JPL-Caltech/Univ. of Arizona",
+  "note": "Color enhanced by NASA.",
+  "id": "PIA18244",
+  "page": "https://images.nasa.gov/details/PIA18244",
+  "sizes": [
+   900,
+   1600,
+   2400
+  ],
+  "ratio": 1.6
+ },
+ "ripples": {
+  "what": "A dune and ripples, from orbit",
+  "alt": "A tall blue-gray dune crossing a field of fine, curling sand ripples, seen from straight above.",
+  "credit": "NASA/JPL-Caltech/Univ. of Arizona",
+  "note": "Color enhanced by NASA.",
+  "id": "PIA24036",
+  "page": "https://images.nasa.gov/details/PIA24036",
+  "sizes": [
+   900,
+   1600,
+   2400
+  ],
+  "ratio": 1.3333
+ },
+ "slabs": {
+  "what": "The Kimberley, Gale crater",
+  "alt": "Broad slabs of sandstone leading toward the layered foothills of a mountain on Mars.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "note": "Colors are NASA’s white-balanced version.",
+  "id": "PIA19839",
+  "page": "https://images.nasa.gov/details/PIA19839",
+  "sizes": [
+   900,
+   1600,
+   2400
+  ],
+  "ratio": 2.4039
+ }
+}

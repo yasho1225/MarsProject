@@ -1,7 +1,7 @@
 /**
  * Every photograph on this site, with its source and the words used for people who cannot see it.
  * Files are made by scripts/photos.py. Nothing here is generated or composited: pictures are cropped, resized and, where
- * `note` says so, given a transparent sky or soft edges so type or a wider map can sit behind them.
+ * `note` says so, given a transparent sky so type can sit behind them.
  */
 export interface Photo { alt: string; what: string; credit: string; id: string; page: string; note?: string; sizes: number[]; ratio: number }
 import data from './photos.json';

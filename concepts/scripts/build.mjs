@@ -1,5 +1,5 @@
 /**
- * Builds both sites into out/. SITE=closer or SITE=markup builds only that one.
+ * Builds both sites into out/. SITE=closer or SITE=daybreak builds only that one.
  *   node scripts/build.mjs            real pages for every route, prerendered, for any static host
  *   node scripts/build.mjs --preview  single-page build with # routes, marked noindex, for private previews
  * Optional: SITE_URL=https://example.org adds canonical links, absolute social images and a sitemap.
@@ -15,19 +15,18 @@ process.env.VITE_ROUTER = preview ? 'hash' : 'path';
 process.env.SITE_BASE ??= preview ? './' : '/';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-for (const site of (process.env.SITE ? [process.env.SITE] : ['closer', 'markup'])) {
+for (const site of (process.env.SITE ? [process.env.SITE] : ['closer', 'daybreak'])) {
   const dir = resolve(root, site), out = resolve(root, 'out', site);
   await build({ root: dir, configFile: resolve(dir, 'vite.config.ts'), logLevel: 'warn' });
   mkdirSync(resolve(out, 'licenses'), { recursive: true });
   for (const [from, to] of [['node_modules/react/LICENSE', 'react.txt'], ['node_modules/lenis/LICENSE', 'lenis.txt'],
-    ...(site === 'closer' ? [['node_modules/@fontsource-variable/special-gothic/LICENSE', 'special-gothic.txt']]
-      : [['node_modules/@fontsource-variable/stix-two-text/LICENSE', 'stix-two-text.txt'], ['node_modules/@fontsource-variable/libre-franklin/LICENSE', 'libre-franklin.txt'], ['node_modules/@fontsource/nothing-you-could-do/LICENSE', 'nothing-you-could-do.txt']])]) cpSync(resolve(root, from), resolve(out, 'licenses', to));
+    ...(site === 'closer' ? [['node_modules/@fontsource-variable/special-gothic/LICENSE', 'special-gothic.txt']] : [['node_modules/@fontsource-variable/mona-sans/LICENSE', 'mona-sans.txt']])]) cpSync(resolve(root, from), resolve(out, 'licenses', to));
   // The Latin fonts are asked for early, so headlines do not change shape after the first paint.
   const fonts = readdirSync(resolve(out, 'assets')).filter((f) => /-latin-(400|wght|full|standard|wdth)-normal.*\.woff2$/.test(f))
     .map((f) => `<link rel="preload" href="${process.env.SITE_BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`).join('');
   const shell = readFileSync(resolve(out, 'index.html'), 'utf8').replace('<!--head-->', fonts + '<!--head-->');
   if (preview) {
-    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Design preview of a website for Project MARS, a student-run nonprofit that pairs high school students with research mentors. ${{ closer: 'Cinematic version: a scroll zoom from a map of Mars down to pebbles, on ivory and dark rock.', markup: 'Editorial version: large serif type corrected by a blue pen, with nine live science figures.' }[site]}">`));
+    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Design preview of a website for Project MARS, a student-run nonprofit that pairs high school students with research mentors. ${{ closer: 'A real photo of Mount Sharp behind the headline, and six rock-colored layers that show how a project works.', daybreak: 'Sunrise over Mars, with the planet lighting up as the page explains how a project works.' }[site]}">`));
     continue;
   }
   const ssr = resolve(root, '.ssr', site);
