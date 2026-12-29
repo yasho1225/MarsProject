@@ -1,0 +1,83 @@
+{
+ "hero": {
+  "what": "Mount Sharp, seen from the rover",
+  "alt": "Layered hills on Mars under a pale sky, with a dark ridge in front and tan cliffs behind.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA19912",
+  "page": "https://images.nasa.gov/details/PIA19912",
+  "note": "Toned to the colors of this site. The sky is continued in flat color above the picture.",
+  "sizes": [
+   900,
+   1500,
+   2268
+  ],
+  "ratio": 2.0469
+ },
+ "heroland": {
+  "what": "",
+  "alt": "",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA19912",
+  "page": "https://images.nasa.gov/details/PIA19912",
+  "sizes": [
+   900,
+   1500,
+   2268
+  ],
+  "ratio": 2.0469
+ },
+ "layers": {
+  "what": "Murray Buttes, lower Mount Sharp",
+  "alt": "Two buttes of thin, stacked rock layers with a dusty slope between them.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA21042",
+  "page": "https://images.nasa.gov/details/PIA21042",
+  "note": "Toned to the colors of this site.",
+  "sizes": [
+   800,
+   1332
+  ],
+  "ratio": 1.1212
+ },
+ "valley": {
+  "what": "Marker Band Valley, seen from above",
+  "alt": "A dark valley far below a slope covered in broken rock.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA26011",
+  "page": "https://images.nasa.gov/details/PIA26011",
+  "note": "Toned to the colors of this site.",
+  "sizes": [
+   900,
+   1600,
+   2200
+  ],
+  "ratio": 2.606
+ },
+ "sunset": {
+  "what": "Sunset in Gale crater",
+  "alt": "The Sun, small and white, setting behind dark hills on Mars.",
+  "credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+  "id": "PIA19400",
+  "page": "https://images.nasa.gov/details/PIA19400",
+  "note": "Toned to the colors of this site.",
+  "sizes": [
+   800,
+   1336
+  ],
+  "ratio": 1.2652
+ },
+ "slabs": {
+  "what": "Flat sandstone slabs at Kimberley, Gale crater",
+  "alt": "Broken, flat slabs of rock leading toward low hills on Mars.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA19839",
+  "page": "https://images.nasa.gov/details/PIA19839",
+  "note": "Toned to the colors of this site. The top fades into the page.",
+  "sizes": [
+   900,
+   1600,
+   2460
+  ],
+  "ratio": 2.261
+ }
+}
