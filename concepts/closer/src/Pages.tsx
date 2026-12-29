@@ -9,7 +9,7 @@ const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel
 
 export function Programs() {
   const { loc } = useRouter();
-  const id = (programs.some((p) => p.id === loc.sub) ? loc.sub : 'fair') as ProgramId, p = program(id);
+  const id = (programs.some((p) => p.id === loc.sub) ? loc.sub : 'intro') as ProgramId, p = program(id);
   const [open, setOpen] = useState(0);
   useEffect(() => setOpen(0), [id]);
   const rows = p.weeks.length ? p.weeks.map((w) => ({ k: w.label + (w.optional ? ', optional' : ''), t: w.title, x: w.text })) : [];
@@ -18,8 +18,8 @@ export function Programs() {
       <section className="strata" aria-labelledby="prog-h">
         <div className="strata-photo"><Shot id="layers" eager sizes="(max-width: 1000px) 100vw, 42vw" caption="Rock layers at Murray Buttes, laid down one after another." /></div>
         <div className="strata-main">
-        <h1 tabIndex={-1}>From a question to a paper in six to eight weeks</h1>
-        <p className="lead strata-lead">That is the plan for Science Fair and Journal Research. If research is new to you, start with the introduction. Mentors teach all three online.</p>
+        <h1 tabIndex={-1}>Three online research programs</h1>
+        <p className="lead strata-lead">Mentors teach all three. If research is new to you, start with the introduction. Science Fair and Journal Research take six to eight weeks.</p>
           <nav className="pick" aria-label="Choose a program">{programs.map((q) => <Link key={q.id} to="programs" sub={q.id} aria-current={q.id === id ? 'true' : undefined}>{q.short}</Link>)}</nav>
           <h2 id="prog-h">{p.name}</h2>
           <p className="lead">{p.intro}</p>
@@ -49,7 +49,7 @@ export function Programs() {
 
 export function Mentors() {
   const { loc, go } = useRouter();
-  const [field, setField] = useState<FieldId | ''>(''), [open, setOpen] = useState('');
+  const [field, setField] = useState<FieldId | ''>(''), [open, setOpen] = useState(mentors[0].name);
   useEffect(() => { if (fields.some((f) => f.id === loc.sub)) setField(loc.sub as FieldId); }, [loc.sub]);
   const shown = field ? mentorsIn(field) : mentors;
   return (
@@ -61,7 +61,7 @@ export function Mentors() {
       <section className="roster wrap" aria-label="Mentors">
         <div className="roster-fields" role="group" aria-label="Filter by field">
           <button type="button" aria-pressed={!field} onClick={() => { setField(''); go('mentors'); }}>Every field</button>
-          {fields.map((f) => <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => { setField(f.id); setOpen(''); }}>{f.name}</button>)}
+          {fields.map((f) => <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => { setField(f.id); setOpen(mentorsIn(f.id)[0]?.name ?? ''); }}>{f.name}</button>)}
         </div>
         <div>
           <p className="roster-n" role="status">{shown.length} {shown.length === 1 ? 'mentor' : 'mentors'}{field && ` in ${fields.find((f) => f.id === field)!.name.toLowerCase()}`}</p>
@@ -71,7 +71,7 @@ export function Mentors() {
       </section>
       <section className="ways">
         <div className="wrap ways-in is-two">
-          <h2>Could you be the tenth?</h2>
+          <h2>Become a mentor</h2>
           <div><p className="lead">Mentoring takes two hours a month for each student or pod. You need research experience you can teach from, whether you are in high school, at university or a professor.</p><p><a className="btn is-light" href={forms.mentor} {...out(forms.mentor)}>Apply to mentor</a></p></div>
         </div>
       </section>
@@ -97,7 +97,7 @@ export function About() {
       </section>
       <section className="ways">
         <div className="wrap ways-in">
-          <h2>Beyond the projects</h2>
+          <h2>Speakers, partner and blog</h2>
           <div><h3>Guest speakers</h3><p>{speakers}</p></div>
           <div><h3>Partner: {partner.name}</h3><p>{partner.full}. {partner.text}</p></div>
           <div className="reads"><h3>From the blog</h3><ul>{articles.map((a) => <li key={a.href}><a className="in" href={a.href} {...out(a.href)}>{a.title}</a><span>{a.topic}</span></li>)}</ul></div>
@@ -118,7 +118,7 @@ export function Join() {
   return (
     <>
       <section className="gate">
-        <div className="wrap gate-top"><h1 tabIndex={-1}>Five ways in</h1><p className="lead">Pick one to see who it is for and what the form asks, before you open it.</p></div>
+        <div className="wrap gate-top"><h1 tabIndex={-1}>Join Project MARS</h1><p className="lead">There are five ways to join. Pick one to see who it is for and what the form asks.</p></div>
         <nav className="gate-pick wrap" aria-label="Choose a role">{roles.map((x) => <Link key={x.id} to="join" sub={x.id} aria-current={x.id === id ? 'true' : undefined}>{x.name}</Link>)}</nav>
         <div className="wrap gate-in" key={id}>
           <div className="gate-head"><h2>{r.line}</h2><p className="lead">{r.who}</p><p><a className="btn is-light" href={r.href} {...out(r.href)}>{r.action}</a></p><p className="small">{r.href.startsWith('http') ? 'Opens a Google Form run by Project MARS.' : 'Opens your email app.'}</p></div>

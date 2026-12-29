@@ -21,14 +21,18 @@ function Bar() {
   }, []);
   useEffect(() => {
     if (!open) return;
+    // The menu covers the page, so the page behind it is out of reach until it closes.
+    const behind = document.querySelectorAll<HTMLElement>('#main, .foot'), root = document.documentElement;
+    behind.forEach((el) => { el.inert = true; }); root.style.overflow = 'hidden';
+    const wide = matchMedia('(min-width: 721px)'), shut = () => setOpen(false); wide.addEventListener('change', shut);
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
-    addEventListener('keydown', key); return () => removeEventListener('keydown', key);
+    addEventListener('keydown', key); return () => { removeEventListener('keydown', key); wide.removeEventListener('change', shut); behind.forEach((el) => { el.inert = false; }); root.style.overflow = ''; };
   }, [open]);
   return (
     <header className={`bar is-${state} ${open ? 'is-open' : ''}`}>
       <Link to="home" className="bar-name" aria-label="Project MARS, home">Project MARS</Link>
       <button ref={btn} type="button" className="bar-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
-      <nav id="menu" aria-label="Main">{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="bar-go" href={forms.student}>Apply</a></nav>
+      <nav id="menu" aria-label="Main" data-lenis-prevent={open || undefined}>{nav.map(([r, n]) => <Link key={r} to={r}>{n}</Link>)}<a className="bar-go" href={forms.student}>Apply</a></nav>
     </header>
   );
 }

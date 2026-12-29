@@ -30,7 +30,7 @@ function useAway() {
   const [away, setAway] = useState(false);
   useEffect(() => {
     let y = scrollY;
-    const on = () => { const n = scrollY; if (Math.abs(n - y) < 6) return; setAway(n > y && n > innerHeight * 0.5 && n + innerHeight < document.documentElement.scrollHeight - 60); y = n; };
+    const on = () => { const n = scrollY; if (Math.abs(n - y) < 6) return; setAway(n > y && n > 60 && (document.querySelector('.dock.is-inner') !== null || n + innerHeight < document.documentElement.scrollHeight - 60)); y = n; };
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
   }, []);

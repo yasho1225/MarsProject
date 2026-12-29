@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { brief, forms, mentors, programs, steps } from '../../shared/content';
+import { brief, forms, mentors, programs, slug, steps } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { Planet } from './Planet';
 import { Wide } from './parts';
@@ -46,7 +46,7 @@ export function Home() {
       </section>
       <section className="faces wrap" aria-labelledby="faces-h">
         <div><h2 id="faces-h">Your mentor has done research too</h2><p className="lead">You can ask for the mentor you want on the form. These are the nine people and what they work on.</p><Link className="lk" to="mentors">Read about the mentors</Link></div>
-        <ul>{mentors.map((m) => <li key={m.name}><b>{m.name}</b><span>{m.topic}</span></li>)}</ul>
+        <ul>{mentors.map((m) => <li key={m.name}><Link to="mentors" sub={slug(m.name)}><b>{m.name}</b><span>{m.topic}</span></Link></li>)}</ul>
       </section>
       <Wide id="dusk"><h2>Apply for a free mentor</h2><p className="acts"><a className="btn" href={forms.student}>Apply as a student</a><Link className="lk" to="join">Other ways to join</Link></p></Wide>
     </>

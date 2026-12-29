@@ -267,3 +267,6 @@ export const privacy: [string, string][] = [
   ['If you are under 18', 'Talk to a parent or guardian before you send personal details, and include them in arrangements with a mentor.'],
   ['Asking about your information', `To see, correct or delete something you submitted, email ${org.email}.`],
 ];
+
+/** The address of a mentor on the mentors page. */
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');

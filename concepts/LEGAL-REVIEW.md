@@ -12,13 +12,11 @@ A careful check, not legal advice, and no promise that either site meets every l
 6. **Executive Council.** No application form was found. The sites ask people to email instead.
 7. **Finished work.** The published text says students finish with an abstract, a paper and a symposium talk. Confirm that this is true for the introduction program too.
 8. **Student data.** Applications go to Google Forms, some of them from minors. Write a privacy policy that says who reads the answers, how long they are kept and how to delete them. If children under 13 could apply, COPPA applies.
-9. **Two pictures with partner credits.** See `LICENSES.md`.
 
 ## Checked
 
-- **Affiliation:** no NASA, ESA, university or school logo. "Look closer" says that the group is not a space agency.
-- **Science:** the sites make no claim about findings on Mars. False color is named beside the picture. The models in "Marked up" are called simplified, and not medical advice.
-- **The drawn papers** are marked as written for the site.
+- **Affiliation:** no NASA, ESA, university or school logo. Both sites say that the group is not a space agency.
+- **Science:** the sites make no claim about findings on Mars. Changed color is named on the credits page.
 - **Privacy:** no cookies, analytics, trackers or outside fonts.
 - **Links:** forms, blog posts, Instagram and email go to the addresses the group publishes. No form was submitted. The Instagram page and the three blog posts could not be opened from the build environment, so click them once.
 - **Security:** no form of its own, no server, no keys. `npm audit` found no known problems in shipped packages.

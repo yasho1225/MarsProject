@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ambassadors, articles, faqGroups, fields, figures, formats, forms, mentors, mentorsIn, org, outputs, partner, privacy, program, programs, role, roles, speakers, team, type FieldId, type ProgramId, type RoleId } from '../../shared/content';
+import { ambassadors, articles, faqGroups, fields, figures, formats, forms, mentors, mentorsIn, org, outputs, partner, privacy, program, programs, role, roles, slug, speakers, team, type FieldId, type ProgramId, type RoleId } from '../../shared/content';
 import { Email } from '../../shared/Email';
 import { Link, useRouter } from '../../shared/router';
 import { Opening } from './parts';
@@ -26,7 +26,7 @@ export function Programs() {
         {id === 'intro' && <p className="note">Dates and length are not published yet. Ask when you apply.</p>}
       </section>
       <section className="dark"><div className="wrap split">
-        <h2>Work one-on-one, or in a group</h2>
+        <h2>Work one‑on‑one, or in a group</h2>
         <div className="pair">{formats.map((f) => <div key={f.id}><h3>{f.name}</h3><p>{f.line}</p><ul>{f.points.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
       </div></section>
       <section className="wrap split pad">
@@ -35,6 +35,12 @@ export function Programs() {
       </section>
     </>
   );
+}
+
+/** On a phone a bio starts at three lines; the rest is one tap away. Everywhere else it is simply open. */
+function Bio({ text }: { text: string }) {
+  const [all, setAll] = useState(false);
+  return <div><p className={all ? '' : 'is-short'}>{text}</p><button type="button" className="more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Read less' : 'Read more'}</button></div>;
 }
 
 export function Mentors() {
@@ -47,7 +53,7 @@ export function Mentors() {
       <section className="wrap" aria-label="Mentors">
         <div className="tabs is-fields" role="group" aria-label="Show mentors by field"><button type="button" aria-pressed={!field} onClick={() => setField('')}>All fields</button>{fields.map((f) => <button key={f.id} type="button" aria-pressed={field === f.id} onClick={() => setField(f.id)}>{f.name}</button>)}</div>
         <p className="count" role="status">{shown.length} {shown.length === 1 ? 'mentor' : 'mentors'}</p>
-        <ul className="bios">{shown.map((m) => <li key={m.name}><div><h2>{m.name}</h2><p className="bios-t">{m.topic}</p>{m.note && <p className="bios-n">{m.note}</p>}</div><p>{m.bio}</p></li>)}</ul>
+        <ul className="bios">{shown.map((m) => <li key={m.name} id={slug(m.name)}><div><h2>{m.name}</h2><p className="bios-t">{m.topic}</p>{m.note && <p className="bios-n">{m.note}</p>}</div><Bio text={m.bio} /></li>)}</ul>
         <p className="note">Mentors are placed by availability. On the form you can say whether you would rather wait for your first choice or start with someone else.</p>
       </section>
       <section className="dark"><div className="wrap split"><h2>Want to be a mentor?</h2><div><p className="lead">It takes two hours a month for each student or pod. You need research experience you can teach from. High school students, university students and professors can all apply.</p><a className="btn" href={forms.mentor}>Apply to mentor</a></div></div></section>

@@ -31,7 +31,7 @@ function Hero() {
       </div>
       <div className="hero-say">
         <p>Project MARS matches you with a mentor who helps you do your own research project, from first question to finished paper.</p>
-        <div className="hero-act"><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><span>Free one-on-one mentoring. Online. No experience needed.</span></div>
+        <div className="hero-act"><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><span>Free one-on-one mentoring. Online. Grades&nbsp;9&nbsp;to&nbsp;12.</span></div>
       </div>
       <p className="credit hero-credit">Mount Sharp, Mars. Photo: {p.credit}</p>
     </section>
@@ -53,7 +53,7 @@ export function Home() {
         <div className="wrap">
           <h2>Choose a program</h2>
           <p className="lead yours-lead">All three are taught online by mentors. If research is new to you, start with the introduction.</p>
-          <ul className="yours-list">{programs.map((p) => <li key={p.id}><Link to="programs" sub={p.id}><span className="yours-n">{p.name}</span><span className="yours-l">{p.line}</span><span className="yours-w">{p.weeks.length ? p.length : p.forWhom}</span></Link></li>)}</ul>
+          <ul className="yours-list">{programs.map((p) => <li key={p.id}><Link to="programs" sub={p.id}><span className="yours-n">{p.name}</span><span className="yours-l">{p.line}</span><span className="yours-w">{p.weeks.length ? p.length : 'For beginners'}</span></Link></li>)}</ul>
         </div>
       </section>
       <section className="who wrap">

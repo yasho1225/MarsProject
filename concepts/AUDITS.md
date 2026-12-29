@@ -1,38 +1,33 @@
 # Independent reviews
 
-Each round was done by a reviewer that had not built the site, looking at the rendered pages in Chromium with Playwright. New reviewers did rounds one, two and three. The round three reviewers also did the recheck. Scores are theirs. The target in the brief was 9.5, and neither site reached it.
+Each review was done by a reviewer that had not built the site, looking at the rendered pages in Chromium with the Playwright CLI. Scores are theirs. The target in the brief was 9.5, and neither site reached it.
 
-Weights: aesthetic 20, originality 15, motion 15, typography, mission clarity, science, mobile and accessibility, technical 10 each.
+## Current sites, 28 December 2026
 
-| | Round 1 | Round 2 | Round 3 | Recheck |
+One reviewer, two rounds. The same reviewer did the second round after the fixes.
+
+| | Look closer, round 1 | round 2 | Daybreak, round 1 | round 2 |
 |---|---|---|---|---|
-| Look closer | 7.6 | 7.8 | 7.9, later corrected to 8.0 | 8.0 |
-| Marked up | 7.8 | 7.8 | 7.8 | 7.9 |
+| **Overall** | 7.4 | **8.7** | 8.6 | **9.0** |
+| First-screen clarity | 5.5 to 9.2 | 9.0 | 9.0 | 9.1 |
+| Motion serves the message | 8.3 | 8.9 | 8.6 | 9.0 |
+| Visual quality | 8.5 | 8.6 | 8.9 | 9.0 |
+| Typography | 8.6 | 8.8 | 8.5 | 8.8 |
+| Layout | 7.8 | 8.4 | 8.2 | 8.7 |
+| Copy | 8.7 | 9.0 | 9.0 | 9.1 |
+| Mobile | 8.2 | 8.5 | 8.2 | 8.9 |
+| Usability | 7.9 | 8.5 | 8.4 | 8.9 |
+| Accessibility | 8.4 | 8.5 | 8.4 | 8.7 |
 
-## Recheck by category
+Fixed after round 1: the mountain covered the headline on short windows, the layers left the screen one over the other, the phone menu of Daybreak did not cover the page, and there was a stretch without text after its first screen.
 
-| | Look closer | Marked up |
-|---|---|---|
-| Aesthetic | 8.2 | 8 |
-| Originality | 8.5 | 8 |
-| Motion | 8.0 | 7.5 |
-| Typography | 7.0 | 8 |
-| Mission clarity | 9.0 | 9 |
-| Science | 9.0 | 8 |
-| Mobile and accessibility | 6.5 | 7 |
-| Technical | 7.0 | 8 |
+Fixed after round 2, not scored again: the menu over the first screen on short windows, 320 px phones, text on the bright edge of the planet, small text in the programs and mentors sections, photo credits that were hard to read, and "Read less" on the mentor biographies.
 
-## Fixed after the recheck, not scored again
+What the reviewer says is between these sites and 9.5: the second half of each home page is clean but conventional.
 
-- Look closer: the first zoom text was squeezed on phones, the first screen in landscape on phones had no mission line, the scale bar was wrong while two scales were on screen, the measured size reset after coming back, and the Read and Plan texts now change with their pictures.
-- Marked up: a heading was cut by the paper on phones, weeks lit up too early on phones, the worm crawled out of its plate, one nerve cell caption was wrong at setting 6, the drawn papers now carry readable text, and they stay side by side on tablets.
+## Earlier versions
 
-The reviewers expected these fixes to bring about 8.3 and 8.2. That is their estimate, not a score.
-
-## What they said would lift each site further
-
-- Look closer: one real student project, shown from question to result, with permission. Pictures on the Mentors and Join pages.
-- Marked up: the pen doing more on the inner pages, and one mentor page at the scale of the dark nerve cell band.
+The first Look closer (a zoom from orbit to pebbles) ended at 8.0. The dropped site, Marked up, ended at 7.9.
 
 ## Checked by script
 

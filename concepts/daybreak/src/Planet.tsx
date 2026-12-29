@@ -35,9 +35,9 @@ void main() {
     col = mix(col, dust * .85, edge * .55) + dusk * pow(1. - n.z, 7.) * smoothstep(-.2, .25, flat_) * .5;
     col *= 1. - smoothstep(1. - px, 1. + px, d);
   }
-  if (d > 1. - px) {
-    float a = max(0., d - 1.), s = smoothstep(-.32, .5, dot(vec3(p / d, 0.), sun));
-    col += (dusk * exp(-min(a * 70., 30.)) * .75 + dust * exp(-min(a * 16., 30.)) * .16) * s * smoothstep(1. - px, 1. + px, d);
+  if (d > 1. - px && d < 1.4) {
+    float a = max(0., d - 1.), s = (1. - smoothstep(.25, .4, a)) * smoothstep(-.32, .5, dot(vec3(p / d, 0.), sun));
+    col += (dusk * exp(-a * 70.) * .75 + dust * exp(-a * 16.) * .16) * s * smoothstep(1. - px, 1. + px, d);
   }
   col = max(col, vec3(1e-5)); col = pow(col / (1. + col * .22), vec3(1. / 2.2));
   col = max(col, vec3(.0393, .0353, .0432));
@@ -50,16 +50,16 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 /** `turn` is the angle between you and the Sun as seen from the planet, in degrees: 120 is a thin edge of light, 20 is full day. */
 const poses = (W: number, H: number): { rise: Pose; aside: Pose; day: Pose } => {
-  const phone = W <= 900, R = phone ? Math.max(W * 1.25, H * 0.62) : Math.max(W * 0.72, H * 0.95), s = phone ? H * 0.34 : Math.min(H * 0.42, W * 0.235);
-  const rise: Pose = { x: W * 0.5, y: H * (phone ? 0.47 : 0.5) + R, r: R, lon: -98, side: [-0.2, 0.98], turn: 141 };
-  const aside: Pose = phone ? { x: W * 0.5, y: H * 0.19, r: H * 0.155, lon: -80, side: [-0.8, 0.6], turn: 132 } : { x: W - s * 1.02 - W * 0.03, y: H * 0.5, r: s, lon: -84, side: [-0.86, 0.5], turn: 118 };
+  const phone = W <= 900 && (H > 600 || W < 641), R = phone ? Math.max(W * 1.25, H * 0.62) : Math.max(W * 0.72, H * 0.95), s = phone ? H * 0.34 : Math.min(H * 0.42, W * 0.235);
+  const rise: Pose = { x: W * 0.5, y: H * (phone ? (H < 600 ? 0.49 : 0.47) : H <= 520 ? 0.74 : H <= 600 ? 0.62 : 0.52) + R, r: R, lon: -98, side: [-0.2, 0.98], turn: 141 };
+  const aside: Pose = phone ? { x: W * 0.5, y: H * 0.19, r: H * 0.155, lon: -80, side: [-0.8, 0.6], turn: 132 } : { x: W - s * 1.02 - W * 0.03, y: H * 0.5, r: s, lon: -84, side: [-0.86, 0.5], turn: 136 };
   return { rise, aside, day: { ...aside, lon: -64, turn: 22 } };
 };
 
 export function Planet({ hero, steps }: { hero: React.RefObject<HTMLElement | null>; steps: React.RefObject<HTMLElement | null> }) {
   const cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = cv.current!, gl = c.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const c = cv.current!, gl = c.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
     if (!gl) { c.parentElement!.classList.add('no-planet'); return; }
     const make = (type: number, s: string) => { const x = gl.createShader(type)!; gl.shaderSource(x, s); gl.compileShader(x); return x; };
     const pr = gl.createProgram()!; gl.attachShader(pr, make(gl.VERTEX_SHADER, vert)); gl.attachShader(pr, make(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(pr);
@@ -87,18 +87,18 @@ export function Planet({ hero, steps }: { hero: React.RefObject<HTMLElement | nu
     const calm = reduced();
     function paint() {
       raf = 0; if (dead || ready < 2 || !W) return;
-      const s = steps.current!.getBoundingClientRect(), { rise, aside, day } = poses(W, H), phone = W <= 900;
+      const s = steps.current!.getBoundingClientRect(), { rise, aside, day } = poses(W, H), phone = W <= 900 && (H > 600 || W < 641);
       const past = Math.max(0, -hero.current!.getBoundingClientRect().top), strip = phone && s.top < H * 0.42;
       c.classList.toggle('is-strip', strip);
       let q: Pose;
       const go = (a: Pose, b: Pose, t: number): Pose => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), r: mix(a.r, b.r, t), lon: mix(a.lon, b.lon, t), turn: mix(a.turn, b.turn, t), side: [mix(a.side[0], b.side[0], t), mix(a.side[1], b.side[1], t)] });
       // Leaving the first screen, the planet shrinks and rises before it moves aside, so it clears the text coming up.
       const leave = (a: Pose, b: Pose, t: number) => { const f = ease(1 - (1 - t) ** 2); return { ...go(a, b, ease(t)), r: mix(a.r, b.r, f), y: mix(a.y, b.y, f) }; };
-      hero.current!.style.setProperty('--gone', Math.min(1, past / (H * 0.3)).toFixed(3));
-      const lit = calm ? 1 : Math.min(1, Math.max(0, (H * 0.55 - s.top) / (s.height - H * 0.35)));
+      hero.current!.style.setProperty('--gone', Math.max(0, Math.min(1, (past - H * 0.06) / (H * 0.22))).toFixed(3));
+      const lit = calm ? 0.35 : Math.min(1, Math.max(0, (H * 0.55 - s.top) / (s.height - H * 0.35)));
       if (strip) q = go(aside, day, lit);
       else if (phone) q = calm ? rise : { ...rise, y: rise.y + past * 0.55, turn: 141 - Math.min(1, past / H) * 8 };
-      else q = lit > 0 && past > H ? go(aside, day, lit) : leave(rise, aside, Math.min(1, past / (H * 0.78)));
+      else q = lit > 0 && past > H * (calm ? 0.4 : 0.62) ? go(aside, day, lit) : leave(rise, aside, Math.min(1, past / (H * 0.62)));
       const key = [q.x, q.y, q.r, q.lon, q.turn, W, H].map((v) => v.toFixed(2)).join(); if (key === shown) return; shown = key;
       const t = (q.turn * Math.PI) / 180, n = Math.hypot(...q.side), sn = Math.sin(t);
       gl!.uniform2f(u.c, q.x * D, q.y * D); gl!.uniform1f(u.r, q.r * D); gl!.uniform1f(u.lon, q.lon); gl!.uniform1f(u.h, c.height);
