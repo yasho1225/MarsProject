@@ -22,6 +22,10 @@ Daybreak got a different layout for each inner page, and Look closer was cut to 
 
 Its verdict: the Daybreak pages can be told apart at a glance and are still one site, and Look closer is restrained without being dull. Seven small points from round 3 were worked on afterwards and not scored again. One is left: at 1024 px wide, one mentor filter in Daybreak stands on a second line.
 
+### Later the same day: "How a project works" in Look closer
+
+The six stacking layers were replaced by one landscape with all six steps below it. Another reviewer looked at this section only: 7.5, with the client's complaint solved. Its six points were then worked on (step numbers, gaps in the line, a shorter photo on low windows, a calm version for reduced motion, credit on one line, line breaks) and not scored again. The scores above are for the version with the stacking layers.
+
 ## The versions before, 28 December 2026
 
 Another reviewer, two rounds, so these scores are not on the same scale as the ones above. The same reviewer did the second round after the fixes.

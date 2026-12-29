@@ -39,6 +39,10 @@ land = im.copy(); land.putalpha(mask); save('heroland', land, S, what='', alt=''
 save('layers', tone(rgb('PIA21042').crop((6, 6, 1338, 1194)), 190, deep=1.7), [800, 1332], what='Murray Buttes, lower Mount Sharp', alt='Two buttes of thin, stacked rock layers with a dusty slope between them.', credit=JPL, id='PIA21042', page=pj('PIA21042'), note='Toned to the colors of this site.')
 save('valley', tone(rgb('PIA26011').crop((95, 142, 2800, 1180)), 235), [900, 1600, 2200], what='Marker Band Valley, seen from above', alt='A dark valley far below a slope covered in broken rock.', credit=JPL, id='PIA26011', page=pj('PIA26011'), note='Toned to the colors of this site.')
 save('sunset', tone(rgb('PIA19400').crop((4, 4, 1340, 1060)), 215), [800, 1336], what='Sunset in Gale crater', alt='The Sun, small and white, setting behind dark hills on Mars.', credit='NASA/JPL-Caltech/MSSS/Texas A&M Univ.', id='PIA19400', page=pj('PIA19400'), note='Toned to the colors of this site.')
+# How a project works. The top fades out, so the land rises from the page.
+im = tone(rgb('PIA19839').crop((6, 40, 2466, 1128)), 215)
+h = im.height; fade = Image.fromarray((np.clip((np.arange(h) - 6) / 90, 0, 1)[:, None] * np.ones((1, im.width)) * 255).astype('uint8')); im.putalpha(fade)
+save('slabs', im, [900, 1600, 2460], what='Flat sandstone slabs at Kimberley, Gale crater', alt='Broken, flat slabs of rock leading toward low hills on Mars.', credit=JPL, id='PIA19839', page=pj('PIA19839'), note='Toned to the colors of this site. The top fades into the page.')
 (HERE / 'src/photos.json').write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n')
 Image.open(OUT / 'hero-2268.webp').convert('RGB').crop((380, 60, 2268, 1052)).resize((1200, 630), Image.LANCZOS).save(HERE / 'public/og.jpg', quality=84)
 print(sum(f.stat().st_size for f in OUT.iterdir()) // 1024, 'KB', len(list(OUT.iterdir())), 'files')

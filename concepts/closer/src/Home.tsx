@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { brief, fields, forms, mentorsIn, programs } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { reduced } from '../../shared/smooth';
-import { Stack } from './Stack';
+import { Steps } from './Steps';
 import { Shot } from './parts';
 import { photo, src, srcSet } from './photos';
 
@@ -48,7 +48,7 @@ export function Home() {
         <dl className="brief">{brief.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
         <p className="aside">MARS stands for the Medical Association of Research and Science. We are not a space agency.</p>
       </section>
-      <Stack />
+      <Steps />
       <section className="yours">
         <div className="wrap">
           <h2>Choose a program</h2>

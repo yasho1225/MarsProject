@@ -5,7 +5,7 @@ Two separate sites for the Medical Association of Research and Science. They sha
 | | Look closer (`closer/`) | Daybreak (`daybreak/`) |
 |---|---|---|
 | First screen | "Research mentors for high schoolers", standing behind Mount Sharp | "Do real research in high school", over the edge of Mars at sunrise |
-| Scrolling | Six layers stack up, each with a longer red line, one for each step of a project. At the end all six stand on one screen | One planet moves aside and gets lighter with each step of a project |
+| Scrolling | A line draws once across the six project steps, which are all readable at once below a Mars landscape | One planet moves aside and gets lighter with each step of a project |
 | Pictures | NASA photographs | A planet drawn from USGS maps, and NASA photographs |
 | Type and color | Special Gothic, condensed. Three colors only: ivory, near-black and one red. Photos are toned to match | Mona Sans, wide. Each page has its own ground: night, pale blue-gray, rust, a photograph, dark teal |
 | Inner pages | One layout family | Programs is a calendar, Mentors a directory, About opens on a photograph, Join is a split screen |
@@ -32,7 +32,7 @@ npm run build:preview   # one-page builds for private previews
 ## Where things are
 
 - `shared/content.ts` holds every fact, with its source. Change text about people, programs and forms there.
-- `closer/src/Stack.tsx` is the six layers.
+- `closer/src/Steps.tsx` is the six project steps.
 - `daybreak/src/Planet.tsx` draws the planet. `daybreak/scripts/planet.py` makes its two maps.
 - `scripts/photos.py FOLDER` makes the web pictures from the NASA and USGS originals.
 

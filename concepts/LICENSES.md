@@ -7,6 +7,7 @@ NASA pictures are generally free to use without asking, as long as they do not s
 | Used for | Picture | Credit |
 |---|---|---|
 | Look closer, first screen | [PIA19912](https://images.nasa.gov/details/PIA19912) | NASA/JPL-Caltech/MSSS |
+| Look closer, how a project works | [PIA19839](https://images.nasa.gov/details/PIA19839) | NASA/JPL-Caltech/MSSS |
 | Look closer, programs | [PIA21042](https://images.nasa.gov/details/PIA21042) | NASA/JPL-Caltech/MSSS |
 | Look closer, about | [PIA26011](https://images.nasa.gov/details/PIA26011) | NASA/JPL-Caltech/MSSS |
 | Look closer, sunset | [PIA19400](https://images.nasa.gov/details/PIA19400) | NASA/JPL-Caltech/MSSS/Texas A&M Univ. |

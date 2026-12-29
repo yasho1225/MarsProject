@@ -65,5 +65,19 @@
    1336
   ],
   "ratio": 1.2652
+ },
+ "slabs": {
+  "what": "Flat sandstone slabs at Kimberley, Gale crater",
+  "alt": "Broken, flat slabs of rock leading toward low hills on Mars.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "id": "PIA19839",
+  "page": "https://images.nasa.gov/details/PIA19839",
+  "note": "Toned to the colors of this site. The top fades into the page.",
+  "sizes": [
+   900,
+   1600,
+   2460
+  ],
+  "ratio": 2.261
  }
 }

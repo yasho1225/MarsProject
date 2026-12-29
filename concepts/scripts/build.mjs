@@ -26,7 +26,7 @@ for (const site of (process.env.SITE ? [process.env.SITE] : ['closer', 'daybreak
     .map((f) => `<link rel="preload" href="${process.env.SITE_BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`).join('');
   const shell = readFileSync(resolve(out, 'index.html'), 'utf8').replace('<!--head-->', fonts + '<!--head-->');
   if (preview) {
-    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Design preview of a website for Project MARS, a student-run nonprofit that pairs high school students with research mentors. ${{ closer: 'A real photo of Mount Sharp behind the headline, and six stacked layers that show how a project works.', daybreak: 'Sunrise over Mars, with the planet lighting up as the page explains how a project works.' }[site]}">`));
+    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Design preview of a website for Project MARS, a student-run nonprofit that pairs high school students with research mentors. ${{ closer: 'A real photo of Mount Sharp behind the headline, and one Mars landscape above the six steps of a project.', daybreak: 'Sunrise over Mars, with the planet lighting up as the page explains how a project works.' }[site]}">`));
     continue;
   }
   const ssr = resolve(root, '.ssr', site);
