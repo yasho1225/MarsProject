@@ -20,13 +20,14 @@ export const layers: Layer[] = [
   { photo: 'stone', w: 0.0909, x: 0.497, y: 0.482, from: 0.35, full: 0.95 },
 ];
 
-/** width: meters across the window. photo + look: the point of that picture in the middle of the view, with another one for phones where needed. */
-export interface Beat { step: string; line: string; you: string; note?: string; width: number; photo: PhotoId; look: [number, number]; phone?: [number, number] }
+/** width: meters across the window. photo + look: the point of that picture in the middle of the view, with another one for phones where needed. `place` names the picture in its caption. */
+export interface Beat { step: string; line: string; place: string; note?: string; width: number; photo: PhotoId; look: [number, number]; phone?: [number, number] }
+/** The text says what a student does, in general terms. The pictures only close in, the way a wide subject becomes one answer. */
 export const beats: Beat[] = [
-  { step: 'Ask', width: 5.0e6, photo: 'planet', look: [0.5, 0.5], line: 'Mars is cold and dry today. Was it always? A map of the surface can raise that question. It cannot settle it.', you: 'you start with one question.' },
-  { step: 'Read', width: 215000, photo: 'gale', look: [0.5, 0.48], line: 'Start with what others already know. Gale crater is 154 km wide, and the layers in its mountain keep a record of the past.', you: 'you read what researchers have published.' },
-  { step: 'Plan', width: 17500, photo: 'fan', look: [0.5, 0.45], line: 'An elevation map shows a fan of sediment below a channel. Running water can leave that shape, so this is a good place to look.', you: 'you plan what to change and what to keep the same.', note: 'Red is high, blue is low' },
-  { step: 'Look', width: 118, photo: 'rover', look: [0.6, 0.52], line: 'Curiosity lands in August 2012 and starts to drive. From orbit its tracks are two thin lines. The answer has to come from the ground.', you: 'you go and collect the data.', note: 'color exaggerated by NASA' },
-  { step: 'Measure', width: 0.2, photo: 'link', look: [0.56, 0.42], phone: [0.42, 0.52], line: 'A broken slab, named Link, turns out to be gravel turned to stone. The pieces are rounded, and too big for wind to carry.', you: 'you turn data into numbers and a graph.' },
-  { step: 'Publish', width: 0.082, photo: 'stone', look: [0.55, 0.5], line: 'Rounded pebbles point to a stream. The team works out how deep and fast it ran, and publishes in Science in 2013 so others can check.', you: 'you write it up and present it.' },
+  { step: 'Ask', width: 5.0e6, photo: 'planet', look: [0.5, 0.5], place: 'Map of Mars', line: 'Start with a subject you care about. A mentor helps you narrow it down to one question you can answer.' },
+  { step: 'Read', width: 215000, photo: 'gale', look: [0.5, 0.48], place: 'Gale crater, Mars', line: 'Find out what other people already know. You learn how to read research papers and spot what is still missing.' },
+  { step: 'Plan', width: 12000, photo: 'fan', look: [0.56, 0.27], place: 'Elevation map of the crater floor', line: 'Decide how you will answer your question, and get feedback from your mentor before you begin.', note: 'Red is high, blue is low' },
+  { step: 'Collect', width: 118, photo: 'rover', look: [0.6, 0.52], place: 'A rover and its tracks', line: 'Gather your data. When something does not work, you and your mentor sort it out together.', note: 'Color exaggerated by NASA' },
+  { step: 'Analyze', width: 0.2, photo: 'link', look: [0.56, 0.42], phone: [0.42, 0.52], place: 'Gravel set in rock', line: 'Turn the data into numbers and graphs. Then work out what they tell you, and what they do not.' },
+  { step: 'Share', width: 0.082, photo: 'stone', look: [0.55, 0.5], place: 'Pebbles on Mars', line: 'Write it up and present it. Mentors help you get ready for a science fair or a high school journal.' },
 ];

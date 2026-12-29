@@ -142,9 +142,8 @@ export function Privacy() {
       <section className="intro wrap"><h1 tabIndex={-1}>Privacy and photo credits</h1></section>
       <section className="wrap priv">{privacy.map(([h, t]) => <div key={h}><h2>{h}</h2><p>{t}</p></div>)}</section>
       <section className="wrap priv" id="credits">
-        <div><h2>Photographs of Mars</h2><p>All pictures are real and come from public NASA, JPL and USGS archives. Project MARS has no connection with NASA, JPL, Caltech, any university or any space agency, and none of them endorses it. The planet appears here as an example of how a question gets answered.</p></div>
+        <div><h2>Photographs of Mars</h2><p>All pictures are real and come from public NASA, JPL and USGS archives. Project MARS has no connection with NASA, JPL, Caltech, any university or any space agency, and none of them endorses it. The pictures are here for atmosphere and do not show Project MARS’s own work.</p></div>
         <ul className="credits">{(Object.keys(photo) as PhotoId[]).filter((k) => photo[k].what).map((k) => <li key={k}><h3>{photo[k].what}</h3><p>{photo[k].credit}. <a className="in" href={photo[k].page} {...out(photo[k].page)}>{photo[k].id}</a>.{photo[k].note && ` ${photo[k].note}`}</p></li>)}</ul>
-        <div><h2>The stream bed finding</h2><p>R. M. E. Williams and others, “Martian Fluvial Conglomerates at Gale Crater”, Science 340, 2013, pages 1068 to 1072. <a className="in" href="https://doi.org/10.1126/science.1237317" {...out('https://doi.org')}>doi.org/10.1126/science.1237317</a></p></div>
         <div><h2>Type and code</h2><p>Special Gothic is used under the SIL Open Font License. The site is built with React, GSAP and Lenis. The licence texts ship with it: {licences.map(([f, n], i) => <span key={f}>{i ? ', ' : ''}<a className="in" href={`${import.meta.env.BASE_URL}licenses/${f}.txt`}>{n}</a></span>)}.</p></div>
       </section>
     </>

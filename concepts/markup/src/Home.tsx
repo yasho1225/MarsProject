@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { figures as nums, forms, programs, type ProgramId } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { scrollToEl } from '../../shared/smooth';
-import { topics } from './drafts';
 import { figure, figures } from './figures';
 import { Cut, Hand, Mark, useInk } from './Pen';
 import { Exhibit, Plate } from './Plate';
@@ -27,27 +26,31 @@ function Hero({ onPick }: { onPick: (id: string) => void }) {
   );
 }
 
-function Draft({ text, note, n }: { text: string; note: string; n: number }) {
-  const [el, ink] = useInk<HTMLLIElement>(text, 0.1);
+/** What the project does, in general terms. Text in braces is what the mentor crosses out; what is left is true. */
+const truths = [
+  { text: 'Research is {not} for beginners.', note: 'No experience needed.' },
+  { text: 'You take part {in a lab} from anywhere.', note: 'It’s all online.' },
+  { text: 'You work {alone} with a mentor.', note: 'One-on-one is free.' },
+];
+function Truth({ text, note, n }: { text: string; note: string; n: number }) {
+  const [el, ink] = useInk<HTMLLIElement>(undefined, 0.1);
   const [a, cut, b] = text.split(/[{}]/);
   return (
-    <li ref={el} className={`draft draft-${n} ${ink}`}>
-      <p className="draft-q">{a}{cut && <Cut>{cut}</Cut>}{b}</p>
-      <p className="draft-n"><span className="vh">{n === 3 ? 'Mentor: ' : 'The mentor asks: '}</span><Hand>{note}</Hand></p>
+    <li ref={el} className={`truth truth-${n} ${ink}`}>
+      <p className="truth-q"><span className="vh">{a.trim()}{b}</span><span aria-hidden="true">{a}<Cut>{cut}</Cut>{b}</span></p>
+      <p className="truth-n"><Hand>{note}</Hand></p>
     </li>
   );
 }
-function Drafts() {
-  const [t, setT] = useState(0);
+function Mission() {
   return (
-    <section className="drafts" aria-labelledby="drafts-h">
+    <section className="mission" aria-labelledby="mission-h">
       <div className="wrap">
-        <header className="drafts-head">
-          <h2 id="drafts-h">Bring a rough question. A mentor helps you sharpen it.</h2>
-          <div className="picks" role="group" aria-label="Choose an example question">{topics.map((x, i) => <button key={x.id} aria-pressed={i === t} onClick={() => setT(i)}>{x.name}</button>)}</div>
+        <header className="mission-head">
+          <h2 id="mission-h">Research should be open to every high school student.</h2>
+          <p>Many students want to try research but don’t have a lab or know a researcher. We give them a mentor, teach them how research works, and help them finish a project of their own.</p>
         </header>
-        <ol className="draft-list" key={t} aria-live="polite">{topics[t].drafts.map((d, i) => <Draft key={d.text} {...d} n={i + 1} />)}</ol>
-        <p className="fine">Example questions, written for this page.</p>
+        <ol className="truths">{truths.map((d, i) => <Truth key={d.text} {...d} n={i + 1} />)}</ol>
       </div>
     </section>
   );
@@ -86,7 +89,7 @@ function Who() {
     <section className="who wrap" aria-labelledby="who-h">
       <h2 id="who-h" className="who-big">Project MARS was started by high school students in Cumming, Georgia, and students still run it.</h2>
       <div className="who-side">
-        <p>MARS stands for the Medical Association of Research and Science. It is for students who don’t have a lab or know a researcher.</p>
+        <p>MARS stands for the Medical Association of Research and Science. It is not part of any school or university.</p>
         <p>So far: {nums[0].value}+ student researchers, {nums[1].value}+ recruitment hubs and {nums[2].value} states reached.</p>
         <Link className="lk" to="about">Who runs it</Link>
       </div>
@@ -114,7 +117,7 @@ export function Home() {
   return (
     <>
       <Hero onPick={(x) => { setId(x); const s = document.getElementById('figures'); if (s) scrollToEl(s, -70); }} />
-      <Drafts />
+      <Mission />
       <Contents />
       <Lab id={id} setId={setId} />
       <Who />

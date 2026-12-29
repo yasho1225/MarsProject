@@ -13,12 +13,12 @@ NASA pictures are generally free to use without asking, as long as they do not s
 | Landing site | [PIA16057](https://images.nasa.gov/details/PIA16057) | NASA/JPL-Caltech/Univ. of Arizona |
 | Rover tracks | [PIA16141](https://images.nasa.gov/details/PIA16141) | NASA/JPL-Caltech/Univ. of Arizona |
 | Link | [PIA16188](https://images.nasa.gov/details/PIA16188) | NASA/JPL-Caltech/MSSS |
-| Pebbles, Mars and Earth | [PIA16189](https://images.nasa.gov/details/PIA16189) | NASA/JPL-Caltech/MSSS and PSI |
+| Pebbles, Mars half only | [PIA16189](https://images.nasa.gov/details/PIA16189) | NASA/JPL-Caltech/MSSS |
 | Programs page | [PIA21042](https://images.nasa.gov/details/PIA21042) | NASA/JPL-Caltech/MSSS |
 | About page | [PIA26011](https://images.nasa.gov/details/PIA26011) | NASA/JPL-Caltech/MSSS |
 | Sunset | [PIA19400](https://images.nasa.gov/details/PIA19400) | NASA/JPL-Caltech/MSSS/Texas A&M Univ. |
 
-To check: PIA15687 includes European data (ESA/DLR/FU Berlin), and the Earth half of PIA16189 belongs to the Planetary Science Institute. NASA publishes both, but the partners may have their own terms. Ask them, or replace the two pictures, before launch.
+To check: PIA15687 includes European data (ESA/DLR/FU Berlin). NASA publishes it, but the partners may have their own terms. Ask them, or replace the picture, before launch.
 
 ## Fonts
 

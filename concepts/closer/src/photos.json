@@ -104,7 +104,7 @@
  "link": {
   "what": "Link, a broken slab of gravel turned to stone",
   "alt": "Tilted slabs of pale rock full of rounded gravel, on reddish ground with loose pebbles around them.",
-  "note": "The scale on this site follows the 1 cm bar in this picture.",
+  "note": "The scale bar on this site follows the 1 cm bar in this picture.",
   "credit": "NASA/JPL-Caltech/MSSS",
   "id": "PIA16188",
   "page": "https://images.nasa.gov/details/PIA16188",
@@ -114,7 +114,7 @@
   "ratio": 1.3352
  },
  "stone": {
-  "what": "",
+  "what": "Pebbles beside the slab",
   "alt": "Close view of smooth, rounded pebbles lying beside a slab of gravel rock.",
   "credit": "NASA/JPL-Caltech/MSSS",
   "id": "PIA16189",
@@ -123,30 +123,6 @@
    894
   ],
   "ratio": 0.6662
- },
- "pebbles": {
-  "what": "Loose gravel beside Link",
-  "alt": "Rounded gray and tan pebbles, most of them smaller than a fingertip, lying on red soil beside a slab of rock.",
-  "note": "A crop of the left half, used for measuring.",
-  "credit": "NASA/JPL-Caltech/MSSS",
-  "id": "PIA16189",
-  "page": "https://images.nasa.gov/details/PIA16189",
-  "sizes": [
-   794
-  ],
-  "ratio": 0.863
- },
- "twins": {
-  "what": "Gravel on Mars and gravel on Earth",
-  "alt": "Two pictures side by side. Left, rounded gravel in a rock on Mars. Right, rounded gravel in a stream deposit on Earth. They look alike.",
-  "credit": "NASA/JPL-Caltech/MSSS and PSI",
-  "id": "PIA16189",
-  "page": "https://images.nasa.gov/details/PIA16189",
-  "sizes": [
-   900,
-   1800
-  ],
-  "ratio": 1.3333
  },
  "layers": {
   "what": "Murray Buttes, lower Mount Sharp",

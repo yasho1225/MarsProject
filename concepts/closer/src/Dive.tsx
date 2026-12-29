@@ -45,7 +45,7 @@ export function bar(width: number, px: number, target = 150): [string, number] {
 function Still() {
   return (
     <ol className="dive-still">{beats.map((b) => (
-      <li key={b.step}><div className="still-pic"><img src={src(b.photo)} srcSet={srcSet(b.photo)} sizes="(max-width: 800px) 100vw, 50vw" alt={photo[b.photo].alt} loading="lazy" /></div><div><h3>{b.step}</h3><p>{b.line}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}{b.note && `. ${b.note[0].toUpperCase()}${b.note.slice(1)}.`}</p></div></li>
+      <li key={b.step}><div className="still-pic"><img src={src(b.photo)} srcSet={srcSet(b.photo)} sizes="(max-width: 800px) 100vw, 50vw" alt={photo[b.photo].alt} loading="lazy" /></div><div><h3>{b.step}</h3><p>{b.line}</p><p className="credit">{b.place}. Photo: {photo[b.photo].credit}{b.note && `. ${b.note[0].toUpperCase()}${b.note.slice(1)}.`}</p></div></li>
     ))}</ol>
   );
 }
@@ -111,12 +111,12 @@ export function Dive() {
   };
   return (
     <section className="dive" aria-labelledby="dive-h">
-      {still && <div className="dive-top wrap"><h2 id="dive-h">Was there ever running water here?</h2><p className="lead">How a team of scientists closed in on the answer. A student project moves through the same steps.</p></div>}
+      {still && <div className="dive-top wrap"><h2 id="dive-h">How a project works</h2><p className="lead">You start with a wide subject and finish with one clear answer. A mentor is with you at every step.</p></div>}
       {still ? <Still /> : (
         <div className="dive-run" ref={box} style={{ height: `${beats.length * 95}svh` }}>
           <div className="dive-pin">
             <canvas ref={cv} role="img" aria-label={`Zoom from a map of Mars down to pebbles. Now showing: ${photo[beats[now].photo].alt}`} />
-            <ol className="dive-beats">{beats.map((b, i) => <li key={b.step} className={i === now ? 'is-now' : ''}>{i ? <h3>{b.step}</h3> : <h2 id="dive-h">Was there ever running water here?</h2>}<p>{i ? b.line : <>{b.line} Scroll to follow a team of scientists as they close in on the answer.</>}</p><p className="dive-you"><b>In your project,</b> {b.you}</p><p className="credit">Photo: {photo[b.photo].credit}{b.note && `. ${b.note[0].toUpperCase()}${b.note.slice(1)}.`}</p></li>)}</ol>
+            <ol className="dive-beats">{beats.map((b, i) => <li key={b.step} className={i === now ? 'is-now' : ''}>{i ? <h3>{b.step}</h3> : <h2 id="dive-h">How a project works</h2>}<p>{b.line}</p><p className="credit">{b.place}. Photo: {photo[b.photo].credit}{b.note && `. ${b.note[0].toUpperCase()}${b.note.slice(1)}.`}</p></li>)}</ol>
             <p className="dive-scale" ref={scale} aria-hidden="true"><span>1,000 km</span><i /></p>
             <div className="dive-steps" role="group" aria-label="Steps">{beats.map((b, i) => <button key={b.step} type="button" aria-current={i === now ? 'step' : undefined} onClick={() => to(i)}>{b.step}</button>)}</div>
           </div>

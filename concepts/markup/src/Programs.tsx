@@ -65,14 +65,14 @@ function Schedule({ p }: { p: Program }) {
   );
 }
 
-/** A short example study. Each line shows one of the skills the program teaches, in the published order. */
+/** What each skill means in plain words, in the published order. */
 const passage = [
-  'Does a short night change how many words students remember?',
-  'Earlier studies of sleep and memory disagree.',
-  'Read together, they leave one question open: is it different for teenagers?',
-  'We gave 24 students the same test twice, after a normal night and after a short one.',
-  'They remembered fewer words after the short night. One small group is a hint, not an answer.',
-  'Every student, and a parent, agreed to take part.',
+  'Start with a question you can answer.',
+  'Find out what other people already know.',
+  'Put it together and see what is still missing.',
+  'Decide what to compare and what to keep the same.',
+  'Look at the results, and say only what they show.',
+  'Treat people fairly, and be honest about how you worked.',
 ];
 function Line({ text, skill }: { text: string; skill: string }) {
   const [el, ink] = useInk<HTMLLIElement>(undefined, 0.16);
@@ -81,10 +81,9 @@ function Line({ text, skill }: { text: string; skill: string }) {
 function Reading({ p }: { p: Program }) {
   return (
     <section className="reading wrap" aria-labelledby="read-h">
-      <h2 id="read-h">Take a study apart, one skill at a time</h2>
+      <h2 id="read-h">What you learn, one skill at a time</h2>
       <ol>{p.learn.map((l, i) => <Line key={l} text={passage[i]} skill={l} />)}</ol>
       <p className="reading-end">By the end you write a full literature review of your own.</p>
-      <p className="fine">Example text, written for this page. It is not a real study.</p>
     </section>
   );
 }
@@ -93,14 +92,14 @@ function Reading({ p }: { p: Program }) {
 const rows = (x: number, y: number, w: number, n: number, gap = 9) => Array.from({ length: n }, (_, i) => `M${x} ${y + i * gap}h${i === n - 1 ? w * 0.6 : w}`).join('');
 const dots = [[0, 40], [16, 33], [32, 36], [48, 24], [64, 20], [80, 12], [96, 5]];
 const Graph = ({ x, y, k = 1 }: { x: number; y: number; k?: number }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-8 -4V50H106" />{dots.map(([a, b]) => <circle key={a} cx={a} cy={b} r="2.6" />)}</g>;
-const abstract = ['We asked whether one short night', 'changes how many words students', 'remember. 24 students took the', 'same test twice. After the short', 'night they remembered fewer.', 'This proves that sleep matters.'];
+const abstract = ['What we wanted to know.', 'What was known already.', 'How we looked for an answer.', 'What we found.', 'What could be wrong.', 'This proves our idea.'];
 function Work({ kind }: { kind: string }) {
   const [el, ink] = useInk<HTMLSpanElement>(undefined, 0.2);
   return (
     <span ref={el} className={`work ${ink}`} aria-hidden="true"><svg viewBox="0 0 300 236">
       {kind === 'Abstract' && <><path className="sheet" d="M24 8H264V228H24Z" /><text className="t-head" x="42" y="38">Abstract</text>{abstract.map((l, i) => <text key={l} x="42" y={66 + i * 21}>{l}</text>)}<path className="pen" d="M69 169C80 166 92 166 107 164" /><text className="t-pen" x="62" y="198">suggests</text></>}
-      {kind === 'Research paper' && <><path className="sheet" d="M80 12H270V226H80Z" transform="rotate(4 170 120)" /><path className="sheet" d="M24 8H244V228H24Z" /><text className="t-head" x="42" y="36">Sleep and memory</text><path d={rows(42, 56, 84, 17)} /><path d={rows(142, 56, 84, 4)} /><Graph x={152} y={104} k={0.7} /><path d={rows(142, 172, 84, 5)} /><path className="pen" d="M137 96C168 88 230 90 235 118C239 146 200 152 170 150C136 147 128 116 146 99" /><text className="t-pen" x="112" y="222">Label the axes.</text></>}
-      {kind === 'Symposium talk' && <><path className="sheet" d="M4 30H296V206H4Z" /><text className="t-head" x="24" y="62">One short night, fewer words</text><Graph x={36} y={92} k={1.5} /><path className="pen" d="M212 108C204 106 198 106 190 109M196 101l-7 8 10 5" /><text className="t-pen" x="214" y="116">Start here.</text></>}
+      {kind === 'Research paper' && <><path className="sheet" d="M80 12H270V226H80Z" transform="rotate(4 170 120)" /><path className="sheet" d="M24 8H244V228H24Z" /><text className="t-head" x="42" y="36">Your title</text><path d={rows(42, 56, 84, 17)} /><path d={rows(142, 56, 84, 4)} /><Graph x={152} y={104} k={0.7} /><path d={rows(142, 172, 84, 5)} /><path className="pen" d="M137 96C168 88 230 90 235 118C239 146 200 152 170 150C136 147 128 116 146 99" /><text className="t-pen" x="112" y="222">Label the axes.</text></>}
+      {kind === 'Symposium talk' && <><path className="sheet" d="M4 30H296V206H4Z" /><text className="t-head" x="24" y="62">What we found</text><Graph x={36} y={92} k={1.5} /><path className="pen" d="M212 108C204 106 198 106 190 109M196 101l-7 8 10 5" /><text className="t-pen" x="214" y="116">Start here.</text></>}
     </svg></span>
   );
 }

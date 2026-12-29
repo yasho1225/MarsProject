@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { fields, forms, mentorsIn, programs } from '../../shared/content';
 import { Link } from '../../shared/router';
 import { reduced } from '../../shared/smooth';
 import { Dive } from './Dive';
-import { Measure, result } from './Measure';
 import { Shot } from './parts';
 import { photo, src, srcSet } from './photos';
 
@@ -40,22 +39,20 @@ function Hero() {
 }
 
 export function Home() {
-  const [found, setFound] = useState<[number, number] | null>(null);
-  useEffect(() => setFound(result()), []);
   useEffect(() => { const id = setTimeout(() => ScrollTrigger.refresh(), 300); return () => clearTimeout(id); }, []);
   return (
     <>
       <Hero />
       <section className="why wrap">
-        <h2>MARS stands for the Medical Association of Research and Science.</h2>
-        <p className="lead">We are not a space agency. We borrow the planet because it shows how research works. You start far away, with a question, and keep looking closer until you have something you can measure.</p>
+        <h2>Research should be open to every student.</h2>
+        <p className="lead">Many high school students want to try research but don’t have a lab or know a researcher. Project MARS gives them a mentor, teaches them how research works, and helps them finish a project of their own.</p>
+        <p className="lead">MARS stands for the Medical Association of Research and Science. We are not a space agency.</p>
       </section>
       <Dive />
-      <Measure onResult={(n, mean) => setFound([n, mean])} />
       <section className="yours">
         <div className="wrap">
-          <h2>Now bring your own question</h2>
-          <p className="lead yours-found">{found ? `You measured ${found[0]} ${found[0] === 1 ? 'pebble' : 'pebbles'}${found[0] > 1 ? ' and got' : ':'} ${found[1].toFixed(1)} mm${found[0] > 1 ? ' on average' : ''}. ` : ''}In a program you ask the question, collect the data and write the paper. A mentor helps at every step.</p>
+          <h2>Choose a program</h2>
+          <p className="lead yours-lead">All three are taught online by mentors. If research is new to you, start with the introduction.</p>
           <ul className="yours-list">{programs.map((p) => <li key={p.id}><Link to="programs" sub={p.id}><span className="yours-n">{p.name}</span><span className="yours-l">{p.line}</span><span className="yours-w">{p.weeks.length ? p.length : p.forWhom}</span></Link></li>)}</ul>
         </div>
       </section>

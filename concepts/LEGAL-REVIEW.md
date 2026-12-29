@@ -17,9 +17,9 @@ A careful check, not legal advice, and no promise that either site meets every l
 ## Checked
 
 - **Affiliation:** no NASA, ESA, university or school logo. "Look closer" says that the group is not a space agency.
-- **Science:** the pebble sizes and stream depth follow the 2013 Science paper. Sizes measured on the page are called estimates. False color is named beside the picture. The models in "Marked up" are called simplified, and not medical advice.
-- **Example questions, the example study and the drawn papers** are marked as written for the site.
-- **Privacy:** no cookies, analytics, trackers or outside fonts. Pebble measurements stay in memory and disappear when the page closes.
+- **Science:** the sites make no claim about findings on Mars. False color is named beside the picture. The models in "Marked up" are called simplified, and not medical advice.
+- **The drawn papers** are marked as written for the site.
+- **Privacy:** no cookies, analytics, trackers or outside fonts.
 - **Links:** forms, blog posts, Instagram and email go to the addresses the group publishes. No form was submitted. The Instagram page and the three blog posts could not be opened from the build environment, so click them once.
 - **Security:** no form of its own, no server, no keys. `npm audit` found no known problems in shipped packages.
 - **Accessibility:** automated WCAG 2.2 A and AA checks pass, and keyboard and reduced motion work. No test with a screen reader or a real phone.

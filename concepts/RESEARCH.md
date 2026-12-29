@@ -16,7 +16,7 @@ Fewer than 25 full live sites were opened. Awwwards, Siteinspire, NASA, ESA, Spa
 
 ## Science behind "Look closer"
 
-- Williams and others, "Martian Fluvial Conglomerates at Gale Crater", Science, 2013: rounded pebbles of 2 to 40 mm, and a stream about 3 to 90 cm deep
+- Williams and others, "Martian Fluvial Conglomerates at Gale Crater", Science, 2013: rounded pebbles of 2 to 40 mm, and a stream about 3 to 90 cm deep (used in the first version only)
 - NASA image pages for each photograph, linked in `LICENSES.md`
 
 Distances: the global map is 1 km per pixel, Gale was matched to that map, the elevation map has degree marks, the wide orbit photo was matched to a NASA map with a 200 m bar, and the Link photo has NASA's own 1 cm bar. Positions between pictures agree to within a few hundred meters. No photo exists between the orbiter's view and the ground, so that step is a visible cut.

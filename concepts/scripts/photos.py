@@ -57,11 +57,9 @@ save('fan', island(rgb('PIA16158').crop((174, 104, 2650, 2480)), 3), [1000, 1800
 save('orbit', island(rgb('PIA16057'), 5), [1000, 2000], what='The landing site from orbit', alt='Dusty ground from orbit with a small blue smudge where the rover landed.', credit='NASA/JPL-Caltech/Univ. of Arizona', id='PIA16057', page=pj('PIA16057'), note='Color is exaggerated by NASA. Edges softened.')
 save('rover', soften(rgb('PIA16141').crop((3, 3, 571, 640)), .16), [568], what='The rover and its first tracks, from orbit', alt='The Curiosity rover from orbit, a small bright dot at the end of two thin wheel tracks.', credit='NASA/JPL-Caltech/Univ. of Arizona', id='PIA16141', page=pj('PIA16141'), note='Color is exaggerated by NASA to bring out detail. Edges softened.')
 link = rgb('PIA16188'); LINK = dict(credit=JPL, id='PIA16188', page=pj('PIA16188'))
-save('link', link, [960], what='Link, a broken slab of gravel turned to stone', alt='Tilted slabs of pale rock full of rounded gravel, on reddish ground with loose pebbles around them.', note='The scale on this site follows the 1 cm bar in this picture.', **LINK)
+save('link', link, [960], what='Link, a broken slab of gravel turned to stone', alt='Tilted slabs of pale rock full of rounded gravel, on reddish ground with loose pebbles around them.', note='The scale bar on this site follows the 1 cm bar in this picture.', **LINK)
 mars = rgb('PIA16189').crop((4, 4, 898, 1346)); PEB = dict(credit=JPL, id='PIA16189', page=pj('PIA16189'))
-save('stone', soften(mars, .1), [894], what='', alt='Close view of smooth, rounded pebbles lying beside a slab of gravel rock.', **PEB)
-save('pebbles', rgb('PIA16189').crop((4, 380, 798, 1300)), [794], what='Loose gravel beside Link', alt='Rounded gray and tan pebbles, most of them smaller than a fingertip, lying on red soil beside a slab of rock.', note='A crop of the left half, used for measuring.', **PEB)
-save('twins', rgb('PIA16189'), [900, 1800], what='Gravel on Mars and gravel on Earth', alt='Two pictures side by side. Left, rounded gravel in a rock on Mars. Right, rounded gravel in a stream deposit on Earth. They look alike.', credit='NASA/JPL-Caltech/MSSS and PSI', id='PIA16189', page=pj('PIA16189'))
+save('stone', soften(mars, .1), [894], what='Pebbles beside the slab', alt='Close view of smooth, rounded pebbles lying beside a slab of gravel rock.', **PEB)
 
 # Other pages
 save('layers', rgb('PIA21042').crop((6, 6, 1338, 1194)), [800, 1332], what='Murray Buttes, lower Mount Sharp', alt='Two buttes of thin, stacked rock layers with a dusty slope between them.', credit=JPL, id='PIA21042', page=pj('PIA21042'))

@@ -27,7 +27,7 @@ for (const site of (process.env.SITE ? [process.env.SITE] : ['closer', 'markup']
     .map((f) => `<link rel="preload" href="${process.env.SITE_BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`).join('');
   const shell = readFileSync(resolve(out, 'index.html'), 'utf8').replace('<!--head-->', fonts + '<!--head-->');
   if (preview) {
-    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Design preview of a website for Project MARS, a student-run nonprofit that pairs high school students with research mentors. ${{ closer: 'Cinematic version: a scroll zoom from a map of Mars down to pebbles you can measure, on ivory and dark rock.', markup: 'Editorial version: large serif type corrected by a blue pen, with nine live science figures.' }[site]}">`));
+    writeFileSync(resolve(out, 'index.html'), shell.replace('<!--head-->', `<meta name="robots" content="noindex"><meta name="claude:search" content="Design preview of a website for Project MARS, a student-run nonprofit that pairs high school students with research mentors. ${{ closer: 'Cinematic version: a scroll zoom from a map of Mars down to pebbles, on ivory and dark rock.', markup: 'Editorial version: large serif type corrected by a blue pen, with nine live science figures.' }[site]}">`));
     continue;
   }
   const ssr = resolve(root, '.ssr', site);
