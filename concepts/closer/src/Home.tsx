@@ -33,7 +33,7 @@ function Hero() {
         <p>Project MARS matches you with a mentor who helps you do your own research project, from first question to finished paper.</p>
         <div className="hero-act"><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><span>Free one-on-one mentoring. Online. Grades&nbsp;9&nbsp;to&nbsp;12.</span></div>
       </div>
-      <p className="credit hero-credit">Mount Sharp, Mars. Photo: {p.credit}</p>
+      <p className="credit hero-credit">Mount Sharp, Mars, toned. Photo: {p.credit}</p>
     </section>
   );
 }
@@ -64,7 +64,7 @@ export function Home() {
         </div>
       </section>
       <section className="last">
-        <Shot id="sunset" caption="Sunset in Gale crater. Fine dust turns the light near the Sun blue." />
+        <Shot id="sunset" caption="Sunset in Gale crater, Mars." />
         <div className="last-say"><h2>Apply for a free mentor</h2><p><a className="btn is-light" href={forms.student} {...ext}>Apply as a student</a><Link className="lk" to="join">Other ways to join</Link></p></div>
       </section>
     </>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { steps } from '../../shared/content';
 
 /**
- * Six layers of rock, one for each step of a project. Each comes to rest on the last and leaves its name showing,
+ * Six layers, one for each step of a project. Each comes to rest on the last and leaves its name showing,
  * so at the end the whole project stands on one screen for a moment. The movement is plain page scrolling with sticky layers;
  * a name is as large as the part of its layer that you can see.
  */

@@ -5,7 +5,7 @@
   "credit": "NASA/JPL-Caltech/MSSS",
   "id": "PIA19912",
   "page": "https://images.nasa.gov/details/PIA19912",
-  "note": "Colors are NASA’s white-balanced version, as the rocks would look in daylight on Earth. The sky is continued in flat color above the picture.",
+  "note": "Toned to the colors of this site. The sky is continued in flat color above the picture.",
   "sizes": [
    900,
    1500,
@@ -32,6 +32,7 @@
   "credit": "NASA/JPL-Caltech/MSSS",
   "id": "PIA21042",
   "page": "https://images.nasa.gov/details/PIA21042",
+  "note": "Toned to the colors of this site.",
   "sizes": [
    800,
    1332
@@ -44,7 +45,7 @@
   "credit": "NASA/JPL-Caltech/MSSS",
   "id": "PIA26011",
   "page": "https://images.nasa.gov/details/PIA26011",
-  "note": "Colors adjusted by NASA to daylight on Earth.",
+  "note": "Toned to the colors of this site.",
   "sizes": [
    900,
    1600,
@@ -54,10 +55,11 @@
  },
  "sunset": {
   "what": "Sunset in Gale crater",
-  "alt": "The Sun, small and white in a blue glow, setting behind dark hills on Mars.",
+  "alt": "The Sun, small and white, setting behind dark hills on Mars.",
   "credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
   "id": "PIA19400",
   "page": "https://images.nasa.gov/details/PIA19400",
+  "note": "Toned to the colors of this site.",
   "sizes": [
    800,
    1336
