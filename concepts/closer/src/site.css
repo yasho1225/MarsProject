@@ -67,10 +67,10 @@ a { color: inherit; } button { font: inherit; color: inherit; background: none; 
 .steps-top { background: var(--ivory); color: var(--basalt); display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px 6vw; align-items: end; } .steps-top h2 { font-size: clamp(44px, 8.1vw, 170px); letter-spacing: -.035em; line-height: .9; }
 .steps-top h2, .steps-top p { position: relative; z-index: 1; } .steps-top p { text-wrap: balance; } .steps-land { position: relative; margin: 0; background: var(--ivory); } .steps-land img { width: 100%; height: clamp(300px, min(36vw, 58svh), 860px); object-fit: cover; object-position: 50% 0; } .steps-land::after { content: ''; position: absolute; inset: 45% 0 -1px; background: linear-gradient(#211a1700, #211a17e0 80%, #211a17); }
 .steps-land figcaption { position: absolute; z-index: 1; right: 0; bottom: 14px; }
-.steps ol { position: relative; background: var(--basalt); padding-top: 22px; display: grid; grid-template-columns: repeat(6, 1fr); }
-.steps li { position: relative; counter-increment: step; padding: 22px clamp(14px, 1.7vw, 40px) 0 0; }
-.steps li::after { content: counter(step); position: absolute; left: 0; top: 20px; font-size: 18px; line-height: 1.2; font-weight: 600; } .steps li h3 { padding-top: 28px; }
-.steps li::before { content: ''; position: absolute; left: 0; right: 10px; top: 0; height: 6px; background: var(--ivory); transform-origin: 0 0; }
+.steps ol { position: relative; background: var(--basalt); padding-top: 22px; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 10px; --n: clamp(18px, 1.5vw, 30px); }
+.steps li { position: relative; counter-increment: step; padding: 22px clamp(6px, 1.2vw, 34px) 0 0; }
+.steps li::after { content: counter(step); position: absolute; left: 0; top: 20px; font-size: var(--n); line-height: 1.2; font-weight: 600; } .steps li h3 { padding-top: calc(var(--n) * 1.2 + 6px); }
+.steps li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--ivory); transform-origin: 0 0; }
 .js .steps li::before { transform: scaleX(0); transition: transform .32s linear calc(var(--i) * .3s); } .js .steps .is-seen li::before { transform: none; }
 .steps h3 { font-size: clamp(40px, 4.1vw, 84px); letter-spacing: -.03em; line-height: .95; } .steps li p { margin-top: 14px; font-size: clamp(17px, 1.3vw, 25px); line-height: 1.4; }
 

@@ -24,7 +24,7 @@ Its verdict: the Daybreak pages can be told apart at a glance and are still one 
 
 ### Later the same day: "How a project works" in Look closer
 
-The six stacking layers were replaced by one landscape with all six steps below it. Another reviewer looked at this section only: 7.5, with the client's complaint solved. Its six points were then worked on (step numbers, gaps in the line, a shorter photo on low windows, a calm version for reduced motion, credit on one line, line breaks) and not scored again. The scores above are for the version with the stacking layers.
+The six stacking layers were replaced by one landscape with all six steps below it. Another reviewer looked at this section only: 7.5, with the client's complaint solved. Its six points were then worked on (step numbers, gaps in the line, a shorter photo on low windows, a calm version for reduced motion, credit on one line, line breaks), and the same reviewer scored it again: **8.5**. Three small faults from that round (the line drew too late, small numbers on large screens, the last bar 10 px short) were fixed afterwards. Step text is still five short lines at 1280 px. The scores above are for the version with the stacking layers.
 
 ## The versions before, 28 December 2026
 

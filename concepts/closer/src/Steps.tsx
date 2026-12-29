@@ -7,7 +7,7 @@ import { photo, src, srcSet } from './photos';
 export function Steps() {
   const list = useRef<HTMLOListElement>(null), [seen, setSeen] = useState(false), p = photo.slabs;
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { rootMargin: '0px 0px -22% 0px' });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { rootMargin: '0px 0px -4% 0px' });
     io.observe(list.current!); return () => io.disconnect();
   }, []);
   return (
